@@ -1,0 +1,8 @@
+# Working backups (kept locally, not published)
+index-onepage.html
+cn-onepage.html
+index-classic.html
+cn-classic.html
+# OS / editor noise
+Thumbs.db
+.DS_Store
