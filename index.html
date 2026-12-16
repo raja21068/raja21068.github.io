@@ -252,7 +252,7 @@
     <h2 id="flag-h">Learning together, without sharing patient data</h2>
     <div class="flag-grid">
       <article class="fp">
-        <svg class="fp-art" viewBox="0 0 300 120" role="img" aria-label="CT slices from three hospitals combine into one detector"><g fill="none" stroke="#1D1F1E" stroke-width="2.4" stroke-linecap="round"><rect x="16" y="14" width="46" height="30" rx="7" fill="#fff"/><rect x="16" y="76" width="46" height="30" rx="7" fill="#fff"/><rect x="16" y="45" width="46" height="30" rx="7" fill="#fff"/><path d="M62 29l60 26M62 60h60M62 91l60-26"/><circle cx="150" cy="60" r="26" fill="#1D1F1E"/><path d="M176 60h70"/><circle cx="262" cy="60" r="18" stroke="#C8372B" fill="#fff"/></g><text x="150" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">model</text></svg>
+        <figure class="fp-fig-img"><img src="images/bfl-ct-figure.webp" width="449" height="260" loading="lazy" alt="Two hospitals train local models on their own CT scans. The blockchain shares the initial model, each hospital uploads its learned update, and the updates are averaged into a new shared model."><figcaption>Figure from the paper (Kumar et al., IEEE Sensors Journal, 2021)</figcaption></figure>
         <span class="meta">Medical AI</span>
         <h3>COVID-19 detection from CT</h3>
         <p class="fp-line">Three hospitals trained one detector. Only model weights moved, never scans.</p>
@@ -264,7 +264,7 @@
         <div class="row-links"><a class="link-arrow" href="Research_Lab/case-studies/blockchain-federated-ct.html">Case study &rarr;</a><a class="link-arrow" href="https://doi.org/10.1109/JSEN.2021.3076767" target="_blank" rel="noopener">Paper &rarr;</a></div>
       </article>
       <article class="fp">
-        <svg class="fp-art" viewBox="0 0 300 120" role="img" aria-label="Data stays at each institution; only updates reach the server"><g fill="none" stroke="#1D1F1E" stroke-width="2.4" stroke-linecap="round"><circle cx="40" cy="30" r="18" fill="#fff"/><circle cx="40" cy="90" r="18" fill="#fff"/><circle cx="110" cy="60" r="18" fill="#fff"/><path d="M58 34l60 20M58 86l60-20M128 60h50" stroke-dasharray="3 6"/><circle cx="220" cy="60" r="32" fill="#1D1F1E"/></g><text x="220" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">server</text><circle cx="150" cy="60" r="5" fill="#C8372B"/></svg>
+        <svg class="fp-art" viewBox="0 0 300 130" role="img" aria-label="Three institutions keep their data locally and send only model updates to a server"><g fill="#fff" stroke="#1D1F1E" stroke-width="2.4"><circle cx="50" cy="26" r="17"/><circle cx="50" cy="65" r="17"/><circle cx="50" cy="104" r="17"/></g><g stroke="#1D1F1E" stroke-width="2.2" stroke-dasharray="3 6" stroke-linecap="round"><path d="M68 28L190 62M68 65h122M68 102L190 68"/></g><circle cx="130" cy="65" r="5" fill="#C8372B"/><circle cx="228" cy="65" r="36" fill="#1D1F1E"/><text x="228" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">server</text><g font-size="10" fill="#555" text-anchor="middle"><text x="50" y="52">data</text></g></svg>
         <span class="meta">Privacy-preserving AI</span>
         <h3>Federated learning for healthcare</h3>
         <p class="fp-line">Raw data stays at each institution. Only model updates are combined.</p>

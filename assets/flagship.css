@@ -55,3 +55,6 @@
 /* contrast: the theme red on cream is 4.45:1; these text uses need 4.5:1 */
 .jr .eyebrow,.exp .eyebrow,.flag .eyebrow,.vm .eyebrow,.flag-more a,.vm-links a,.fp .meta,.fp-more summary,.exp-card .tag,.exp-card .link-arrow,.fp .link-arrow{color:#B3301F}
 .exp-card .tag{border-color:#B3301F}
+.fp-fig-img{margin:0;background:#fff;border-radius:12px;padding:8px}
+.fp-fig-img img{display:block;width:100%;height:auto;border-radius:6px}
+.fp-fig-img figcaption{font-size:.78rem;color:#666;margin-top:6px}
