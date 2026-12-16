@@ -6,6 +6,7 @@
 - `robots.txt`, `404.html`, regenerated `sitemap.xml` (27 URLs).
 - `tools/seo_fix.py`, `tools/inject_nav.py`, `tests/site_checks.py`; reports in `docs/`.
 - Publication library: `data/publications.json` (78 records), `assets/pubs.{js,css}` (topic chips, URL state, reset, BibTeX copy), ScholarlyArticle ItemList JSON-LD, `tools/build_pubs.py`, `tests/pubs_checks.py`, `docs/CONTENT_AUDIT.md`.
+- Books page: category layout, free PDFs, full-book page-turn viewer (`assets/bookviewer.js`, `tools/render_book_pages.py`, 768 page images, `tests/book_viewer_checks.py`).
 ### Changed
 - Every `https://raja21068.github.io/raja/…` self-reference → root domain (canonicals, JSON-LD, og:url, sitemap).
 - Unique descriptions/titles, absolute OG/Twitter images, reciprocal hreflang, Person/ProfilePage/WebSite/BreadcrumbList JSON-LD, favicon on publication pages, `viewport-fit=cover`.

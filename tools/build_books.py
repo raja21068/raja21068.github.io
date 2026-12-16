@@ -37,14 +37,22 @@ def feat(b):
     return (f'<article class="bk reveal"><div class="bk-cover">{badge}<img src="images/books/{b["img"]}.webp" width="640" height="910" loading="lazy" alt="Cover of {e(b["title"])}"></div>'
             f'<div><span class="chip{" soon" if b.get("soon") else ""}">{e(b["chip"])}</span><h3>{e(b["title"])}</h3><p class="sub">{e(b["sub"])}</p>'
             f'<p>{e(b["text"])}</p><p class="meta">{e(b["meta"])}</p><div class="acts">{acts}{det}</div></div></article>')
-FLIP = [[1],[4,5],[6,7],[9,10],[13,14]]
+import json
+MF = json.loads((ROOT / "data/book_pages.json").read_text())
+VIEW = [("mind", "What Is Your Mind Doing to You?", "Books/What_Is_Your_Mind_Doing_to_You.pdf", "7 MB"),
+        ("eat-well", "Eat Well, Live Well", "Books/Eat_Well_Live_Well_V35.pdf", "17 MB")]
 def flip():
-    sp = "".join('<div class="spread" hidden>' + "".join(f'<img src="images/books/{"mind" if p==1 else "mind-pages/p%d" % p}.webp" width="520" height="{740 if p!=1 else 740}" loading="lazy" alt="Page {p} of What Is Your Mind Doing to You?">' for p in s) + "</div>" for s in FLIP)
-    return (f'<section class="section books-s flip-s" id="flip"><div class="wrap"><div class="flip" data-spreads="{len(FLIP)}"><h2 class="flip-h">Flip through <em>What Is Your Mind Doing to You?</em></h2>'
-            f'<p class="flip-p">Move your cursor across the book, or use the arrows, to turn the pages. Cover, contents, introduction and the start of Chapter 1.</p>'
-            f'<div class="stage" tabindex="0" role="group" aria-roledescription="page viewer" aria-label="Sample pages">{sp}</div>'
-            f'<div class="flip-ctl"><button type="button" class="fp" aria-label="Previous pages">&#8592;</button><input type="range" min="0" max="{len(FLIP)-1}" value="0" aria-label="Sample page position"><button type="button" class="fn" aria-label="Next pages">&#8594;</button></div>'
-            f'<p class="flip-live" aria-live="polite"></p><p class="flip-cta"><a class="btn-pill" href="Books/What_Is_Your_Mind_Doing_to_You.pdf" target="_blank" rel="noopener">Read the whole book, free <span class="ar" aria-hidden="true">&#8599;</span></a></p></div></div></section>')
+    tabs = "".join(f'<button type="button" role="tab" id="bvt-{s}" aria-selected="{"true" if i==0 else "false"}" data-book="{s}" data-title="{e(ti)}" data-pages="{MF[s]["pages"]}" data-w="{MF[s]["w"]}" data-h="{MF[s]["h"]}" data-pdf="{pdf}" data-size="{sz}">{e(ti)}</button>' for i, (s, ti, pdf, sz) in enumerate(VIEW))
+    img = lambda c: f'<div class="pg {c}"><img alt="" decoding="async" width="520" height="739"></div>'
+    face = lambda c: f'<div class="face {c}"><img alt="" decoding="async"></div>'
+    return (f'<section class="section books-s flip-s" id="book-viewer"><div class="wrap"><div class="bv"><h2 class="flip-h">Read the <em>full book</em>, page by page</h2>'
+            f'<p class="flip-p">Turn the pages like a real book. Click a page, press the arrow keys, or swipe. Every page of both books is here.</p>'
+            f'<div class="bv-tabs" role="tablist" aria-label="Choose a book">{tabs}</div>'
+            f'<div class="bv-book" tabindex="0" role="group" aria-roledescription="book" aria-label="Book page viewer"><div class="bv-pages">{img("pl")}{img("pr")}<div class="leaf" aria-hidden="true">{face("f")}{face("b")}</div></div></div>'
+            f'<div class="bv-ctl"><button type="button" class="bv-prev" aria-label="Previous pages">&#8592;</button><span class="bv-count" aria-hidden="true"></span><button type="button" class="bv-next" aria-label="Next pages">&#8594;</button>'
+            f'<form class="bv-go"><label>Go to page <input type="number" inputmode="numeric" min="1" aria-label="Go to page number"></label><button type="submit">Go</button></form>'
+            f'<button type="button" class="bv-fs" aria-pressed="false">Full screen</button><a class="bv-dl" href="#" target="_blank" rel="noopener">Download PDF <span></span></a></div>'
+            f'<p class="bv-live" aria-live="polite"></p><noscript><p class="bv-hint">This viewer needs JavaScript. You can <a href="Books/What_Is_Your_Mind_Doing_to_You.pdf">open the PDF</a> instead.</p></noscript></div></div></section>')
 def lib_shelf(h="h1"):
     m, eat = FEATURED
     return (f'<section class="lib" id="library"><div class="wrap"><{h}>Free books</{h}><p class="by">Free to read · click a cover to open its PDF</p>'
@@ -61,8 +69,8 @@ src = (ROOT / "contact.html").read_text(encoding="utf-8")
 head = src[: src.index('<section class="page-hero">')]
 tail = src[src.index('<a class="to-top"'):]
 head = re.sub(r"<title>.*?</title>", "<title>Books | Dr. Rajesh Kumar</title>", head, flags=re.S)
-head = re.sub(r'\s*<link rel="stylesheet" href="assets/books\.css">|\s*<script defer src="assets/books\.js"></script>', "", head)
-head = head.replace("</head>", '<link rel="stylesheet" href="assets/books.css">\n<script defer src="assets/books.js"></script>\n</head>', 1)
+head = re.sub(r'\s*<link rel="stylesheet" href="assets/books\.css">|\s*<script defer src="assets/bookviewer\.js"></script>', "", head)
+head = head.replace("</head>", '<link rel="stylesheet" href="assets/books.css">\n<script defer src="assets/bookviewer.js"></script>\n</head>', 1)
 book_ld = '{"@context":"https://schema.org","@type":"Book","name":"What Is Your Mind Doing to You?","author":{"@type":"Person","name":"Rajesh Kumar"},"isbn":"978-0-557-43431-2","inLanguage":"en","numberOfPages":528,"copyrightYear":2026,"license":"https://creativecommons.org/licenses/by-nc/4.0/","url":"https://raja21068.github.io/Books/What_Is_Your_Mind_Doing_to_You.pdf"}'
 head = head.replace("</head>", f'<script type="application/ld+json">{book_ld}</script>\n</head>', 1)
 TECH_BLOCK = f'''<section class="section books-s" id="lecture">
@@ -79,7 +87,7 @@ body = f'''<section class="page-hero">
       <span class="eyebrow">Books</span>
       <h1>Free books</h1>
       <p class="lede">Everything here is free to read: no sign-up, just open the PDF.</p>
-      <nav class="cat-jump" aria-label="Book categories"><a href="#life">Books for life <b>2</b></a><a href="#flip">Flip through</a><a href="#lecture">Lecture books &amp; lab manuals <b>5</b></a></nav>
+      <nav class="cat-jump" aria-label="Book categories"><a href="#life">Books for life <b>2</b></a><a href="#book-viewer">Read the full books</a><a href="#lecture">Lecture books &amp; lab manuals <b>5</b></a></nav>
     </div>
   </div>
 </section>
