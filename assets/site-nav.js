@@ -69,7 +69,7 @@
   sheet.innerHTML = '<div class="grab" aria-hidden="true"></div><header><h2 id="bn-title">' + T.menu + '</h2>' +
     '<button type="button" class="x" aria-label="' + T.close + '">&times;</button></header>' +
     '<p class="grp">' + T.group1 + '</p><ul>' + li('about.html', T.about) + li('teaching.html', T.teaching) + li('collaborate.html', T.collab) +
-    li('talks.html', T.talks) + (zh ? '' : li('books.html', 'Books')) + li('news.html', T.news) + li('contact.html', T.contact) + '</ul>' +
+    li('talks.html', T.talks) + (zh ? '' : li('books.html', 'Books for life') + li('lecture-books.html', 'Lecture books &amp; lab manuals')) + li('news.html', T.news) + li('contact.html', T.contact) + '</ul>' +
     (zh ? '' : '<p class="grp">' + T.group2 + '</p><ul>' +
       li('publications.html', 'All publications') + li('journal-papers.html', 'Journal articles') + li('conference-papers.html', 'Conference papers') +
       li('other-articles.html', 'Other articles') + li('book-chapter.html', 'Book chapters') + li('preprints.html', 'Preprints') + li('patents.html', 'Patents &amp; designs') + '</ul>') +

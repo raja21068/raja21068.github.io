@@ -66,47 +66,41 @@ def tech():
         caps.append(f'<li><b>{e(t)}</b>{e(s + " · " if s else "")}{e(m)}<br><a href="{pdf}" target="_blank" rel="noopener">Free PDF · {size}</a></li>')
     return '<div class="shelf-wrap"><ul class="shelf">' + "".join(shelf) + '</ul></div><ul class="shelf-caption">' + "".join(caps) + '</ul>'
 src = (ROOT / "contact.html").read_text(encoding="utf-8")
-head = src[: src.index('<section class="page-hero">')]
-tail = src[src.index('<a class="to-top"'):]
-head = re.sub(r"<title>.*?</title>", "<title>Books | Dr. Rajesh Kumar</title>", head, flags=re.S)
-head = re.sub(r'\s*<link rel="stylesheet" href="assets/books\.css">|\s*<script defer src="assets/bookviewer\.js"></script>', "", head)
-head = head.replace("</head>", '<link rel="stylesheet" href="assets/books.css">\n<script defer src="assets/bookviewer.js"></script>\n</head>', 1)
+SHELL_HEAD = src[: src.index('<section class="page-hero">')]
+SHELL_TAIL = src[src.index('<a class="to-top"'):]
 book_ld = '{"@context":"https://schema.org","@type":"Book","name":"What Is Your Mind Doing to You?","author":{"@type":"Person","name":"Rajesh Kumar"},"isbn":"978-0-557-43431-2","inLanguage":"en","numberOfPages":528,"copyrightYear":2026,"license":"https://creativecommons.org/licenses/by-nc/4.0/","url":"https://raja21068.github.io/Books/What_Is_Your_Mind_Doing_to_You.pdf"}'
-head = head.replace("</head>", f'<script type="application/ld+json">{book_ld}</script>\n</head>', 1)
-TECH_BLOCK = f'''<section class="section books-s" id="lecture">
+def switcher(cur):
+    a = lambda href, label, n, k: f'<a href="{href}"' + (' aria-current="page"' if cur == k else '') + f'>{label} <b>{n}</b></a>'
+    return ('<nav class="cat-jump" aria-label="Book categories">' + a("books.html", "Books for life", 2, "life")
+            + a("lecture-books.html", "Lecture books &amp; lab manuals", 5, "lecture") + '</nav>')
+def page(fname, title, eyebrow, h1, lede, cur, body, viewer):
+    head = re.sub(r"<title>.*?</title>", f"<title>{title} | Dr. Rajesh Kumar</title>", SHELL_HEAD, flags=re.S)
+    head = head.replace("</head>", '<link rel="stylesheet" href="assets/books.css">\n' + ('<script defer src="assets/bookviewer.js"></script>\n' if viewer else '') + "</head>", 1)
+    if viewer: head = head.replace("</head>", f'<script type="application/ld+json">{book_ld}</script>\n</head>', 1)
+    hero = (f'<section class="page-hero"><div class="wrap"><div class="reveal"><span class="eyebrow">{eyebrow}</span><h1>{h1}</h1>'
+            f'<p class="lede">{lede}</p>{switcher(cur)}</div></div></section>\n')
+    (ROOT / fname).write_text(head + hero + body + "</main>\n\n" + SHELL_TAIL, encoding="utf-8", newline="")
+life_body = f'''<section class="section alt books-s" id="life">
   <div class="wrap">
-    <div class="section-head reveal"><div><span class="eyebrow">Lecture books &amp; lab manuals</span></div></div>
-    {tech()}
-    <p class="book-note">Teaching material for courses on Python, machine learning and intelligent systems. Several share the series line "Artificial Intelligence: Theory, Applications, and Python Programming" printed on their second page.</p>
-  </div>
-</section>
-''' if SHOW_TECH else ''
-body = f'''<section class="page-hero">
-  <div class="wrap">
-    <div class="reveal">
-      <span class="eyebrow">Books</span>
-      <h1>Free books</h1>
-      <p class="lede">Everything here is free to read: no sign-up, just open the PDF.</p>
-      <nav class="cat-jump" aria-label="Book categories"><a href="#life">Books for life <b>2</b></a><a href="#book-viewer">Read the full books</a><a href="#lecture">Lecture books &amp; lab manuals <b>5</b></a></nav>
-    </div>
-  </div>
-</section>
-<section class="section alt books-s" id="life">
-  <div class="wrap">
-    <div class="section-head reveal"><div><span class="eyebrow">Books for life</span></div></div>
     <div class="book-feature">{feat(FEATURED[0])}{feat(FEATURED[1])}</div>
     <p class="book-note">Written for general readers. These are separate from my academic publications and are not peer-reviewed.</p>
   </div>
 </section>
 {flip()}
-{TECH_BLOCK}</main>
-
 '''
-(ROOT / "books.html").write_text(head + body + tail, encoding="utf-8", newline="")
+page("books.html", "Books for life", "Books", "Books for life", "Two free books, on the mind and on food. No sign-up, just open the PDF.", "life", life_body, True)
+lecture_body = f'''<section class="section alt books-s" id="lecture">
+  <div class="wrap">
+    {tech()}
+    <p class="book-note">Free teaching material for courses on Python, machine learning and intelligent systems. Several share the series line "Artificial Intelligence: Theory, Applications, and Python Programming" printed on their second page.</p>
+  </div>
+</section>
+'''
+page("lecture-books.html", "Lecture books &amp; lab manuals", "Books", "Lecture books &amp; lab manuals", "Five free books for students of Python, machine learning, NLP and intelligent systems.", "lecture", lecture_body, False)
 # homepage strip
 strip = f'''<!-- books:begin -->
 {lib_shelf("h2")}
-<div class="wrap" style="text-align:right;padding:14px 0"><a class="link-arrow" href="books.html">Details and all books <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+<div class="wrap" style="text-align:right;padding:14px 0"><a class="link-arrow" href="books.html">All free books <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
 <!-- books:end -->
 '''
 for f, link in (("index.html", None),):
