@@ -9,7 +9,7 @@ srv = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(Q, directory=st
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 F = []; B = f"http://127.0.0.1:{P}/"
 html = (ROOT / "index.html").read_text(encoding="utf-8"); sec = html[html.index('id="experience"'):html.index('id="about"')]
-for h in re.findall(r'href="([^":]+?)(?:#[^"]*)?"', sec):
+for h in re.findall(r'href="([^":?#]+)(?:[?#][^"]*)?"', sec):
     if h != "#" and not h.startswith("#") and not (ROOT / h).exists(): F.append("missing " + h)
 with sync_playwright() as pw:
     b = pw.chromium.launch()
@@ -41,14 +41,7 @@ with sync_playwright() as pw:
         if pg.evaluate("document.documentElement.scrollWidth") > w: F.append(f"overflow after use {w}")
         if errs: F.append(f"errors2 {errs}")
         pg.evaluate("window.scrollTo(0,0)"); pg.wait_for_timeout(200)
-        pg.click(".hchip.c2 summary"); pg.wait_for_timeout(150)
-        if pg.evaluate("document.querySelectorAll('.hchip[open]').length") != 1: F.append("chip open")
-        pg.click(".hchip.c3 summary"); pg.wait_for_timeout(150)
-        if pg.evaluate("document.querySelectorAll('.hchip[open]').length") != 1 or not pg.evaluate("document.querySelector('.hchip.c3').open"): F.append("chip exclusive")
-        if pg.evaluate("document.documentElement.scrollWidth") > w: F.append(f"overflow with chip {w}")
-        pg.keyboard.press("Escape")
-        if w == 1440: pg.screenshot(path="docs/screenshots/after_hero_chips_1440.png")
-        else: pg.screenshot(path="docs/screenshots/after_hero_chips_390.png")
+        if pg.evaluate("document.querySelectorAll('.hchip').length") != 0: F.append("hero chips still present")
         if w == 1440:
             pg.screenshot(path="docs/screenshots/after_fed_workbench_1440.png")
             pg.goto(B + "index.html"); pg.wait_for_timeout(300)
