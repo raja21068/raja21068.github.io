@@ -16,7 +16,7 @@ SHOTS = None
 if "--shots" in sys.argv:
     SHOTS = Path(sys.argv[sys.argv.index("--shots") + 1]); SHOTS.mkdir(parents=True, exist_ok=True)
 
-pages = subprocess.check_output(["git", "ls-files", "*.html"], cwd=ROOT, text=True).split()
+pages = [p for p in subprocess.check_output(["git", "ls-files", "*.html"], cwd=ROOT, text=True).split() if p != "404.html"]  # 404 is noindex, served at any depth
 fails, notes = [], []
 def fail(m): fails.append(m)
 

@@ -1,0 +1,12 @@
+/* Publication library additions: topic chips, BibTeX copy */
+.pub-topics{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;align-items:center}
+.pub-topics>span{font:700 11px/1 var(--sans,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--sub,#6b655c)}
+.pub-topics button,.bib{font:600 13px/1 var(--sans,sans-serif);border:1px solid var(--line,rgba(29,31,30,.14));background:var(--surface,#FBF8F0);color:var(--ink,#1D1F1E);border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer}
+.pub-topics button[aria-pressed="true"]{background:var(--ink,#1D1F1E);color:#fff;border-color:var(--ink,#1D1F1E)}
+.pub-topics button b{color:var(--primary,#C8372B);margin-left:4px}.pub-topics button[aria-pressed="true"] b{color:#fff}
+.bib{display:inline-flex;align-items:center;margin-top:6px;border-radius:8px}
+.bib:focus-visible,.pub-topics button:focus-visible{outline:3px solid var(--ink,#1D1F1E);outline-offset:2px}
+.pub-reset{all:unset;cursor:pointer;color:var(--primary,#C8372B);font-weight:600;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
+.pub-toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink,#1D1F1E);color:#fff;padding:10px 16px;border-radius:8px;font:600 14px var(--sans,sans-serif);z-index:1100;opacity:0;pointer-events:none;transition:opacity .2s}
+.pub-toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.pub-toast{transition:none}}

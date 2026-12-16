@@ -13,5 +13,5 @@ Bottom bar kept as the primary mobile pattern (user's preferred direction; refer
 
 ## Open
 - Hero still tall on a phone (announcement + brand + H1 + 4 links before the photo); compaction is recommended but not done.
-- Search/filter bottom sheet for publications, expandable author lists and per-card BibTeX copy are **not** implemented (publications are static HTML without a data file).
+- Publication library (done 2026-12-16, see CONTENT_AUDIT.md): topic chips (keyword matches, shown with counts), shareable URL state (`?q=&year=&type=&sort=`), Reset, 44 px **Copy BibTeX** button per record on all 6 list pages. Still open: a dedicated filter bottom sheet (filters stack as full-width selects on phones) and expandable long author lists. Research-area filter is keyword-based, not curated tags.
 - Dark theme and theme switch not implemented.
