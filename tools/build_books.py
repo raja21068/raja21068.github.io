@@ -15,6 +15,11 @@ FEATURED = [
       text="A 240-page illustrated guide that moves from nutrition basics to a food-by-food atlas, the gut, the body's defences, common diseases, vitamins and minerals, dietary patterns around the world, and the kitchen, with twenty-four recipes and a week of meals.",
       parts=["Nutrition Foundations","The Illustrated Food Encyclopedia","Digestion and the Microbiome","Food as Medicine","Nutrition and Disease Prevention","The Vitamin and Mineral Encyclopedia","The Art of Living Well","From Knowledge to the Kitchen"],
       meta="240 pages · 56 chapters · © Rajesh Kumar"),
+ dict(img="meditation", title="Meditation: Relax Your Body and Mind", sub="A gentle illustrated guide to practice",
+      chip="Translated and visually enhanced edition", pdf="Books/Meditation_READING_small.pdf", size="18 MB", btn="Read the book",
+      text="A 322-page illustrated reading edition with 37 chapters, practice cards and a simple weekly plan. It is a translated and adapted edition of existing meditation teaching; the teachings are not claimed as original work.",
+      parts=["About Meditation","The Science of Meditation","The Meditations","Obstacles to Meditation","Responses to Questions About Meditation"],
+      meta="322 pages · 37 chapters · Translated and visually enhanced edition · Additions © 2026 Rajesh Kumar"),
 ]
 TECH = [
  ("learn-python", "Learn Python", "Easy examples with coloured code", "188 pages · Dec 2024", "Books/Learn_Python_Rajesh_Kumar.pdf", "1.7 MB"),
@@ -23,6 +28,7 @@ TECH = [
  ("nlp", "Natural Language Processing", "", "43 pages", "Books/Natural_Language_Processing_Rajesh_Kumar.pdf", "2.8 MB"),
  ("oop", "Object-Oriented Programming Lab Manual (Using Python)", "", "57 pages · Feb 2025", "Books/Object_Oriented_Programming_Rajesh_Kumar.pdf", "2.2 MB"),
 ]
+SHOW_MEDITATION = True  # owner decided 2026-12-16 to share it, labelled as a translated and visually enhanced edition (rights risk explained to owner)
 SHOW_TECH = True  # owner confirmed 2026-12-16 that the five lecture books are his to publish
 e = html.escape
 def feat(b):
@@ -31,8 +37,10 @@ def feat(b):
     else:
         acts = '<span class="btn-pill soon" aria-disabled="true">Coming soon</span>'
     parts = "".join(f"<li>{e(x)}</li>" for x in b["parts"])
-    det = (f'<details class="bk-det"><summary>Details</summary><p class="det-h">{"Six" if len(b["parts"])==6 else "Eight"} parts</p><ol>{parts}</ol>'
-           + ('<p class="det-n">Free to read and share for non-commercial use (CC BY-NC 4.0), with credit.</p>' if b["img"]=="mind" else '<p class="det-n">General information about food and health; not a substitute for medical advice.</p>') + '</details>')
+    det = (f'<details class="bk-det"><summary>Details</summary><p class="det-h">{ {5:"Five",6:"Six",8:"Eight"}[len(b["parts"])] } parts</p><ol>{parts}</ol>'
+           + {"mind": '<p class="det-n">Free to read and share for non-commercial use (CC BY-NC 4.0), with credit.</p>',
+              "eat-well": '<p class="det-n">General information about food and health; not a substitute for medical advice.</p>',
+              "meditation": '<p class="det-n">Translated and adapted from existing teaching; not authorised or endorsed by the original authors or publishers. The translation, illustrations and layout are &copy; 2026 Rajesh Kumar and free to share with this notice kept. Not a substitute for medical or psychological care. Some practices are physically demanding.</p>'}[b["img"]] + '</details>')
     badge = '<span class="free-badge">FREE</span>'
     return (f'<article class="bk reveal"><div class="bk-cover">{badge}<img src="images/books/{b["img"]}.webp" width="640" height="910" loading="lazy" alt="Cover of {e(b["title"])}"></div>'
             f'<div><span class="chip{" soon" if b.get("soon") else ""}">{e(b["chip"])}</span><h3>{e(b["title"])}</h3><p class="sub">{e(b["sub"])}</p>'
@@ -40,13 +48,14 @@ def feat(b):
 import json
 MF = json.loads((ROOT / "data/book_pages.json").read_text())
 VIEW = [("mind", "What Is Your Mind Doing to You?", "Books/What_Is_Your_Mind_Doing_to_You.pdf", "7 MB"),
-        ("eat-well", "Eat Well, Live Well", "Books/Eat_Well_Live_Well_V35.pdf", "17 MB")]
+        ("eat-well", "Eat Well, Live Well", "Books/Eat_Well_Live_Well_V35.pdf", "17 MB"),
+        ("meditation", "Meditation: Relax Your Body and Mind", "Books/Meditation_READING_small.pdf", "18 MB")]
 def flip():
     tabs = "".join(f'<button type="button" role="tab" id="bvt-{s}" aria-selected="{"true" if i==0 else "false"}" data-book="{s}" data-title="{e(ti)}" data-pages="{MF[s]["pages"]}" data-w="{MF[s]["w"]}" data-h="{MF[s]["h"]}" data-pdf="{pdf}" data-size="{sz}">{e(ti)}</button>' for i, (s, ti, pdf, sz) in enumerate(VIEW))
     img = lambda c: f'<div class="pg {c}"><img alt="" decoding="async" width="520" height="739"></div>'
     face = lambda c: f'<div class="face {c}"><img alt="" decoding="async"></div>'
     return (f'<section class="section books-s flip-s" id="book-viewer"><div class="wrap"><div class="bv"><h2 class="flip-h">Read the <em>full book</em>, page by page</h2>'
-            f'<p class="flip-p">Turn the pages like a real book. Click a page, press the arrow keys, or swipe. Every page of both books is here.</p>'
+            f'<p class="flip-p">Turn the pages like a real book. Click a page, press the arrow keys, or swipe. Every page of all three books is here.</p>'
             f'<div class="bv-tabs" role="tablist" aria-label="Choose a book">{tabs}</div>'
             f'<div class="bv-book" tabindex="0" role="group" aria-roledescription="book" aria-label="Book page viewer"><div class="bv-pages">{img("pl")}{img("pr")}<div class="leaf" aria-hidden="true">{face("f")}{face("b")}</div></div></div>'
             f'<div class="bv-ctl"><button type="button" class="bv-prev" aria-label="Previous pages">&#8592;</button><span class="bv-count" aria-hidden="true"></span><button type="button" class="bv-next" aria-label="Next pages">&#8594;</button>'
@@ -54,10 +63,11 @@ def flip():
             f'<button type="button" class="bv-fs" aria-pressed="false">Full screen</button><a class="bv-dl" href="#" target="_blank" rel="noopener">Download PDF <span></span></a></div>'
             f'<p class="bv-live" aria-live="polite"></p><noscript><p class="bv-hint">This viewer needs JavaScript. You can <a href="Books/What_Is_Your_Mind_Doing_to_You.pdf">open the PDF</a> instead.</p></noscript></div></div></section>')
 def lib_shelf(h="h1"):
-    m, eat = FEATURED
+    m, eat, med = FEATURED[0], FEATURED[1], None  # homepage shelf shows the first two only (owner's choice)
     return (f'<section class="lib" id="library"><div class="wrap"><{h}>Free books</{h}><p class="by">Free to read · click a cover to open its PDF</p>'
             f'<ul class="shelf"><li><a class="cover" href="{m["pdf"]}" target="_blank" rel="noopener" aria-label="Open PDF: {e(m["title"])} (7 MB)"><img src="images/books/{m["img"]}.webp" width="640" height="910" alt="Cover of {e(m["title"])}"></a><span class="lbl">Free PDF · 7 MB</span></li>'
-            f'<li><a class="cover" href="{eat["pdf"]}" target="_blank" rel="noopener" aria-label="Open PDF: {e(eat["title"])} (17 MB)"><img src="images/books/{eat["img"]}.webp" width="640" height="910" alt="Cover of {e(eat["title"])}"></a><span class="lbl">Free PDF · 17 MB</span></li></ul>'
+            f'<li><a class="cover" href="{eat["pdf"]}" target="_blank" rel="noopener" aria-label="Open PDF: {e(eat["title"])} (17 MB)"><img src="images/books/{eat["img"]}.webp" width="640" height="910" alt="Cover of {e(eat["title"])}"></a><span class="lbl">Free PDF · 17 MB</span></li>'
+            + (f'<li><a class="cover" href="{med["pdf"]}" target="_blank" rel="noopener" aria-label="Open PDF: {e(med["title"])} (18 MB)"><img src="images/books/{med["img"]}.webp" width="640" height="910" alt="Cover of {e(med["title"])}"></a><span class="lbl">Free PDF · 18 MB</span></li>' if med else '') + '</ul>'
             f'<div class="plank" aria-hidden="true"></div><div class="spacer"></div></div></section>')
 def tech():
     shelf, caps = [], []
@@ -71,7 +81,7 @@ SHELL_TAIL = src[src.index('<a class="to-top"'):]
 book_ld = '{"@context":"https://schema.org","@type":"Book","name":"What Is Your Mind Doing to You?","author":{"@type":"Person","name":"Rajesh Kumar"},"isbn":"978-0-557-43431-2","inLanguage":"en","numberOfPages":528,"copyrightYear":2026,"license":"https://creativecommons.org/licenses/by-nc/4.0/","url":"https://raja21068.github.io/Books/What_Is_Your_Mind_Doing_to_You.pdf"}'
 def switcher(cur):
     a = lambda href, label, n, k: f'<a href="{href}"' + (' aria-current="page"' if cur == k else '') + f'>{label} <b>{n}</b></a>'
-    return ('<nav class="cat-jump" aria-label="Book categories">' + a("books.html", "Books for life", 2, "life")
+    return ('<nav class="cat-jump" aria-label="Book categories">' + a("books.html", "Books for life", 3 if SHOW_MEDITATION else 2, "life")
             + a("lecture-books.html", "Lecture books &amp; lab manuals", 5, "lecture") + '</nav>')
 def page(fname, title, eyebrow, h1, lede, cur, body, viewer):
     head = re.sub(r"<title>.*?</title>", f"<title>{title} | Dr. Rajesh Kumar</title>", SHELL_HEAD, flags=re.S)
@@ -82,13 +92,13 @@ def page(fname, title, eyebrow, h1, lede, cur, body, viewer):
     (ROOT / fname).write_text(head + hero + body + "</main>\n\n" + SHELL_TAIL, encoding="utf-8", newline="")
 life_body = f'''<section class="section alt books-s" id="life">
   <div class="wrap">
-    <div class="book-feature">{feat(FEATURED[0])}{feat(FEATURED[1])}</div>
+    <div class="book-feature">{feat(FEATURED[0])}{feat(FEATURED[1])}{feat(FEATURED[2]) if SHOW_MEDITATION else ""}</div>
     <p class="book-note">Written for general readers. These are separate from my academic publications and are not peer-reviewed.</p>
   </div>
 </section>
 {flip()}
 '''
-page("books.html", "Books for life", "Books", "Books for life", "Two free books, on the mind and on food. No sign-up, just open the PDF.", "life", life_body, True)
+page("books.html", "Books for life", "Books", "Books for life", ("Three free books, on the mind, on food and on meditation." if SHOW_MEDITATION else "Two free books, on the mind and on food.") + " No sign-up, just open the PDF.", "life", life_body, True)
 lecture_body = f'''<section class="section alt books-s" id="lecture">
   <div class="wrap">
     {tech()}
