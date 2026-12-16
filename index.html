@@ -34,9 +34,10 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/font-awesome/css/all.min.css">
 <link rel="stylesheet" href="refined.css">
+<link rel="stylesheet" href="assets/journeys.css">
 <script>document.documentElement.className+=' js'</script>
-<link rel="stylesheet" href="assets/site-nav.css">
 <link rel="stylesheet" href="assets/books.css">
+<link rel="stylesheet" href="assets/site-nav.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -104,12 +105,13 @@
 <section class="hero">
   <div class="wrap">
     <div class="reveal">
-      <span class="eyebrow">Postdoctoral Researcher &middot; 70+ papers</span>
-      <h1><span class="l1">Research, done better</span> <span class="red">with AI as the assistant.</span></h1>
-      <p class="sub">Federated learning<b>&middot;</b>Privacy-preserving &amp; healthcare AI<b>&middot;</b>AI-assisted paper writing</p>
+      <span class="eyebrow">Postdoctoral Researcher &middot; Beihang University</span>
+      <h1><span class="l1">Building AI that researchers</span> <span class="red">and healthcare can trust.</span></h1>
+      <p class="sub">Evidence-driven research automation<b>&middot;</b>Privacy-preserving federated learning<b>&middot;</b>Healthcare AI</p>
       <div class="hero-actions">
-        <a class="btn btn-orange" href="Research_Lab/index.html">Explore the Research Lab</a>
-        <a class="btn btn-outline" href="news.html#publications">Selected publications</a>
+        <a class="btn btn-orange" href="research.html">Explore Research</a>
+        <a class="btn btn-outline" href="Research_Lab/index.html">Try AI Experiments</a>
+        <a class="btn btn-outline" href="https://raja21068.github.io/learn.ai/" target="_blank" rel="noopener">Start Learning</a>
       </div>
       <div class="hero-links">
         <a href="https://scholar.google.com/citations?user=2_F5e_YAAAAJ&amp;hl=en" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i>Google Scholar</a>
@@ -164,6 +166,57 @@
 </div>
 
 <!-- WHY -->
+<!-- VISITOR JOURNEYS -->
+<section class="jr" id="journeys" aria-labelledby="jr-h">
+  <div class="wrap">
+    <span class="eyebrow">Start here</span>
+    <h2 id="jr-h">What brings you here today?</h2>
+    <p class="lede">Pick one. Each path lists where to go first, and everything it links to is already on this site.</p>
+    <div class="jr-tabs" role="tablist" aria-label="Choose a journey">
+      <button class="jr-tab" role="tab" id="jt-1" aria-controls="jp-1" aria-selected="true" type="button"><b>I want to learn AI</b><span>Courses, quizzes and coding labs</span></button>
+      <button class="jr-tab" role="tab" id="jt-2" aria-controls="jp-2" aria-selected="false" type="button"><b>I want to explore research</b><span>Projects, papers and demonstrations</span></button>
+      <button class="jr-tab" role="tab" id="jt-3" aria-controls="jp-3" aria-selected="false" type="button"><b>I want to build something</b><span>Open code, prototypes and labs</span></button>
+      <button class="jr-tab" role="tab" id="jt-4" aria-controls="jp-4" aria-selected="false" type="button"><b>I want to collaborate</b><span>Partnerships, students and talks</span></button>
+    </div>
+    <div class="jr-panel" role="tabpanel" id="jp-1" aria-labelledby="jt-1">
+      <h3>Learn AI</h3><p class="jr-first"><b>First step:</b> open Learn.AI and try one browser coding lab.</p>
+      <ul class="jr-links">
+        <li><a href="https://raja21068.github.io/learn.ai/" target="_blank" rel="noopener"><b>Learn.AI courses</b><small>Free interactive courses in AI, ML, LLMs and computer science</small></a></li>
+        <li><a href="https://raja21068.github.io/learn.ai/#/practice" target="_blank" rel="noopener"><b>Practice: quizzes and coding labs</b><small>Run code in the browser</small></a></li>
+        <li><a href="https://raja21068.github.io/claude-chatgpt-academic-research-skills" target="_blank" rel="noopener"><b>Academic research skills</b><small>Using AI assistants for research work</small></a></li>
+        <li><a href="teaching.html"><b>Class video library</b><small>Lectures and teaching resources</small></a></li>
+      </ul>
+    </div>
+    <div class="jr-panel" role="tabpanel" id="jp-2" aria-labelledby="jt-2">
+      <h3>Explore the research</h3><p class="jr-first"><b>First step:</b> read the research overview, then open a Research Lab workbench.</p>
+      <ul class="jr-links">
+        <li><a href="research.html"><b>Research projects</b><small>Prototypes and funded projects</small></a></li>
+        <li><a href="publications.html"><b>Publications</b><small>Searchable library of 78 records, with BibTeX</small></a></li>
+        <li><a href="Research_Lab/index.html"><b>Research Lab</b><small>Interactive workbenches and case studies</small></a></li>
+        <li><a href="Research_Lab/case-studies/researchledger.html"><b>Case study: ResearchLedger</b><small>Evidence-first research automation</small></a></li>
+      </ul>
+    </div>
+    <div class="jr-panel" role="tabpanel" id="jp-3" aria-labelledby="jt-3">
+      <h3>Build something</h3><p class="jr-first"><b>First step:</b> pick a workbench in the Research Lab, or browse the code on GitHub.</p>
+      <ul class="jr-links">
+        <li><a href="Research_Lab/index.html"><b>Research prototypes</b><small>Try them in the browser, no sign-up</small></a></li>
+        <li><a href="https://github.com/raja21068" target="_blank" rel="noopener"><b>Open source on GitHub</b><small>Code and repositories</small></a></li>
+        <li><a href="https://raja21068.github.io/learn.ai/#/practice" target="_blank" rel="noopener"><b>Coding labs</b><small>Practice before you build</small></a></li>
+        <li><a href="Research_Lab/case-studies/autoresearch.html"><b>Case study: AutoResearch</b><small>How a research workflow was automated</small></a></li>
+      </ul>
+    </div>
+    <div class="jr-panel" role="tabpanel" id="jp-4" aria-labelledby="jt-4">
+      <h3>Collaborate</h3><p class="jr-first"><b>First step:</b> read the collaboration page, then send a short note.</p>
+      <ul class="jr-links">
+        <li><a href="collaborate.html"><b>Collaboration opportunities</b><small>Researchers, students and industry</small></a></li>
+        <li><a href="talks.html"><b>Talks and keynotes</b><small>Invite me to speak</small></a></li>
+        <li><a href="research.html#projects"><b>Funded projects</b><small>Current and completed work</small></a></li>
+        <li><a href="contact.html"><b>Contact</b><small>Email and profiles</small></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="about">
   <div class="wrap why">
     <p class="why-text reveal">
@@ -417,6 +470,7 @@
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
+<script defer src="assets/journeys.js"></script>
 <script defer src="assets/site-nav.js"></script>
 </body>
 </html>
