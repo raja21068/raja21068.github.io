@@ -45,6 +45,11 @@ with sync_playwright() as pw:
     if "Eat_Well" not in pg.get_attribute(".bv-dl", "href"): fail("download link not switched")
     pg.fill(".bv-go input", "999"); pg.press(".bv-go input", "Enter"); pg.wait_for_timeout(200)
     if txt() != "Pages 2–3 of 240": fail("invalid page changed view")
+    pg.click("#bvt-meditation"); pg.wait_for_timeout(500)
+    if txt() != "Cover of 322": fail("meditation tab: " + txt())
+    pg.click(".bv-next"); pg.wait_for_timeout(1300)
+    if txt() != "Pages 2–3 of 322" or nat(".pl img") < 100: fail("meditation next: " + txt())
+    if "Meditation_READING" not in pg.get_attribute(".bv-dl", "href"): fail("meditation download link not switched")
     # reduced motion: instant
     r = b.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce").new_page(); r.goto(U); r.wait_for_timeout(400)
     r.click(".bv-next"); r.wait_for_timeout(120)

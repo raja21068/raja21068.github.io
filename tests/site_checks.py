@@ -95,7 +95,7 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 LOC = f"http://127.0.0.1:{port}/"
 
 WIDTHS = [320, 360, 375, 390, 412, 430, 480, 768, 1024, 1440, 1920]
-KEY = ["index.html", "books.html", "lecture-books.html", "learning-paths.html", "about.html", "research.html", "publications.html", "journal-papers.html", "Research_Lab/index.html",
+KEY = ["index.html", "books.html", "lecture-books.html", "learning-paths.html", "agentic-lab.html", "about.html", "research.html", "publications.html", "journal-papers.html", "Research_Lab/index.html",
        "teaching.html", "collaborate.html", "contact.html", "cn.html", "cn-research.html", "Research_Lab/case-studies/researchledger.html"]
 browser_res = {"overflow": [], "console_errors": [], "failed_requests": []}
 try:

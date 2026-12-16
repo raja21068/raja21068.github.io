@@ -5,7 +5,7 @@ import json, os, sys
 from pathlib import Path
 import pypdfium2 as pdfium
 ROOT = Path(__file__).resolve().parent.parent
-BOOKS = {"mind": "Books/What_Is_Your_Mind_Doing_to_You.pdf", "eat-well": "Books/Eat_Well_Live_Well_V35.pdf"}
+BOOKS = {"mind": "Books/What_Is_Your_Mind_Doing_to_You.pdf", "eat-well": "Books/Eat_Well_Live_Well_V35.pdf", "meditation": "Books/Meditation_READING_small.pdf"}
 W, Q = 520, 66
 mf = ROOT / "data/book_pages.json"
 manifest = json.loads(mf.read_text()) if mf.exists() else {}

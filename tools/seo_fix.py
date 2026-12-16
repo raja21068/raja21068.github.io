@@ -28,6 +28,7 @@ EN = {
  "contact.html": ("Contact details and academic profile links for Dr. Rajesh Kumar, Postdoctoral Researcher at Beihang University (Hangzhou).", "cn-contact.html", "Contact", "0.6"),
  "news.html": ("News and selected publications from Dr. Rajesh Kumar: recent papers, preprints, grants and announcements.", "cn-news.html", "News & selected publications", "0.7"),
  "books.html": ("Free books by Dr. Rajesh Kumar: What Is Your Mind Doing to You?, Eat Well, Live Well and a Meditation reading edition, with an online page-by-page reader for the first two.", None, "Books for life", "0.7"),
+ "agentic-lab.html": ("The Agentic AI Research Lab: autonomous agents, multi-agent systems, research agents and an open challenge on agent memory, linked to the work that exists.", None, "Agentic AI Research Lab", "0.7"),
  "learning-paths.html": ("Learning pathways: AI foundations, machine learning and deep learning, LLMs and agents, and AI research methodology, mapped to free Learn.AI courses.", None, "Learning pathways", "0.7"),
  "lecture-books.html": ("Free lecture books and lab manuals on Python, machine learning, natural language processing and intelligent systems.", None, "Lecture books & lab manuals", "0.7"),
  "talks.html": ("Keynotes, invited talks, awards and academic service of Dr. Rajesh Kumar.", "cn-talks.html", "Talks & awards", "0.5"),
