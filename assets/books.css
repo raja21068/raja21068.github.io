@@ -83,3 +83,7 @@
 .flip-live{color:var(--muted);font-size:14px;min-height:1.4em;margin:8px 0 0}
 .flip-cta{margin:14px 0 0}
 @media (max-width:640px){.flip .spread img{width:min(44vw,220px)}.free-badge{left:-4px}}
+.cat-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cat-jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font:600 15px var(--sans)}
+.cat-jump a:hover{border-color:var(--ink)}.cat-jump a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cat-jump b{color:var(--orange)}
