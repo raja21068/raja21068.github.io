@@ -34,6 +34,6 @@ with sync_playwright() as pw:
     # internal link targets exist
     html = (ROOT / "index.html").read_text(encoding="utf-8"); sec = html[html.index('id="journeys"'):html.index('id="about"')]
     for h in re.findall(r'href="([^":]+?)(?:#[^"]*)?"', sec):
-        if not (ROOT / h).exists(): F.append("missing " + h)
+        if h != "#" and not h.startswith("#") and not (ROOT / h).exists(): F.append("missing " + h)
     b.close()
 print(json.dumps({"failures": F}, indent=1)); sys.exit(1 if F else 0)

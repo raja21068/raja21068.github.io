@@ -148,7 +148,12 @@
       </g>
     </g>
     </svg>
-      <img class="cutout" src="person.webp" alt="Rajesh Kumar speaking with a microphone" width="517" height="731">
+      <div class="hchips">
+      <details class="hchip c1"><summary>Researcher</summary><p>Postdoctoral researcher at Beihang University. Federated learning, healthcare AI, research automation.</p></details>
+      <details class="hchip c2"><summary>Educator</summary><p>Free courses and coding labs on <a href="https://raja21068.github.io/learn.ai/" target="_blank" rel="noopener">Learn.AI</a>.</p></details>
+      <details class="hchip c3"><summary>Author</summary><p>Free books on mind, food and AI. <a href="books.html">See the books</a>.</p></details>
+    </div>
+    <img class="cutout" src="person.webp" alt="Rajesh Kumar speaking with a microphone" width="517" height="731">
     </figure>
   </div>
 </section>
@@ -222,52 +227,58 @@
 <section class="exp" id="experience" aria-labelledby="exp-h">
   <div class="wrap">
     <span class="eyebrow">Try it</span>
-    <h2 id="exp-h">Experience AI research in 2 minutes</h2>
-    <p class="lede">A small federated-learning experiment that runs in your browser. No sign-up, no data leaves your device.</p>
-    <div class="exp-grid">
-      <ol class="exp-steps">
-        <li><b>Open the simulator</b><span>It trains a small model across several simulated institutions that never share raw data.</span></li>
-        <li><b>Raise the label-poisoning clients</b><span>Make some institutions send bad updates and watch the accuracy curve change over the training rounds.</span></li>
-        <li><b>Switch the local update rule and add distribution shift</b><span>Compare FedAvg with a simplified FedProx when institutions have different data.</span></li>
-      </ol>
-      <div class="exp-card">
-        <span class="tag">Toy simulation</span>
-        <h3>Federated AI workbench</h3>
-        <p>How can distribution shift and label poisoning affect federated training in a small model?</p>
-        <p class="exp-note">What it is: a two-feature logistic-regression model on deterministically generated synthetic data. What it is not: a security benchmark, a differential-privacy or secure-aggregation implementation, or a clinical system.</p>
-        <a class="btn btn-orange" href="Research_Lab/index.html#/project/federated">Open the experiment</a>
-        <a class="link-arrow" href="Research_Lab/index.html">All Research Lab workbenches &rarr;</a>
+    <h2 id="exp-h">Seven hospitals. One model. No shared data.</h2>
+    <p class="lede">Hospitals train one AI without sharing patient data. Click a hospital to attack it. Then defend.</p>
+    <div class="fl" id="fedlive">
+      <div class="fl-net"><svg id="fl-net-svg" viewBox="0 0 420 340" role="group" aria-label="Seven simulated hospitals connected to one aggregation server"></svg></div>
+      <div class="fl-side">
+        <div class="fl-stats"><div><span>Shared model accuracy</span><b id="fl-acc">50%</b></div><div><span>Round</span><b id="fl-round">0 / 20</b></div></div>
+        <svg id="fl-chart-svg" viewBox="0 0 420 250" role="img" aria-label="Accuracy of the shared model across training rounds"></svg>
+        <p class="fl-legend"><i class="k1"></i>Rule you chose <i class="k2"></i>The other rule, for comparison</p>
+        <p class="fl-read" id="fl-read" aria-live="polite"></p>
       </div>
+      <div class="fl-ctl">
+        <button type="button" id="fl-play" class="btn btn-orange">Play</button>
+        <button type="button" id="fl-poison" class="btn btn-outline">Poison 3 hospitals</button>
+        <label class="fl-sw"><input type="checkbox" id="fl-robust"> Defend with the median</label>
+        <label class="fl-sel">Hospitals differ <select id="fl-het"><option value="0.15">a little</option><option value="0.7" selected>moderately</option><option value="1.2">a lot</option></select></label>
+        <button type="button" id="fl-reset" class="btn btn-outline">Reset</button>
+      </div>
+      <noscript><p class="exp-note">This animation needs JavaScript. The same kind of experiment is in the <a href="Research_Lab/index.html#/project/federated">Research Lab</a>.</p></noscript>
     </div>
+    <p class="exp-note">Teaching toy on synthetic data, computed live in your browser. Not a security benchmark or a clinical system.</p>
+    <p class="flag-more"><a class="link-arrow" href="Research_Lab/index.html#/project/federated">Go deeper: the full Federated AI workbench &rarr;</a></p>
   </div>
 </section>
 
 <section class="flag" id="flagship" aria-labelledby="flag-h">
   <div class="wrap">
     <span class="eyebrow">Flagship research</span>
-    <h2 id="flag-h">Privacy-preserving AI for medical imaging</h2>
-    <p class="lede">Two projects on one question: how can hospitals learn together without sharing patient data?</p>
+    <h2 id="flag-h">Learning together, without sharing patient data</h2>
     <div class="flag-grid">
       <article class="fp">
-        <span class="meta">Medical AI &middot; Federated learning</span>
-        <h3>Blockchain-federated COVID-19 detection from CT</h3>
-        <dl>
-          <div><dt>Problem</dt><dd>Hospitals could not pool CT scans because of privacy rules, and scans from different scanners differ, so no single hospital had enough data.</dd></div>
-          <div><dt>Contribution</dt><dd>Hospitals share locally trained model weights, not scans. A blockchain authenticates contributions and Laplace noise adds differential privacy. A capsule-network detector and a new public dataset, CC-19, complete the work.</dd></div>
-          <div><dt>Technology</dt><dd>SegCaps, Capsule Network, federated learning, blockchain consensus, differential privacy.</dd></div>
-        </dl>
-        <div class="fp-fig"><div><b>34,006</b><span>CT slices in CC-19</span></div><div><b>0.987</b><span>sensitivity, highest of 14 networks compared</span></div></div>
+        <svg class="fp-art" viewBox="0 0 300 120" role="img" aria-label="CT slices from three hospitals combine into one detector"><g fill="none" stroke="#1D1F1E" stroke-width="2.4" stroke-linecap="round"><rect x="16" y="14" width="46" height="30" rx="7" fill="#fff"/><rect x="16" y="76" width="46" height="30" rx="7" fill="#fff"/><rect x="16" y="45" width="46" height="30" rx="7" fill="#fff"/><path d="M62 29l60 26M62 60h60M62 91l60-26"/><circle cx="150" cy="60" r="26" fill="#1D1F1E"/><path d="M176 60h70"/><circle cx="262" cy="60" r="18" stroke="#C8372B" fill="#fff"/></g><text x="150" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">model</text></svg>
+        <span class="meta">Medical AI</span>
+        <h3>COVID-19 detection from CT</h3>
+        <p class="fp-line">Three hospitals trained one detector. Only model weights moved, never scans.</p>
+        <div class="fp-fig"><div><b>0.987</b><span>sensitivity</span></div><div><b>34,006</b><span>CT slices</span></div></div>
+        <details class="fp-more"><summary>Details</summary>
+          <p><b>Problem.</b> Privacy rules stopped hospitals pooling scans.</p>
+          <p><b>New.</b> Blockchain-checked federated learning with differential-privacy noise, a capsule-network detector, and the public CC-19 dataset.</p>
+        </details>
         <div class="row-links"><a class="link-arrow" href="Research_Lab/case-studies/blockchain-federated-ct.html">Case study &rarr;</a><a class="link-arrow" href="https://doi.org/10.1109/JSEN.2021.3076767" target="_blank" rel="noopener">Paper &rarr;</a></div>
       </article>
       <article class="fp">
-        <span class="meta">Privacy-preserving AI &middot; Healthcare</span>
+        <svg class="fp-art" viewBox="0 0 300 120" role="img" aria-label="Data stays at each institution; only updates reach the server"><g fill="none" stroke="#1D1F1E" stroke-width="2.4" stroke-linecap="round"><circle cx="40" cy="30" r="18" fill="#fff"/><circle cx="40" cy="90" r="18" fill="#fff"/><circle cx="110" cy="60" r="18" fill="#fff"/><path d="M58 34l60 20M58 86l60-20M128 60h50" stroke-dasharray="3 6"/><circle cx="220" cy="60" r="32" fill="#1D1F1E"/></g><text x="220" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">server</text><circle cx="150" cy="60" r="5" fill="#C8372B"/></svg>
+        <span class="meta">Privacy-preserving AI</span>
         <h3>Federated learning for healthcare</h3>
-        <dl>
-          <div><dt>Problem</dt><dd>Sensitive health data is spread across institutions that cannot simply move it to one place.</dd></div>
-          <div><dt>Contribution</dt><dd>Raw data stays local and only model updates are aggregated. My work on blockchain-based federated learning applies this to medical imaging and to LLM-based medical visualisation.</dd></div>
-          <div><dt>Technology</dt><dd>Federated learning, blockchain, private large language models.</dd></div>
-        </dl>
-        <div class="row-links"><a class="link-arrow" href="Research_Lab/index.html#/project/federated">Try the simulator &rarr;</a><a class="link-arrow" href="research.html#projects">Funded projects &rarr;</a></div>
+        <p class="fp-line">Raw data stays at each institution. Only model updates are combined.</p>
+        <div class="fp-fig"><div><b>4</b><span>funded research projects</span></div></div>
+        <details class="fp-more"><summary>Details</summary>
+          <p><b>Applied to.</b> Medical imaging and LLM-based medical visualisation.</p>
+          <p><b>Built with.</b> Federated learning, blockchain, private large language models.</p>
+        </details>
+        <div class="row-links"><a class="link-arrow" href="#experience">Try the simulator &uarr;</a><a class="link-arrow" href="research.html#projects">Funded projects &rarr;</a></div>
       </article>
     </div>
     <p class="flag-more"><a class="link-arrow" href="research.html">All research projects &rarr;</a></p>
@@ -528,6 +539,8 @@
 })();
 </script>
 <script defer src="assets/journeys.js"></script>
+<script defer src="assets/fedlive.js"></script>
+<script defer src="assets/herochips.js"></script>
 <script defer src="assets/site-nav.js"></script>
 </body>
 </html>
