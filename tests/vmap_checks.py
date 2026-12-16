@@ -1,4 +1,4 @@
-"""Vision map: three tabs, keyboard, panels switch, targets exist, no overflow."""
+"""Vision map: three direction cards, targets exist, no overflow."""
 import functools, http.server, json, os, re, socketserver, sys, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -18,12 +18,8 @@ with sync_playwright() as pw:
     for w in (1440, 390):
         pg = b.new_context(viewport={"width": w, "height": 900}).new_page(); errs = []
         pg.on("pageerror", lambda e: errs.append(str(e))); pg.goto(f"http://127.0.0.1:{P}/index.html"); pg.wait_for_timeout(300)
-        vis = lambda: [pg.is_visible(f"#vp-{i}") for i in range(3)]
-        if vis() != [True, False, False]: F.append(f"initial {vis()}")
-        pg.click("#vn-1"); pg.wait_for_timeout(100)
-        if vis() != [False, True, False]: F.append("click")
-        pg.keyboard.press("ArrowRight"); pg.wait_for_timeout(100)
-        if vis()[2] is not True: F.append("arrow")
+        if pg.locator("#vmap .vmc").count() != 3: F.append("expected 3 direction cards")
+        if pg.locator("#vmap .vm-topics li").count() != 8: F.append("expected 8 topics")
         if pg.evaluate("document.documentElement.scrollWidth") > w: F.append(f"overflow {w}")
         if errs: F.append(f"errors {errs}")
         pg.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));document.getElementById('vmap').scrollIntoView()"); pg.wait_for_timeout(300)
