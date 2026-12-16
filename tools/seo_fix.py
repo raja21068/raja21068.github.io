@@ -27,7 +27,7 @@ EN = {
  "collaborate.html": ("Research collaboration, joint projects and student opportunities with Dr. Rajesh Kumar in trustworthy and privacy-preserving AI for healthcare and science.", "cn-collaborate.html", "Collaborate", "0.6"),
  "contact.html": ("Contact details and academic profile links for Dr. Rajesh Kumar, Postdoctoral Researcher at Beihang University (Hangzhou).", "cn-contact.html", "Contact", "0.6"),
  "news.html": ("News and selected publications from Dr. Rajesh Kumar: recent papers, preprints, grants and announcements.", "cn-news.html", "News & selected publications", "0.7"),
- "books.html": ("Books by Dr. Rajesh Kumar: What Is Your Mind Doing to You? (free PDF), Eat Well, Live Well (in preparation) and lecture books on Python, machine learning and NLP.", None, "Books", "0.7"),
+ "books.html": ("Books by Dr. Rajesh Kumar: What Is Your Mind Doing to You? (free PDF), Eat Well, Live Well (illustrated edition) and lecture books on Python, machine learning and NLP.", None, "Books", "0.7"),
  "talks.html": ("Keynotes, invited talks, awards and academic service of Dr. Rajesh Kumar.", "cn-talks.html", "Talks & awards", "0.5"),
  "Research_Lab/index.html": ("Research Lab of Dr. Rajesh Kumar: interactive demonstrations, software and case studies in federated learning, medical imaging AI and agentic research automation.", None, "Research Lab", "0.9"),
  "Research_Lab/case-studies/researchledger.html": ("Case study: ResearchLedger, an open-source tool by Dr. Rajesh Kumar for tracing research claims to their evidence.", None, "ResearchLedger", "0.6"),
