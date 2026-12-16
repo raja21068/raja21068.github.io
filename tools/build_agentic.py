@@ -21,8 +21,9 @@ EVAL = [("Memory recall","Can it remember relevant information?"),("Retrieval ac
 AREAS = ["Agent memory architectures","Persistent memory","Memory retrieval and consolidation","Knowledge graphs and vector databases","Multi-agent memory sharing","Memory evaluation and reliability"]
 
 def box(x,y,w,h,t1,t2="",fill="#fff",stroke="#1D1F1E",bold=True):
-    lines=(f'<text x="{x+w/2}" y="{y+h/2-(6 if t2 else -4)}" text-anchor="middle" font-size="13" font-weight="700" fill="#1D1F1E">{t1}</text>'
-           + (f'<text x="{x+w/2}" y="{y+h/2+11}" text-anchor="middle" font-size="10.5" fill="#555">{t2}</text>' if t2 else ""))
+    dark = fill == "#1D1F1E"; c1 = "#fff" if dark else "#1D1F1E"; c2 = "#E8E2D0" if dark else "#555"
+    lines=(f'<text x="{x+w/2}" y="{y+h/2-(6 if t2 else -4)}" text-anchor="middle" font-size="13" font-weight="700" fill="{c1}">{t1}</text>'
+           + (f'<text x="{x+w/2}" y="{y+h/2+11}" text-anchor="middle" font-size="10.5" fill="{c2}">{t2}</text>' if t2 else ""))
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{fill}" stroke="{stroke}" stroke-width="1.6"/>{lines}'
 AR = '<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1D1F1E"/></marker></defs>'
 def line(x1,y1,x2,y2,dash=False): return f'<path d="M{x1} {y1}L{x2} {y2}" stroke="#1D1F1E" stroke-width="1.6" fill="none" marker-end="url(#ah)"' + (' stroke-dasharray="4 4"' if dash else "") + '/>'
@@ -30,7 +31,7 @@ MULTI = ('<svg viewBox="0 0 640 330" role="img" aria-label="Simplified AutoResea
   + box(200,12,240,48,"Orchestrator and planner","splits the task, controls stages","#F2D985")
   + box(10,120,140,64,"CodeAgent","writes code, repairs failures","#fff")
   + box(170,120,140,64,"Experiment agent","runs experiments, baselines","#fff")
-  + box(330,120,140,64,"Research agent","finds sources; verifies citations","#fff")
+  + box(330,120,140,64,"Research agent","finds and checks sources","#fff")
   + box(490,120,140,64,"Review agents","critique the outputs","#fff")
   + "".join(line(320,60,x,120) for x in (80,240,400,560))
   + box(10,214,140,44,"Sandbox","runs the code","#EFE8D5") + line(80,184,80,214) + '<path d="M120 214C150 200 150 196 124 186" stroke="#C8372B" stroke-width="1.6" fill="none" stroke-dasharray="4 4" marker-end="url(#ah)"/>'

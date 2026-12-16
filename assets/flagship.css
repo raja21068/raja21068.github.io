@@ -58,3 +58,6 @@
 .fp-fig-img{margin:0;background:#fff;border-radius:12px;padding:8px}
 .fp-fig-img img{display:block;width:100%;height:auto;border-radius:6px}
 .fp-fig-img figcaption{font-size:.78rem;color:#666;margin-top:6px}
+.vm-n{margin:6px 0 0;font-size:.85rem;color:#555;font-style:italic}
+.vm-t-h{margin:26px 0 8px;font-weight:700;font-size:.95rem}.vm-topics{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.vm-topics li{background:#fff;border:1px solid rgba(29,31,30,.16);border-radius:999px;padding:6px 14px;font-size:.9rem}
