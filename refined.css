@@ -415,3 +415,9 @@ h1.as-h2{font-size:clamp(36px,4.6vw,56px);font-weight:800;line-height:1.05}
 .foot-meta .sep{color:rgba(247,255,252,.35)}
 .foot-meta b{font-weight:600;color:rgba(247,255,252,.85)}
 @media (max-width:640px){.foot-bottom{padding-right:56px;flex-direction:column;align-items:flex-start;gap:8px}}
+
+/* 2026-12: decorative hero network must not widen the page (cn pages overflowed 4px at 320px) */
+.hero{overflow-x:clip}
+.row-card>*{min-width:0}
+.row-card{overflow-wrap:anywhere}
+@media (max-width:640px){.row-card{grid-template-columns:110px minmax(0,1fr)}}
