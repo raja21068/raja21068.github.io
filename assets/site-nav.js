@@ -1,0 +1,120 @@
+/* Mobile bottom navigation + "More" bottom sheet (<= 820px). No dependencies.
+   Language is taken from <html lang>; paths are resolved relative to this script, so it works
+   from any folder depth. Pages without a Chinese counterpart link the language switch to the zh home. */
+(function () {
+  'use strict';
+  if (window.__bnav) return; window.__bnav = true;
+  var me = document.currentScript;
+  var root = new URL('../', me ? me.src : location.href).href;
+  var zh = /^zh/i.test(document.documentElement.lang || '');
+  var path = decodeURIComponent(location.pathname.replace(/^.*\/(?=[^/]*$)/, '') || 'index.html');
+  var inLab = /\/Research_Lab\//.test(location.pathname);
+  var file = inLab ? '' : (path || 'index.html');
+  var base = file.replace(/^cn-/, '').replace(/^cn\.html$/, 'index.html');
+  var T = zh
+    ? { home: '首页', research: '研究', papers: '论文', lab: '实验室', more: '更多', menu: '更多', close: '关闭', main: '主导航',
+        about: '关于', teaching: '教学', collab: '合作', talks: '报告与奖项', news: '动态', contact: '联系',
+        pubs: '论文', cv: '下载简历 (PDF)', lang: 'English', group1: '页面', group2: '论文', group3: '语言',
+        rl: '研究实验室' }
+    : { home: 'Home', research: 'Research', papers: 'Papers', lab: 'Lab', more: 'More', menu: 'More', close: 'Close', main: 'Primary',
+        about: 'About', teaching: 'Teaching', collab: 'Collaborate', talks: 'Talks & awards', news: 'News', contact: 'Contact',
+        pubs: 'Publications', cv: 'Download CV (PDF)', lang: '中文', group1: 'Pages', group2: 'Publications', group3: 'Language',
+        rl: 'Research Lab' };
+  var HAS_ZH = ['index.html', 'about.html', 'research.html', 'teaching.html', 'collaborate.html', 'contact.html', 'news.html', 'talks.html'];
+  function p(rel) { return root + rel; }
+  function zhLink(rel) { return rel === 'index.html' ? 'cn.html' : 'cn-' + rel; }
+  var homeHref = zh ? 'cn.html' : 'index.html';
+  var pageHref = function (rel) { return p(zh && HAS_ZH.indexOf(rel) > -1 ? zhLink(rel) : rel); };
+
+  /* which tab is current */
+  var tab = 'more';
+  if (inLab) tab = 'lab';
+  else if (base === 'index.html') tab = 'home';
+  else if (base === 'research.html') tab = 'research';
+  else if (/^(publications|journal-papers|conference-papers|other-articles|book-chapter|preprints|patents|news)\.html$/.test(base)) tab = 'papers';
+  var moreCurrent = tab === 'more';
+
+  var I = {
+    home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/>',
+    research: '<path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/>',
+    papers: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/>',
+    lab: '<rect x="4" y="4" width="16" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/><path d="m9 11 2 2 4-4"/>',
+    more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'
+  };
+  function icon(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + I[k] + '</svg>'; }
+  function item(k, href, label) {
+    return '<a href="' + href + '"' + (tab === k ? ' aria-current="page"' : '') + '>' + icon(k) + '<span>' + label + '</span></a>';
+  }
+
+  var nav = document.createElement('nav');
+  nav.className = 'bnav'; nav.setAttribute('aria-label', T.main);
+  nav.innerHTML = item('home', p(homeHref), T.home) + item('research', pageHref('research.html'), T.research) +
+    item('papers', p('publications.html'), T.papers) + item('lab', p('Research_Lab/index.html'), T.lab) +
+    '<button type="button" id="bn-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="bn-sheet"' + (moreCurrent ? ' class="on"' : '') + '>' + icon('more') + '<span>' + T.more + '</span></button>';
+
+  function li(rel, label) {
+    var href = pageHref(rel);
+    var cur = base === rel && !inLab ? ' aria-current="page"' : '';
+    return '<li><a href="' + href + '"' + cur + '>' + label + '</a></li>';
+  }
+  var sw;
+  if (zh) sw = base === 'index.html' ? 'index.html' : (HAS_ZH.indexOf(base) > -1 ? base : 'index.html');
+  else sw = HAS_ZH.indexOf(base) > -1 ? zhLink(base) : 'cn.html';
+  if (zh) sw = base === 'index.html' ? 'index.html' : sw;
+  var cv = zh ? 'images/CN-CV.pdf' : 'images/CV.pdf';
+
+  var sheet = document.createElement('div');
+  sheet.className = 'bsheet'; sheet.id = 'bn-sheet'; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true');
+  sheet.setAttribute('aria-labelledby', 'bn-title'); sheet.tabIndex = -1;
+  sheet.innerHTML = '<div class="grab" aria-hidden="true"></div><header><h2 id="bn-title">' + T.menu + '</h2>' +
+    '<button type="button" class="x" aria-label="' + T.close + '">&times;</button></header>' +
+    '<p class="grp">' + T.group1 + '</p><ul>' + li('about.html', T.about) + li('teaching.html', T.teaching) + li('collaborate.html', T.collab) +
+    li('talks.html', T.talks) + li('news.html', T.news) + li('contact.html', T.contact) + '</ul>' +
+    (zh ? '' : '<p class="grp">' + T.group2 + '</p><ul>' +
+      li('publications.html', 'All publications') + li('journal-papers.html', 'Journal articles') + li('conference-papers.html', 'Conference papers') +
+      li('other-articles.html', 'Other articles') + li('book-chapter.html', 'Book chapters') + li('preprints.html', 'Preprints') + li('patents.html', 'Patents &amp; designs') + '</ul>') +
+    '<p class="grp">' + T.group3 + '</p><ul><li><a href="' + p(sw) + '" lang="' + (zh ? 'en' : 'zh-CN') + '" hreflang="' + (zh ? 'en' : 'zh-CN') + '">' + T.lang + '</a></li></ul>' +
+    '<a class="cv" href="' + p(cv) + '" target="_blank" rel="noopener">' + T.cv + '</a>';
+  var bd = document.createElement('div'); bd.className = 'bsheet-bd'; bd.setAttribute('aria-hidden', 'true');
+
+  function mount() {
+    if (document.querySelector('.bnav')) return;
+    document.body.classList.add('has-bnav');
+    document.body.appendChild(nav); document.body.appendChild(bd); document.body.appendChild(sheet);
+    var btn = document.getElementById('bn-more');
+    var opener = null, pushed = false;
+    function focusables() { return sheet.querySelectorAll('a[href],button'); }
+    function open() {
+      if (sheet.classList.contains('open')) return;
+      opener = document.activeElement; sheet.classList.add('open'); bd.classList.add('open');
+      document.body.classList.add('bsheet-open'); btn.setAttribute('aria-expanded', 'true');
+      try { history.pushState({ bsheet: 1 }, ''); pushed = true; } catch (e) { pushed = false; }
+      sheet.querySelector('.x').focus();
+    }
+    function close(fromPop) {
+      if (!sheet.classList.contains('open')) return;
+      sheet.classList.remove('open'); bd.classList.remove('open');
+      document.body.classList.remove('bsheet-open'); btn.setAttribute('aria-expanded', 'false');
+      if (pushed && !fromPop) { pushed = false; try { history.back(); } catch (e) {} } else pushed = false;
+      if (opener && opener.focus) opener.focus();
+    }
+    btn.addEventListener('click', function () { sheet.classList.contains('open') ? close() : open(); });
+    bd.addEventListener('click', function () { close(); });
+    sheet.querySelector('.x').addEventListener('click', function () { close(); });
+    sheet.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (a && a.getAttribute('href').charAt(0) === '#') close(); });
+    window.addEventListener('popstate', function () { if (sheet.classList.contains('open')) close(true); });
+    document.addEventListener('keydown', function (e) {
+      if (!sheet.classList.contains('open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key !== 'Tab') return;
+      var f = focusables(); if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    /* leaving the mobile layout while the sheet is open */
+    var mq = window.matchMedia('(min-width:821px)');
+    (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function (e) { if (e.matches) close(); });
+  }
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+})();

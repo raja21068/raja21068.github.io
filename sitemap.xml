@@ -2,74 +2,159 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://raja21068.github.io/raja/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/raja/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/raja/cn.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/raja/"/>
-    <lastmod>2026-10-26</lastmod>
-    <priority>1.0</priority>
+    <loc>https://raja21068.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/cn.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/"/>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://raja21068.github.io/raja/cn.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/raja/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/raja/cn.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/raja/"/>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.8</priority>
+    <loc>https://raja21068.github.io/Research_Lab/</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://raja21068.github.io/raja/Research_Lab/</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.9</priority>
+    <loc>https://raja21068.github.io/Research_Lab/case-studies/autoresearch.html</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://raja21068.github.io/raja/publications.html</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.9</priority>
+    <loc>https://raja21068.github.io/Research_Lab/case-studies/blockchain-federated-ct.html</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://raja21068.github.io/raja/journal-papers.html</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.7</priority>
+    <loc>https://raja21068.github.io/Research_Lab/case-studies/researchledger.html</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://raja21068.github.io/raja/conference-papers.html</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.7</priority>
+    <loc>https://raja21068.github.io/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/about.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/cn-about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/about.html"/>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://raja21068.github.io/raja/book-chapter.html</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.6</priority>
+    <loc>https://raja21068.github.io/book-chapter.html</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://raja21068.github.io/raja/preprints.html</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.6</priority>
+    <loc>https://raja21068.github.io/cn-about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/about.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/cn-about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/about.html"/>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://raja21068.github.io/raja/other-articles.html</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.5</priority>
+    <loc>https://raja21068.github.io/cn-collaborate.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/collaborate.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/cn-collaborate.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/collaborate.html"/>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://raja21068.github.io/raja/patents.html</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.6</priority>
+    <loc>https://raja21068.github.io/cn-contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/cn-contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/contact.html"/>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://raja21068.github.io/raja/Research_Lab/case-studies/researchledger.html</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.8</priority>
+    <loc>https://raja21068.github.io/cn-news.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/news.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/cn-news.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/news.html"/>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://raja21068.github.io/raja/Research_Lab/case-studies/autoresearch.html</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.8</priority>
+    <loc>https://raja21068.github.io/cn-research.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/research.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/cn-research.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/research.html"/>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://raja21068.github.io/raja/Research_Lab/case-studies/blockchain-federated-ct.html</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.8</priority>
+    <loc>https://raja21068.github.io/cn-talks.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/talks.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/cn-talks.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/talks.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://raja21068.github.io/cn-teaching.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/teaching.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/cn-teaching.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/teaching.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://raja21068.github.io/cn.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/cn.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://raja21068.github.io/collaborate.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/collaborate.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/cn-collaborate.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/collaborate.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://raja21068.github.io/conference-papers.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://raja21068.github.io/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/cn-contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/contact.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://raja21068.github.io/journal-papers.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://raja21068.github.io/news.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/news.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/cn-news.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/news.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://raja21068.github.io/other-articles.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://raja21068.github.io/patents.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://raja21068.github.io/preprints.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://raja21068.github.io/publications.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://raja21068.github.io/research.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/research.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/cn-research.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/research.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://raja21068.github.io/talks.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/talks.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/cn-talks.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/talks.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://raja21068.github.io/teaching.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raja21068.github.io/teaching.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://raja21068.github.io/cn-teaching.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raja21068.github.io/teaching.html"/>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>
