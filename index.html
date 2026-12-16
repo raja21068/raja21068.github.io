@@ -209,7 +209,7 @@
 <section class="flag" id="flagship" aria-labelledby="flag-h">
   <div class="wrap">
     <span class="eyebrow">Flagship research</span>
-    <h2 id="flag-h">Learning together, without sharing patient data</h2>
+    <h2 id="flag-h">Private medical AI, and agents that check their own work</h2>
     <div class="flag-grid">
       <article class="fp">
         <figure class="fp-fig-img"><img src="images/bfl-ct-figure.webp" width="449" height="260" loading="lazy" alt="Two hospitals train local models on their own CT scans. The blockchain shares the initial model, each hospital uploads its learned update, and the updates are averaged into a new shared model."><figcaption>Figure from the paper (Kumar et al., IEEE Sensors Journal, 2021)</figcaption></figure>
@@ -224,16 +224,17 @@
         <div class="row-links"><a class="link-arrow" href="Research_Lab/case-studies/blockchain-federated-ct.html">Case study &rarr;</a><a class="link-arrow" href="https://doi.org/10.1109/JSEN.2021.3076767" target="_blank" rel="noopener">Paper &rarr;</a></div>
       </article>
       <article class="fp">
-        <svg class="fp-art" viewBox="0 0 300 130" role="img" aria-label="Three institutions keep their data locally and send only model updates to a server"><g fill="#fff" stroke="#1D1F1E" stroke-width="2.4"><circle cx="50" cy="26" r="17"/><circle cx="50" cy="65" r="17"/><circle cx="50" cy="104" r="17"/></g><g stroke="#1D1F1E" stroke-width="2.2" stroke-dasharray="3 6" stroke-linecap="round"><path d="M68 28L190 62M68 65h122M68 102L190 68"/></g><circle cx="130" cy="65" r="5" fill="#C8372B"/><circle cx="228" cy="65" r="36" fill="#1D1F1E"/><text x="228" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">server</text><g font-size="10" fill="#555" text-anchor="middle"><text x="50" y="52">data</text></g></svg>
-        <span class="meta">Privacy-preserving AI</span>
-        <h3>Federated learning for healthcare</h3>
-        <p class="fp-line">Raw data stays at each institution. Only model updates are combined.</p>
-        <div class="fp-fig"><div><b>4</b><span>funded research projects</span></div></div>
+        <svg viewBox="0 0 300 150" role="img" aria-label="Plan, run, verify loop: an agent plans, runs code in a sandbox, and the result is verified before it is kept" style="width:100%;height:auto;background:#fff;border-radius:12px"><g fill="none" stroke="#1D1F1E" stroke-width="2.4" stroke-linecap="round"><rect x="20" y="52" width="68" height="46" rx="9" fill="#FBF8F0"/><rect x="116" y="52" width="68" height="46" rx="9" fill="#FBF8F0"/><rect x="212" y="52" width="68" height="46" rx="9" fill="#F7E4DC" stroke="#C8372B"/><path d="M88 75h28M184 75h28"/><path d="M246 98v22H54V98" stroke-dasharray="4 5"/></g><g font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#1D1F1E" text-anchor="middle"><text x="54" y="80">Plan</text><text x="150" y="80">Run</text><text x="246" y="80">Verify</text></g><text x="150" y="138" font-family="EB Garamond,serif" font-style="italic" font-size="13" fill="#5e574d" text-anchor="middle">failed checks go back to the agent</text></svg>
+        <span class="meta">Agentic AI &middot; Preprint, May 2026</span>
+        <h3>AutoResearch: agents whose work is checked</h3>
+        <p class="fp-line">A multi-agent framework that keeps only the results that run in a sandbox and whose citations hold up.</p>
+        <div class="fp-fig"><div><b>3.5%</b><span>invalid citations (baselines 31&ndash;38%)</span></div><div><b>79%</b><span>sandbox execution success</span></div></div>
         <details class="fp-more"><summary>Details</summary>
-          <p><b>Applied to.</b> Medical imaging and LLM-based medical visualisation.</p>
-          <p><b>Built with.</b> Federated learning, blockchain, private large language models.</p>
+          <p><b>Problem.</b> Research agents write code and cite sources, but rarely check that the code runs or that the sources support the claims.</p>
+          <p><b>New.</b> Execution errors, citation checks and review feedback act as filters on every generated result.</p>
+          <p><b>Scope.</b> The paper presents it as a reliability-oriented assistant, not an autonomous scientist. Figures are from the preprint, not independently replicated.</p>
         </details>
-        <div class="row-links"><a class="link-arrow" href="#experience">Try the simulator &uarr;</a><a class="link-arrow" href="research.html#projects">Funded projects &rarr;</a></div>
+        <div class="row-links"><a class="link-arrow" href="Research_Lab/case-studies/autoresearch.html">Case study &rarr;</a><a class="link-arrow" href="https://arxiv.org/abs/2607.02520" target="_blank" rel="noopener">Paper &rarr;</a><a class="link-arrow" href="https://github.com/raja21068/AutoResearch" target="_blank" rel="noopener">Code &rarr;</a></div>
       </article>
     </div>
     <p class="flag-more"><a class="link-arrow" href="research.html">All research projects &rarr;</a></p>
