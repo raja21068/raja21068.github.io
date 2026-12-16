@@ -52,3 +52,6 @@
 .vm-links{display:flex;flex-wrap:wrap;gap:8px 18px}.vm-links a{color:var(--orange,#C8372B);font-weight:600;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
 .vm-links a:hover{text-decoration:underline}
 @media(max-width:820px){.vm-grid{grid-template-columns:1fr}}
+/* contrast: the theme red on cream is 4.45:1; these text uses need 4.5:1 */
+.jr .eyebrow,.exp .eyebrow,.flag .eyebrow,.vm .eyebrow,.flag-more a,.vm-links a,.fp .meta,.fp-more summary,.exp-card .tag,.exp-card .link-arrow,.fp .link-arrow{color:#B3301F}
+.exp-card .tag{border-color:#B3301F}
