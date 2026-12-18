@@ -60,3 +60,17 @@
     o2.observe(root.querySelector('.pos-flow'));
   } else { tok.classList.add('in'); [].forEach.call(tok.querySelectorAll('[data-to]'), function (el) { el.textContent = (+el.dataset.to).toLocaleString('en-US'); }); auto(); }
 })();
+
+/* role picker */
+(function(){
+  var root=document.getElementById('personalos'); if(!root) return;
+  var sets={student:['Courses','Papers','Thesis','Deadlines','Supervisors','Daily','Notes','Maps'],
+   researcher:['Papers','Experiments','Decisions','Reviewers','Datasets','Daily','Knowledge','Maps'],
+   founder:['Customers','Deals','Decisions','Meetings','Competitors','Daily','Playbooks','Maps'],
+   creator:['Ideas','Scripts','Audience','Sponsors','Calendar','Daily','Assets','Maps']};
+  var ul=root.querySelector('.pos-chips'), bs=[].slice.call(root.querySelectorAll('.pos-who button'));
+  function draw(k){ul.innerHTML='';sets[k].forEach(function(n,i){var li=document.createElement('li');li.style.animationDelay=(i*40)+'ms';li.innerHTML='<b>0'+(i+1)+'</b>';li.appendChild(document.createTextNode(n));ul.appendChild(li);});
+    bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.w===k?'true':'false');});}
+  bs.forEach(function(b){b.addEventListener('click',function(){draw(b.dataset.w);});});
+  draw('student');
+})();

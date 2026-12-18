@@ -80,3 +80,16 @@
 @media(prefers-reduced-motion:reduce){
   .pos-ring,.pos-core{animation:none}.pos-bar>div{transition:none}.pos-n{transition:none}.pos-a.on:after{animation:none;width:100%;height:100%}
 }
+
+/* make it yours */
+.pos-who{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pos-who button{font:600 .85rem 'DM Sans',sans-serif;border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;cursor:pointer;min-height:40px}
+.pos-who button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.pos-chips{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;perspective:800px}
+.pos-chips li{background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;padding:12px 8px;text-align:center;font:600 .85rem 'DM Sans',sans-serif;box-shadow:3px 4px 0 rgba(29,31,30,.14);animation:pos-pop .45s both}
+.pos-chips li b{display:block;color:var(--red);font:700 1.1rem 'Playfair Display',serif}
+@keyframes pos-pop{from{opacity:0;transform:rotateX(-70deg) translateY(10px)}}
+.pos-how{margin:0;padding-left:1.2rem;display:grid;gap:6px;max-width:720px;color:#4a4742}
+.pos-two{grid-template-columns:1fr 1fr}
+@media(max-width:560px){.pos-chips{grid-template-columns:1fr 1fr}.pos-two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.pos-chips li{animation:none}}
