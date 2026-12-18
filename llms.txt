@@ -24,7 +24,7 @@
 
 - [Course Slides](https://raja21068.github.io/course-slides.html): Course slide collections on GitHub (Java, databases, machine learning, big data and more).
 - [Write a Paper](https://raja21068.github.io/write-a-paper.html): A twelve-step, ordered checklist for writing a research paper, with sample files for each step.
-- [Claude & ChatGPT Skills](https://raja21068.github.io/toolkit.html): Free, downloadable AI skills for paper slides, posters, figures, grants, patents, PhD applications, a personal memory system (PersonalOS), and a teacher toolkit (rubrics, quizzes, lesson plans, syllabus design, grading consistency, feedback, an AI-use policy, and differentiated/accessible materials).
+- [Claude & ChatGPT Skills](https://raja21068.github.io/toolkit.html): Free, downloadable AI skills for paper slides, posters, figures, grants, patents, PhD applications, a personal memory system (PersonalOS), a teacher toolkit (rubrics, quizzes, assignment redesign for the AI era, lesson plans, syllabus design, grading consistency, feedback, an AI-use policy, and differentiated/accessible materials), and a student toolkit (a hint-first study tutor, study notes and self-tests, a literature review matrix, and an AI-use disclosure statement).
 - [Aside Browser](https://raja21068.github.io/aside-browser.html): A third-party AI browser (not my own tool) that can act inside logged-in websites. What it is, use cases for researchers and teachers, cautions, and how to connect it to Claude Code.
 - [Class Video Library](https://raja21068.github.io/teaching.html): Recorded lectures with slides and code.
 
