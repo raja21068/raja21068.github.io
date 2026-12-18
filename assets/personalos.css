@@ -119,3 +119,13 @@
 @keyframes pos-glow{0%,22%{background:var(--red)}30%,100%{background:var(--ink)}}
 @media(max-width:700px){.pos-three{grid-template-columns:1fr}.pos-scene{height:250px}.pos-dev{width:104px;height:140px}.pos-phone{width:90px}.pos-beam{width:70px}.pos-beam em{display:none}@keyframes pos-move{from{left:-10px;opacity:0}15%{opacity:1}85%{opacity:1}to{left:62px;opacity:0}}.pos-dev i{font-size:1.7rem}}
 @media(prefers-reduced-motion:reduce){.pos-world,.pos-beam span,.pos-clock:before,.pos-clock:after,.pos-sched span{animation:none}}
+
+/* dispatch steps: 3D cards lift in turn */
+.pos-dsp{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;perspective:900px}
+.pos-dsp li{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:16px 12px;transform-style:preserve-3d;animation:pos-lift 8s infinite;animation-delay:calc(var(--k)*2s)}
+.pos-dsp li:not(:last-child):after{content:"";position:absolute;right:-13px;top:50%;width:13px;height:3px;background:var(--red)}
+.pos-dsp span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--cream);font:700 .85rem 'DM Sans',sans-serif;margin-bottom:8px}
+.pos-dsp b{display:block;font:700 .95rem 'DM Sans',sans-serif}.pos-dsp small{display:block;margin-top:4px;font-size:.8rem;line-height:1.4;color:#4a4742}
+@keyframes pos-lift{0%,22%{transform:translateZ(28px) rotateX(-5deg);border-color:var(--red);box-shadow:0 16px 28px rgba(29,31,30,.18)}30%,100%{transform:none;border-color:var(--line);box-shadow:none}}
+@media(max-width:700px){.pos-dsp{grid-template-columns:1fr 1fr}.pos-dsp li:after{display:none}}
+@media(prefers-reduced-motion:reduce){.pos-dsp li{animation:none}}
