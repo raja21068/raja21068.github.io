@@ -22,9 +22,10 @@
       btns = [].slice.call(root.querySelectorAll('.pos-steps button')),
       text = [
         'You ask something, for example: "Where did I stop with my paper, and what is the next step?"',
-        'Your own PC does the heavy work first: it searches your folders, reads the PDF, Word or Excel file, cleans the web page and looks in your memory. No tokens are spent here.',
+        'You are only ever talking to Claude. Claude reads the question and decides what it needs: which file, which folder, which web page.',
+        'Your own PC does the heavy work: it searches your folders, reads the PDF, Word or Excel file, cleans the web page and looks in your memory. No tokens are spent here.',
         'PersonalOS cuts all that down to a small evidence package: only the passages and notes that matter, each with its source.',
-        'Claude gets the short package and does what it is best at: reasoning, deciding, writing and coding. Fewer tokens, sharper answer.',
+        'Claude gets the short package back and does what it is best at: reasoning, deciding, writing and coding. Fewer tokens, sharper answer.',
         'The result is saved back to your vault (people, projects, decisions, daily notes), so tomorrow Claude does not start from zero.'
       ],
       cur = 0, timer = null;
