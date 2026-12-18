@@ -24,7 +24,7 @@
 
 - [Course Slides](https://raja21068.github.io/course-slides.html): Course slide collections on GitHub (Java, databases, machine learning, big data and more).
 - [Write a Paper](https://raja21068.github.io/write-a-paper.html): A twelve-step, ordered checklist for writing a research paper, with sample files for each step.
-- [Claude & ChatGPT Skills](https://raja21068.github.io/toolkit.html): Free, downloadable AI skills for paper slides, posters, figures, grants, patents, PhD applications and a personal memory system (PersonalOS).
+- [Claude & ChatGPT Skills](https://raja21068.github.io/toolkit.html): Free, downloadable AI skills for paper slides, posters, figures, grants, patents, PhD applications, a personal memory system (PersonalOS), and a teacher toolkit (rubrics, quizzes, lesson plans, syllabus design, grading consistency, feedback, an AI-use policy, and differentiated/accessible materials).
 - [Class Video Library](https://raja21068.github.io/teaching.html): Recorded lectures with slides and code.
 
 ## About
