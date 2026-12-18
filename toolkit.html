@@ -109,7 +109,7 @@
 <a class="sk-role sk-tea" role="listitem" href="#teacher-skills"><span class="sk-n">9 skills</span><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i><b>I&rsquo;m a teacher</b><small>Rubrics, quizzes, assignments, grading, policy</small></a>
 <a class="sk-role sk-stu" role="listitem" href="#student-skills"><span class="sk-n">4 skills</span><i class="fas fa-user-graduate" aria-hidden="true"></i><b>I&rsquo;m a student</b><small>A tutor, study notes, a literature review</small></a>
 </div>
-<p class="sk-sub">Writing a paper? Start with the <a href="https://raja21068.github.io/claude-chatgpt-academic-research-skills/" target="_blank" rel="noopener">step-by-step paper guide</a>. Or browse <a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills" target="_blank" rel="noopener">all skills on GitHub</a>.</p>
+<p class="sk-sub">New to skills? <a href="#how-it-works">See how it works in 3 steps</a>. Writing a paper? Start with the <a href="https://raja21068.github.io/claude-chatgpt-academic-research-skills/" target="_blank" rel="noopener">step-by-step paper guide</a>. Or browse <a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills" target="_blank" rel="noopener">all skills on GitHub</a>.</p>
 </div>
 <div class="sk-stage" aria-hidden="true"><div class="sk-glow"></div><div class="sk-stack">
 <div class="sk-fc sk-tea"><i class="fas fa-table"></i><span><b>Rubric builder</b><small>A rubric any TA can grade from</small></span></div>
@@ -120,6 +120,76 @@
 </div></div>
 </div>
 <div class="sk-trust"><span><i class="fas fa-gift" aria-hidden="true"></i>25 free skills</span><span><i class="fas fa-key" aria-hidden="true"></i>No API key needed</span><span><i class="fas fa-comments" aria-hidden="true"></i>Works in ChatGPT and Claude</span><span><i class="fab fa-github" aria-hidden="true"></i>Open source</span><span><i class="fas fa-book-open" aria-hidden="true"></i>Teaching and study skills cite their research</span></div>
+</div></section>
+<section class="sk hw" id="how-it-works" data-tab="gpt" data-step="1" aria-labelledby="hw-title"><div class="wrap">
+<div class="hw-head">
+<span class="eyebrow">How it works</span>
+<h2 id="hw-title">Three steps, about two minutes</h2>
+<p>Watch one skill, <b>Rubric builder</b>, go from a download to a finished rubric. Pick where you use AI:</p>
+</div>
+<div class="hw-tabs" role="tablist" aria-label="Where you use the skill">
+<button type="button" role="tab" id="hw-t-gpt" aria-selected="true" data-t="gpt">ChatGPT</button>
+<button type="button" role="tab" id="hw-t-cl" aria-selected="false" tabindex="-1" data-t="cl">Claude</button>
+<button type="button" role="tab" id="hw-t-cc" aria-selected="false" tabindex="-1" data-t="cc">Claude Code</button>
+</div>
+
+<div class="hw-stage" aria-hidden="true">
+<div class="hw-skill">
+<div class="hw-zip"><span class="hw-zip-ico"><i class="fas fa-table"></i></span><span><b>rubric-builder.zip</b><small>Teacher toolkit &middot; 3 files</small></span></div>
+<ul class="hw-files">
+<li class="f1"><i class="far fa-file-alt"></i><span>PROMPT.md</span><em>for any chat</em></li>
+<li class="f2"><i class="far fa-file-code"></i><span>SKILL.md</span><em>for Claude Code</em></li>
+<li class="f3"><i class="far fa-file"></i><span>README.md</span><em>what it does</em></li>
+</ul>
+</div>
+<div class="hw-flow"><span></span><span></span><span></span><span></span></div>
+<div class="hw-win">
+<div class="hw-chat">
+<div class="hw-bar"><i></i><i></i><i></i><span class="hw-app"><span data-for="gpt">ChatGPT</span><span data-for="cl">Claude</span></span><span class="hw-temp"><i class="far fa-clock"></i><span data-for="gpt">Temporary chat</span><span data-for="cl">Incognito chat</span></span></div>
+<div class="hw-body">
+<p class="hw-empty">What can I help with?</p>
+<div class="hw-user"><span class="hw-att"><i class="far fa-file-alt"></i>PROMPT.md</span><p class="hw-type" data-text="Use this skill. Build a rubric for my assignment: &ldquo;Analyze the dataset and present your findings.&rdquo;"></p></div>
+<div class="hw-ai">
+<span class="hw-ai-dot"></span>
+<div class="hw-ai-body">
+<b>Rubric: Analysis (25%)</b>
+<table class="hw-rub">
+<tr><th>Exceeds</th><td>States the main pattern, gives one measure that supports it, and names a limitation of that measure.</td></tr>
+<tr><th>Meets</th><td>States the main pattern with one supporting measure.</td></tr>
+<tr><th>Approaching</th><td>States a pattern, but with no measure tied to it.</td></tr>
+<tr><th>Beginning</th><td>No pattern identified, or analysis missing.</td></tr>
+</table>
+<p class="hw-check"><i class="fas fa-check-circle"></i>Self-check: replaced &ldquo;shows good understanding&rdquo; with things a grader can point to.</p>
+</div>
+</div>
+</div>
+<div class="hw-input"><i class="fas fa-paperclip"></i><span>Message</span><b><i class="fas fa-arrow-up"></i></b></div>
+</div>
+<div class="hw-term">
+<div class="hw-bar"><i></i><i></i><i></i><span class="hw-app">Terminal &middot; Claude Code</span></div>
+<div class="hw-tbody">
+<p class="t1"><span class="pr">$</span> unzip rubric-builder.zip -d ~/.claude/skills/</p>
+<p class="t2"><span class="pr">&gt;</span> /rubric-builder &ldquo;Analyze the dataset and present your findings.&rdquo;</p>
+<p class="t3"><span class="ok">&#9679;</span> Using skill <b>rubric-builder</b> &middot; drafting 4 levels &middot; running self-check</p>
+<div class="t4">
+<p><b>Analysis (25%)</b></p>
+<p><span class="lv">Exceeds</span>pattern + one measure + a named limitation</p>
+<p><span class="lv">Meets</span>pattern + one measure</p>
+<p><span class="lv">Approaching</span>pattern, no measure tied to it</p>
+<p><span class="lv">Beginning</span>no pattern, or analysis missing</p>
+<p class="ok">&#10003; self-check: removed &ldquo;good understanding&rdquo;</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<ol class="hw-steps">
+<li><button type="button" data-s="1" aria-current="step"><span class="n">1</span><b>Pick a skill</b><span class="d"><span data-for="gpt">Download the zip and unzip it. For ChatGPT you need one file: <code>PROMPT.md</code>.</span><span data-for="cl">Download the zip. Attach <code>PROMPT.md</code> to a chat, or, if your Claude plan has Skills, add the whole zip as a skill in Settings.</span><span data-for="cc">Unzip it into your skills folder, so it sits at <code>~/.claude/skills/rubric-builder/</code>.</span></span><span class="bar"><i></i></span></button></li>
+<li><button type="button" data-s="2"><span class="n">2</span><b>Give it to your AI</b><span class="d"><span data-for="gpt">Open a Temporary chat, attach <code>PROMPT.md</code>, and add your own material: here, the assignment.</span><span data-for="cl">Open an incognito chat, attach <code>PROMPT.md</code> (or just ask, if the skill is installed), and add your material.</span><span data-for="cc">Ask in plain words, or type <code>/rubric-builder</code> with your file. Claude Code finds the skill itself.</span></span><span class="bar"><i></i></span></button></li>
+<li><button type="button" data-s="3"><span class="n">3</span><b>Get the result</b><span class="d"><span data-for="gpt">You get the finished draft and what the skill fixed in its self-check. Ask follow-ups in the same chat.</span><span data-for="cl">You get the finished draft and what the skill fixed in its self-check. Ask follow-ups in the same chat.</span><span data-for="cc">The result appears in your terminal, or as a file in your project. Check it against the skill&rsquo;s quality bar.</span></span><span class="bar"><i></i></span></button></li>
+</ol>
+<p class="hw-tip"><i class="fas fa-user-shield" aria-hidden="true"></i><span><b>Tip:</b> use a temporary or incognito chat, so your paper or your students&rsquo; work is not kept in your chat history or the AI&rsquo;s memory. Every skill works the same way: only the file you attach and the material you add change.</span></p>
 </div></section>
 <section class="sk sk-bar"><div class="wrap">
 <div class="sk-search" role="search"><i class="fas fa-search" aria-hidden="true"></i><label for="tk-q" class="sr-only">Search skills</label><input id="tk-q" type="search" placeholder="Search 25 skills, e.g. rubric, slides, tutor" autocomplete="off"></div>
@@ -295,6 +365,7 @@
 </script>
 <script defer src="assets/site-nav.js"></script>
 <script src="assets/personalos.js" defer></script>
+<script src="assets/howto.js" defer></script>
 <script>
 (function(){
   var q=document.getElementById('tk-q');if(!q)return;
