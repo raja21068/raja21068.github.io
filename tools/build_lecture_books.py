@@ -21,7 +21,7 @@ def cell(b, n):
     return (f'<li><button type="button" class="sh-cover" data-open="{b["slug"]}" aria-label="Read {e(b["title"])} online, page by page">'
             f'<img src="images/books/{b["slug"]}.webp" width="640" height="910" loading="lazy" alt="Cover of {e(b["title"])}"><span class="sh-n" aria-hidden="true">{n}</span><span class="bk-read">Read online</span></button></li>')
 def info(b, n):
-    return f'<li class="sh-info"><b><span class="sr-only">Book {n}: </span>{e(b["title"])}</b></li>'
+    return f'<li class="sh-info"><b><span class="sr-only">Book {n}: </span>{e(b["title"])}</b><span class="sh-kind k-{b["kind"].split()[0].lower()}">{b["kind"]}</span><span class="sh-meta">{b["pages"]} pages</span></li>'
 def rows(books, start):
     k = len(books)
     sizes = [k] if k <= 4 else [k // 2, k - k // 2] if k <= 6 else [4] * (k // 4) + ([k % 4] if k % 4 else [])
@@ -44,7 +44,7 @@ for k, t, d, bs in CATS:
     secs.append(f'<div class="lb-cat" id="{k}"><h2>{e(t)}</h2><p class="lb-d">{e(d)}</p></div><div class="sh-wrap">{rows(bs, n)}</div>')
     n += len(bs)
 body = (f'<section class="section alt books-s" id="lecture"><div class="wrap">'
-        f'<p class="lb-how"><b>How to use this page.</b> The numbers on the covers are the suggested reading order, from 1 to {N}. Start at 1 and move down. Click a cover to read the book page by page; the reader has the download button.</p>'
+        f'<p class="lb-how"><b>How to use this page.</b> The numbers on the covers are the suggested reading order, from 1 to {N}. Start at 1 and move down. The tag under each title tells you what it is: <b>Textbook</b> (explains the subject), <b>Lab manual</b> (weekly practical exercises) or <b>Course</b> (concept book and lab manual in one). Click a cover to read it page by page; the reader has the download button.</p>'
         f'<nav class="cat-jump lb-jump" aria-label="Jump to a category">{jump}</nav>' + "".join(secs) +
         '<p class="book-note">Free teaching material, Edition 2026 unless a book says otherwise. Large PDFs (Machine Learning, Intelligent Systems, NLP) may take a moment to open.</p>' + viewer() + '</div></section>\n')
 sw = ('<nav class="cat-jump" aria-label="Book categories"><a href="books.html">Books for life <b>3</b></a>'

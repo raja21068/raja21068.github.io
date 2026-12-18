@@ -273,3 +273,5 @@ a.sh-cover{text-decoration:none}
 .sh-row .sh-info{padding-top:36px}
 .sh-wrap{max-width:1100px}
 @media (max-width:700px){.sh-row.c4 .sh-books,.sh-row.c4 .sh-infos{grid-template-columns:repeat(2,minmax(0,1fr))}.sh-row.c4 .sh-books>li{margin-bottom:10px}}
+.sh-kind{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;font:700 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.k-textbook{background:#1D1F1E;color:#F3EDDD}.k-lab{background:#F2D985;color:#1D1F1E}.k-course{background:#E8705F;color:#fff}
