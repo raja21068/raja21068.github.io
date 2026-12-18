@@ -14,7 +14,7 @@ CATS = [
   "The core AI textbooks. Do them after the Python books above.",
   [_b("ml-python", "Machine Learning with Real-World Applications using Python", "Concepts, algorithms and practice", "Machine_Learning_with_Python.pdf", 268, "20 MB", "Textbook"),
    _b("nlp", "Natural Language Processing", "From text preprocessing to transformers", "Natural_Language_Processing.pdf", 34, "33 MB", "Textbook"),
-   _b("intelligent-systems", "Intelligent Systems and Computer Vision", "Theory, applications and Python programming", "Intelligent_Systems.pdf", 120, "50 MB", "Textbook")]),
+   _b("intelligent-systems", "Intelligent Systems and Computer Vision", "Theory, applications and Python programming", "Intelligent_Systems.pdf", 120, "3.5 MB", "Textbook")]),
  ("ai-courses", "Courses: working with AI, building it, keeping it safe",
   "Courses 1 to 3 of the 2026 course series. Each is a concept book and a weekly lab manual in one PDF.",
   [_b("course1", "Course 1: Working with AI", "Prompting, context and judgement", "Course1_Working_with_AI.pdf", 89, "3.7 MB", "Course"),
