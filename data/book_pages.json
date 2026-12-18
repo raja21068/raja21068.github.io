@@ -16,5 +16,119 @@
   "w": 520,
   "h": 739,
   "bytes": 11678554
+ },
+ "ict-lab": {
+  "pages": 70,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "python-lab": {
+  "pages": 47,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "programming-ai-lab": {
+  "pages": 43,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "data-structures-lab": {
+  "pages": 75,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "course1": {
+  "pages": 89,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "course2": {
+  "pages": 102,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "course3": {
+  "pages": 64,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "course4": {
+  "pages": 94,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "course5": {
+  "pages": 63,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "course6": {
+  "pages": 83,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "course7": {
+  "pages": 62,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "coal-lab": {
+  "pages": 51,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "networks-lab": {
+  "pages": 42,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "infosec-lab": {
+  "pages": 54,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "learn-python": {
+  "pages": 190,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "oop": {
+  "pages": 59,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "ml-python": {
+  "pages": 268,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "nlp": {
+  "pages": 34,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
+ },
+ "intelligent-systems": {
+  "pages": 120,
+  "w": 520,
+  "h": 735,
+  "bytes": 0
  }
 }

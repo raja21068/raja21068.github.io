@@ -1,0 +1,35 @@
+"""Catalogue of the lecture books and lab manuals, in the order a student should read them.
+Facts (titles, subtitles, page counts) come from each PDF's own front matter. Instructor copies / answer keys are NOT listed."""
+def _b(slug, title, sub, pdf, pages, size, kind): return dict(slug=slug, title=title, sub=sub, pdf=f"Books/{pdf}", pages=pages, size=size, kind=kind)
+CATS = [
+ ("foundations", "Start here: programming foundations",
+  "Read these first, in this order. Python is the language every later book uses.",
+  [_b("ict-lab", "ICT Lab Manual", "Information and Communication Technology", "ICT_Lab_Manual.pdf", 70, "2.4 MB", "Lab manual"),
+   _b("learn-python", "Learn Python", "Easy examples with coloured code", "Learn_Python.pdf", 190, "1.0 MB", "Textbook"),
+   _b("python-lab", "Programming Fundamentals Lab Manual", "Using Python, 16 weeks", "Python_Lab_Manual.pdf", 47, "0.4 MB", "Lab manual"),
+   _b("programming-ai-lab", "Programming for Artificial Intelligence", "Python with IDLE, VS Code and Google Colab", "Programming_for_AI_Lab_Manual.pdf", 43, "0.4 MB", "Lab manual"),
+   _b("oop", "Object-Oriented Programming Lab Manual", "Using Python", "Object_Oriented_Programming_Lab_Manual.pdf", 59, "1.4 MB", "Lab manual"),
+   _b("data-structures-lab", "Data Structures Lab Manual", "Using Python", "Data_Structures_Lab_Manual.pdf", 75, "4.1 MB", "Lab manual")]),
+ ("ai-core", "Machine learning, language and vision",
+  "The core AI textbooks. Do them after the Python books above.",
+  [_b("ml-python", "Machine Learning with Real-World Applications using Python", "Concepts, algorithms and practice", "Machine_Learning_with_Python.pdf", 268, "20 MB", "Textbook"),
+   _b("nlp", "Natural Language Processing", "From text preprocessing to transformers", "Natural_Language_Processing.pdf", 34, "33 MB", "Textbook"),
+   _b("intelligent-systems", "Intelligent Systems and Computer Vision", "Theory, applications and Python programming", "Intelligent_Systems.pdf", 120, "50 MB", "Textbook")]),
+ ("ai-courses", "Courses: working with AI, building it, keeping it safe",
+  "Courses 1 to 3 of the 2026 course series. Each is a concept book and a weekly lab manual in one PDF.",
+  [_b("course1", "Course 1: Working with AI", "Prompting, context and judgement", "Course1_Working_with_AI.pdf", 89, "3.7 MB", "Course"),
+   _b("course2", "Course 2: Building AI Systems", "From language models to working applications", "Course2_Building_AI_Systems.pdf", 102, "3.8 MB", "Course"),
+   _b("course3", "Course 3: AI Foundations and Safety", "How machines reason, and stay safe", "Course3_AI_Foundations_and_Safety.pdf", 64, "2.1 MB", "Course")]),
+ ("research", "Courses: research, writing and design",
+  "Courses 4 to 7 of the same series, for turning ideas into papers, evidence and finished work.",
+  [_b("course4", "Course 4: Scientific Writing Studio", "Clear, precise and persuasive technical prose", "Course4_Scientific_Writing_Studio.pdf", 94, "3.6 MB", "Course"),
+   _b("course5", "Course 5: Doing Research", "From a question to evidence you can defend", "Course5_Doing_Research.pdf", 63, "2.6 MB", "Course"),
+   _b("course6", "Course 6: How Knowledge Grows", "Theories, tests and the history of ideas", "Course6_How_Knowledge_Grows.pdf", 83, "3.6 MB", "Course"),
+   _b("course7", "Course 7: Creative and Design Practice", "Making things people want to use", "Course7_Creative_and_Design_Practice.pdf", 62, "2.5 MB", "Course")]),
+ ("systems", "Computer systems and security",
+  "Core computer-science subjects, for when you want to see how machines and networks work underneath.",
+  [_b("coal-lab", "Computer Organization and Assembly Language", "8086 assembly with MASM, TASM and emu8086", "Computer_Organization_and_Assembly_Language_Lab_Manual.pdf", 51, "0.4 MB", "Lab manual"),
+   _b("networks-lab", "Computer Networks Lab Manual", "Packet Tracer, Wireshark, real hardware and Python sockets", "Computer_Networks_Lab_Manual.pdf", 42, "0.5 MB", "Lab manual"),
+   _b("infosec-lab", "Information Security Lab Manual", "Hands-on cryptography, network and application security", "Information_Security_Lab_Manual.pdf", 54, "0.8 MB", "Lab manual")]),
+]
+BOOKS = [b for _, _, _, bs in CATS for b in bs]

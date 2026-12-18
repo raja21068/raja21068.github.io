@@ -260,3 +260,16 @@
   .br{display:none}.sh-board{height:44px;margin-top:-14px}
 }
 @media (prefers-reduced-motion:reduce){.sh-cover,.sh-btn{transition:none}}
+/* Lecture books: categories and reading order */
+.lb-how{max-width:760px;margin:0 0 18px;color:var(--muted)}
+.lb-jump{margin:0 0 34px}
+.lb-cat{margin:46px 0 22px;scroll-margin-top:90px}.lb-cat h2{margin:0 0 6px}
+.lb-d{margin:0;max-width:720px;color:var(--muted)}
+.sh-n{position:absolute;top:-10px;left:-10px;z-index:3;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#F3EDDD;font:700 15px/1 var(--sans);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+a.sh-cover{text-decoration:none}
+.sh-row.c4 .sh-books,.sh-row.c4 .sh-infos{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sh-row.c4 .sh-books>li,.sh-row.c4 .sh-infos>li{grid-column:span 1}
+.sh-row.c4 .sh-info{padding:36px 8px 0}
+.sh-row .sh-info{padding-top:36px}
+.sh-wrap{max-width:1100px}
+@media (max-width:700px){.sh-row.c4 .sh-books,.sh-row.c4 .sh-infos{grid-template-columns:repeat(2,minmax(0,1fr))}.sh-row.c4 .sh-books>li{margin-bottom:10px}}
