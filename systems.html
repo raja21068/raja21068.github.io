@@ -35,7 +35,7 @@
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/paths.css">
 <link rel="stylesheet" href="assets/site-nav.css">
-<style>.sys{background:#fff;border:1px solid rgba(29,31,30,.14);border-radius:18px;padding:24px;margin-bottom:22px}.sys-t{display:flex;gap:14px;align-items:flex-start}.sys h2{margin:0;font-family:"Playfair Display",serif}.sys-tag{margin:2px 0 0;color:#C8372B;font-weight:600;font-size:.9rem}.sys-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.sys-figs figure{margin:0;background:#fff;border:1px solid rgba(29,31,30,.14);border-radius:12px;padding:8px}.sys-figs img{width:100%;height:auto;display:block;border-radius:6px}.sys-figs figcaption{font-size:.82rem;color:#5b5750;margin-top:6px}.sys-links{display:flex;gap:10px;flex-wrap:wrap}.sys-big{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.sys-lessons{max-width:760px;display:grid;gap:8px;padding-left:1.2rem}</style></head>
+<style>.sys{background:#fff;border:1px solid rgba(29,31,30,.14);border-radius:18px;padding:24px;margin-bottom:22px}.sys-t{display:flex;gap:14px;align-items:flex-start}.sys h2{margin:0;font-family:"Playfair Display",serif}.sys-tag{margin:2px 0 0;color:#C8372B;font-weight:600;font-size:.9rem}.sys-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.sys-figs figure{margin:0;background:#fff;border:1px solid rgba(29,31,30,.14);border-radius:12px;padding:8px}.sys-figs img{width:100%;height:auto;display:block;border-radius:6px}.sys-figs figcaption{font-size:.82rem;color:#5b5750;margin-top:6px}.sys-links{display:flex;gap:10px;flex-wrap:wrap}.sys-big{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.sys-lessons{max-width:760px;display:grid;gap:8px;padding-left:1.2rem}</style><link rel="stylesheet" href="assets/dbexplorer.css"></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 
@@ -109,6 +109,10 @@
 <section class="section"><div class="wrap">
 <span class="eyebrow">For students</span><h2>How to design a complex, real-time database</h2>
 <p class="lede">The admission system and the exam and marksheet system use two different databases, each designed for its own job. Here they are, from first sketch to working tables. Use them to learn how a large database is planned. They run a live university, so they are a good model.</p>
+<h3>Try it: explore the databases</h3>
+<p>Pick a system, click a table to see its columns and what it links to, and drag tables to rearrange them. When you are done, download the diagram as SVG, or copy the Mermaid code and render it in any tool.</p>
+<div id="dbx"><div class="dbx-bar"><button type="button" data-sys="exam" aria-pressed="true">Exam and marksheets</button><button type="button" data-sys="admission" aria-pressed="false">Admission</button><span class="dbx-act"><button type="button" data-act="svg">Download SVG</button><button type="button" data-act="mermaid">Copy Mermaid code</button></span></div>
+<p class="dbx-note"></p><div class="dbx-stage"></div><div class="dbx-panel" aria-live="polite"></div></div>
 <h3>Database 1: Admission</h3>
 <p>Handles applicants, courses, quotas, district seats and the merit list.</p>
 <div class="sys-figs sys-big"><figure><a href="images/systems/db-admission-model.webp" target="_blank" rel="noopener"><img src="images/systems/db-admission-model.webp" alt="Admission database: the full class and relationship model" loading="lazy"></a><figcaption>Admission database: the full class and relationship model. Click to open full size.</figcaption></figure></div>
@@ -227,5 +231,5 @@
 })();
 </script>
 <script defer src="assets/site-nav.js"></script>
-</body>
+<script src="assets/dbexplorer.js" defer></script></body>
 </html>
