@@ -15,11 +15,11 @@
     ? { home: '首页', research: '研究', papers: '论文', lab: '实验室', more: '更多', menu: '更多', close: '关闭', main: '主导航',
         about: '关于', teaching: '教学', collab: '合作', talks: '报告与奖项', news: '动态', contact: '联系',
         pubs: '论文', cv: '下载简历 (PDF)', lang: 'English', group1: '页面', group2: '论文', group3: '语言',
-        rl: '研究实验室' }
+        rl: '研究实验室', gResearch: '研究', gTeach: '教学资源' }
     : { home: 'Home', research: 'Research', papers: 'Papers', lab: 'Lab', more: 'More', menu: 'More', close: 'Close', main: 'Primary',
         about: 'About', teaching: 'Teaching', collab: 'Collaborate', talks: 'Talks & awards', news: 'News', contact: 'Contact',
         pubs: 'Publications', cv: 'Download CV (PDF)', lang: '中文', group1: 'Pages', group2: 'Publications', group3: 'Language',
-        rl: 'Research Lab' };
+        rl: 'Research Lab', gResearch: 'Research', gTeach: 'Teaching materials' };
   var HAS_ZH = ['index.html', 'about.html', 'research.html', 'teaching.html', 'collaborate.html', 'contact.html', 'news.html', 'talks.html'];
   function p(rel) { return root + rel; }
   function zhLink(rel) { return rel === 'index.html' ? 'cn.html' : 'cn-' + rel; }
@@ -57,6 +57,9 @@
     var cur = base === rel && !inLab ? ' aria-current="page"' : '';
     return '<li><a href="' + href + '"' + cur + '>' + label + '</a></li>';
   }
+  function liExt(href, label) {
+    return '<li><a href="' + href + '" target="_blank" rel="noopener">' + label + '</a></li>';
+  }
   var sw;
   if (zh) sw = base === 'index.html' ? 'index.html' : (HAS_ZH.indexOf(base) > -1 ? base : 'index.html');
   else sw = HAS_ZH.indexOf(base) > -1 ? zhLink(base) : 'cn.html';
@@ -68,7 +71,15 @@
   sheet.setAttribute('aria-labelledby', 'bn-title'); sheet.tabIndex = -1;
   sheet.innerHTML = '<div class="grab" aria-hidden="true"></div><header><h2 id="bn-title">' + T.menu + '</h2>' +
     '<button type="button" class="x" aria-label="' + T.close + '">&times;</button></header>' +
-    '<p class="grp">' + T.group1 + '</p><ul>' + li('about.html', T.about) + li('teaching.html', T.teaching) + li('collaborate.html', T.collab) +
+    (zh ? '' : '<p class="grp">' + T.gResearch + '</p><ul>' +
+      li('research.html', 'Research Prototypes') + li('Research_Lab/index.html', T.rl) + li('fedstream.html', 'FedStream in 3D') +
+      li('multichain.html', 'Multi-Chain in 3D') + li('code.html', 'Code') + li('systems.html', 'Real Systems') + '</ul>') +
+    (zh ? '' : '<p class="grp">' + T.gTeach + '</p><ul>' +
+      li('course-slides.html', 'Course Slides') + li('write-a-paper.html', 'Write a Paper') + li('toolkit.html', 'Claude &amp; ChatGPT Skills') +
+      li('teaching.html', 'Class Video Library') +
+      liExt('https://raja21068.github.io/learn.ai/', 'Learn.AI') +
+      liExt('https://raja21068.github.io/claude-chatgpt-academic-research-skills', 'Academic Research Skills') + '</ul>') +
+    '<p class="grp">' + T.group1 + '</p><ul>' + li('about.html', T.about) + (zh ? li('teaching.html', T.teaching) : '') + li('collaborate.html', T.collab) +
     li('talks.html', T.talks) + (zh ? '' : li('books.html', 'Books for life') + li('lecture-books.html', 'Lecture books &amp; lab manuals')) + li('news.html', T.news) + li('contact.html', T.contact) + '</ul>' +
     (zh ? '' : '<p class="grp">' + T.group2 + '</p><ul>' +
       li('publications.html', 'All publications') + li('journal-papers.html', 'Journal articles') + li('conference-papers.html', 'Conference papers') +

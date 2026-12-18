@@ -1,0 +1,41 @@
+# Dr. Rajesh Kumar
+
+> Postdoctoral researcher at Beihang University. Research in federated learning, privacy-preserving and healthcare AI, blockchain, medical imaging, cybersecurity and agentic AI. This site also hosts free teaching material and AI skills for academic research.
+
+## Research
+
+- [Research Prototypes](https://raja21068.github.io/research.html): Eight research prototypes, each backed by a paper or code.
+- [Research Lab](https://raja21068.github.io/Research_Lab/index.html): Interactive demos, software and case studies.
+- [FedStream in 3D](https://raja21068.github.io/fedstream.html): Federated learning on data streams, explained step by step with an interactive 3D diagram.
+- [Multi-Chain in 3D](https://raja21068.github.io/multichain.html): A teaching explainer of a multi-chain blockchain design for sharing data between organisations.
+- [Code](https://raja21068.github.io/code.html): Curated, open-source repositories: AI agents, federated learning, blockchain and security tools.
+- [Real Systems](https://raja21068.github.io/systems.html): University admission, exam and fee systems built 2012-2016, with an interactive database explorer.
+
+## Publications
+
+- [All Publications](https://raja21068.github.io/publications.html): Searchable list of all publications.
+- [Journal Articles](https://raja21068.github.io/journal-papers.html)
+- [Conference Papers](https://raja21068.github.io/conference-papers.html)
+- [Preprints](https://raja21068.github.io/preprints.html)
+- [Book Chapters](https://raja21068.github.io/book-chapter.html)
+- [Patents & Designs](https://raja21068.github.io/patents.html): Granted invention patents.
+
+## Teaching
+
+- [Course Slides](https://raja21068.github.io/course-slides.html): Course slide collections on GitHub (Java, databases, machine learning, big data and more).
+- [Write a Paper](https://raja21068.github.io/write-a-paper.html): A twelve-step, ordered checklist for writing a research paper, with sample files for each step.
+- [Claude & ChatGPT Skills](https://raja21068.github.io/toolkit.html): Free, downloadable AI skills for paper slides, posters, figures, grants, patents, PhD applications and a personal memory system (PersonalOS).
+- [Class Video Library](https://raja21068.github.io/teaching.html): Recorded lectures with slides and code.
+
+## About
+
+- [Bio](https://raja21068.github.io/about.html): Research aim, experience and education.
+- [Talks & Awards](https://raja21068.github.io/talks.html)
+- [Collaborate](https://raja21068.github.io/collaborate.html): How to work together on papers and projects.
+- [Contact](https://raja21068.github.io/contact.html)
+- [News](https://raja21068.github.io/news.html): Recent papers, preprints and releases.
+
+## Optional
+
+- [Books for Life](https://raja21068.github.io/books.html): Free books with a page-by-page reader.
+- [Lecture Books & Lab Manuals](https://raja21068.github.io/lecture-books.html): Python, machine learning, NLP and intelligent systems.
