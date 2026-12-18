@@ -44,3 +44,5 @@
 .cd-meta .fork{background:#e8eef8;border-color:#b9c9e6}
 .cd-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
 .cd-note{font-size:.85rem;color:#6b6659;margin-top:2px}
+
+.cd-early{margin-top:34px;padding-top:6px}.cd-early h3{margin:18px 0 6px}.cd-list{margin:0;padding-left:18px;color:#3a3a36}.cd-list li{margin:5px 0}
