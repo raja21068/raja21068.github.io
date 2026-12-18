@@ -93,3 +93,29 @@
 .pos-two{grid-template-columns:1fr 1fr}
 @media(max-width:560px){.pos-chips{grid-template-columns:1fr 1fr}.pos-two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.pos-chips li{animation:none}}
+
+/* 6: phone to PC 3D scene */
+.pos-scene{height:280px;perspective:1100px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 70%,#fff 0,var(--cream) 70%);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:18px}
+.pos-world{display:flex;align-items:center;gap:0;transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-16deg);animation:pos-sway 9s ease-in-out infinite}
+@keyframes pos-sway{50%{transform:rotateX(10deg) rotateY(16deg)}}
+.pos-dev{width:150px;height:170px;background:var(--paper);border:1.5px solid var(--ink);border-radius:16px;box-shadow:8px 10px 0 rgba(29,31,30,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;position:relative}
+.pos-dev i{font-style:normal;font-size:2.2rem}.pos-dev b{font:700 1rem 'DM Sans',sans-serif}.pos-dev small{font-size:.78rem;color:#5b5750}
+.pos-phone{transform:translateZ(50px) rotateY(18deg);width:120px}
+.pos-pc{transform:translateZ(-10px) rotateY(-18deg)}
+.pos-clock{position:absolute;top:-16px;right:-16px;width:46px;height:46px;border-radius:50%;background:var(--ink);border:3px solid var(--paper)}
+.pos-clock:before,.pos-clock:after{content:"";position:absolute;left:50%;top:50%;width:2px;background:var(--cream);transform-origin:bottom center}
+.pos-clock:before{height:14px;margin:-14px 0 0 -1px;animation:pos-tick 6s linear infinite}
+.pos-clock:after{height:9px;margin:-9px 0 0 -1px;animation:pos-tick 72s linear infinite}
+@keyframes pos-tick{to{transform:rotate(360deg)}}
+.pos-beam{position:relative;width:150px;height:6px;margin:0 -2px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 16px);opacity:.55;transform:translateZ(20px)}
+.pos-beam span{position:absolute;top:-6px;width:18px;height:18px;border-radius:5px;background:var(--red);animation:pos-move 3.6s linear infinite}
+.pos-beam span:nth-child(2){animation-delay:1.2s;background:var(--ink)}.pos-beam span:nth-child(3){animation-delay:2.4s}
+@keyframes pos-move{from{left:-10px;opacity:0}15%{opacity:1}85%{opacity:1}to{left:140px;opacity:0}}
+.pos-beam em{position:absolute;top:-34px;font:600 .7rem 'DM Sans',sans-serif;font-style:normal;background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+.pos-beam em:nth-of-type(1){left:6px}.pos-beam em:nth-of-type(2){left:56px;top:20px}.pos-beam em:nth-of-type(3){left:104px}
+.pos-three{grid-template-columns:repeat(3,1fr)}
+.pos-sched{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.pos-sched span{font:600 .82rem 'DM Sans',sans-serif;background:var(--ink);color:var(--cream);border-radius:99px;padding:7px 14px;animation:pos-glow 8s infinite;animation-delay:calc(var(--a)*2s)}
+@keyframes pos-glow{0%,22%{background:var(--red)}30%,100%{background:var(--ink)}}
+@media(max-width:700px){.pos-three{grid-template-columns:1fr}.pos-scene{height:250px}.pos-dev{width:104px;height:140px}.pos-phone{width:90px}.pos-beam{width:70px}.pos-beam em{display:none}@keyframes pos-move{from{left:-10px;opacity:0}15%{opacity:1}85%{opacity:1}to{left:62px;opacity:0}}.pos-dev i{font-size:1.7rem}}
+@media(prefers-reduced-motion:reduce){.pos-world,.pos-beam span,.pos-clock:before,.pos-clock:after,.pos-sched span{animation:none}}
