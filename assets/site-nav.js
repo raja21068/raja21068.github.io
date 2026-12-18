@@ -75,11 +75,15 @@
       li('research.html', 'Research Prototypes') + li('Research_Lab/index.html', T.rl) + li('fedstream.html', 'FedStream in 3D') +
       li('multichain.html', 'Multi-Chain in 3D') + li('code.html', 'Code') + li('systems.html', 'Real Systems') + '</ul>') +
     (zh ? '' : '<p class="grp">' + T.gTeach + '</p><ul>' +
-      li('course-slides.html', 'Course Slides') + li('write-a-paper.html', 'Write a Paper') + li('toolkit.html', 'Claude &amp; ChatGPT Skills') + li('which-ai.html', 'Which AI for Which Task') + li('use-ai-well.html', 'Use AI Well in 5 Steps') +
+      li('course-slides.html', 'Course Slides') + li('write-a-paper.html', 'Write a Paper') + li('toolkit.html', 'Claude &amp; ChatGPT Skills') +
       li('aside-browser.html', 'Aside Browser') +
       li('teaching.html', 'Class Video Library') +
       liExt('https://raja21068.github.io/learn.ai/', 'Learn.AI') +
       liExt('https://raja21068.github.io/claude-chatgpt-academic-research-skills', 'Academic Research Skills') + '</ul>') +
+    (zh ? '' : '<p class="grp">Fast AI Learning</p><ul>' +
+      li('fast-ai.html', 'Start here: all 7 guides') + li('use-ai-well.html', 'Use AI Well in 5 Steps') + li('which-ai.html', 'Which AI for Which Task') +
+      li('ai-pictures.html', 'Pictures &amp; Figures') + li('ai-video.html', 'Make &amp; Edit Videos') + li('ai-tasks.html', 'Hand Off &amp; Schedule') +
+      li('ai-automate.html', 'Automate Your PC') + li('ai-outreach.html', 'Find Customers') + '</ul>') +
     '<p class="grp">' + T.group1 + '</p><ul>' + li('about.html', T.about) + (zh ? li('teaching.html', T.teaching) : '') + li('collaborate.html', T.collab) +
     li('talks.html', T.talks) + (zh ? '' : li('books.html', 'Books for life') + li('lecture-books.html', 'Lecture books &amp; lab manuals')) + li('news.html', T.news) + li('contact.html', T.contact) + '</ul>' +
     (zh ? '' : '<p class="grp">' + T.group2 + '</p><ul>' +
