@@ -45,6 +45,7 @@
       hint: { Candidate: 'The applicant. Linked to credentials, a domicile, up to 15 chosen programs and categories.', SeatAllocation: 'Seats per program, district and category. The merit list fills these seats.', AdmissionManager: 'Runs the algorithms: generateList() ranks candidates, doSelection() fills seats by quota.', Jurisdiction: 'Lookup table for district rules. Rules live in data, not code.' }
     }
   };
+  if (window.DBX_BAG) SYS.bag = window.DBX_BAG;
   var cur = 'exam', svg, panel, drag = null;
   var tabs = root.querySelectorAll('[data-sys]'); panel = root.querySelector('.dbx-panel');
   function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
@@ -86,6 +87,7 @@
     s.tables.forEach(function (x) { x._g.classList.toggle('rel', !!linked[x.id]); });
     var h = '<b>' + id + '</b>'; if (s.hint[id]) h += ' <span>' + s.hint[id] + '</span>';
     h += '<ul>' + (t.cols.length ? t.cols.map(function (c) { var p = colTxt(c); return '<li>' + (p.k ? '<i>' + p.k + '</i> ' : '') + p.n + (p.t ? ' <small>' + p.t + '</small>' : '') + '</li>'; }).join('') : '<li><small>Columns not shown in this simplified view.</small></li>') + '</ul>';
+    if (t.rows && t.rows.length) { h += '<div class="dbx-rows"><table><tr>' + t.head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr>' + t.rows.map(function (r) { return '<tr>' + r.map(function (v) { return '<td>' + (v === null ? '<i>null</i>' : String(v).replace(/</g, '&lt;')) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>'; }
     var ks = Object.keys(linked); h += '<p><small>Linked to: ' + (ks.length ? ks.join(', ') : 'none') + '</small></p>'; panel.innerHTML = h; }
   function download(name, text, type) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
   root.querySelector('[data-act=svg]').addEventListener('click', function () { var c = svg.cloneNode(true); c.setAttribute('xmlns', NS);
