@@ -34,8 +34,8 @@ CREATE TABLE flight (
 -- Passenger data is stored only as a hash.
 CREATE TABLE bag (
   bag_id INTEGER PRIMARY KEY,
-  tag_uid TEXT NOT NULL UNIQUE,    -- RFID tag id
-  barcode TEXT NOT NULL,           -- the printed code on the same tag
+  tag_uid TEXT NOT NULL UNIQUE,    -- tag id
+  barcode TEXT NOT NULL,
   pnr_hash TEXT NOT NULL,
   weight_kg REAL,
   first_flight INTEGER NOT NULL REFERENCES flight(flight_id),
@@ -70,12 +70,6 @@ CREATE TABLE bag_event (
   image_hash TEXT,
   tx_id INTEGER NOT NULL REFERENCES tx(tx_id)
 );
--- Every record gets a readable name, so any organisation can look it up.
-CREATE TABLE data_name (
-  name TEXT PRIMARY KEY,
-  event_id INTEGER NOT NULL REFERENCES bag_event(event_id),
-  tx_id INTEGER NOT NULL REFERENCES tx(tx_id)
-);
 -- Who may read a bag's data, and until when.
 CREATE TABLE access_grant (
   grant_id INTEGER PRIMARY KEY,
@@ -85,7 +79,7 @@ CREATE TABLE access_grant (
   valid_until TEXT NOT NULL,
   tx_id INTEGER NOT NULL REFERENCES tx(tx_id)
 );
--- Every read is recorded too, so nobody can deny having looked.
+-- A record of who read what, and when.
 CREATE TABLE access_log (
   log_id INTEGER PRIMARY KEY,
   org_id INTEGER NOT NULL REFERENCES organization(org_id),
@@ -93,15 +87,6 @@ CREATE TABLE access_log (
   action TEXT NOT NULL,
   ts TEXT NOT NULL,
   tx_id INTEGER NOT NULL REFERENCES tx(tx_id)
-);
--- Design idea: each airport keeps its own short chain for a bag. When the bag
--- transfers, the chains are merged under one parent (like union-find).
-CREATE TABLE trace_chain (
-  chain_id INTEGER PRIMARY KEY,
-  bag_id INTEGER NOT NULL REFERENCES bag(bag_id),
-  parent_chain INTEGER REFERENCES trace_chain(chain_id),
-  airport_id INTEGER NOT NULL REFERENCES airport(airport_id),
-  first_block INTEGER NOT NULL REFERENCES block(block_no)
 );
 
 -- ---------- sample data (fictional) ----------
@@ -145,16 +130,9 @@ INSERT INTO bag_event VALUES
  (6,1,6,'UNLOAD','2025-03-10 13:00',NULL,7),
  (7,1,7,'DELIVER','2025-03-10 13:04','img_b5e9',8),
  (8,2,1,'CHECKIN','2025-03-10 06:42',NULL,1);
-INSERT INTO data_name VALUES
- ('/airline/AX/bag/0001/event/1',1,1),
- ('/airline/AX/bag/0001/event/4',4,5),
- ('/airline/AX/bag/0001/event/7',7,8),
- ('/airline/AX/bag/0002/event/1',8,1);
 INSERT INTO access_grant VALUES
  (1,1,2,'read_events','2025-03-11 00:00',4),
  (2,1,3,'read_events','2025-03-11 00:00',4);
 INSERT INTO access_log VALUES
  (1,2,1,'read','2025-03-10 09:50',5),
  (2,3,1,'read','2025-03-10 12:58',7);
-INSERT INTO trace_chain VALUES
- (1,1,NULL,1,1),(2,1,1,2,3),(3,1,1,3,4);
