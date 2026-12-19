@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="assets/books.css">
 <link rel="stylesheet" href="assets/site-nav.css">
 <link rel="stylesheet" href="assets/home-helps.css">
-<link rel="stylesheet" href="assets/maze.css?v=3">
+<link rel="stylesheet" href="assets/maze.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -303,7 +303,7 @@ t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' '
 <section class="section" id="route" aria-labelledby="rt-h"><div class="wrap">
 <span class="eyebrow">Play &middot; 1 minute</span>
 <h2 id="rt-h">Find the one right route</h2>
-<p class="lede">Six worlds: a warehouse robot, a city car, a data packet, a robot room, a lantern explorer and a blockchain. At each fork only one path reaches the goal. Level 1 has two or three paths, and every level adds more.</p>
+<p class="lede">Six worlds, one right route each. Drag along the paths (or use Q E A D Z C) to reach the goal before the fuel or clock runs out. Every level adds more paths.</p>
 <div class="mz-game">
   <div class="mz-hud">
     <div class="mz-gauge"><span><i id="mz-fuel-l" style="font-style:normal">Battery</i> <b id="mz-fuel-n"></b></span><div class="mz-bar"><b id="mz-fuel"></b></div></div>
@@ -314,10 +314,8 @@ t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' '
   <div class="mz-pad" aria-label="Move buttons"><button type="button" data-d="4" aria-label="North-west">&#8598;</button><button type="button" data-d="5" aria-label="North-east">&#8599;</button><button type="button" data-d="0" aria-label="East">&rarr;</button><button type="button" data-d="3" aria-label="West">&larr;</button><button type="button" data-d="2" aria-label="South-west">&#8601;</button><button type="button" data-d="1" aria-label="South-east">&#8600;</button></div>
   <p class="mz-msg" id="mz-msg" aria-live="polite"></p>
   <div class="mz-result" id="mz-result" hidden><p class="mz-ai" id="mz-ai"></p><div class="mz-btns"><button type="button" class="btn btn-orange" id="mz-again">Next level</button><button type="button" class="btn btn-outline" id="mz-learn-btn">What did I learn?</button><button type="button" class="btn btn-outline" id="mz-show">Show the one route</button></div></div>
-  <button type="button" class="mz-link" id="mz-new">New maze</button>
+  <div class="mz-foot"><button type="button" class="btn btn-outline" id="mz-new"><i class="fas fa-redo" aria-hidden="true"></i> New maze</button><span>More games: <a href="team-challenge.html">Team challenge</a> &middot; <a href="be-the-ai.html">Be the AI</a> &middot; <a href="find-the-way.html">Full page</a></span></div>
 </div>
-<p class="mz-note">Drag a finger or mouse along the passages, tap the six buttons, or use the keys Q E / A D / Z C (arrows work too). The clock starts at your first move. Every maze is made fresh in your browser, and nothing you do is sent anywhere.</p>
-<p class="mz-note">Want a different game? <a href="team-challenge.html">Team challenge: three agents, one budget &rarr;</a> &middot; <a href="be-the-ai.html">Be the AI: guess the next word &rarr;</a> &middot; <a href="find-the-way.html">Full-page version &rarr;</a></p>
 </div></section>
 <section class="mz-learn" id="mz-learn" hidden aria-labelledby="mz-learn-h"><div class="wrap">
   <h2 id="mz-learn-h">What you just did, explained as an AI agent</h2>

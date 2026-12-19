@@ -48,3 +48,5 @@
 
 #route .mz-game{margin-top:22px}
 #route .lede{max-width:720px}
+
+.mz-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:14px;font:400 .88rem 'DM Sans',sans-serif;color:#7a7766}.mz-foot .btn{padding:8px 16px;font-size:.9rem}.mz-foot a{color:#1E6F6B;font-weight:600}
