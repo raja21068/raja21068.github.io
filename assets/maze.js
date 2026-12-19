@@ -78,7 +78,7 @@
   ready(function () {
     var cv = document.getElementById('mz-cv'); if (!cv) return;
     var ctx = cv.getContext('2d'), $ = function (id) { return document.getElementById(id); }, S3 = Math.sqrt(3);
-    var LEVELS = [{ n: 7, cap: 3, fuel: 1.5, time: 14, hub: 0 }, { n: 9, cap: 4, fuel: 1.45, time: 18, hub: .1 }, { n: 11, cap: 5, fuel: 1.4, time: 22, hub: .15 }, { n: 13, cap: 6, fuel: 1.35, time: 28, hub: .2 }];
+    var LEVELS = [{ n: 7, cap: 3, fuel: 1.5, time: 14, hub: 0 }, { n: 9, cap: 4, fuel: 1.45, time: 18, hub: .1 }, { n: 11, cap: 5, fuel: 1.4, time: 22, hub: .15 }, { n: 12, cap: 6, fuel: 1.35, time: 26, hub: .2 }, { n: 14, cap: 6, fuel: 1.3, time: 32, hub: .25 }];
     var qs = /[?&]time=(\d+)/.exec(location.search), TEST_TIME = qs ? +qs[1] : 0;
     var lvl = 0, n, g, sol, R, W, H, pos, trail, fuelMax, fuel, timeMax, tLeft, state, tStart, tick, revealT = 0, steps, wasted, aiMs, info, dpr = 1;
     var C = { t1: '#5ef0d8', t2: '#ffd35a', t3: '#ff5a48' }, decor = [], stars = [];
@@ -94,58 +94,175 @@
     function id(p) { return p[1] * n + p[0]; }
 
     function hexPath(x, y, rr) { ctx.beginPath(); for (var i = 0; i < 6; i++) { var v = vert(x, y, i, rr); i ? ctx.lineTo(v[0], v[1]) : ctx.moveTo(v[0], v[1]); } ctx.closePath(); }
+    function rr(x, y, w, h, r0) { ctx.beginPath(); ctx.moveTo(x + r0, y); ctx.arcTo(x + w, y, x + w, y + h, r0); ctx.arcTo(x + w, y + h, x, y + h, r0); ctx.arcTo(x, y + h, x, y, r0); ctx.arcTo(x, y, x + w, y, r0); ctx.closePath(); }
+    function glowAt(x, y, rad, rgb, al) { var gl = ctx.createRadialGradient(x, y, 1, x, y, rad); gl.addColorStop(0, 'rgba(' + rgb + ',' + al + ')'); gl.addColorStop(1, 'rgba(' + rgb + ',0)'); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.fill(); }
+    function shadow(x, y, w) { ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(x, y, w, w * .35, 0, 0, 7); ctx.fill(); }
+    function ring(x, y, col) { ctx.strokeStyle = col; ctx.lineWidth = Math.max(2, R * .07); ctx.beginPath(); ctx.arc(x, y, R * .5, 0, 7); ctx.stroke(); }
+
+    /* ---- island ---- */
     function tree(x, y, s) {
-      var u = R * s; ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(x, y + u * .05, u * .3, u * .12, 0, 0, 7); ctx.fill();
+      var u = R * s; shadow(x, y + u * .05, u * .3);
       ctx.fillStyle = '#5b3a2e'; ctx.fillRect(x - u * .06, y - u * .3, u * .12, u * .35);
       [['#256b43', 0, -.5, .3], ['#2f8a53', -.14, -.38, .24], ['#3aa561', .12, -.62, .22]].forEach(function (k) { ctx.fillStyle = k[0]; ctx.beginPath(); ctx.arc(x + k[1] * u, y + k[2] * u, k[3] * u, 0, 7); ctx.fill(); });
     }
     function orb(x, y) {
-      var gl = ctx.createRadialGradient(x, y - R * .22, 1, x, y - R * .22, R * .55); gl.addColorStop(0, 'rgba(255,190,70,.85)'); gl.addColorStop(1, 'rgba(255,190,70,0)');
-      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x, y - R * .22, R * .55, 0, 7); ctx.fill();
+      glowAt(x, y - R * .22, R * .55, '255,190,70', .85);
       ctx.fillStyle = '#4a5368'; ctx.fillRect(x - R * .13, y - R * .12, R * .26, R * .2);
       ctx.fillStyle = '#ffd15a'; ctx.beginPath(); ctx.arc(x, y - R * .24, R * .13, 0, 7); ctx.fill();
     }
     function house(x, y) {
-      var gl = ctx.createRadialGradient(x, y, 2, x, y, R * 1.15); gl.addColorStop(0, 'rgba(255,214,110,.75)'); gl.addColorStop(1, 'rgba(255,214,110,0)');
-      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x, y, R * 1.15, 0, 7); ctx.fill();
+      glowAt(x, y, R * 1.15, '255,214,110', .75);
       var w = R * .86, h = R * .46, top = y - R * .1;
       ctx.fillStyle = '#f4e6c6'; ctx.fillRect(x - w / 2, top, w, h);
       ctx.fillStyle = '#C8372B'; ctx.beginPath(); ctx.moveTo(x - w * .62, top + 1); ctx.lineTo(x, top - R * .5); ctx.lineTo(x + w * .62, top + 1); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#ffcf4a'; ctx.fillRect(x - w * .13, top + h * .4, w * .26, h * .6); ctx.fillRect(x - w * .42, top + h * .2, w * .17, w * .17); ctx.fillRect(x + w * .25, top + h * .2, w * .17, w * .17);
       ctx.fillStyle = '#E9B949'; ctx.beginPath(); var cy = top - R * .5; ctx.moveTo(x - R * .16, cy); ctx.lineTo(x - R * .16, cy - R * .17); ctx.lineTo(x - R * .08, cy - R * .08); ctx.lineTo(x, cy - R * .2); ctx.lineTo(x + R * .08, cy - R * .08); ctx.lineTo(x + R * .16, cy - R * .17); ctx.lineTo(x + R * .16, cy); ctx.closePath(); ctx.fill();
     }
+    function explorer(x, y) {
+      glowAt(x, y, R * 1.1, '255,200,90', .55); shadow(x, y + R * .22, R * .26);
+      ctx.fillStyle = '#C8372B'; ctx.beginPath(); ctx.moveTo(x, y - R * .15); ctx.lineTo(x + R * .26, y + R * .25); ctx.lineTo(x - R * .26, y + R * .25); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f2c9a0'; ctx.beginPath(); ctx.arc(x, y - R * .24, R * .15, 0, 7); ctx.fill();
+      ctx.fillStyle = '#1D1F1E'; ctx.beginPath(); ctx.arc(x, y - R * .29, R * .15, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#ffd15a'; ctx.shadowColor = '#ffb23c'; ctx.shadowBlur = 8; ctx.beginPath(); ctx.arc(x + R * .3, y + R * .05, R * .1, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+    }
+    /* ---- warehouse ---- */
+    function shelf(x, y, s) {
+      var u = R * s, w = u * 1.0, h = u * .7; shadow(x, y + u * .1, w * .5);
+      ctx.fillStyle = '#7d848f'; ctx.fillRect(x - w / 2, y - h, w, h); ctx.fillStyle = '#4b515b'; ctx.fillRect(x - w / 2, y - h * .52, w, u * .05);
+      [['#c8935a', -.42, -.95], ['#b97d45', -.1, -.95], ['#d4a06a', .2, -.95], ['#b97d45', -.4, -.5], ['#c8935a', -.05, -.5], ['#d4a06a', .25, -.5]].forEach(function (b) { ctx.fillStyle = b[0]; ctx.fillRect(x + b[1] * w, y + b[2] * h * .98, w * .26, h * .36); });
+    }
+    function robot(x, y, boxed, col) {
+      shadow(x, y + R * .22, R * .3); rr(x - R * .3, y - R * .22, R * .6, R * .44, R * .16); ctx.fillStyle = col || '#f0861f'; ctx.fill();
+      ctx.fillStyle = '#1b1d22'; ctx.beginPath(); ctx.arc(x, y, R * .15, 0, 7); ctx.fill();
+      ctx.fillStyle = '#4aa8ff'; ctx.fillRect(x - R * .3, y + R * .06, R * .05, R * .1); ctx.fillRect(x + R * .25, y + R * .06, R * .05, R * .1);
+      if (boxed) { ctx.fillStyle = '#c8935a'; ctx.fillRect(x - R * .14, y - R * .3, R * .28, R * .22); ctx.fillStyle = '#e6c08d'; ctx.fillRect(x - R * .14, y - R * .3, R * .28, R * .05); }
+    }
+    function packing(x, y) {
+      glowAt(x, y, R * 1.0, '70,230,140', .45); shadow(x, y + R * .3, R * .45);
+      rr(x - R * .46, y - R * .2, R * .92, R * .5, R * .06); ctx.fillStyle = '#e8ebef'; ctx.fill();
+      ctx.fillStyle = '#2fbf71'; ctx.fillRect(x - R * .46, y - R * .2, R * .92, R * .1);
+      ctx.fillStyle = '#c8935a'; ctx.fillRect(x - R * .3, y - R * .02, R * .22, R * .18); ctx.fillRect(x + R * .06, y - R * .02, R * .22, R * .18);
+      ctx.fillStyle = '#2fbf71'; ctx.beginPath(); ctx.arc(x, y - R * .38, R * .09, 0, 7); ctx.fill();
+    }
+    /* ---- city ---- */
+    function building(x, y, s, q) {
+      var u = R * s, w = u * .6, h = u * (.8 + q * .9); shadow(x, y + u * .05, w * .6);
+      ctx.fillStyle = '#2e3a58'; ctx.fillRect(x - w / 2, y - h, w, h); ctx.fillStyle = '#3d4c72'; ctx.fillRect(x - w / 2, y - h, w, u * .07);
+      for (var yy = y - h + u * .18, k = 0; yy < y - u * .12; yy += u * .2, k++) for (var xx = x - w / 2 + u * .08, m = 0; xx < x + w / 2 - u * .1; xx += u * .17, m++) { ctx.fillStyle = ((k * 5 + m * 3 + Math.floor(q * 9)) % 3) ? '#ffd27a' : '#1c2338'; ctx.fillRect(xx, yy, u * .09, u * .1); }
+    }
+    function barrier(x, y) {
+      glowAt(x, y, R * .55, '255,70,60', .5); ctx.fillStyle = '#555c6b'; ctx.fillRect(x - R * .22, y - R * .05, R * .06, R * .28); ctx.fillRect(x + R * .16, y - R * .05, R * .06, R * .28);
+      ctx.save(); ctx.beginPath(); ctx.rect(x - R * .3, y - R * .2, R * .6, R * .16); ctx.clip(); ctx.fillStyle = '#fff'; ctx.fillRect(x - R * .3, y - R * .2, R * .6, R * .16); ctx.fillStyle = '#e03a2f';
+      for (var k = -3; k < 4; k++) { ctx.beginPath(); ctx.moveTo(x + k * R * .17, y - R * .2); ctx.lineTo(x + k * R * .17 + R * .09, y - R * .2); ctx.lineTo(x + k * R * .17 - R * .01, y - R * .04); ctx.lineTo(x + k * R * .17 - R * .1, y - R * .04); ctx.fill(); } ctx.restore();
+      ctx.fillStyle = '#ff5045'; ctx.beginPath(); ctx.arc(x, y - R * .27, R * .07, 0, 7); ctx.fill();
+    }
+    function pin(x, y) {
+      glowAt(x, y, R * 1.1, '80,210,255', .6); shadow(x, y + R * .2, R * .2);
+      ctx.fillStyle = '#2bb8ff'; ctx.beginPath(); ctx.arc(x, y - R * .4, R * .3, Math.PI * .85, Math.PI * .15 + Math.PI * 2); ctx.lineTo(x, y + R * .15); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y - R * .4, R * .12, 0, 7); ctx.fill();
+    }
+    function car(x, y) {
+      glowAt(x, y, R * .9, '255,255,255', .18); shadow(x, y + R * .3, R * .3);
+      rr(x - R * .2, y - R * .34, R * .4, R * .68, R * .12); ctx.fillStyle = '#c9d1de'; ctx.fill();
+      ctx.fillStyle = '#1b2233'; rr(x - R * .15, y - R * .2, R * .3, R * .2, R * .05); ctx.fill(); rr(x - R * .15, y + R * .06, R * .3, R * .12, R * .04); ctx.fill();
+      ctx.fillStyle = '#ff3b30'; ctx.fillRect(x - R * .18, y + R * .3, R * .1, R * .05); ctx.fillRect(x + R * .08, y + R * .3, R * .1, R * .05);
+      ctx.fillStyle = '#fff6c8'; ctx.fillRect(x - R * .18, y - R * .36, R * .09, R * .04); ctx.fillRect(x + R * .09, y - R * .36, R * .09, R * .04);
+    }
+    /* ---- network ---- */
+    function node(x, y, col, fillc, rad) { ctx.fillStyle = fillc; ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.5, R * .05); ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.fill(); ctx.stroke(); }
+    function offline(x, y) {
+      glowAt(x, y, R * .6, '255,80,70', .35); node(x, y, '#ff5a48', '#2a0f14', R * .26);
+      ctx.strokeStyle = '#ff5a48'; ctx.lineWidth = Math.max(2, R * .07); line([x - R * .12, y - R * .12], [x + R * .12, y + R * .12]); line([x + R * .12, y - R * .12], [x - R * .12, y + R * .12]);
+    }
+    function server(x, y) {
+      glowAt(x, y, R * 1.1, '90,255,170', .5);
+      for (var k = 0; k < 3; k++) { var yy = y - R * .38 + k * R * .28; rr(x - R * .32, yy, R * .64, R * .22, R * .05); ctx.fillStyle = '#1b3a5c'; ctx.fill(); ctx.strokeStyle = '#58b4ff'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.fillStyle = '#5affaa'; ctx.beginPath(); ctx.arc(x - R * .2, yy + R * .11, R * .04, 0, 7); ctx.fill(); }
+    }
+    function packet(x, y) {
+      glowAt(x, y, R * 1.0, '120,230,255', .7); rr(x - R * .2, y - R * .15, R * .4, R * .3, R * .04); ctx.fillStyle = '#eaffff'; ctx.fill();
+      ctx.strokeStyle = '#25a9d6'; ctx.lineWidth = Math.max(1.5, R * .05); ctx.beginPath(); ctx.moveTo(x - R * .2, y - R * .15); ctx.lineTo(x, y + R * .03); ctx.lineTo(x + R * .2, y - R * .15); ctx.stroke();
+    }
+    /* ---- robot room ---- */
+    function wallBlock(x, y, s, q) {
+      var w = R * (.5 + q * .35) * s, h = R * .16 * (1 + s * .3), ht = R * .2; shadow(x, y + h, w * .6);
+      ctx.fillStyle = '#9a5a22'; ctx.fillRect(x - w / 2, y - ht * .1, w, h + ht * .6); ctx.fillStyle = '#e0a15c'; ctx.fillRect(x - w / 2, y - ht * .6, w, ht * .5); ctx.fillStyle = '#f2bd7c'; ctx.fillRect(x - w / 2, y - ht * .6, w, ht * .12);
+    }
+    function sign(x, y) {
+      ctx.fillStyle = '#555'; ctx.fillRect(x - R * .025, y - R * .1, R * .05, R * .3); rr(x - R * .17, y - R * .32, R * .34, R * .24, R * .04); ctx.fillStyle = '#2e9d56'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+    }
+    function stopSign(x, y) {
+      glowAt(x, y, R * 1.0, '255,80,70', .45); ctx.fillStyle = '#555'; ctx.fillRect(x - R * .03, y - R * .05, R * .06, R * .35);
+      ctx.fillStyle = '#d6322a'; ctx.beginPath(); for (var k = 0; k < 8; k++) { var a = Math.PI / 8 + k * Math.PI / 4; k ? ctx.lineTo(x + Math.cos(a) * R * .3, y - R * .28 + Math.sin(a) * R * .3) : ctx.moveTo(x + Math.cos(a) * R * .3, y - R * .28 + Math.sin(a) * R * .3); } ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.fillRect(x - R * .15, y - R * .31, R * .3, R * .07);
+    }
+    function rover(x, y) {
+      ctx.strokeStyle = 'rgba(74,168,255,.35)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, R * .8, 0, 7); ctx.stroke(); shadow(x, y + R * .2, R * .3);
+      ctx.fillStyle = '#23272f'; ctx.beginPath(); ctx.arc(x, y, R * .3, 0, 7); ctx.fill(); ctx.strokeStyle = '#4aa8ff'; ctx.lineWidth = Math.max(2, R * .06); ctx.stroke();
+      ctx.fillStyle = '#4aa8ff'; ctx.beginPath(); ctx.arc(x, y - R * .12, R * .07, 0, 7); ctx.fill(); ctx.fillStyle = '#3b414d'; ctx.beginPath(); ctx.arc(x, y + R * .04, R * .12, 0, 7); ctx.fill();
+    }
+
+    var THEMES = [
+      { name: 'Warehouse', fuelL: 'Battery', timeL: 'Shift clock', unit: 'battery', goal: 'the packing station', intro: 'Carry the box to the packing station. Dead ends are blocked aisles.', outFuel: 'The battery went flat.', outTime: 'The shift ended.',
+        note: 'Warehouse robots plan routes with search methods such as A* or Dijkstra, weighing distance and battery use.',
+        bg: function () { ctx.fillStyle = '#3b3e44'; ctx.fillRect(0, 0, W, H); }, cliff: false, tile: function (r, c) { return ((r + c) & 1) ? '#52565d' : '#565a61'; },
+        strips: [['#3c3f45', .66, .06], ['#6d7179', .58, 0], ['rgba(255,255,255,.55)', .05, 0, [.16, .16]]], plaza: null, trail: ['#3aa0ff', '#ffd35a', '#ff5a48'], glow: 6,
+        decor: function (x, y, s, q) { shelf(x, y, s); }, dead: function (x, y) { robot(x, y, false, '#f0861f'); }, goal: packing, me: function (x, y) { robot(x, y, true); }, start: '#3aa0ff' },
+      { name: 'City', fuelL: 'Fuel', timeL: 'Time', unit: 'fuel', goal: 'the destination', intro: 'Drive to the destination pin. Dead ends are closed roads.', outFuel: 'The tank ran empty.', outTime: 'You arrived too late.',
+        note: 'Route planners in maps and self-driving cars search a road graph in a similar way, weighing distance, time and closures.',
+        bg: function () { var gr = ctx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#10151f'); gr.addColorStop(1, '#1a2233'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); }, cliff: false, tile: function (r, c) { return ((r * 3 + c) % 4) ? '#1c2434' : '#202a3d'; },
+        strips: [['#2f394f', .72, 0], ['#0d1017', .62, 0], ['rgba(255,255,255,.55)', .045, 0, [.14, .14]]], plaza: null, trail: ['#4fd2ff', '#ffd35a', '#ff5a48'], glow: 10,
+        decor: building, dead: barrier, goal: pin, me: car, start: '#4fd2ff' },
+      { name: 'Network', fuelL: 'Hops left', timeL: 'Latency budget', unit: 'hops', goal: 'the server', intro: 'Deliver the data packet to the server. Dead ends are offline nodes.', outFuel: 'The hop limit ran out and the network dropped the packet.', outTime: 'The packet timed out.',
+        note: 'Routers choose paths through a network with shortest-path methods, and a hop limit (TTL) drops packets that wander.',
+        bg: function () { ctx.fillStyle = '#071427'; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = 'rgba(88,180,255,.07)'; ctx.lineWidth = 1; for (var x = 0; x < W; x += R * .8) line([x, 0], [x, H]); for (var y = 0; y < H; y += R * .8) line([0, y], [W, y]); }, cliff: false, tile: null,
+        strips: [['rgba(40,110,200,.35)', .2, 0], ['#58b4ff', .05, 0]], plaza: ['#58b4ff', '#0b2a4d', .22], trail: ['#5ef0d8', '#ffd35a', '#ff5a48'], glow: 12,
+        decor: function (x, y, s, q) { ctx.strokeStyle = 'rgba(88,180,255,.25)'; ctx.fillStyle = 'rgba(40,80,140,.25)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y - R * .1, R * .1 * s + R * .05, 0, 7); ctx.fill(); ctx.stroke(); }, dead: offline, goal: server, me: packet, start: '#5ef0d8' },
+      { name: 'Robot room', fuelL: 'Battery', timeL: 'Time', unit: 'battery', goal: 'the stop sign', intro: 'Steer the robot to the red stop sign. Walls block the way; green signs mark dead ends.', outFuel: 'The robot ran out of battery.', outTime: 'Time ran out.',
+        note: 'Mobile robots map a room, then plan around obstacles with methods such as A*, or sampling planners like RRT.',
+        bg: function () { ctx.fillStyle = '#7a7d82'; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.lineWidth = 1; for (var x = 0; x < W; x += R * 1.1) line([x, 0], [x, H]); for (var y = 0; y < H; y += R * 1.1) line([0, y], [W, y]); }, cliff: false, tile: function (r, c) { return ((r + c) & 1) ? '#9a9da2' : '#9fa2a7'; },
+        strips: [['#c7c9cd', .6, 0]], plaza: null, trail: ['#1f2fe0', '#e08a00', '#d6322a'], glow: 0,
+        decor: wallBlock, dead: sign, goal: stopSign, me: rover, start: '#1f2fe0' },
+      { name: 'Island', fuelL: 'Lantern oil', timeL: 'Night', unit: 'oil', goal: 'the queen\u2019s house', intro: 'Guide the explorer to the queen\u2019s house across the floating island.', outFuel: 'The lantern went out.', outTime: 'Night has fallen.',
+        note: 'A computer searches every branch at once, which is how game AI finds a route through a map.',
+        bg: function () { var sk = ctx.createLinearGradient(0, 0, 0, H); sk.addColorStop(0, '#0b1f33'); sk.addColorStop(1, '#17566a'); ctx.fillStyle = sk; ctx.fillRect(0, 0, W, H); ctx.fillStyle = 'rgba(255,255,255,.7)'; stars.forEach(function (s0) { ctx.beginPath(); ctx.arc(s0[0] * W, s0[1] * H, s0[2], 0, 7); ctx.fill(); }); },
+        cliff: true, tile: function (r, c) { return ((r * 7 + c * 3) % 5 < 2) ? '#2c6a45' : '#2f7449'; },
+        strips: [['#2b3347', .66, .09], ['#8a94aa', .58, 0], ['rgba(60,70,92,.5)', .5, 0, [.16, .2]]], plaza: ['#98a2b8', '#2b3347', .34, 'solid'], trail: ['#5ef0d8', '#ffd35a', '#ff5a48'], glow: 8,
+        decor: tree, dead: orb, goal: house, me: explorer, start: '#5ef0d8' }
+    ];
+
     function buildDecor() {
       decor = []; var r, c, d, p;
       for (r = 0; r < n; r++) for (c = 0; c < n; c++) {
         var cell = g[r][c];
-        if (!cell.seen) { if (Math.random() < .85) decor.push({ c: c, r: r, d: -1, s: .9 + Math.random() * .4 }); if (Math.random() < .4) decor.push({ c: c, r: r, d: -2, s: .6 + Math.random() * .3 }); continue; }
-        for (d = 0; d < 6; d++) { if (cell.open[d]) continue; p = nb(c, r, d); if (inb(p, n) && d > 2) continue; if (Math.random() < .42) decor.push({ c: c, r: r, d: d, s: .55 + Math.random() * .35 }); }
+        if (!cell.seen) { if (Math.random() < .85) decor.push({ c: c, r: r, d: -1, s: .9 + Math.random() * .4, q: Math.random() }); if (Math.random() < .4) decor.push({ c: c, r: r, d: -2, s: .6 + Math.random() * .3, q: Math.random() }); continue; }
+        for (d = 0; d < 6; d++) { if (cell.open[d]) continue; p = nb(c, r, d); if (inb(p, n) && d > 2) continue; if (Math.random() < .42) decor.push({ c: c, r: r, d: d, s: .55 + Math.random() * .35, q: Math.random() }); }
       }
       stars = []; for (var k = 0; k < 40; k++) stars.push([Math.random(), Math.random() * .5, Math.random() * 1.4 + .4]);
     }
     function draw() {
-      var r, c, d, i, o;
-      var sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#0b1f33'); sky.addColorStop(1, '#17566a'); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = 'rgba(255,255,255,.7)'; stars.forEach(function (s0) { ctx.beginPath(); ctx.arc(s0[0] * W, s0[1] * H, s0[2], 0, 7); ctx.fill(); });
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      /* floating island: cliff, then grass */
+      var T = THEMES[lvl], r, c, d, i, o;
+      T.bg(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       var dep = R * .3;
-      for (r = 0; r < n; r++) for (c = 0; c < n; c++) { o = ctr(c, r); hexPath(o[0], o[1] + dep, R * 1.02); ctx.fillStyle = '#16302f'; ctx.fill(); }
-      for (r = 0; r < n; r++) for (c = 0; c < n; c++) { o = ctr(c, r); hexPath(o[0], o[1], R * 1.02); ctx.fillStyle = ((r * 7 + c * 3) % 5 < 2) ? '#2c6a45' : '#2f7449'; ctx.fill(); }
-      /* stone paths */
-      function strips(col, w, dy, dash) {
-        ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []);
-        for (r = 0; r < n; r++) for (c = 0; c < n; c++) { if (!g[r][c].seen) continue; var a0 = ctr(c, r); for (d = 0; d < 3; d++) { if (!g[r][c].open[d]) continue; var p = nb(c, r, d), a1 = ctr(p[0], p[1]); line([a0[0], a0[1] + dy], [a1[0], a1[1] + dy]); } }
-        ctx.setLineDash([]);
+      if (T.cliff) for (r = 0; r < n; r++) for (c = 0; c < n; c++) { o = ctr(c, r); hexPath(o[0], o[1] + dep, R * 1.02); ctx.fillStyle = '#16302f'; ctx.fill(); }
+      if (T.tile) for (r = 0; r < n; r++) for (c = 0; c < n; c++) { o = ctr(c, r); hexPath(o[0], o[1], R * 1.02); ctx.fillStyle = T.tile(r, c); ctx.fill(); }
+      function strips(st) {
+        ctx.strokeStyle = st[0]; ctx.lineWidth = R * st[1]; ctx.setLineDash(st[3] ? [R * st[3][0], R * st[3][1]] : []);
+        if (T.name === 'Network') { ctx.shadowColor = '#58b4ff'; ctx.shadowBlur = st[1] > .1 ? 8 : 0; }
+        for (r = 0; r < n; r++) for (c = 0; c < n; c++) { if (!g[r][c].seen) continue; var a0 = ctr(c, r); for (d = 0; d < 3; d++) { if (!g[r][c].open[d]) continue; var p = nb(c, r, d), a1 = ctr(p[0], p[1]); line([a0[0], a0[1] + R * (st[2] || 0)], [a1[0], a1[1] + R * (st[2] || 0)]); } }
+        ctx.setLineDash([]); ctx.shadowBlur = 0;
       }
-      strips('#2b3347', R * .66, R * .09); strips('#8a94aa', R * .58, 0); strips('rgba(60,70,92,.5)', R * .5, 0, [R * .16, R * .2]);
-      for (r = 0; r < n; r++) for (c = 0; c < n; c++) { if (!g[r][c].seen) continue; o = ctr(c, r); ctx.fillStyle = '#2b3347'; ctx.beginPath(); ctx.arc(o[0], o[1] + R * .09, R * .36, 0, 7); ctx.fill(); ctx.fillStyle = '#98a2b8'; ctx.beginPath(); ctx.arc(o[0], o[1], R * .34, 0, 7); ctx.fill(); }
+      T.strips.forEach(strips);
+      if (T.plaza) for (r = 0; r < n; r++) for (c = 0; c < n; c++) {
+        if (!g[r][c].seen) continue; o = ctr(c, r);
+        if (T.plaza[3]) { ctx.fillStyle = '#2b3347'; ctx.beginPath(); ctx.arc(o[0], o[1] + R * .09, R * (T.plaza[2] + .02), 0, 7); ctx.fill(); ctx.fillStyle = T.plaza[0]; ctx.beginPath(); ctx.arc(o[0], o[1], R * T.plaza[2], 0, 7); ctx.fill(); }
+        else node(o[0], o[1], T.plaza[0], T.plaza[1], R * T.plaza[2]);
+      }
       /* glowing trail, coloured by how often a passage was walked */
       var counts = {}, key = function (a, b) { var x = id(a), y = id(b); return Math.min(x, y) + '-' + Math.max(x, y); };
       for (i = 1; i < trail.length; i++) { var kk = key(trail[i - 1], trail[i]); counts[kk] = (counts[kk] || 0) + 1; }
-      ctx.shadowBlur = 8;
+      ctx.shadowBlur = T.glow;
       [1, 2, 3].forEach(function (lv) {
-        ctx.strokeStyle = lv === 1 ? C.t1 : lv === 2 ? C.t2 : C.t3; ctx.shadowColor = ctx.strokeStyle; ctx.lineWidth = R * .2;
+        ctx.strokeStyle = T.trail[lv - 1]; ctx.shadowColor = ctx.strokeStyle; ctx.lineWidth = R * .2;
         for (var j = 1; j < trail.length; j++) { if (Math.min(counts[key(trail[j - 1], trail[j])], 3) === lv) line(ctr(trail[j - 1][0], trail[j - 1][1]), ctr(trail[j][0], trail[j][1])); }
       });
       ctx.shadowBlur = 0;
@@ -155,30 +272,22 @@
         var x, y; o = ctr(t.c, t.r);
         if (t.d === -1) { x = o[0]; y = o[1] + R * .35; } else if (t.d === -2) { x = o[0] + R * .45; y = o[1] + R * .5; }
         else { var a = t.d * Math.PI / 3; x = o[0] + Math.cos(a) * S3 / 2 * R; y = o[1] + Math.sin(a) * S3 / 2 * R + R * .25; }
-        items.push({ y: y, f: function () { tree(x, y, t.s); } });
+        items.push({ y: y, f: function () { T.decor(x, y, t.s, t.q); } });
       });
       for (r = 0; r < n; r++) for (c = 0; c < n; c++) {
         var cell = g[r][c]; if (!cell.seen || (r === 0 && c === 0) || (r === n - 1 && c === n - 1)) continue;
-        if (cell.open.filter(Boolean).length === 1) { o = ctr(c, r); (function (ox, oy) { items.push({ y: oy + R * .2, f: function () { orb(ox, oy + R * .1); } }); })(o[0], o[1]); }
+        if (cell.open.filter(Boolean).length === 1) { o = ctr(c, r); (function (ox, oy) { items.push({ y: oy + R * .2, f: function () { T.dead(ox, oy + R * .1); } }); })(o[0], o[1]); }
       }
       var s0 = ctr(0, 0), f0 = ctr(n - 1, n - 1);
-      items.push({ y: f0[1] + R * .3, f: function () { house(f0[0], f0[1] + R * .1); } });
+      items.push({ y: f0[1] + R * .3, f: function () { T.goal(f0[0], f0[1] + R * .1); } });
       items.sort(function (a, b) { return a.y - b.y; }); items.forEach(function (it) { it.f(); });
-      ctx.strokeStyle = 'rgba(94,240,216,.9)'; ctx.lineWidth = Math.max(2, R * .07); ctx.beginPath(); ctx.arc(s0[0], s0[1], R * .5, 0, 7); ctx.stroke();
-      /* revealed route */
+      ring(s0[0], s0[1], T.start);
       if (revealT > 0) {
         var upto = Math.max(1, Math.round(revealT * (sol.length - 1)));
-        ctx.setLineDash([R * .35, R * .28]); ctx.strokeStyle = '#ffffff'; ctx.shadowColor = '#fff'; ctx.shadowBlur = 8; ctx.lineWidth = Math.max(3, R * .15);
+        ctx.setLineDash([R * .35, R * .28]); ctx.strokeStyle = '#ffffff'; ctx.shadowColor = '#000'; ctx.shadowBlur = 5; ctx.lineWidth = Math.max(3, R * .15);
         ctx.beginPath(); sol.slice(0, upto + 1).forEach(function (q, k) { var cc2 = ctr(q[0], q[1]); k ? ctx.lineTo(cc2[0], cc2[1]) : ctx.moveTo(cc2[0], cc2[1]); }); ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0;
       }
-      /* explorer with a lantern */
-      var me = ctr(pos[0], pos[1]), glow = ctx.createRadialGradient(me[0], me[1], 1, me[0], me[1], R * 1.1); glow.addColorStop(0, 'rgba(255,200,90,.55)'); glow.addColorStop(1, 'rgba(255,200,90,0)');
-      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(me[0], me[1], R * 1.1, 0, 7); ctx.fill();
-      ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(me[0], me[1] + R * .22, R * .26, R * .1, 0, 0, 7); ctx.fill();
-      ctx.fillStyle = '#C8372B'; ctx.beginPath(); ctx.moveTo(me[0], me[1] - R * .15); ctx.lineTo(me[0] + R * .26, me[1] + R * .25); ctx.lineTo(me[0] - R * .26, me[1] + R * .25); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#f2c9a0'; ctx.beginPath(); ctx.arc(me[0], me[1] - R * .24, R * .15, 0, 7); ctx.fill();
-      ctx.fillStyle = '#1D1F1E'; ctx.beginPath(); ctx.arc(me[0], me[1] - R * .29, R * .15, Math.PI, 0); ctx.fill();
-      ctx.fillStyle = '#ffd15a'; ctx.shadowColor = '#ffb23c'; ctx.shadowBlur = 8; ctx.beginPath(); ctx.arc(me[0] + R * .3, me[1] + R * .05, R * .1, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+      var me = ctr(pos[0], pos[1]); T.me(me[0], me[1]);
     }
 
     function fmt(t) { t = Math.max(0, Math.ceil(t)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
@@ -187,7 +296,7 @@
       $('mz-fuel').style.width = fp + '%'; $('mz-fuel').parentNode.className = 'mz-bar' + (fp < 25 ? ' low' : '');
       $('mz-time').style.width = tp + '%'; $('mz-time').parentNode.className = 'mz-bar t' + (tp < 25 ? ' low' : '');
       $('mz-fuel-n').textContent = Math.max(0, fuel) + ' / ' + fuelMax; $('mz-time-n').textContent = fmt(tLeft);
-      $('mz-level').textContent = 'Level ' + (lvl + 1) + ' of ' + LEVELS.length;
+      $('mz-level').textContent = 'Level ' + (lvl + 1) + ' of ' + LEVELS.length + ' \u00b7 ' + THEMES[lvl].name; $('mz-fuel-l').textContent = THEMES[lvl].fuelL; $('mz-time-l').textContent = THEMES[lvl].timeL;
     }
     function say(h, cls) { var m = $('mz-msg'); m.innerHTML = h; m.className = 'mz-msg' + (cls ? ' ' + cls : ''); }
 
@@ -196,7 +305,7 @@
       var shortest = sol.length - 1; fuelMax = Math.ceil(shortest * L.fuel); timeMax = TEST_TIME || Math.round(shortest * 0.8 + L.time); tLeft = timeMax; fuel = fuelMax;
       pos = [0, 0]; trail = [[0, 0]]; steps = 0; wasted = 0; state = 'ready'; revealT = 0; clearInterval(tick);
       buildDecor(); fit(); hud(); draw(); $('mz-result').hidden = true; $('mz-show').hidden = true;
-      say('Guide the explorer to the queen\'s house. At each fork you will see <b>up to ' + (L.cap - 1) + ' ways on, and only one is right</b>. The lantern burns oil with every step, even steps back, and night is falling. The clock starts when you move.');
+      var T0 = THEMES[lvl]; say(T0.intro + ' At each fork there are <b>up to ' + (L.cap - 1) + ' ways on, and only one is right</b>. Every step costs ' + T0.unit + ', even steps back. The clock starts when you move.');
     }
     function tryMove(d) {
       if (state === 'won' || state === 'lost') return false;
@@ -205,22 +314,22 @@
       pos = nb(pos[0], pos[1], d); trail.push(pos.slice()); fuel--; steps++;
       hud(); draw();
       if (pos[0] === n - 1 && pos[1] === n - 1) { win(); return true; }
-      if (fuel <= 0) lose('The lantern went out. Every wrong turn and every step back burned oil.');
+      if (fuel <= 0) lose('fuel');
       return true;
     }
-    function onTick() { tLeft = timeMax - (Date.now() - tStart) / 1000; if (tLeft <= 0) { tLeft = 0; hud(); lose('Night has fallen.'); } else hud(); }
+    function onTick() { tLeft = timeMax - (Date.now() - tStart) / 1000; if (tLeft <= 0) { tLeft = 0; hud(); lose('time'); } else hud(); }
     function stop() { clearInterval(tick); }
     function ai() { return aiMs < 1 ? 'under 1 millisecond' : aiMs.toFixed(1) + ' milliseconds'; }
     function facts() { return 'This route had ' + info.junctions + ' junctions, and the biggest offered ' + info.biggest + ' ways on. '; }
     function win() {
       stop(); state = 'won'; wasted = steps - (sol.length - 1); var last = lvl === LEVELS.length - 1;
-      say('<b>You made it.</b> ' + fuel + ' oil and ' + fmt(tLeft) + ' of night left. You spent ' + wasted + ' oil on wrong turns.', 'good');
-      $('mz-ai').textContent = facts() + 'A computer finds the one route in ' + ai() + ', because it can search every branch at once (breadth-first search). You had to walk it. Wrong turns are what trial and error costs, and thinking ahead is how search algorithms and AI agents avoid them.';
+      say('<b>You made it.</b> ' + fuel + ' ' + THEMES[lvl].unit + ' and ' + fmt(tLeft) + ' left. You wasted ' + wasted + ' on wrong turns.', 'good');
+      $('mz-ai').textContent = facts() + 'A computer finds the one route in ' + ai() + ', because it can search every branch at once (breadth-first search). You had to walk it. ' + THEMES[lvl].note;
       $('mz-again').textContent = last ? 'Play again from level 1' : 'Next level →'; $('mz-result').hidden = false; $('mz-show').hidden = false; $('mz-show').textContent = 'Show the one route';
     }
     function lose(why) {
-      stop(); state = 'lost'; say('<b>' + why + '</b> You did not reach the queen\'s house.', 'bad');
-      $('mz-ai').textContent = facts() + 'A computer finds the one route in ' + ai() + ' by searching every branch at once. Try a new maze, and think a few turns ahead before you commit.';
+      stop(); state = 'lost'; why = why === 'fuel' ? THEMES[lvl].outFuel : THEMES[lvl].outTime; say('<b>' + why + '</b> You did not reach ' + THEMES[lvl].goal + '.', 'bad');
+      $('mz-ai').textContent = facts() + 'A computer finds the one route in ' + ai() + ' by searching every branch at once. ' + THEMES[lvl].note + ' Try again and think a few turns ahead.';
       $('mz-again').textContent = 'Try a new maze'; $('mz-result').hidden = false; $('mz-show').hidden = false; $('mz-show').textContent = 'Show me the route';
     }
     function reveal() { var t0 = performance.now(); (function f(t) { revealT = Math.min(1, (t - t0) / 1400); draw(); if (revealT < 1) requestAnimationFrame(f); })(t0); }
