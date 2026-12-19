@@ -104,7 +104,7 @@
 </header>
 <main id="main">
 <span id="top"></span>
-<section class="page-hero"><div class="wrap"><span class="eyebrow">Play &middot; 1 minute &middot; free</span><h1>Find the way before the fuel runs out</h1><p class="lede">There is exactly one route to the flag. Every step burns fuel, wrong turns and steps back included, and the clock is running. Plan before you walk.</p></div></section>
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Play &middot; 1 minute &middot; free</span><h1>Find the way before the fuel runs out</h1><p class="lede">Every junction offers up to five ways on, and only one leads to the flag. The rest are dead ends. Every step burns fuel, wrong turns and steps back included, and the clock is running. Think before you walk.</p></div></section>
 <section class="section" id="mz"><div class="wrap">
 <div class="mz-game">
   <div class="mz-hud">
@@ -112,13 +112,13 @@
     <div class="mz-gauge"><span>Time <b id="mz-time-n"></b></span><div class="mz-bar t"><b id="mz-time"></b></div></div>
     <span class="mz-level" id="mz-level"></span>
   </div>
-  <div class="mz-board"><canvas id="mz-cv" tabindex="0" aria-label="Maze. Use the arrow keys or drag along the corridors to move the red dot to the gold flag."></canvas></div>
-  <div class="mz-pad" aria-label="Move buttons"><button type="button" data-d="n" aria-label="Up">&uarr;</button><button type="button" data-d="w" aria-label="Left">&larr;</button><button type="button" data-d="s" aria-label="Down">&darr;</button><button type="button" data-d="e" aria-label="Right">&rarr;</button></div>
+  <div class="mz-board"><canvas id="mz-cv" tabindex="0" aria-label="Hexagon maze. Drag along the passages, or use the keys Q, E, A, D, Z and C, to move the red dot to the gold flag."></canvas></div>
+  <div class="mz-pad" aria-label="Move buttons"><button type="button" data-d="4" aria-label="North-west">&#8598;</button><button type="button" data-d="5" aria-label="North-east">&#8599;</button><button type="button" data-d="0" aria-label="East">&rarr;</button><button type="button" data-d="3" aria-label="West">&larr;</button><button type="button" data-d="2" aria-label="South-west">&#8601;</button><button type="button" data-d="1" aria-label="South-east">&#8600;</button></div>
   <p class="mz-msg" id="mz-msg" aria-live="polite"></p>
   <div class="mz-result" id="mz-result" hidden><p class="mz-ai" id="mz-ai"></p><div class="mz-btns"><button type="button" class="btn btn-orange" id="mz-again">Next level</button><button type="button" class="btn btn-outline" id="mz-show">Show the one route</button></div></div>
   <button type="button" class="mz-link" id="mz-new">New maze</button>
 </div>
-<p class="mz-note">Arrow keys or WASD, the buttons, or drag a finger or mouse along the corridors. The clock starts at your first move. Every maze is made fresh in your browser, and nothing you do is sent anywhere.</p>
+<p class="mz-note">Drag a finger or mouse along the passages, tap the six buttons, or use the keys Q E / A D / Z C (arrows work too). The clock starts at your first move. Every maze is made fresh in your browser, and nothing you do is sent anywhere.</p>
 </div></section>
 <script defer src="assets/maze.js"></script>
 </main>
