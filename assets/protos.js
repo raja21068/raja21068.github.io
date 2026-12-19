@@ -6,7 +6,10 @@
   function show(i,focus){
     tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;});
     panels.forEach(function(p,k){p.classList.toggle('on',k===i);});
-    if(focus) tabs[i].focus();
+    var rail=tabs[i].parentNode,t=tabs[i];
+    if(t.offsetTop<rail.scrollTop) rail.scrollTop=t.offsetTop-6;
+    else if(t.offsetTop+t.offsetHeight>rail.scrollTop+rail.clientHeight) rail.scrollTop=t.offsetTop+t.offsetHeight-rail.clientHeight+6;
+    if(focus) tabs[i].focus({preventScroll:true});
   }
   tabs.forEach(function(t,i){
     t.addEventListener('click',function(){show(i);});

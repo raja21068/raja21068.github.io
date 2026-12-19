@@ -301,3 +301,11 @@ svg.pt-art{height:auto;max-height:100%}
 .hp-allbtn:hover{filter:brightness(1.25)}
 .hp-allbtn[hidden]{display:none}
 .hp-tile:hover,.hp-tile:nth-child(even):hover{transform:translateZ(40px) scale(1.04) rotate(0)!important}
+
+/* prototypes rail: scroll when there are many projects */
+.pt-railwrap{position:relative;background:#1D1F1E;display:flex;flex-direction:column;min-height:0}
+.pt-railwrap .pt-rail{overflow-y:auto;flex:1;max-height:430px;scrollbar-width:thin;scrollbar-color:#6b665a #1D1F1E}
+.pt-railwrap::after{content:"";position:absolute;left:0;right:0;bottom:28px;height:34px;background:linear-gradient(transparent,#1D1F1E);pointer-events:none}
+.pt-scrollhint{padding:8px 12px 10px;font:700 .72rem 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9a937f;text-align:center}
+.pt-stage{min-height:430px}
+@media(max-width:900px){.pt-railwrap .pt-rail{max-height:132px}.pt-railwrap::after{bottom:26px;height:24px}}
