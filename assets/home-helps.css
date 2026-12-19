@@ -59,3 +59,5 @@
 .fs a{color:#F3EDDD;text-decoration:none;font-size:15px}
 .fs a b{font-family:'Playfair Display',serif;font-size:22px;color:#E8705F;margin-right:4px}
 .fs a:hover{color:#fff;text-decoration:underline}
+
+.hero-resume{margin:18px 0 -8px;font-size:15px}.hero-resume a{color:var(--teal,#1E6F6B);font-weight:600}
