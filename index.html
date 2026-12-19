@@ -332,6 +332,15 @@ t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' '
 <span class="eyebrow">Free books · no sign-up · no cost, ever</span>
 <h2 id="hbk-h">Books I wrote so you don&rsquo;t have to start from zero</h2>
 <p class="hbk-lead">All of them are free to read and free to keep. Open the PDF, or read it page by page here on the site.</p>
+<div class="bpk" id="bpk" role="group" aria-label="Which book sounds like you today?">
+<p class="bpk-q">Which sounds like you today?</p>
+<div class="bpk-row">
+<button type="button" class="bpk-b" data-b="c1" data-part="Part 3: Understanding the Inner World" data-href="books.html#bvt-mind" data-name="What Is Your Mind Doing to You?">My mind won&rsquo;t slow down</button>
+<button type="button" class="bpk-b" data-b="c2" data-part="Part 1: Nutrition Foundations" data-href="books.html#bvt-eat-well" data-name="Eat Well, Live Well">I&rsquo;m confused about what to eat</button>
+<button type="button" class="bpk-b" data-b="c3" data-part="Part 1: About Meditation" data-href="books.html#bvt-meditation" data-name="Meditation: Relax Your Body and Mind">I find it hard to relax</button>
+</div>
+<p class="bpk-out" id="bpk-out" aria-live="polite"></p>
+</div>
 <div class="hbo-row"><div class="hbo-col hbo-c1"><div class="hbo-book"><div class="hbo-in"><b>Inside · Six parts</b><ol><li>The Pressures of Modern Life</li><li>The Body and Recovery</li><li>Understanding the Inner World</li><li>Facing Difficult Experiences</li><li>Meditation and the Practice of Awareness</li><li>Living with Awareness</li></ol><a class="hbo-read" href="books.html#bvt-mind">Read it online</a></div><a class="hbo-cover" href="books.html#bvt-mind" aria-label="Open What Is Your Mind Doing to You?: read it online"><img src="images/books/mind.webp" width="640" height="910" alt="Cover of What Is Your Mind Doing to You?" loading="lazy"></a></div><span class="hbk-cap"><b>What Is Your Mind Doing to You?</b><small>Free · 528 pages · <a href="Books/What_Is_Your_Mind_Doing_to_You.pdf" target="_blank" rel="noopener">PDF</a></small></span></div><div class="hbo-col hbo-c2"><div class="hbo-book"><div class="hbo-in"><b>Inside · Eight parts</b><ol><li>Nutrition Foundations</li><li>The Illustrated Food Encyclopedia</li><li>Digestion and the Microbiome</li><li>Food as Medicine</li><li>Nutrition and Disease Prevention</li><li>The Vitamin and Mineral Encyclopedia</li><li>The Art of Living Well</li><li>From Knowledge to the Kitchen</li></ol><a class="hbo-read" href="books.html#bvt-eat-well">Read it online</a></div><a class="hbo-cover" href="books.html#bvt-eat-well" aria-label="Open Eat Well, Live Well: read it online"><img src="images/books/eat-well.webp" width="640" height="910" alt="Cover of Eat Well, Live Well" loading="lazy"></a></div><span class="hbk-cap"><b>Eat Well, Live Well</b><small>Free · 240 pages · <a href="Books/Eat_Well_Live_Well_V35.pdf" target="_blank" rel="noopener">PDF</a></small></span></div><div class="hbo-col hbo-c3"><div class="hbo-book"><div class="hbo-in"><b>Inside · Five parts</b><ol><li>About Meditation</li><li>The Science of Meditation</li><li>The Meditations</li><li>Obstacles to Meditation</li><li>Responses to Questions About Meditation</li></ol><a class="hbo-read" href="books.html#bvt-meditation">Read it online</a></div><a class="hbo-cover" href="books.html#bvt-meditation" aria-label="Open Meditation: Relax Your Body and Mind: read it online"><img src="images/books/meditation.webp" width="640" height="910" alt="Cover of Meditation: Relax Your Body and Mind" loading="lazy"></a></div><span class="hbk-cap"><b>Meditation: Relax Your Body and Mind</b><small>Free · 322 pages · <a href="Books/Meditation_READING_small.pdf" target="_blank" rel="noopener">PDF</a></small></span></div></div>
 <p class="hbk-note">The mind and food books are general reading, not medical advice. The meditation book is a translated and adapted edition of existing teaching, with my additions, and says so inside. <a href="books.html">Details on each book</a></p>
 <div class="hbk-stu"><h3>For students: 19 lecture books and lab manuals</h3><p>Python first, then machine learning, then the AI and research courses. Click any cover to open its free PDF.</p>
@@ -359,10 +368,16 @@ t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' '
     <div class="reveal">
       <h2>Collaborate with me</h2>
       <p class="lede">I welcome remote collaboration with researchers and students who share my interests. Collaboration is fully online.</p>
-      <div class="pill-row">
-        <a class="pill-input" href="mailto:raja@uestc.edu.cn?subject=Online%20research%20collaboration">raja@uestc.edu.cn</a>
-        <a class="btn btn-orange" href="mailto:raja@uestc.edu.cn?subject=Online%20research%20collaboration">Email me</a>
-      </div>
+      <form class="clb" id="clb" aria-label="Write the email for you">
+        <p class="clb-h">Write the email in 30 seconds</p>
+        <label>Your name<input type="text" id="clb-n" autocomplete="name" placeholder="Name, institution, role"></label>
+        <label>Topic
+          <select id="clb-t"><option>Blockchain</option><option>Federated Learning</option><option>Medical Imaging AI</option><option>Agentic AI &amp; LLMs</option><option>Cybersecurity</option><option>Something else</option></select></label>
+        <label>Your idea in one line<input type="text" id="clb-i" placeholder="What would you like to work on?"></label>
+        <label>Hours per week<select id="clb-h"><option>2 to 4</option><option>5 to 8</option><option>9 or more</option></select></label>
+        <button type="button" class="btn btn-orange" id="clb-go">Open my email</button>
+        <p class="clb-note">This opens your own email app with the message filled in. Nothing is sent from this page. Or write directly to <a href="mailto:raja@uestc.edu.cn?subject=Online%20research%20collaboration">raja@uestc.edu.cn</a>.</p>
+      </form>
       <strong style="color:var(--ink)">What to include in your email</strong>
       <ul class="checks">
         <li><i class="fas fa-check"></i>A short introduction: your name, institution and current role</li>
@@ -496,5 +511,6 @@ t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' '
 <script defer src="assets/site-nav.js"></script>
 <script src="assets/books-ring.js" defer></script>
 <script src="assets/protos.js" defer></script>
+<script src="assets/home-extra.js" defer></script>
 </body>
 </html>
