@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Find the Right Route: A 5-Level AI Path Game | Dr. Rajesh Kumar</title>
+<title>Find the Right Route: A 6-Level AI Path Game | Dr. Rajesh Kumar</title>
 <!-- seo:begin -->
 <meta name="description" content="A 5-level path game: warehouse robot, city car, data packet, robot room, island. Only one route wins; wrong turns burn fuel and the clock is running. Then see how a computer solves it instantly. Free, no sign-up.">
 <link rel="canonical" href="https://raja21068.github.io/find-the-way.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dr. Rajesh Kumar">
-<meta property="og:title" content="Find the Right Route: A 5-Level AI Path Game">
-<meta property="og:description" content="Five worlds, one right route each. Wrong turns burn fuel.">
+<meta property="og:title" content="Find the Right Route: A 6-Level AI Path Game">
+<meta property="og:description" content="Six worlds, one right route each. Wrong turns burn fuel.">
 <meta property="og:url" content="https://raja21068.github.io/find-the-way.html">
 <meta property="og:image" content="https://raja21068.github.io/brand-banner.jpg">
 <meta property="og:image:width" content="1400">
@@ -35,7 +35,8 @@
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/paths.css">
 <link rel="stylesheet" href="assets/site-nav.css"><link rel="stylesheet" href="assets/multichain.css"><link rel="stylesheet" href="assets/pages2.css"><link rel="stylesheet" href="assets/aisim.css"><link rel="stylesheet" href="assets/fastai.css"><link rel="stylesheet" href="assets/solve.css">
-<link rel="stylesheet" href="assets/maze.css?v=2"></head>
+<link rel="stylesheet" href="assets/maze.css?v=3">
+<link rel="stylesheet" href="assets/tc.css?v=2"></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 
@@ -104,8 +105,9 @@
 </header>
 <main id="main">
 <span id="top"></span>
-<section class="page-hero"><div class="wrap"><span class="eyebrow">Play &middot; 1 minute &middot; free</span><h1>Find the one right route</h1><p class="lede">Plan a path like an AI does. Five worlds: a warehouse robot, a city car, a data packet, a robot in a walled room, and a lantern explorer. At each fork only one path reaches the goal and the rest are dead ends. Level 1 has two or three paths, and every level adds more. Every step costs fuel, and the clock is running.</p></div></section>
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Play &middot; 1 minute &middot; free</span><h1>Find the one right route</h1><p class="lede">Plan a path like an AI does. Six worlds: a warehouse robot, a city car, a data packet, a robot in a walled room, a lantern explorer and a blockchain. At each fork only one path reaches the goal and the rest are dead ends. Level 1 has two or three paths, and every level adds more. Every step costs fuel, and the clock is running.</p></div></section>
 <section class="section" id="mz"><div class="wrap">
+<div class="mz-duo">
 <div class="mz-game">
   <div class="mz-hud">
     <div class="mz-gauge"><span><i id="mz-fuel-l" style="font-style:normal">Battery</i> <b id="mz-fuel-n"></b></span><div class="mz-bar"><b id="mz-fuel"></b></div></div>
@@ -117,6 +119,8 @@
   <p class="mz-msg" id="mz-msg" aria-live="polite"></p>
   <div class="mz-result" id="mz-result" hidden><p class="mz-ai" id="mz-ai"></p><div class="mz-btns"><button type="button" class="btn btn-orange" id="mz-again">Next level</button><button type="button" class="btn btn-outline" id="mz-learn-btn">What did I learn?</button><button type="button" class="btn btn-outline" id="mz-show">Show the one route</button></div></div>
   <button type="button" class="mz-link" id="mz-new">New maze</button>
+</div>
+<div class="tc" id="tc"><noscript>The team challenge needs JavaScript.</noscript></div>
 </div>
 <p class="mz-note">Drag a finger or mouse along the passages, tap the six buttons, or use the keys Q E / A D / Z C (arrows work too). The clock starts at your first move. Every maze is made fresh in your browser, and nothing you do is sent anywhere.</p>
 </div></section>
@@ -156,13 +160,14 @@
   <p class="mz-learn-small">In this game every step costs the same, so all four agents would find the same single route. On real maps, with traffic, tolls or closures, their answers can differ, and that is when a team helps.</p>
   <h3>What to remember</h3>
   <ul class="mz-learn-list">
-    <li>All five worlds were the same problem: places and links, a start, a goal and a budget.</li>
+    <li>All six worlds were the same problem: places and links, a start, a goal and a budget.</li>
     <li>Wrong turns are the price of searching by walking. A planner searches first and moves second.</li>
     <li>Real AI systems add skills around the search: sensing, checking and recovering. Larger systems split those jobs between agents.</li>
   </ul>
   <p class="mz-learn-small">These diagrams are a teaching model, not a description of one particular product.</p>
 </div></section>
-<script defer src="assets/maze.js"></script>
+<script defer src="assets/maze.js?v=3"></script>
+<script defer src="assets/tc.js?v=2"></script>
 </main>
 
 

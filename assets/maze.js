@@ -78,7 +78,7 @@
   ready(function () {
     var cv = document.getElementById('mz-cv'); if (!cv) return;
     var ctx = cv.getContext('2d'), $ = function (id) { return document.getElementById(id); }, S3 = Math.sqrt(3);
-    var LEVELS = [{ n: 7, cap: 3, fuel: 1.5, time: 14, hub: 0 }, { n: 9, cap: 4, fuel: 1.45, time: 18, hub: .1 }, { n: 11, cap: 5, fuel: 1.4, time: 22, hub: .15 }, { n: 12, cap: 6, fuel: 1.35, time: 26, hub: .2 }, { n: 14, cap: 6, fuel: 1.3, time: 32, hub: .25 }];
+    var LEVELS = [{ n: 7, cap: 3, fuel: 1.5, time: 14, hub: 0 }, { n: 9, cap: 4, fuel: 1.45, time: 18, hub: .1 }, { n: 11, cap: 5, fuel: 1.4, time: 22, hub: .15 }, { n: 12, cap: 6, fuel: 1.35, time: 26, hub: .2 }, { n: 14, cap: 6, fuel: 1.3, time: 32, hub: .25 }, { n: 15, cap: 6, fuel: 1.28, time: 36, hub: .27 }];
     var qs = /[?&]time=(\d+)/.exec(location.search), TEST_TIME = qs ? +qs[1] : 0;
     var tally = { steps: 0, best: 0, wasted: 0, levels: 0, ms: 0 }, lvl = 0, n, g, sol, R, W, H, pos, trail, fuelMax, fuel, timeMax, tLeft, state, tStart, tick, revealT = 0, steps, wasted, aiMs, info, dpr = 1;
     var YS = .62, TM = 0, C = { t1: '#5ef0d8', t2: '#ffd35a', t3: '#ff5a48' }, decor = [], stars = [];
@@ -257,6 +257,36 @@
       [[.62, .35, 1], [.85, .6, .7], [.42, .72, .6]].forEach(function (q) { var x = W * q[0], y = TM * q[1], u = R * q[2]; ctx.fillStyle = '#15303a'; ctx.beginPath(); ctx.moveTo(x - u * 1.1, y); ctx.lineTo(x + u * 1.1, y); ctx.lineTo(x + u * .3, y + u * .9); ctx.lineTo(x - u * .2, y + u * .6); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#245a42'; ctx.beginPath(); ctx.ellipse(x, y, u * 1.1, u * .22, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#2f8a53'; ctx.beginPath(); ctx.arc(x + u * .3, y - u * .22, u * .22, 0, 7); ctx.fill(); glowAt(x - u * .4, y - u * .3, u * .6, '255,190,70', .6); });
     }
 
+    /* ---- blockchain ---- */
+    function cube(x, y, u, c1, c2, c3) {
+      var w = u * .5, h = u * .28, t = u * .5;
+      ctx.fillStyle = c1; ctx.beginPath(); ctx.moveTo(x, y - t - h); ctx.lineTo(x + w, y - t); ctx.lineTo(x, y - t + h); ctx.lineTo(x - w, y - t); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = c2; ctx.beginPath(); ctx.moveTo(x - w, y - t); ctx.lineTo(x, y - t + h); ctx.lineTo(x, y + h); ctx.lineTo(x - w, y); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = c3; ctx.beginPath(); ctx.moveTo(x + w, y - t); ctx.lineTo(x, y - t + h); ctx.lineTo(x, y + h); ctx.lineTo(x + w, y); ctx.closePath(); ctx.fill();
+    }
+    function chainBlock(x, y, s) { var u = R * s * .8; shadow(x, y + u * .2, u * .45); cube(x, y, u, '#6a52c9', '#40327f', '#51409e'); ctx.fillStyle = 'rgba(190,170,255,.7)'; ctx.fillRect(x - u * .3, y - u * .1, u * .22, u * .05); }
+    function badBlock(x, y) {
+      var u = R * .85; shadow(x, y + u * .2, u * .45); cube(x, y, u, '#e0584a', '#a3322a', '#c2433a');
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(2, R * .06); ctx.beginPath(); ctx.moveTo(x - u * .14, y - u * .3); ctx.lineTo(x + u * .14, y - u * .06); ctx.moveTo(x + u * .14, y - u * .3); ctx.lineTo(x - u * .14, y - u * .06); ctx.stroke();
+    }
+    function rootBlock(x, y) {
+      var u = R * 1.1; glowAt(x, y - u * .3, R * 1.1, '255,205,80', .75); shadow(x, y + u * .2, u * .5); cube(x, y, u, '#ffd45c', '#c68f1c', '#e3ad33');
+      ctx.fillStyle = '#6b4a08'; ctx.font = '700 ' + Math.round(R * .42) + 'px DM Sans,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('#', x + u * .26, y - u * .02); ctx.fillText('#', x - u * .26, y - u * .02); ctx.textAlign = 'start';
+    }
+    function hashToken(x, y) {
+      var u = R * .5; glowAt(x, y - u * .5, R * .6, '94,240,216', .8); shadow(x, y + R * .06, u * .6);
+      ctx.fillStyle = '#12363a'; ctx.strokeStyle = '#5ef0d8'; ctx.lineWidth = 2; hexPath(x, y - u * .55, u * .62); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#5ef0d8'; ctx.font = '700 ' + Math.round(R * .32) + 'px DM Sans,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('#', x, y - u * .4); ctx.textAlign = 'start';
+    }
+    function sceneChain() {
+      var sk = ctx.createLinearGradient(0, 0, 0, H); sk.addColorStop(0, '#120b2e'); sk.addColorStop(1, '#1c1650'); ctx.fillStyle = sk; ctx.fillRect(0, 0, W, H);
+      var k, x, y = TM * .62, step = R * 2.1, pts = [];
+      for (k = 0; k * step < W + step; k++) pts.push([k * step + R * .6, y + Math.sin(k * 1.3) * R * .35]);
+      ctx.strokeStyle = 'rgba(150,130,255,.55)'; ctx.lineWidth = 2; ctx.beginPath(); pts.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.stroke();
+      pts.forEach(function (p, i) { glowAt(p[0], p[1], R * .9, '130,110,255', .35); cube(p[0], p[1] + R * .3, R * .9, '#7a63e0', '#4a3b99', '#5e4ab8'); ctx.fillStyle = 'rgba(210,200,255,.8)'; ctx.fillRect(p[0] - R * .18, p[1] + R * .12, R * .2, R * .04); ctx.fillRect(p[0] - R * .18, p[1] + R * .2, R * .12, R * .04); });
+      ctx.strokeStyle = 'rgba(150,130,255,.12)'; ctx.lineWidth = 1; for (x = 0; x < W; x += R * .8) line([x, TM + R * .4], [x, H]); for (var y2 = TM + R * .4; y2 < H; y2 += R * .5) line([0, y2], [W, y2]);
+    }
+
     var THEMES = [
       { name: 'Warehouse', fuelL: 'Battery', timeL: 'Shift clock', unit: 'battery', goal: 'the packing station', intro: 'Carry the box to the packing station. Dead ends are blocked aisles.', outFuel: 'The battery went flat.', outTime: 'The shift ended.',
         note: 'Warehouse robots plan routes with search methods such as A* or Dijkstra, weighing distance and battery use.',
@@ -283,7 +313,12 @@
         bg: sceneIsland,
         cliff: true, side: '#16302f', tile: function (r, c) { return ((r * 7 + c * 3) % 5 < 2) ? '#2c6a45' : '#2f7449'; },
         strips: [['#2b3347', .66, .09], ['#8a94aa', .58, 0], ['rgba(60,70,92,.5)', .5, 0, [.16, .2]]], plaza: ['#98a2b8', '#2b3347', .34, 'solid'], trail: ['#5ef0d8', '#ffd35a', '#ff5a48'], glow: 8,
-        decor: tree, dead: orb, goal: house, me: explorer, start: '#5ef0d8' }
+        decor: tree, dead: orb, goal: house, me: explorer, start: '#5ef0d8' },
+      { name: 'Blockchain', fuelL: 'Gas', timeL: 'Block time', unit: 'gas', goal: 'the Merkle root', intro: 'Carry your hash up the chain to the gold Merkle root. Red blocks are invalid forks.', outFuel: 'You ran out of gas.', outTime: 'The block was sealed without you.',
+        note: 'In a blockchain, blocks are linked by hashes, and a Merkle tree lets you prove one transaction is inside a block by checking one short route of hashes, one per level, not every transaction.',
+        bg: sceneChain, cliff: true, side: '#120d33', tile: function (r, c) { return ((r + c) & 1) ? '#1b1648' : '#1f1a52'; },
+        strips: [['#2e2570', .66, .06], ['#7a63e0', .5, 0], ['rgba(94,240,216,.6)', .05, 0, [.14, .14]]], plaza: null, trail: ['#5ef0d8', '#ffd35a', '#ff5a48'], glow: 9,
+        decor: chainBlock, dead: badBlock, goal: rootBlock, me: hashToken, start: '#5ef0d8' }
     ];
 
     function buildDecor() {

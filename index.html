@@ -40,7 +40,8 @@
 <link rel="stylesheet" href="assets/books.css">
 <link rel="stylesheet" href="assets/site-nav.css">
 <link rel="stylesheet" href="assets/home-helps.css">
-<link rel="stylesheet" href="assets/maze.css?v=2">
+<link rel="stylesheet" href="assets/maze.css?v=3">
+<link rel="stylesheet" href="assets/tc.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -303,7 +304,8 @@ t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' '
 <section class="section" id="route" aria-labelledby="rt-h"><div class="wrap">
 <span class="eyebrow">Play &middot; 1 minute</span>
 <h2 id="rt-h">Find the one right route</h2>
-<p class="lede">Five worlds: a warehouse robot, a city car, a data packet, a robot room and a lantern explorer. At each fork only one path reaches the goal. Level 1 has two or three paths, and every level adds more.</p>
+<p class="lede">Six worlds: a warehouse robot, a city car, a data packet, a robot room, a lantern explorer and a blockchain. At each fork only one path reaches the goal. Level 1 has two or three paths, and every level adds more.</p>
+<div class="mz-duo">
 <div class="mz-game">
   <div class="mz-hud">
     <div class="mz-gauge"><span><i id="mz-fuel-l" style="font-style:normal">Battery</i> <b id="mz-fuel-n"></b></span><div class="mz-bar"><b id="mz-fuel"></b></div></div>
@@ -315,6 +317,8 @@ t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' '
   <p class="mz-msg" id="mz-msg" aria-live="polite"></p>
   <div class="mz-result" id="mz-result" hidden><p class="mz-ai" id="mz-ai"></p><div class="mz-btns"><button type="button" class="btn btn-orange" id="mz-again">Next level</button><button type="button" class="btn btn-outline" id="mz-learn-btn">What did I learn?</button><button type="button" class="btn btn-outline" id="mz-show">Show the one route</button></div></div>
   <button type="button" class="mz-link" id="mz-new">New maze</button>
+</div>
+<div class="tc" id="tc"><noscript>The team challenge needs JavaScript.</noscript></div>
 </div>
 <p class="mz-note">Drag a finger or mouse along the passages, tap the six buttons, or use the keys Q E / A D / Z C (arrows work too). The clock starts at your first move. Every maze is made fresh in your browser, and nothing you do is sent anywhere.</p>
 <p class="mz-note">Want a different game? <a href="be-the-ai.html">Be the AI: guess the next word &rarr;</a> &middot; <a href="find-the-way.html">Full-page version &rarr;</a></p>
@@ -355,7 +359,7 @@ t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' '
   <p class="mz-learn-small">In this game every step costs the same, so all four agents would find the same single route. On real maps, with traffic, tolls or closures, their answers can differ, and that is when a team helps.</p>
   <h3>What to remember</h3>
   <ul class="mz-learn-list">
-    <li>All five worlds were the same problem: places and links, a start, a goal and a budget.</li>
+    <li>All six worlds were the same problem: places and links, a start, a goal and a budget.</li>
     <li>Wrong turns are the price of searching by walking. A planner searches first and moves second.</li>
     <li>Real AI systems add skills around the search: sensing, checking and recovering. Larger systems split those jobs between agents.</li>
   </ul>
@@ -539,7 +543,8 @@ t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' '
 })();
 </script>
 <script defer src="assets/journeys.js"></script>
-<script defer src="assets/maze.js"></script>
+<script defer src="assets/maze.js?v=3"></script>
+<script defer src="assets/tc.js?v=2"></script>
 <script defer src="assets/site-nav.js"></script>
 <script src="assets/books-ring.js" defer></script>
 <script src="assets/protos.js" defer></script>
