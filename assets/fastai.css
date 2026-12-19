@@ -347,3 +347,24 @@
 .ba-app span.slot{background:#d7e7f7;font-weight:600}
 .ba-app.big span.slot{padding:12px 10px;font-size:15px}
 .ba-app em{font-style:normal;text-align:center;background:#3557A8;color:#fff;border-radius:10px;padding:8px;font-weight:700}
+
+/* Everyday-life guides (21-28) */
+.lf-doc{background:#fff;border:1px solid #e4dccb;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5;box-shadow:0 2px 8px rgba(0,0,0,.05);width:100%;max-width:440px}
+.lf-doc p{margin:0 0 3px}
+.lf-doc s{color:#C8372B}
+mark.lf-r{background:#f8d7d3;color:#8a1f16;padding:0 3px;border-radius:3px}
+mark.lf-y{background:#f6e7b8;color:#6b4c08;padding:0 3px;border-radius:3px}
+.lf-bars{width:100%;max-width:440px;display:grid;gap:6px}
+.lf-bar{display:grid;grid-template-columns:110px 1fr 38px;align-items:center;gap:8px;font-size:12.5px}
+.lf-bar i{display:block;height:14px;border-radius:7px;background:#1E6F6B;opacity:.8}
+.lf-bar.hot i{background:#C8372B}
+.lf-bar b{text-align:right;font-weight:600}
+.lf-day{width:100%;max-width:440px;display:grid;gap:5px}
+.lf-day div{display:grid;grid-template-columns:56px 1fr;gap:8px;background:#fff;border:1px solid #e4dccb;border-radius:8px;padding:7px 10px;font-size:13px}
+.lf-day b{color:#1E6F6B}
+.lf-big{font:700 64px/1 'Playfair Display',serif;color:#1D1F1E;background:#fff;border-radius:14px;padding:10px 26px;border:1px solid #e4dccb}
+.lf-card{max-width:560px;margin:0 auto 22px;background:#fff;border:2px solid #1D1F1E;border-radius:14px;padding:26px 30px;font-size:19px;line-height:1.55}
+.lf-card h3{font-family:'Playfair Display',serif;font-size:28px;margin:0 0 10px}
+.lf-card ol{margin:0 0 14px;padding-left:24px}
+.lf-card p{font-size:16px;margin:0}
+@media print{body *{visibility:hidden}.lf-card,.lf-card *{visibility:visible}.lf-card{position:absolute;top:0;left:0}}
