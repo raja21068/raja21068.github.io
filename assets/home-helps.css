@@ -167,3 +167,24 @@
 .hbk-s2{width:150px;height:150px;border:2px solid transparent;border-top-color:#C8372B;border-bottom-color:#1E6F6B;opacity:.55;animation:hbkspin 9s linear infinite reverse}
 @keyframes hbkspin{to{rotate:360deg}}
 @media (prefers-reduced-motion:reduce){.hbk-spin{animation:none}}
+
+/* life books: tight trio, cover opens on hover to show what is inside */
+.hbo-row{display:flex;justify-content:center;align-items:flex-end;gap:34px;max-width:900px;margin:6px auto 4px;position:relative;padding-bottom:6px}
+.hbo-row::after{content:"";position:absolute;left:8%;right:8%;bottom:34px;height:46px;background:radial-gradient(ellipse at center,rgba(29,31,30,.16),rgba(29,31,30,0) 70%);z-index:0}
+.hbo-col{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.hbo-c2{transform:translateY(-12px) scale(1.07)}
+.hbo-book{position:relative;width:236px;aspect-ratio:640/910;perspective:1200px;animation:hbkfloat 6s ease-in-out infinite;margin-bottom:16px}
+.hbo-c2 .hbo-book{animation-delay:-2s;animation-duration:6.6s}
+.hbo-c3 .hbo-book{animation-delay:-4s;animation-duration:5.4s}
+.hbo-book:hover,.hbo-book:focus-within{animation-play-state:paused}
+.hbo-in{position:absolute;inset:0;background:#fffdf6;border:1px solid #e4dcc6;border-radius:4px 6px 6px 4px;box-shadow:8px 12px 24px rgba(29,31,30,.28);padding:18px 16px 14px 20px;display:flex;flex-direction:column;overflow:hidden}
+.hbo-in b{font:700 11px/1.2 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#C8372B;margin-bottom:8px}
+.hbo-in ol{margin:0;padding-left:18px;font-size:.78rem;line-height:1.35;color:#2b2d2c;display:flex;flex-direction:column;gap:5px}
+.hbo-read{margin-top:auto;align-self:flex-start;background:#C8372B;color:#fff;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:99px;text-decoration:none}
+.hbo-cover{position:absolute;inset:0;display:block;transform-origin:left center;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1);border-radius:4px 6px 6px 4px;box-shadow:8px 12px 24px rgba(29,31,30,.32);backface-visibility:hidden;z-index:2}
+.hbo-cover img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.hbo-book:hover .hbo-cover,.hbo-book:focus-within .hbo-cover{transform:rotateY(-128deg)}
+.hbo-cover:focus-visible{outline:3px solid #1E6F6B;outline-offset:4px}
+.hbo-book:hover .hbo-cover{pointer-events:none}
+@media (max-width:900px){.hbo-row{flex-direction:column;align-items:center;gap:30px}.hbo-c2{transform:none}}
+@media (prefers-reduced-motion:reduce){.hbo-book{animation:none}.hbo-cover{transition:none}}
