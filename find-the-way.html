@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Find the Way: A Maze With One Route, a Fuel Gauge and a Clock | Dr. Rajesh Kumar</title>
+<title>Find the Way to the Queen&rsquo;s House: A Path Game With Lantern Oil and a Clock | Dr. Rajesh Kumar</title>
 <!-- seo:begin -->
-<meta name="description" content="A 1-minute maze game. Only one route wins, wrong turns burn fuel and the clock is running. Then see how a computer solves it instantly. Free, no sign-up.">
+<meta name="description" content="A 1-minute path game. Reach the queen's house: only one route wins, wrong turns burn lantern oil and night is falling. Then see how a computer solves it instantly. Free, no sign-up.">
 <link rel="canonical" href="https://raja21068.github.io/find-the-way.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dr. Rajesh Kumar">
-<meta property="og:title" content="Find the Way: A Maze With One Route, a Fuel Gauge and a Clock">
-<meta property="og:description" content="Only one route wins. Wrong turns burn fuel. Beat the clock.">
+<meta property="og:title" content="Find the Way to the Queen&rsquo;s House: A Path Game With Lantern Oil and a Clock">
+<meta property="og:description" content="Only one path reaches the queen's house. Wrong turns burn oil.">
 <meta property="og:url" content="https://raja21068.github.io/find-the-way.html">
 <meta property="og:image" content="https://raja21068.github.io/brand-banner.jpg">
 <meta property="og:image:width" content="1400">
@@ -104,15 +104,15 @@
 </header>
 <main id="main">
 <span id="top"></span>
-<section class="page-hero"><div class="wrap"><span class="eyebrow">Play &middot; 1 minute &middot; free</span><h1>Find the way before the fuel runs out</h1><p class="lede">Every junction offers up to five ways on, and only one leads to the flag. The rest are dead ends. Every step burns fuel, wrong turns and steps back included, and the clock is running. Think before you walk.</p></div></section>
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Play &middot; 1 minute &middot; free</span><h1>Find the way to the queen&rsquo;s house</h1><p class="lede">Walk the explorer across the floating island to the queen's house. At each fork, only one path leads there and the rest end in dead ends. The first island has just two or three paths, and each level adds more. Every step burns lantern oil, and night is falling. Think before you walk.</p></div></section>
 <section class="section" id="mz"><div class="wrap">
 <div class="mz-game">
   <div class="mz-hud">
-    <div class="mz-gauge"><span>Fuel <b id="mz-fuel-n"></b></span><div class="mz-bar"><b id="mz-fuel"></b></div></div>
-    <div class="mz-gauge"><span>Time <b id="mz-time-n"></b></span><div class="mz-bar t"><b id="mz-time"></b></div></div>
+    <div class="mz-gauge"><span>Lantern oil <b id="mz-fuel-n"></b></span><div class="mz-bar"><b id="mz-fuel"></b></div></div>
+    <div class="mz-gauge"><span>Night <b id="mz-time-n"></b></span><div class="mz-bar t"><b id="mz-time"></b></div></div>
     <span class="mz-level" id="mz-level"></span>
   </div>
-  <div class="mz-board"><canvas id="mz-cv" tabindex="0" aria-label="Hexagon maze. Drag along the passages, or use the keys Q, E, A, D, Z and C, to move the red dot to the gold flag."></canvas></div>
+  <div class="mz-board"><canvas id="mz-cv" tabindex="0" aria-label="Hexagon maze. Drag along the passages, or use the keys Q, E, A, D, Z and C, to walk the explorer to the queen's house."></canvas></div>
   <div class="mz-pad" aria-label="Move buttons"><button type="button" data-d="4" aria-label="North-west">&#8598;</button><button type="button" data-d="5" aria-label="North-east">&#8599;</button><button type="button" data-d="0" aria-label="East">&rarr;</button><button type="button" data-d="3" aria-label="West">&larr;</button><button type="button" data-d="2" aria-label="South-west">&#8601;</button><button type="button" data-d="1" aria-label="South-east">&#8600;</button></div>
   <p class="mz-msg" id="mz-msg" aria-live="polite"></p>
   <div class="mz-result" id="mz-result" hidden><p class="mz-ai" id="mz-ai"></p><div class="mz-btns"><button type="button" class="btn btn-orange" id="mz-again">Next level</button><button type="button" class="btn btn-outline" id="mz-show">Show the one route</button></div></div>
