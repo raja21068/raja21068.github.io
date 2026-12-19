@@ -40,6 +40,7 @@
 <link rel="stylesheet" href="assets/books.css">
 <link rel="stylesheet" href="assets/site-nav.css">
 <link rel="stylesheet" href="assets/home-helps.css">
+<link rel="stylesheet" href="assets/maze.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -323,6 +324,67 @@ t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' '
     <p class="exp-note">A small shape matcher running in your browser, not a deep neural network. Nothing you draw leaves this page.</p>
   </div>
 </section>
+<section class="section" id="route" aria-labelledby="rt-h"><div class="wrap">
+<span class="eyebrow">Play &middot; 1 minute</span>
+<h2 id="rt-h">Find the one right route</h2>
+<p class="lede">Five worlds: a warehouse robot, a city car, a data packet, a robot room and a lantern explorer. At each fork only one path reaches the goal. Level 1 has two or three paths, and every level adds more.</p>
+<div class="mz-game">
+  <div class="mz-hud">
+    <div class="mz-gauge"><span><i id="mz-fuel-l" style="font-style:normal">Battery</i> <b id="mz-fuel-n"></b></span><div class="mz-bar"><b id="mz-fuel"></b></div></div>
+    <div class="mz-gauge"><span><i id="mz-time-l" style="font-style:normal">Time</i> <b id="mz-time-n"></b></span><div class="mz-bar t"><b id="mz-time"></b></div></div>
+    <span class="mz-level" id="mz-level"></span>
+  </div>
+  <div class="mz-board"><canvas id="mz-cv" tabindex="0" aria-label="Hexagon maze. Drag along the passages, or use the keys Q, E, A, D, Z and C, to move to the goal."></canvas></div>
+  <div class="mz-pad" aria-label="Move buttons"><button type="button" data-d="4" aria-label="North-west">&#8598;</button><button type="button" data-d="5" aria-label="North-east">&#8599;</button><button type="button" data-d="0" aria-label="East">&rarr;</button><button type="button" data-d="3" aria-label="West">&larr;</button><button type="button" data-d="2" aria-label="South-west">&#8601;</button><button type="button" data-d="1" aria-label="South-east">&#8600;</button></div>
+  <p class="mz-msg" id="mz-msg" aria-live="polite"></p>
+  <div class="mz-result" id="mz-result" hidden><p class="mz-ai" id="mz-ai"></p><div class="mz-btns"><button type="button" class="btn btn-orange" id="mz-again">Next level</button><button type="button" class="btn btn-outline" id="mz-learn-btn">What did I learn?</button><button type="button" class="btn btn-outline" id="mz-show">Show the one route</button></div></div>
+  <button type="button" class="mz-link" id="mz-new">New maze</button>
+</div>
+<p class="mz-note">Drag a finger or mouse along the passages, tap the six buttons, or use the keys Q E / A D / Z C (arrows work too). The clock starts at your first move. Every maze is made fresh in your browser, and nothing you do is sent anywhere.</p>
+<p class="mz-note">Want a different game? <a href="be-the-ai.html">Be the AI: guess the next word &rarr;</a> &middot; <a href="find-the-way.html">Full-page version &rarr;</a></p>
+</div></section>
+<section class="mz-learn" id="mz-learn" hidden aria-labelledby="mz-learn-h"><div class="wrap">
+  <h2 id="mz-learn-h">What you just did, explained as an AI agent</h2>
+  <p class="mz-learn-lede" id="mz-learn-stats"></p>
+  <h3>1. One agent with six skills</h3>
+  <p>Imagine building an autonomous maze-solver agent. Each skill is something you did while playing.</p>
+  <div class="mz-ag">
+    <div class="mz-ag-top"><b>Maze solver agent</b><span>Goal: reach the destination at minimum cost</span></div>
+    <div class="mz-ag-arrow">&darr;</div>
+    <div class="mz-ag-grid">
+      <div><i class="fas fa-eye"></i><b>Perception</b><span>Understand the map</span><em>You read the picture.</em></div>
+      <div><i class="fas fa-project-diagram"></i><b>Mapping</b><span>Build a graph of paths</span><em>You saw forks as nodes and paths as links.</em></div>
+      <div><i class="fas fa-route"></i><b>Planning</b><span>Find the best route</span><em>You picked a way at every fork.</em></div>
+      <div><i class="fas fa-gas-pump"></i><b>Resource</b><span>Manage the fuel budget</span><em>You watched the fuel and the clock.</em></div>
+      <div><i class="fas fa-shield-alt"></i><b>Validation</b><span>Check the route is valid</span><em>The game refused moves through walls.</em></div>
+      <div><i class="fas fa-sync-alt"></i><b>Recovery</b><span>Replan after a failure</span><em>You stepped back after a wrong turn.</em></div>
+    </div>
+    <div class="mz-ag-arrow">&darr;</div>
+    <div class="mz-ag-end"><i class="fas fa-check-circle"></i><b>Verified best route</b></div>
+  </div>
+  <h3>2. A team of agents</h3>
+  <p>Now imagine several agents working on the same map, each with one job.</p>
+  <div class="mz-ag">
+    <div class="mz-ag-top"><b>Orchestrator agent</b><span>Assigns tasks and coordinates the other agents</span></div>
+    <div class="mz-ag-arrow">&darr;</div>
+    <div class="mz-ag-team">
+      <div><b>Agent A</b><span>Find the shortest path</span></div>
+      <div><b>Agent B</b><span>Find the lowest fuel cost</span></div>
+      <div><b>Agent C</b><span>Find an alternative route</span></div>
+      <div><b>Agent D</b><span>Verify all solutions</span></div>
+    </div>
+    <div class="mz-ag-arrow">&darr;</div>
+    <div class="mz-ag-end"><b>Decision and final route selection</b></div>
+  </div>
+  <p class="mz-learn-small">In this game every step costs the same, so all four agents would find the same single route. On real maps, with traffic, tolls or closures, their answers can differ, and that is when a team helps.</p>
+  <h3>What to remember</h3>
+  <ul class="mz-learn-list">
+    <li>All five worlds were the same problem: places and links, a start, a goal and a budget.</li>
+    <li>Wrong turns are the price of searching by walking. A planner searches first and moves second.</li>
+    <li>Real AI systems add skills around the search: sensing, checking and recovering. Larger systems split those jobs between agents.</li>
+  </ul>
+  <p class="mz-learn-small">These diagrams are a teaching model, not a description of one particular product.</p>
+</div></section>
 <!-- books:begin -->
 <section class="hbk" id="library" aria-labelledby="hbk-h"><div class="wrap">
 <span class="eyebrow">Free books · no sign-up · no cost, ever</span>
@@ -502,6 +564,7 @@ t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' '
 </script>
 <script defer src="assets/journeys.js"></script>
 <script defer src="assets/foolai.js"></script>
+<script defer src="assets/maze.js"></script>
 <script defer src="assets/site-nav.js"></script>
 <script src="assets/books-ring.js" defer></script>
 <script src="assets/protos.js" defer></script>

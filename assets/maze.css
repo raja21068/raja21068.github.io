@@ -45,3 +45,6 @@
 .mz-learn-list{color:#c4ccd6;max-width:720px;padding-left:20px}.mz-learn-list li{margin:7px 0}
 .mz-learn .mz-learn-small{font-size:.84rem;color:#8d98a8}
 @media(max-width:520px){.mz-ag-grid,.mz-ag-team{grid-template-columns:1fr}}
+
+#route .mz-game{margin-top:22px}
+#route .lede{max-width:720px}
