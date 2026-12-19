@@ -288,33 +288,33 @@
     }
 
     var THEMES = [
-      { name: 'Warehouse', fuelL: 'Battery', timeL: 'Shift clock', unit: 'battery', goal: 'the packing station', intro: 'Carry the box to the packing station. Dead ends are blocked aisles.', outFuel: 'The battery went flat.', outTime: 'The shift ended.',
+      { name: 'Warehouse', fuelL: 'Battery', timeL: 'Shift clock', unit: 'battery', goalName: 'the packing station', intro: 'Carry the box to the packing station. Dead ends are blocked aisles.', outFuel: 'The battery went flat.', outTime: 'The shift ended.',
         note: 'Warehouse robots plan routes with search methods such as A* or Dijkstra, weighing distance and battery use.',
         bg: sceneWarehouse, cliff: true, side: '#25272b', tile: function (r, c) { return ((r + c) & 1) ? '#52565d' : '#565a61'; },
         strips: [['#3c3f45', .66, .06], ['#6d7179', .58, 0], ['rgba(255,255,255,.55)', .05, 0, [.16, .16]]], plaza: null, trail: ['#3aa0ff', '#ffd35a', '#ff5a48'], glow: 6,
         decor: function (x, y, s, q) { shelf(x, y, s); }, dead: function (x, y) { robot(x, y, false, '#f0861f'); }, goal: packing, me: function (x, y) { robot(x, y, true); }, start: '#3aa0ff' },
-      { name: 'City', fuelL: 'Fuel', timeL: 'Time', unit: 'fuel', goal: 'the destination', intro: 'Drive to the destination pin. Dead ends are closed roads.', outFuel: 'The tank ran empty.', outTime: 'You arrived too late.',
+      { name: 'City', fuelL: 'Fuel', timeL: 'Time', unit: 'fuel', goalName: 'the destination', intro: 'Drive to the destination pin. Dead ends are closed roads.', outFuel: 'The tank ran empty.', outTime: 'You arrived too late.',
         note: 'Route planners in maps and self-driving cars search a road graph in a similar way, weighing distance, time and closures.',
         bg: sceneCity, cliff: true, side: '#080b11', tile: function (r, c) { return ((r * 3 + c) % 4) ? '#1c2434' : '#202a3d'; },
         strips: [['#2f394f', .72, 0], ['#0d1017', .62, 0], ['rgba(255,255,255,.55)', .045, 0, [.14, .14]]], plaza: null, trail: ['#4fd2ff', '#ffd35a', '#ff5a48'], glow: 10,
         decor: building, dead: barrier, goal: pin, me: car, start: '#4fd2ff' },
-      { name: 'Network', fuelL: 'Hops left', timeL: 'Latency budget', unit: 'hops', goal: 'the server', intro: 'Deliver the data packet to the server. Dead ends are offline nodes.', outFuel: 'The hop limit ran out and the network dropped the packet.', outTime: 'The packet timed out.',
+      { name: 'Network', fuelL: 'Hops left', timeL: 'Latency budget', unit: 'hops', goalName: 'the server', intro: 'Deliver the data packet to the server. Dead ends are offline nodes.', outFuel: 'The hop limit ran out and the network dropped the packet.', outTime: 'The packet timed out.',
         note: 'Routers choose paths through a network with shortest-path methods, and a hop limit (TTL) drops packets that wander.',
         bg: sceneNet, cliff: true, side: '#0a2a4a', tile: function () { return '#0b2140'; },
         strips: [['rgba(40,110,200,.35)', .2, 0], ['#58b4ff', .05, 0]], plaza: ['#58b4ff', '#0b2a4d', .22], trail: ['#5ef0d8', '#ffd35a', '#ff5a48'], glow: 12,
         decor: function (x, y, s, q) { ctx.strokeStyle = 'rgba(88,180,255,.25)'; ctx.fillStyle = 'rgba(40,80,140,.25)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y - R * .1, R * .1 * s + R * .05, 0, 7); ctx.fill(); ctx.stroke(); }, dead: offline, goal: server, me: packet, start: '#5ef0d8' },
-      { name: 'Robot room', fuelL: 'Battery', timeL: 'Time', unit: 'battery', goal: 'the stop sign', intro: 'Steer the robot to the red stop sign. Walls block the way; green signs mark dead ends.', outFuel: 'The robot ran out of battery.', outTime: 'Time ran out.',
+      { name: 'Robot room', fuelL: 'Battery', timeL: 'Time', unit: 'battery', goalName: 'the stop sign', intro: 'Steer the robot to the red stop sign. Walls block the way; green signs mark dead ends.', outFuel: 'The robot ran out of battery.', outTime: 'Time ran out.',
         note: 'Mobile robots map a room, then plan around obstacles with methods such as A*, or sampling planners like RRT.',
         bg: sceneRoom, cliff: true, side: '#8a5222', tile: function (r, c) { return ((r + c) & 1) ? '#9a9da2' : '#9fa2a7'; },
         strips: [['#c7c9cd', .6, 0]], plaza: null, trail: ['#1f2fe0', '#e08a00', '#d6322a'], glow: 0,
         decor: wallBlock, dead: sign, goal: stopSign, me: rover, start: '#1f2fe0' },
-      { name: 'Island', fuelL: 'Lantern oil', timeL: 'Night', unit: 'oil', goal: 'the queen\u2019s house', intro: 'Guide the explorer to the queen\u2019s house across the floating island.', outFuel: 'The lantern went out.', outTime: 'Night has fallen.',
+      { name: 'Island', fuelL: 'Lantern oil', timeL: 'Night', unit: 'oil', goalName: 'the queen\u2019s house', intro: 'Guide the explorer to the queen\u2019s house across the floating island.', outFuel: 'The lantern went out.', outTime: 'Night has fallen.',
         note: 'A computer searches every branch at once, which is how game AI finds a route through a map.',
         bg: sceneIsland,
         cliff: true, side: '#16302f', tile: function (r, c) { return ((r * 7 + c * 3) % 5 < 2) ? '#2c6a45' : '#2f7449'; },
         strips: [['#2b3347', .66, .09], ['#8a94aa', .58, 0], ['rgba(60,70,92,.5)', .5, 0, [.16, .2]]], plaza: ['#98a2b8', '#2b3347', .34, 'solid'], trail: ['#5ef0d8', '#ffd35a', '#ff5a48'], glow: 8,
         decor: tree, dead: orb, goal: house, me: explorer, start: '#5ef0d8' },
-      { name: 'Blockchain', fuelL: 'Gas', timeL: 'Block time', unit: 'gas', goal: 'the Merkle root', intro: 'Carry your hash up the chain to the gold Merkle root. Red blocks are invalid forks.', outFuel: 'You ran out of gas.', outTime: 'The block was sealed without you.',
+      { name: 'Blockchain', fuelL: 'Gas', timeL: 'Block time', unit: 'gas', goalName: 'the Merkle root', intro: 'Carry your hash up the chain to the gold Merkle root. Red blocks are invalid forks.', outFuel: 'You ran out of gas.', outTime: 'The block was sealed without you.',
         note: 'In a blockchain, blocks are linked by hashes, and a Merkle tree lets you prove one transaction is inside a block by checking one short route of hashes, one per level, not every transaction.',
         bg: sceneChain, cliff: true, side: '#120d33', tile: function (r, c) { return ((r + c) & 1) ? '#1b1648' : '#1f1a52'; },
         strips: [['#2e2570', .66, .06], ['#7a63e0', .5, 0], ['rgba(94,240,216,.6)', .05, 0, [.14, .14]]], plaza: null, trail: ['#5ef0d8', '#ffd35a', '#ff5a48'], glow: 9,
@@ -419,7 +419,7 @@
       $('mz-again').textContent = last ? 'Play again from level 1' : 'Next level →'; $('mz-result').hidden = false; $('mz-show').hidden = false; $('mz-show').textContent = 'Show the one route'; $('mz-learn-btn').hidden = !tally.levels; if (last) setTimeout(function () { showLearn(true); }, 900);
     }
     function lose(why) {
-      stop(); state = 'lost'; why = why === 'fuel' ? THEMES[lvl].outFuel : THEMES[lvl].outTime; say('<b>' + why + '</b> You did not reach ' + THEMES[lvl].goal + '.', 'bad');
+      stop(); state = 'lost'; why = why === 'fuel' ? THEMES[lvl].outFuel : THEMES[lvl].outTime; say('<b>' + why + '</b> You did not reach ' + THEMES[lvl].goalName + '.', 'bad');
       $('mz-ai').textContent = facts() + 'A computer finds the one route in ' + ai() + ' by searching every branch at once. ' + THEMES[lvl].note + ' Try again and think a few turns ahead.';
       $('mz-again').textContent = 'Try a new maze'; $('mz-result').hidden = false; $('mz-show').hidden = false; $('mz-show').textContent = 'Show me the route';
     }
