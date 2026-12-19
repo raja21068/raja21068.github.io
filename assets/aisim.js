@@ -59,6 +59,24 @@
     }else{inView=true;play()}
   });
 
+  // tab pickers: [data-tabs] > [role=tablist] > [role=tab][aria-controls], panels [role=tabpanel]
+  [].forEach.call(document.querySelectorAll('[data-tabs]'),function(box){
+    var tabs=[].slice.call(box.querySelectorAll('[role=tab]'));
+    function pick(t,focus){
+      tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;
+        var p=document.getElementById(b.getAttribute('aria-controls'));if(p)p.hidden=!on});
+      if(focus)t.focus();
+    }
+    tabs.forEach(function(b,i){
+      b.addEventListener('click',function(){pick(b)});
+      b.addEventListener('keydown',function(e){var j=i;
+        if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(i-1+tabs.length)%tabs.length;else return;
+        e.preventDefault();pick(tabs[j],true)});
+    });
+    var h=location.hash.slice(1),start=tabs.filter(function(b){return b.getAttribute('aria-controls')===h})[0];
+    pick(start||tabs[0]);
+  });
+
   // copy buttons for sample prompts: <button class="sim-copy" data-copy="#id">
   [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){
     b.addEventListener('click',function(){
