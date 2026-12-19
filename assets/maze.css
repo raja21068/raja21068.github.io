@@ -23,3 +23,25 @@
 .mz-link{margin-top:14px;background:none;border:0;padding:0;font:600 .9rem 'DM Sans',sans-serif;color:#1E6F6B;text-decoration:underline;cursor:pointer}
 .mz-note{max-width:600px;margin:24px auto 0;font:400 .88rem/1.5 'DM Sans',sans-serif;color:#7a7766}
 .mz-game [hidden]{display:none!important}
+
+.mz-learn{background:#05080d;color:#e8edf3;padding:44px 0 52px;margin-top:20px}
+.mz-learn[hidden]{display:none!important}
+.mz-learn h2{font-family:'Playfair Display',serif;color:#fff;font-size:clamp(1.5rem,3vw,2rem);margin:0 0 10px}
+.mz-learn h3{color:#fff;font-size:1.15rem;margin:30px 0 6px}
+.mz-learn p{color:#c4ccd6;max-width:720px}
+.mz-learn-lede{font-size:1.02rem;color:#e8edf3!important}
+.mz-ag{max-width:760px;border:1px solid #1b2433;border-radius:14px;padding:16px;margin:14px 0}
+.mz-ag-top{background:#071020;border-radius:10px;text-align:center;padding:16px 12px}
+.mz-ag-top b{display:block;color:#fff;font-size:1.1rem}.mz-ag-top span{color:#aeb8c6;font-size:.88rem}
+.mz-ag-arrow{color:#8793a3;padding:6px 4px;font-size:1.1rem}
+.mz-ag-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;padding:6px 8px}
+.mz-ag-grid i{display:block;font-size:1.15rem;color:#e8edf3;margin-bottom:8px}
+.mz-ag-grid b{display:block;color:#fff;font-size:1.02rem}.mz-ag-grid span{display:block;color:#aeb8c6;font-size:.86rem}
+.mz-ag-grid em{display:block;font-style:normal;color:#5ef0d8;font-size:.82rem;margin-top:5px}
+.mz-ag-team{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;text-align:center;padding:6px 8px}
+.mz-ag-team b{display:block;color:#fff}.mz-ag-team span{color:#aeb8c6;font-size:.86rem}
+.mz-ag-end{background:#07150d;border-radius:10px;text-align:center;padding:16px 12px;color:#fff}
+.mz-ag-end i{display:block;color:#22c55e;font-size:1.3rem;margin-bottom:6px}.mz-ag-end b{font-size:1.05rem}
+.mz-learn-list{color:#c4ccd6;max-width:720px;padding-left:20px}.mz-learn-list li{margin:7px 0}
+.mz-learn .mz-learn-small{font-size:.84rem;color:#8d98a8}
+@media(max-width:520px){.mz-ag-grid,.mz-ag-team{grid-template-columns:1fr}}
