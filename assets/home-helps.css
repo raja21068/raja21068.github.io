@@ -278,4 +278,19 @@ svg.pt-art{height:auto;max-height:100%}
 .pt-links a{font-weight:700;color:#1E6F6B;text-decoration:none;border-bottom:2px solid rgba(30,111,107,.25)}
 .pt-links a:hover{border-color:#1E6F6B}
 .pt-more{margin:20px 0 0;color:#5d5a50}
-@media(max-width:900px){.pt{grid-template-columns:1fr}.pt-rail{flex-direction:row;overflow-x:auto}.pt-tab small{display:none}.pt-panel{grid-template-columns:1fr}}
+@media(max-width:900px){.pt{grid-template-columns:1fr;border-radius:18px}
+.pt-rail{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}
+.pt-tab{padding:11px 10px;gap:9px;border-radius:11px;align-items:flex-start}
+.pt-tab i{font-size:1.15rem;line-height:1.1}
+.pt-tab b{font-size:.84rem;line-height:1.25}
+.pt-tab small{display:none}
+.pt-stage{min-height:0}
+.pt-panel{grid-template-columns:1fr}
+.pt-vis{min-height:0;height:190px}
+.pt-vis svg.pt-art{width:100%;height:190px}
+.pt-txt{padding:20px 18px 22px}
+.pt-q{font-size:1.35rem;margin:8px 0 14px}
+.pt-beats{gap:11px;margin-bottom:16px}
+.pt-beats dd{font-size:.95rem}
+.pt-links{gap:8px 18px}.pt-links a{padding:4px 0}
+.pt-more{font-size:.92rem}}
