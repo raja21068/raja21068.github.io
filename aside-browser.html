@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="assets/paths.css">
 <link rel="stylesheet" href="assets/site-nav.css"><link rel="stylesheet" href="assets/multichain.css"><link rel="stylesheet" href="assets/pages2.css">
 <style>main code{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<link rel="stylesheet" href="assets/agentdemo.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -113,6 +114,7 @@
 <section class="section alt"><div class="wrap p2">
 <span class="eyebrow">What it is</span><h2>A browser an agent can act inside</h2>
 <p class="lede" style="max-width:760px"><a href="https://aside.com" target="_blank" rel="noopener"><b>Aside</b></a> is a Chromium-based desktop browser with a built-in AI agent. Instead of calling a website's API, it clicks and types inside websites you're already signed in to &mdash; a journal's submission portal, your library's database, your LinkedIn account &mdash; the same way you would by hand, only automated. It ships a CLI, a local MCP server, and a skill that lets an agent like Claude Code drive it directly. It is a separate company's product: I have no affiliation with it, and it can change its pricing or shut down like any startup.</p>
+<div class="ad" id="ad" role="img" aria-label="Animated example of an agentic browser: you give a task, it reads your folder, searches jobs, scores three at once, fills a form and stops at the Review page for you to submit"><div class="ad-top"><i></i><i></i><i></i><em>folder://my-job-folder</em><b>Example run</b></div><div class="ad-body"><div class="ad-side"><h6>Agents</h6><div><span class="d" style="background:#1E6F6B"></span>Research</div><div class="on"><span class="d" style="background:#C8372B"></span>Jobs</div><div><span class="d" style="background:#B07A12"></span>Writing</div><h6>Tasks</h6><div class="on">Find data analyst jobs</div><div>Write an investor report</div><div>Find the recipe on video</div></div><div class="ad-main"><div class="ad-title">Find data analyst jobs for me</div><div class="ad-chat"></div><div class="ad-reply">Reply, @ for context<b>&#9632;</b></div></div><div class="ad-prev"></div></div><div class="ad-ctl"><span>An example I drew. Not a real site, and not any company's screen.</span><button type="button">Pause</button></div><span class="ad-cur"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z" fill="#1D1F1E" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></span></div>
 <figure style="margin:14px 0 18px;max-width:800px"><img src="images/agent-browser-demo.gif" width="800" height="450" loading="lazy" alt="An example agentic browser: you type a task, the agent reads a page, saves a file, then pauses and asks before sending an email" style="width:100%;height:auto;border-radius:14px;border:2px solid #1D1F1E"><figcaption style="font:400 .82rem/1.5 'DM Sans',sans-serif;color:#5a574a;margin-top:6px">An example of how an agentic browser works. My own drawing, not Aside's screen and not a real site.</figcaption></figure>
 </div></section>
 
@@ -256,5 +258,6 @@ If Aside's Settings page shows an absolute path for the CLI, use that path inste
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
-<script defer src="assets/site-nav.js"></script></body>
+<script defer src="assets/site-nav.js"></script><script src="assets/agentdemo.js?v=1" defer></script>
+</body>
 </html>
