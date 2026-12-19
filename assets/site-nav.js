@@ -79,7 +79,7 @@
       li('teaching.html', 'Class Video Library') +
       liExt('https://raja21068.github.io/learn.ai/', 'Learn.AI') +
       liExt('https://raja21068.github.io/claude-chatgpt-academic-research-skills', 'Academic Research Skills') + '</ul>') +
-    (zh ? '' : '<p class="grp">Discover &amp; Solve</p><ul>' + li('solve.html', 'Pick your problem: all 10') + li('stats-clinic.html', 'Statistics clinic') + li('research-workbench.html', 'Research Workbench') + '</ul>') +
+    (zh ? '' : '<p class="grp">Discover &amp; Solve</p><ul>' + li('solve.html', 'Pick your problem: all 10') + li('stats-clinic.html', 'Statistics clinic') + li('research-workbench.html', 'Research Workbench') + li('brand-studio.html', 'Brand Studio') + '</ul>') +
     (zh ? '' : '<p class="grp">Fast AI Learning</p><ul>' +
       li('fast-ai.html', 'Start here: all 29 guides') + li('use-ai-well.html', 'Use AI Well in 5 Steps') + li('ai-features.html', 'Beyond the Chat Box') + li('prompt-sim.html', 'Prompt Simulator') + li('prompt-ways.html', 'Right in Two Tries') + li('which-ai.html', 'Which AI for Which Task') +
       li('ai-pictures.html', 'Images &amp; Logos') + li('ai-figures.html', 'Paper Figures') + li('ai-video-make.html', 'Make a Video') + li('ai-video.html', 'Edit a Video') + li('ai-tasks.html', 'Hand Off &amp; Schedule') +
