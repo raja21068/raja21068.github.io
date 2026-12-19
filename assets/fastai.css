@@ -257,3 +257,17 @@
 .ag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .ag-grid .sim-node{margin:0;min-height:74px}
 .ag-grid .sim-node small{display:block;font-weight:400;opacity:.75;font-size:11px;line-height:1.3;margin-top:2px}
+
+/* features page */
+.ft-box{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #ddd5c2;border-radius:22px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.ft-plus{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid #ccc;font-weight:700;color:#555;flex:none;transition:.3s}
+.ft-plus.on{background:#C8372B;color:#fff;border-color:#C8372B;box-shadow:0 0 0 6px rgba(200,55,43,.18);transform:rotate(45deg)}
+.ft-ph{flex:1;color:#999;font-size:14px}
+.ft-go{width:28px;height:28px;border-radius:50%;background:#1D1F1E;color:#fff;display:grid;place-items:center;font-size:12px}
+.ft-cap{text-align:center;color:#777;font-size:13px;margin-top:14px}
+.ft-menu{margin:10px 0 0 4px;background:#fff;border:1px solid #e4dccb;border-radius:12px;padding:6px;width:220px;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.ft-menu span{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:8px;font-size:13px}
+.ft-menu span i{width:16px;color:#1E6F6B}
+.ft-menu span.hi{background:#F3EDDD;font-weight:600;outline:2px solid #C8372B}
+.ft-card{margin:12px auto;width:78%;background:linear-gradient(135deg,#1E6F6B,#14504d);color:#fff;border-radius:14px;padding:22px;display:grid;gap:8px;text-align:center;transform:rotateX(8deg);box-shadow:0 14px 30px rgba(0,0,0,.2)}
+.ft-card em{font-size:12px;opacity:.7}
