@@ -134,3 +134,47 @@
   }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 })();
+
+/* Search button (all pages): loads assets/search.js on first use. Press "/" to open. */
+(function () {
+  'use strict';
+  var me = document.currentScript, base = me ? me.src : location.href;
+  var root = new URL('../', base).href;
+  var zh = /^zh/i.test(document.documentElement.lang || '');
+  function ready(fn){ if (document.body) fn(); else document.addEventListener('DOMContentLoaded', fn); }
+  function open(){
+    if (window.SiteSearch) { window.SiteSearch.open(); return; }
+    var s = document.createElement('script'); s.src = root + 'assets/search.js'; document.head.appendChild(s);
+  }
+  ready(function(){
+    var wrap = document.querySelector('.site-header .wrap'); if (!wrap || wrap.querySelector('.nav-search')) return;
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = root + 'assets/search.css'; document.head.appendChild(l);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'nav-search'; b.setAttribute('aria-label', zh ? '搜索网站' : 'Search the site');
+    b.innerHTML = '<i class="fas fa-search" aria-hidden="true"></i><span>' + (zh ? '搜索' : 'Search') + '</span><kbd>/</kbd>';
+    wrap.appendChild(b);
+    b.addEventListener('click', open);
+    document.addEventListener('keydown', function(e){
+      var t = e.target, typing = t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable);
+      if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); open(); }
+    });
+  });
+})();
+
+/* "Last updated" line in the footer, from assets/updated.json (the date of the last change to this page). */
+(function () {
+  'use strict';
+  var me = document.currentScript, root = new URL('../', me ? me.src : location.href).href;
+  var file = decodeURIComponent(location.pathname.replace(/^.*\/(?=[^/]*$)/, '') || 'index.html');
+  if (/\/Research_Lab\//.test(location.pathname)) return;
+  var zh = /^zh/i.test(document.documentElement.lang || '');
+  function go() {
+    var p = document.querySelector('.foot-bottom p'); if (!p) return;
+    fetch(root + 'assets/updated.json').then(function (r) { return r.json(); }).then(function (m) {
+      var d = m[file]; if (!d) return;
+      var t = new Date(d + 'T00:00:00'), s = zh ? d : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      var e = document.createElement('span'); e.className = 'foot-updated';
+      e.textContent = (zh ? ' \u00b7 \u6700\u540e\u66f4\u65b0\uff1a' : ' \u00b7 Page last updated ') + s; p.appendChild(e);
+    }).catch(function () {});
+  }
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+})();
