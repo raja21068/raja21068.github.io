@@ -300,30 +300,6 @@ t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' '
 <p class="pt-more">Also in my research: sharded blockchain consensus, private image-generation LLMs, PET-CT federated learning. <a class="link-arrow" href="research.html">See all research &rarr;</a></p>
   </div>
 </section>
-<section class="exp ga" id="foolai" aria-labelledby="fa-h">
-  <div class="wrap">
-    <span class="eyebrow">Play &middot; 30 seconds</span>
-    <h2 id="fa-h">Can you fool an AI?</h2>
-    <p class="lede">Draw a shape. A small AI guesses what it is. Then try to trick it: draw something you can still read, but the AI gets wrong.</p>
-    <div class="ga-game" id="fa-game">
-      <div class="ga-left">
-        <div class="ga-board"><canvas id="fa-cv" aria-label="Drawing area. Draw one stroke with your mouse or finger."></canvas><span class="ga-hint">Draw here &middot; one stroke</span></div>
-        <div class="ga-row"><button type="button" id="fa-clear" class="btn btn-outline">Clear</button><span class="ga-round" id="fa-round">Round 1 of 6</span></div>
-      </div>
-      <div class="ga-right">
-        <p class="ga-task read" id="fa-task"></p>
-        <div class="ga-bars" id="fa-bars" aria-live="polite"></div>
-        <div class="ga-seeing"><canvas id="fa-eye" width="112" height="112" aria-hidden="true"></canvas><p><b>What the AI sees.</b> Your path in <span class="r">red</span>, turned and stretched to a square, laid over its closest stored shape in <span class="t">teal</span>. It scores how far apart the two lines are.</p></div>
-        <p class="ga-msg" id="fa-msg" aria-live="polite"></p>
-        <div class="ga-yn" id="fa-yn" hidden><button type="button" id="fa-yes" class="btn btn-orange">Yes, still a clear shape</button><button type="button" id="fa-no" class="btn btn-outline">No, it is a scribble</button></div>
-        <button type="button" id="fa-next" class="btn btn-dark" hidden>Next round &rarr;</button>
-        <div class="ga-end" id="fa-end" hidden><b id="fa-end-score"></b><p id="fa-end-text"></p><p class="ga-why">Why it works: this AI never knows what a star <i>is</i>. It only compares your pen path with stored shapes, so a path that falls between two shapes confuses it. Image AI has a version of the same blind spot, called an adversarial example, and it is a core problem in trustworthy medical AI.</p><button type="button" id="fa-again" class="btn btn-orange">Play again</button> <a class="link-arrow" href="research.html#hospital">Next: can you break a hospital AI? &rarr;</a></div>
-      </div>
-      <noscript><p class="exp-note">This game needs JavaScript.</p></noscript>
-    </div>
-    <p class="exp-note">A small shape matcher running in your browser, not a deep neural network. Nothing you draw leaves this page.</p>
-  </div>
-</section>
 <section class="section" id="route" aria-labelledby="rt-h"><div class="wrap">
 <span class="eyebrow">Play &middot; 1 minute</span>
 <h2 id="rt-h">Find the one right route</h2>
@@ -563,7 +539,6 @@ t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' '
 })();
 </script>
 <script defer src="assets/journeys.js"></script>
-<script defer src="assets/foolai.js"></script>
 <script defer src="assets/maze.js"></script>
 <script defer src="assets/site-nav.js"></script>
 <script src="assets/books-ring.js" defer></script>
