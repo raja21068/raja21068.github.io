@@ -40,3 +40,5 @@
 @media (max-width:620px){.tc-svg{min-width:540px}.tc-scroll::after{content:'';display:block}}
 .tc-swipe{display:none;font-size:.78rem;color:#7a7766;margin:4px 2px 0}
 @media (max-width:620px){.tc-swipe{display:block}}
+
+.tc-solo{max-width:760px;margin:0 auto}
