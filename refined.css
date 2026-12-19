@@ -434,3 +434,18 @@ h1.as-h2{font-size:clamp(36px,4.6vw,56px);font-weight:800;line-height:1.05}
 /* room for the Discover & Solve tab */
 .brand-text span{white-space:nowrap}
 @media (min-width:1025px){.mega-trigger{padding:7px 8px;gap:5px}}
+/* goal-based Fast AI menu */
+.fxm{display:flex;flex-direction:column;gap:10px;min-width:520px}
+.fxm-start{position:relative;display:block;background:#1D1F1E;color:#F3EDDD;border-radius:14px;padding:14px 48px 14px 16px;text-decoration:none}
+.fxm-start:hover{background:#2b2e2c}
+.fxm-badge{display:inline-block;background:#C8372B;color:#fff;font:700 11px 'DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:6px}
+.fxm-start b{display:block;font:700 17px 'DM Sans',sans-serif;color:#fff}.fxm-start small{display:block;font-size:13px;color:#cfc8b8;margin-top:2px}
+.fxm-start>i{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#F3B4A9}
+.fxm-h{font:700 12px 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#777;margin:4px 0 -2px 4px}
+.fxm-goals{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.fxm-g{display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:10px;color:#1D1F1E;text-decoration:none}
+.fxm-g:hover{background:#F3EDDD}
+.fxm-g>i{width:32px;height:32px;flex:0 0 32px;border-radius:9px;background:#F7DCD8;color:#C8372B;display:grid;place-items:center;font-size:14px}
+.fxm-g b{display:block;font-size:14.5px}.fxm-g small{display:block;font-size:12.5px;color:#666;margin-top:1px}
+.fxm-all{align-self:flex-start;font-weight:700;font-size:14.5px;color:#A82C22;text-decoration:none;padding:4px}
+.fxm-all:hover{text-decoration:underline}
