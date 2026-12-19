@@ -294,3 +294,10 @@ svg.pt-art{height:auto;max-height:100%}
 .pt-beats dd{font-size:.95rem}
 .pt-links{gap:8px 18px}.pt-links a{padding:4px 0}
 .pt-more{font-size:.92rem}}
+
+/* tiles: 8 shown, rest on demand; flatten on hover */
+.hp-tiles:not(.all) .hp-x{display:none}
+.hp-allbtn{margin:6px 10px 0;background:#1D1F1E;color:#fff;border:0;border-radius:99px;padding:12px 26px;font:700 1rem 'DM Sans',sans-serif;cursor:pointer;transition:filter .2s}
+.hp-allbtn:hover{filter:brightness(1.25)}
+.hp-allbtn[hidden]{display:none}
+.hp-tile:hover,.hp-tile:nth-child(even):hover{transform:translateZ(40px) scale(1.04) rotate(0)!important}
