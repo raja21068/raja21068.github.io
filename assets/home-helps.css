@@ -47,3 +47,15 @@
 .hp.js .hp-tile{opacity:0;translate:0 70px;rotate:x 35deg;transition:opacity .6s ease,translate .8s cubic-bezier(.2,.8,.2,1),rotate .8s cubic-bezier(.2,.8,.2,1),transform .3s ease,box-shadow .3s ease;transition-delay:calc(var(--i)*70ms)}
 .hp.js.in .hp-tile{opacity:1;translate:0 0;rotate:x 0deg}
 @media (prefers-reduced-motion:reduce){.hp.js .hp-hub,.hp.js .hp-arc,.hp.js .hp-tile{transition:none;opacity:1;translate:none;rotate:none}.hp.js .hp-hub{transform:translateX(-50%)}.hp.js .hp-arc{transform:none}}
+
+/* phase 1: visitor-first hero and free strip */
+.hero-alt{align-self:center;color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--orange);padding-bottom:2px}
+.hero-alt:hover{color:var(--orange)}
+.hero-by{margin:26px 0 0;font-size:15px;color:var(--muted);max-width:560px}
+.hero-by b{color:var(--ink)}
+.hero .hero-links{margin-top:14px}
+.fs{background:var(--ink);color:#F3EDDD}
+.fs ul{list-style:none;margin:0;padding:16px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 22px}
+.fs a{color:#F3EDDD;text-decoration:none;font-size:15px}
+.fs a b{font-family:'Playfair Display',serif;font-size:22px;color:#E8705F;margin-right:4px}
+.fs a:hover{color:#fff;text-decoration:underline}
