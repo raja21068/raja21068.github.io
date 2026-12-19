@@ -430,3 +430,7 @@ h1.as-h2{font-size:clamp(36px,4.6vw,56px);font-weight:800;line-height:1.05}
 .row-card>*{min-width:0}
 .row-card{overflow-wrap:anywhere}
 @media (max-width:640px){.row-card{grid-template-columns:110px minmax(0,1fr)}}
+
+/* room for the Discover & Solve tab */
+.brand-text span{white-space:nowrap}
+@media (min-width:1025px){.mega-trigger{padding:7px 8px;gap:5px}}
