@@ -130,3 +130,11 @@
 .hbk-col .hbk-r3:hover,.hbk-col .hbk-r3:focus-visible{transform:rotateY(0) rotateZ(1deg) scale(1.06)}
 .hbk-col .hbk-card{width:100%;flex:1;padding-top:52px}
 @media (max-width:900px){.hbk-row{grid-template-columns:1fr;max-width:420px}}
+/* books: showcase only (covers + caption) */
+.hbk-col .hbk-c{margin:0 0 18px}
+.hbk-cap{text-align:center;display:flex;flex-direction:column;gap:2px}
+.hbk-cap b{font-family:'Playfair Display',serif;font-size:1.05rem;line-height:1.25}
+.hbk-cap small{color:#5b564d;font-size:.88rem}
+.hbk-cap a,.hbk-note a{color:#C8372B;font-weight:600}
+.hbk-row{margin-bottom:6px}
+.hbk-note{margin-bottom:26px}
