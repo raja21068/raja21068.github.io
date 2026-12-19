@@ -74,3 +74,4 @@
 ## Discover & Solve
 - [Discover and Solve](https://raja21068.github.io/solve.html): Pick your problem, not a course. Ten real problems (research, statistics, AI at work, careers, publishing, small business, learning paths, reproducibility, coding, checking AI answers), each with research evidence, a route through existing guides, tools, a privacy warning, how to check the result and a starter prompt.
 - [Statistics Clinic](https://raja21068.github.io/stats-clinic.html): Answer up to five questions and get the right statistical test, its assumptions, code for Python, R and SPSS, and a real worked analysis.
+- [Research Workbench](https://raja21068.github.io/research-workbench.html): Seven stages from topic to research gap: a question builder with a search string, a literature matrix of six real PubMed papers, gap finding, method choice, and free Excel, CSV and Word templates.
