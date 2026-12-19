@@ -138,3 +138,32 @@
 .hbk-cap a,.hbk-note a{color:#C8372B;font-weight:600}
 .hbk-row{margin-bottom:6px}
 .hbk-note{margin-bottom:26px}
+/* books: rotating 3D ring of student books */
+.hbk-stu{margin-top:34px;background:#fff;border:1px solid #e4dcc6;border-radius:18px;padding:30px 26px 22px;text-align:center}
+.hbk-stu h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin:0 0 6px}
+.hbk-stu>p{margin:0 auto 6px;max-width:640px;color:#5b564d;line-height:1.5}
+.hbk-ringstage{position:relative;height:290px;perspective:1500px;margin:6px auto 0;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
+.hbk-ringstage:active{cursor:grabbing}
+#hbk-ring{position:absolute;left:50%;top:50%;width:118px;height:168px;margin:-84px 0 0 -59px;transform-style:preserve-3d;transform:translateZ(-400px)}
+#hbk-ring a{position:absolute;inset:0;display:block;backface-visibility:hidden;border-radius:4px;box-shadow:0 8px 18px rgba(29,31,30,.3)}
+#hbk-ring img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px;pointer-events:none}
+#hbk-ring a:hover,#hbk-ring a:focus-visible{outline:3px solid #C8372B;outline-offset:3px}
+.hbk-ringbar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:4px}
+.hbk-ringbar button{width:38px;height:38px;border-radius:50%;border:1px solid #d6ccb2;background:#F3EDDD;font-size:15px;cursor:pointer;color:#1D1F1E}
+.hbk-ringbar button:hover{background:#1E6F6B;color:#fff}
+#hbk-ring-cap{min-width:300px;font-weight:700;font-family:'Playfair Display',serif;font-size:1.05rem}
+.hbk-stu .hbk-arrow{display:inline-block;margin-top:12px;font-weight:700;color:#C8372B}
+.hbk-hint{font-size:.82rem;color:#8a8376;margin:2px 0 0}
+
+/* orbit layout overrides */
+.hbk-ringstage{height:370px;perspective:none;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,rgba(30,111,107,.10),rgba(30,111,107,0) 62%)}
+.hbk-orb{position:absolute;left:50%;top:46%;width:min(84%,940px);height:56%;transform:translate(-50%,-50%);border:2px solid rgba(30,111,107,.28);border-radius:50%;box-shadow:0 0 0 14px rgba(30,111,107,.05),inset 0 0 40px rgba(30,111,107,.08);pointer-events:none}
+#hbk-ring{position:static;width:auto;height:auto;margin:0;transform:none;transform-style:flat}
+#hbk-ring a{position:absolute;left:0;top:0;inset:auto;width:118px;height:168px;backface-visibility:visible;will-change:transform,opacity;transform-origin:50% 50%}
+
+/* rotating circles in the middle of the orbit */
+.hbk-spin{position:absolute;left:50%;top:44%;border-radius:50%;pointer-events:none;translate:-50% -50%}
+.hbk-s1{width:200px;height:200px;border:3px dashed rgba(30,111,107,.38);animation:hbkspin 24s linear infinite}
+.hbk-s2{width:150px;height:150px;border:2px solid transparent;border-top-color:#C8372B;border-bottom-color:#1E6F6B;opacity:.55;animation:hbkspin 9s linear infinite reverse}
+@keyframes hbkspin{to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){.hbk-spin{animation:none}}
