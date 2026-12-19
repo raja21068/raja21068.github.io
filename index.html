@@ -39,6 +39,7 @@
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/books.css">
 <link rel="stylesheet" href="assets/site-nav.css">
+<link rel="stylesheet" href="assets/home-helps.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -179,6 +180,38 @@
     </div>
   </div>
 </div>
+
+<!-- HOW THIS SITE HELPS YOU -->
+<section class="hp" id="helps" aria-labelledby="hp-h">
+  <div class="wrap hp-grid">
+    <aside class="hp-card">
+      <div class="hp-mono" aria-hidden="true">RK</div>
+      <b class="hp-name">Dr. Rajesh Kumar</b>
+      <span class="hp-role">AI researcher &middot; teacher &middot; author</span>
+      <p class="hp-promise">Everything here is <b>free</b>, shows a <b>real demo</b>, and says <b>honestly</b> what AI cannot do.</p>
+      <ul class="hp-stats">
+        <li><b>29</b><span>Fast AI guides</span></li>
+        <li><b>10</b><span>real problems solved</span></li>
+        <li><b>3</b><span>free books</span></li>
+        <li><b>8</b><span>course slide sets</span></li>
+        <li><b>78</b><span>publication records</span></li>
+        <li><b>3</b><span>free templates</span></li>
+      </ul>
+    </aside>
+    <div class="hp-main">
+      <span class="eyebrow">How this website helps you</span>
+      <h2 id="hp-h">Learn AI, solve real problems, read free books</h2>
+      <p class="lede">Tell us who you are and see what is here for you.</p>
+      <div class="hp-chips" role="group" aria-label="Show tools for"><button type="button" class="hp-chip on" data-f="all">Everything</button><button type="button" class="hp-chip" data-f="student">I&rsquo;m a student</button><button type="button" class="hp-chip" data-f="researcher">I do research</button><button type="button" class="hp-chip" data-f="teacher">I teach</button><button type="button" class="hp-chip" data-f="business">I run a business</button><button type="button" class="hp-chip" data-f="life">Everyday life</button></div>
+      <div class="hp-tiles"><a class="hp-tile" data-who="student teacher life business" href="fast-ai.html"><span class="hp-ic"><i class="fas fa-bolt" aria-hidden="true"></i></span><b>Fast AI Learning</b><small>29 short guides with live simulations: writing, study, pictures, video, job search, money.</small><em>Open <span aria-hidden="true">&rarr;</span></em></a><a class="hp-tile" data-who="student researcher teacher life business" href="solve.html"><span class="hp-ic"><i class="fas fa-compass" aria-hidden="true"></i></span><b>Discover &amp; Solve</b><small>Pick your real problem. Get the route, the tools, one check and a starter prompt.</small><em>Open <span aria-hidden="true">&rarr;</span></em></a><a class="hp-tile" data-who="researcher student" href="research-workbench.html"><span class="hp-ic"><i class="fas fa-book-reader" aria-hidden="true"></i></span><b>Research Workbench</b><small>From a topic to a research gap: question builder, real papers in a matrix, free templates.</small><em>Open <span aria-hidden="true">&rarr;</span></em></a><a class="hp-tile" data-who="researcher student" href="stats-clinic.html"><span class="hp-ic"><i class="fas fa-chart-bar" aria-hidden="true"></i></span><b>Statistics clinic</b><small>Which test should I use? Answer a few questions; get Python, R and SPSS code.</small><em>Open <span aria-hidden="true">&rarr;</span></em></a><a class="hp-tile" data-who="researcher" href="write-a-paper.html"><span class="hp-ic"><i class="fas fa-pen-nib" aria-hidden="true"></i></span><b>Write a paper with AI</b><small>Plan, draft, figures and checks, with the rules journals expect.</small><em>Open <span aria-hidden="true">&rarr;</span></em></a><a class="hp-tile" data-who="business life" href="brand-studio.html"><span class="hp-ic"><i class="fas fa-palette" aria-hidden="true"></i></span><b>Brand &amp; Website Studio</b><small>Logo, product video and a one-page website from one conversation.</small><em>Open <span aria-hidden="true">&rarr;</span></em></a><a class="hp-tile" data-who="student teacher life business researcher" href="prompt-ways.html"><span class="hp-ic"><i class="fas fa-magic" aria-hidden="true"></i></span><b>Better prompts</b><small>See a bad prompt fixed before it runs, with real examples: figures, logos, photos.</small><em>Open <span aria-hidden="true">&rarr;</span></em></a><a class="hp-tile" data-who="life" href="books.html"><span class="hp-ic"><i class="fas fa-book" aria-hidden="true"></i></span><b>Books for life</b><small>Free books on the mind, eating well and meditation, with an online reader.</small><em>Open <span aria-hidden="true">&rarr;</span></em></a><a class="hp-tile" data-who="student teacher" href="lecture-books.html"><span class="hp-ic"><i class="fas fa-book-open" aria-hidden="true"></i></span><b>Lecture books &amp; lab manuals</b><small>Python, machine learning, NLP, research writing and security, in reading order.</small><em>Open <span aria-hidden="true">&rarr;</span></em></a><a class="hp-tile" data-who="teacher student" href="course-slides.html"><span class="hp-ic"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i></span><b>Course slides</b><small>Eight university courses: Java, databases, Android, security, ML, big data.</small><em>Open <span aria-hidden="true">&rarr;</span></em></a><a class="hp-tile" data-who="student" href="https://raja21068.github.io/learn.ai/" target="_blank" rel="noopener"><span class="hp-ic"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span><b>Learn.AI courses</b><small>Interactive AI courses with coding labs and quizzes in your browser.</small><em>Open <span aria-hidden="true">&rarr;</span></em></a><a class="hp-tile" data-who="researcher" href="research.html"><span class="hp-ic"><i class="fas fa-microscope" aria-hidden="true"></i></span><b>Research &amp; publications</b><small>Trustworthy and private medical AI: prototypes, code and 78 publication records.</small><em>Open <span aria-hidden="true">&rarr;</span></em></a></div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){var c=document.querySelectorAll('.hp-chip'),t=document.querySelectorAll('.hp-tile');
+c.forEach(function(b){b.addEventListener('click',function(){c.forEach(function(x){x.classList.toggle('on',x===b)});var f=b.getAttribute('data-f');
+t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' ').indexOf(f)>-1)})})})})();
+</script>
 
 <!-- WHY -->
 <!-- VISITOR JOURNEYS -->
