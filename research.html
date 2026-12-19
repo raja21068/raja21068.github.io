@@ -38,6 +38,8 @@
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/site-nav.css">
 <link rel="stylesheet" href="assets/research-cards.css">
+<link rel="stylesheet" href="assets/flagship.css">
+<link rel="stylesheet" href="assets/fl-game.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -211,6 +213,35 @@
   </div>
 </section>
 
+<section class="exp section alt" id="hospital" aria-labelledby="exp-h">
+  <div class="wrap">
+    <span class="eyebrow">Play &middot; 1 minute</span>
+    <h2 id="exp-h">Can you break a hospital AI?</h2>
+    <p class="lede">Seven hospitals train one shared model without sharing patient data. One bad hospital can wreck it. Try to break it, then see how a simple rule stops you.</p>
+    <p class="fl-game" id="fl-game" aria-live="polite"></p>
+    <p class="fl-score" id="fl-score"></p>
+    <div class="fl" id="fedlive">
+      <div class="fl-net"><svg id="fl-net-svg" viewBox="0 0 420 340" role="group" aria-label="Seven simulated hospitals connected to one aggregation server"></svg></div>
+      <div class="fl-side">
+        <div class="fl-stats"><div><span>Shared model accuracy</span><b id="fl-acc">50%</b></div><div><span>Round</span><b id="fl-round">0 / 20</b></div></div>
+        <svg id="fl-chart-svg" viewBox="0 0 420 250" role="img" aria-label="Accuracy of the shared model across training rounds"></svg>
+        <p class="fl-legend"><i class="k1"></i>Rule you chose <i class="k2"></i>The other rule, for comparison</p>
+        <p class="fl-read" id="fl-read" aria-live="polite"></p>
+      </div>
+      <div class="fl-ctl">
+        <button type="button" id="fl-play" class="btn btn-orange">Play</button>
+        <button type="button" id="fl-poison" class="btn btn-outline">Poison 3 hospitals</button>
+        <label class="fl-sw"><input type="checkbox" id="fl-robust"> Defend with the median</label>
+        <label class="fl-sel">Hospitals differ <select id="fl-het"><option value="0.15">a little</option><option value="0.7" selected>moderately</option><option value="1.2">a lot</option></select></label>
+        <button type="button" id="fl-reset" class="btn btn-outline">Reset</button>
+      </div>
+      <noscript><p class="exp-note">This animation needs JavaScript. The same kind of experiment is in the <a href="Research_Lab/index.html#/project/federated">Research Lab</a>.</p></noscript>
+    </div>
+    <p class="exp-note">Teaching toy on synthetic data, computed live in your browser. Not a security benchmark or a clinical system.</p>
+    <p class="flag-more"><a class="link-arrow" href="Research_Lab/index.html#/project/federated">Go deeper: the full Federated AI workbench &rarr;</a></p>
+  </div>
+</section>
+
 <!-- FUNDED PROJECTS -->
 <section class="section" id="projects">
   <div class="wrap">
@@ -330,5 +361,6 @@
 })();
 </script>
 <script defer src="assets/site-nav.js"></script>
+<script defer src="assets/fedlive.js"></script>
 </body>
 </html>

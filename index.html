@@ -279,7 +279,7 @@ t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' '
 <div class="pt-txt"><span class="pt-tag">Privacy-preserving AI</span>
 <h3 class="pt-q">Can hospitals learn together without sharing patient data?</h3>
 <dl class="pt-beats"><div><dt>What I built</dt><dd>Securely sharing sensitive data across distributed environments; applied to medical imaging and LLM-based medical visualisation.</dd></div><div><dt>The evidence</dt><dd>A paper in IEEE Sensors Journal, and a live game on this page.</dd></div></dl>
-<div class="pt-links"><a class="link-arrow" href="https://doi.org/10.1109/JSEN.2021.3076767" target="_blank" rel="noopener">Paper &rarr;</a><a class="link-arrow" href="#experience">Play the demo &rarr;</a></div></div></article><article class="pt-panel" role="tabpanel" id="pt-p6" aria-labelledby="pt-t6">
+<div class="pt-links"><a class="link-arrow" href="https://doi.org/10.1109/JSEN.2021.3076767" target="_blank" rel="noopener">Paper &rarr;</a><a class="link-arrow" href="research.html#hospital">Play the demo &rarr;</a></div></div></article><article class="pt-panel" role="tabpanel" id="pt-p6" aria-labelledby="pt-t6">
 <div class="pt-vis"><img class="pt-art" src="car.webp" alt="Camera-based traffic control and vehicle recognition" loading="lazy"></div>
 <div class="pt-txt"><span class="pt-tag">Computer vision</span>
 <h3 class="pt-q">Can a camera count and recognise vehicles to keep a city moving?</h3>
@@ -299,32 +299,28 @@ t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' '
 <p class="pt-more">Also in my research: sharded blockchain consensus, private image-generation LLMs, PET-CT federated learning. <a class="link-arrow" href="research.html">See all research &rarr;</a></p>
   </div>
 </section>
-<section class="exp" id="experience" aria-labelledby="exp-h">
+<section class="exp ga" id="foolai" aria-labelledby="fa-h">
   <div class="wrap">
-    <span class="eyebrow">Play · 1 minute</span>
-    <h2 id="exp-h">Can you break a hospital AI?</h2>
-    <p class="lede">Seven hospitals train one shared model without sharing patient data. One bad hospital can wreck it. Try to break it, then see how a simple rule stops you.</p>
-    <p class="fl-game" id="fl-game" aria-live="polite"></p>
-    <p class="fl-score" id="fl-score"></p>
-    <div class="fl" id="fedlive">
-      <div class="fl-net"><svg id="fl-net-svg" viewBox="0 0 420 340" role="group" aria-label="Seven simulated hospitals connected to one aggregation server"></svg></div>
-      <div class="fl-side">
-        <div class="fl-stats"><div><span>Shared model accuracy</span><b id="fl-acc">50%</b></div><div><span>Round</span><b id="fl-round">0 / 20</b></div></div>
-        <svg id="fl-chart-svg" viewBox="0 0 420 250" role="img" aria-label="Accuracy of the shared model across training rounds"></svg>
-        <p class="fl-legend"><i class="k1"></i>Rule you chose <i class="k2"></i>The other rule, for comparison</p>
-        <p class="fl-read" id="fl-read" aria-live="polite"></p>
+    <span class="eyebrow">Play &middot; 30 seconds</span>
+    <h2 id="fa-h">Can you fool an AI?</h2>
+    <p class="lede">Draw a shape. A small AI guesses what it is. Then try to trick it: draw something you can still read, but the AI gets wrong.</p>
+    <div class="ga-game" id="fa-game">
+      <div class="ga-left">
+        <div class="ga-board"><canvas id="fa-cv" aria-label="Drawing area. Draw one stroke with your mouse or finger."></canvas><span class="ga-hint">Draw here &middot; one stroke</span></div>
+        <div class="ga-row"><button type="button" id="fa-clear" class="btn btn-outline">Clear</button><span class="ga-round" id="fa-round">Round 1 of 6</span></div>
       </div>
-      <div class="fl-ctl">
-        <button type="button" id="fl-play" class="btn btn-orange">Play</button>
-        <button type="button" id="fl-poison" class="btn btn-outline">Poison 3 hospitals</button>
-        <label class="fl-sw"><input type="checkbox" id="fl-robust"> Defend with the median</label>
-        <label class="fl-sel">Hospitals differ <select id="fl-het"><option value="0.15">a little</option><option value="0.7" selected>moderately</option><option value="1.2">a lot</option></select></label>
-        <button type="button" id="fl-reset" class="btn btn-outline">Reset</button>
+      <div class="ga-right">
+        <p class="ga-task read" id="fa-task"></p>
+        <div class="ga-bars" id="fa-bars" aria-live="polite"></div>
+        <div class="ga-seeing"><canvas id="fa-eye" width="112" height="112" aria-hidden="true"></canvas><p><b>What the AI sees.</b> Your path in <span class="r">red</span>, turned and stretched to a square, laid over its closest stored shape in <span class="t">teal</span>. It scores how far apart the two lines are.</p></div>
+        <p class="ga-msg" id="fa-msg" aria-live="polite"></p>
+        <div class="ga-yn" id="fa-yn" hidden><button type="button" id="fa-yes" class="btn btn-orange">Yes, still a clear shape</button><button type="button" id="fa-no" class="btn btn-outline">No, it is a scribble</button></div>
+        <button type="button" id="fa-next" class="btn btn-dark" hidden>Next round &rarr;</button>
+        <div class="ga-end" id="fa-end" hidden><b id="fa-end-score"></b><p id="fa-end-text"></p><p class="ga-why">Why it works: this AI never knows what a star <i>is</i>. It only compares your pen path with stored shapes, so a path that falls between two shapes confuses it. Image AI has a version of the same blind spot, called an adversarial example, and it is a core problem in trustworthy medical AI.</p><button type="button" id="fa-again" class="btn btn-orange">Play again</button> <a class="link-arrow" href="research.html#hospital">Next: can you break a hospital AI? &rarr;</a></div>
       </div>
-      <noscript><p class="exp-note">This animation needs JavaScript. The same kind of experiment is in the <a href="Research_Lab/index.html#/project/federated">Research Lab</a>.</p></noscript>
+      <noscript><p class="exp-note">This game needs JavaScript.</p></noscript>
     </div>
-    <p class="exp-note">Teaching toy on synthetic data, computed live in your browser. Not a security benchmark or a clinical system.</p>
-    <p class="flag-more"><a class="link-arrow" href="Research_Lab/index.html#/project/federated">Go deeper: the full Federated AI workbench &rarr;</a></p>
+    <p class="exp-note">A small shape matcher running in your browser, not a deep neural network. Nothing you draw leaves this page.</p>
   </div>
 </section>
 <!-- books:begin -->
@@ -505,7 +501,7 @@ t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' '
 })();
 </script>
 <script defer src="assets/journeys.js"></script>
-<script defer src="assets/fedlive.js"></script>
+<script defer src="assets/foolai.js"></script>
 <script defer src="assets/site-nav.js"></script>
 <script src="assets/books-ring.js" defer></script>
 <script src="assets/protos.js" defer></script>
