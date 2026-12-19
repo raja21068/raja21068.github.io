@@ -1,0 +1,25 @@
+.ba-game{max-width:760px;margin:0 auto}
+.ba-score{display:flex;justify-content:space-between;align-items:center;font:700 1rem 'DM Sans',sans-serif;margin-bottom:18px}
+.ba-score b{font:900 1.6rem 'Playfair Display',serif;margin-left:6px}
+.ba-r{color:#6a6759;font-size:.9rem}
+.ba-q{font:600 clamp(1.4rem,3.4vw,2rem)/1.4 'Playfair Display',serif;color:#1D1F1E;margin:0 0 22px;min-height:3.2em}
+.ba-blank{display:inline-block;min-width:3.2em;border-bottom:4px solid #C8372B;color:#C8372B;letter-spacing:.05em}
+.ba-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ba-opt{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-areas:"w e" "b b";gap:6px 10px;align-items:center;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid #1D1F1E;background:#fff;box-shadow:4px 4px 0 #1D1F1E;font:700 1.15rem 'DM Sans',sans-serif;color:#1D1F1E;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.ba-opt:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 #1D1F1E}
+.ba-opt:disabled{cursor:default}
+.ba-opt .w{grid-area:w}.ba-opt em{grid-area:e;font-style:normal;font-size:.85rem;color:#6a6759;min-height:1em}
+.ba-opt .bar{grid-area:b;display:block;height:8px;border-radius:99px;background:#ece5d2;overflow:hidden;opacity:0}
+.ba-opt .bar b{display:block;height:100%;width:0;background:#b9b19a;transition:width .4s}
+.ba-opt:disabled .bar{opacity:1}
+.ba-opt.aipick .bar b{background:#1E6F6B}
+.ba-opt.aipick::after{content:"tiny AI's pick";position:absolute;top:-10px;right:12px;background:#1E6F6B;color:#fff;font:700 .68rem 'DM Sans',sans-serif;letter-spacing:.05em;padding:2px 8px;border-radius:99px}
+.ba-opt.right{background:#e9f7ee;border-color:#1E8A4A;box-shadow:4px 4px 0 #1E8A4A}
+.ba-opt.wrong{background:#fff0ed;border-color:#C8372B;box-shadow:4px 4px 0 #C8372B}
+.ba-msg{margin:20px 0 14px;font:400 1.05rem/1.5 'DM Sans',sans-serif;min-height:3em}
+.ba-msg.good{color:#176b3b}.ba-msg.bad{color:#9b2a20}
+.ba-end b{font:900 2.2rem 'Playfair Display',serif}
+.ba-why{font:400 1rem/1.55 'DM Sans',sans-serif;color:#4a4d4b}
+.ba-note{max-width:760px;margin:26px auto 0;font:400 .88rem/1.5 'DM Sans',sans-serif;color:#7a7766}
+.ba-game [hidden]{display:none!important}
+@media(max-width:560px){.ba-opts{grid-template-columns:1fr}}
