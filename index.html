@@ -185,18 +185,13 @@
 <section class="hp" id="helps" aria-labelledby="hp-h">
   <div class="wrap hp-grid">
     <aside class="hp-card">
-      <div class="hp-mono" aria-hidden="true">RK</div>
+      <div class="hp-fig">
+        <span class="hp-ring" aria-hidden="true"></span><span class="hp-dot" aria-hidden="true"></span><span class="hp-circle" aria-hidden="true"></span>
+        <div class="hp-blob"><img src="person.webp" alt="Dr. Rajesh Kumar" width="517" height="731" loading="lazy"></div>
+        <button type="button" class="hp-pill hp-p-researcher" aria-expanded="false" aria-controls="hp-pop-researcher">Researcher <span class="hp-plus" aria-hidden="true">+</span></button><button type="button" class="hp-pill hp-p-teacher" aria-expanded="false" aria-controls="hp-pop-teacher">Teacher <span class="hp-plus" aria-hidden="true">+</span></button><button type="button" class="hp-pill hp-p-author" aria-expanded="false" aria-controls="hp-pop-author">Author <span class="hp-plus" aria-hidden="true">+</span></button><button type="button" class="hp-pill hp-p-educator" aria-expanded="false" aria-controls="hp-pop-educator">AI educator <span class="hp-plus" aria-hidden="true">+</span></button><div class="hp-pop hp-p-researcher" id="hp-pop-researcher" role="dialog" aria-label="Researcher" hidden><span class="hp-pop-ic"><i class="fas fa-microscope" aria-hidden="true"></i></span><b>Researcher</b><p>Trustworthy and private medical AI, and research agents that check their own work. 78 publication records.</p><a href="research.html">See my research <span aria-hidden="true">&#8599;</span></a></div><div class="hp-pop hp-p-teacher" id="hp-pop-teacher" role="dialog" aria-label="Teacher" hidden><span class="hp-pop-ic"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i></span><b>Teacher</b><p>Eight university courses with slides, plus free lecture books and lab manuals in reading order.</p><a href="teaching.html">See my teaching <span aria-hidden="true">&#8599;</span></a></div><div class="hp-pop hp-p-author" id="hp-pop-author" role="dialog" aria-label="Author" hidden><span class="hp-pop-ic"><i class="fas fa-book" aria-hidden="true"></i></span><b>Author</b><p>Three free books: <i>What Is Your Mind Doing to You?</i>, <i>Eat Well, Live Well</i> and a meditation edition.</p><a href="books.html">Read my books <span aria-hidden="true">&#8599;</span></a></div><div class="hp-pop hp-p-educator" id="hp-pop-educator" role="dialog" aria-label="AI educator" hidden><span class="hp-pop-ic"><i class="fas fa-bolt" aria-hidden="true"></i></span><b>AI educator</b><p>29 Fast AI guides with live simulations, and 10 real problems solved step by step.</p><a href="fast-ai.html">Start Fast AI <span aria-hidden="true">&#8599;</span></a></div>
+      </div>
       <b class="hp-name">Dr. Rajesh Kumar</b>
-      <span class="hp-role">AI researcher &middot; teacher &middot; author</span>
-      <p class="hp-promise">Everything here is <b>free</b>, shows a <b>real demo</b>, and says <b>honestly</b> what AI cannot do.</p>
-      <ul class="hp-stats">
-        <li><b>29</b><span>Fast AI guides</span></li>
-        <li><b>10</b><span>real problems solved</span></li>
-        <li><b>3</b><span>free books</span></li>
-        <li><b>8</b><span>course slide sets</span></li>
-        <li><b>78</b><span>publication records</span></li>
-        <li><b>3</b><span>free templates</span></li>
-      </ul>
+      <p class="hp-promise">Everything here is <b>free</b>, shows a <b>real demo</b>, and says <b>honestly</b> what AI cannot do. Tap a <span class="hp-plus" aria-hidden="true">+</span> to see each part of my work.</p>
     </aside>
     <div class="hp-main">
       <span class="eyebrow">How this website helps you</span>
@@ -208,6 +203,9 @@
   </div>
 </section>
 <script>
+(function(){var ps=document.querySelectorAll('.hp-pill');function closeAll(){ps.forEach(function(p){p.setAttribute('aria-expanded','false');p.querySelector('.hp-plus').textContent='+';document.getElementById(p.getAttribute('aria-controls')).hidden=true})}
+ps.forEach(function(p){p.addEventListener('click',function(e){e.stopPropagation();var open=p.getAttribute('aria-expanded')==='true';closeAll();if(!open){p.setAttribute('aria-expanded','true');p.querySelector('.hp-plus').textContent='\u00d7';document.getElementById(p.getAttribute('aria-controls')).hidden=false}})});
+document.addEventListener('click',function(e){if(!e.target.closest('.hp-pop'))closeAll()});document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});})();
 (function(){var c=document.querySelectorAll('.hp-chip'),t=document.querySelectorAll('.hp-tile');
 c.forEach(function(b){b.addEventListener('click',function(){c.forEach(function(x){x.classList.toggle('on',x===b)});var f=b.getAttribute('data-f');
 t.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-who').split(' ').indexOf(f)>-1)})})})})();
