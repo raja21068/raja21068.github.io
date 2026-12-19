@@ -89,13 +89,30 @@
     else msg = n + ' of ' + N + ' hospitals send bad updates. ' + name + ' combining ends at ' + pct(c[R]) + '; the ' + other + ' rule would end at ' + pct(a[R]) + '.';
     $('fl-read').textContent = msg;
   }
+  /* ---------- game layer: goal, result, score ---------- */
+  var G = { best: 0, broke: false, done: false };
+  function game() {
+    var n = Object.keys(S.poisoned).length, c = cur(), a = alt(), box = $('fl-game'); if (!box) return;
+    var t, cls = '';
+    if (n === 0) { t = '<b>Mission:</b> break the shared AI. Click hospitals to make them send bad updates. Goal: push its accuracy below 60%.'; }
+    else if (!G.done) { t = '<b>' + n + ' hospital' + (n > 1 ? 's' : '') + ' attacking&hellip;</b> watch the chart.'; }
+    else if (!S.robust) {
+      if (c[R] < .6) { cls = 'bad'; t = '<b>You broke it.</b> With ' + n + ' bad hospital' + (n > 1 ? 's' : '') + ' the average rule fell to ' + pct(c[R]) + '. ' + (sim.med[R] >= .8 ? 'Now tick <b>Defend with the median</b> and see if it recovers.' : 'Even the median rule cannot save it here (try it): a vote fails once bad hospitals are about half or more.'); if (!G.best || n < G.best) G.best = n; G.broke = true; }
+      else { t = '<b>Still standing</b> at ' + pct(c[R]) + '. ' + n + ' attacker' + (n > 1 ? 's are' : ' is') + ' not enough. Click more hospitals.'; }
+    } else {
+      if (c[R] >= .8) { cls = 'good'; t = '<b>Defended.</b> The median rule kept accuracy at ' + pct(c[R]) + ' against ' + n + ' bad hospital' + (n > 1 ? 's' : '') + '; the average rule would have ended at ' + pct(a[R]) + '.'; }
+      else { cls = 'bad'; t = 'The median fell to ' + pct(c[R]) + ' too. With ' + n + ' of ' + N + ' hospitals bad, no vote can fix it: this defence only works while most hospitals are honest. Try fewer attackers.'; }
+    }
+    box.className = 'fl-game ' + cls; box.innerHTML = t;
+    var sc = $('fl-score'); if (sc) sc.textContent = G.best ? 'Fewest attackers that broke the average rule: ' + G.best + ' of ' + N : '';
+  }
   /* ---------- animation ---------- */
   var DUR = 950;
   function stop() { S.playing = false; cancelAnimationFrame(S.raf); packets.forEach(function (p) { p.setAttribute('cx', -20); }); $('fl-play').textContent = S.shown >= R ? 'Replay' : 'Play'; }
   function frame(now) {
     if (!S.playing) return;
     var el0 = now - S.t0, ph = el0 / DUR, target = Math.floor(ph);
-    if (target >= R) { S.shown = R; drawChart(); stop(); readout(); return; }
+    if (target >= R) { S.shown = R; drawChart(); stop(); readout(); G.done = true; game(); return; }
     var f = ph - target;
     if (S.shown !== target + (f > .5 ? 1 : 0)) { S.shown = target + (f > .5 ? 1 : 0); drawChart(); }
     nodes.forEach(function (o, c) {
@@ -107,17 +124,17 @@
     S.raf = requestAnimationFrame(frame);
   }
   function play() {
-    if (reduce) { S.shown = R; drawChart(); readout(); stop(); return; }
+    if (reduce) { S.shown = R; drawChart(); readout(); stop(); G.done = true; game(); return; }
     if (S.shown >= R) S.shown = 0;
     S.playing = true; $('fl-play').textContent = 'Pause'; S.t0 = performance.now() - S.shown * DUR; S.raf = requestAnimationFrame(frame);
   }
-  function changed() { var n = styleNodes(); recompute(); stop(); S.shown = 0; drawChart(); readout(); $('fl-poison').textContent = n ? 'Clear attackers' : 'Poison 3 hospitals'; play(); }
+  function changed() { var n = styleNodes(); S.hinted = true; var hn = nodes[2]; if (hn) hn.g.classList.remove('fl-hint'); G.done = false; recompute(); stop(); S.shown = 0; drawChart(); readout(); game(); $('fl-poison').textContent = n ? 'Clear attackers' : 'Poison 3 hospitals'; play(); }
   $('fl-play').addEventListener('click', function () { if (S.playing) stop(); else play(); });
   $('fl-poison').addEventListener('click', function () { if (Object.keys(S.poisoned).length) S.poisoned = {}; else S.poisoned = { 1: true, 3: true, 5: true }; changed(); });
   $('fl-robust').addEventListener('change', function (e) { S.robust = e.target.checked; changed(); });
   $('fl-het').addEventListener('change', function (e) { S.het = parseFloat(e.target.value); changed(); });
   $('fl-reset').addEventListener('click', function () { S.poisoned = {}; S.robust = false; S.het = .7; $('fl-robust').checked = false; $('fl-het').value = '0.7'; changed(); });
-  buildNet(); buildChart(); styleNodes(); recompute(); S.shown = reduce ? R : 0; drawChart(); readout();
+  buildNet(); buildChart(); styleNodes(); recompute(); S.shown = reduce ? R : 0; drawChart(); readout(); if (nodes[2]) nodes[2].g.classList.add('fl-hint'); game();
   if ('IntersectionObserver' in window && !reduce) { new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting && !S.started) { S.started = true; play(); ob.disconnect(); } }, { threshold: .4 }).observe(root); }
   window.__fedlive = { sim: function () { return { mean: sim.mean, med: sim.med }; }, S: S };
 })();

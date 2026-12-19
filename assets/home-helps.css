@@ -188,3 +188,45 @@
 .hbo-book:hover .hbo-cover{pointer-events:none}
 @media (max-width:900px){.hbo-row{flex-direction:column;align-items:center;gap:30px}.hbo-c2{transform:none}}
 @media (prefers-reduced-motion:reduce){.hbo-book{animation:none}.hbo-cover{transition:none}}
+
+/* hospital game */
+.fl-game{margin:14px 0 4px;padding:12px 16px;border-radius:12px;background:#fff;border:1px solid #e4dcc6;border-left:5px solid #1E6F6B;font-size:1rem;line-height:1.45;max-width:760px}
+.fl-game.bad{border-left-color:#C8372B;background:#fff5f2}
+.fl-game.good{border-left-color:#1E8A4A;background:#f1faf4}
+.fl-score{margin:2px 0 6px;font-size:.85rem;color:#8a8376;min-height:1em}
+@keyframes flhint{0%,100%{stroke-width:2.2;stroke:#1D1F1E}50%{stroke-width:5;stroke:#C8372B}}
+.fl-hint circle:first-of-type{animation:flhint 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.fl-hint circle:first-of-type{animation:none;stroke:#C8372B;stroke-width:4}}
+
+/* spot the AI mistake */
+.sp{padding:58px 0 30px;background:#F3EDDD}
+.sp .eyebrow{display:block;font:700 12px/1 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C8372B;margin-bottom:12px;text-align:center}
+.sp h2{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.8rem,3.6vw,2.6rem);text-align:center;margin:0 0 8px}
+.sp-lede{text-align:center;max-width:640px;margin:0 auto 22px;color:#5b564d;font-size:1.05rem;line-height:1.5}
+.sp-card{max-width:760px;margin:0 auto;background:#fff;border:1px solid #e4dcc6;border-radius:18px;padding:22px 26px 24px;box-shadow:0 10px 30px rgba(29,31,30,.08)}
+.sp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sp-dots{display:flex;gap:7px}
+.sp-dots i{width:26px;height:6px;border-radius:99px;background:#e4dcc6}
+.sp-dots i.d{background:#1E6F6B}.sp-dots i.c{background:#C8372B}
+.sp-hint{font-size:.82rem;color:#8a8376}
+.sp-ask{margin:0 0 12px;font-weight:600}
+.sp-ask q{quotes:none;font-style:italic;color:#1E6F6B}
+.sp-ans{display:flex;flex-direction:column;gap:8px}
+.sp-s{text-align:left;font:inherit;font-size:1rem;line-height:1.45;padding:12px 14px;border:2px solid #e4dcc6;border-radius:12px;background:#FBF8F0;cursor:pointer;transition:border-color .15s,background .15s;color:#1D1F1E}
+.sp-s:hover:not(:disabled){border-color:#1E6F6B;background:#f2f8f6}
+.sp-s:focus-visible{outline:3px solid #1E6F6B;outline-offset:2px}
+.sp-s:disabled{cursor:default}
+.sp-s.wrong{border-color:#C8372B;background:#fdeeea}
+.sp-s.wrong::after{content:"  \2190 the mistake";color:#C8372B;font-weight:700;font-size:.85rem}
+.sp-s.miss{border-color:#b9b19c;opacity:.75;text-decoration:line-through}
+.sp-fb{margin:14px 0 0;padding:12px 14px;border-radius:12px;line-height:1.5;font-size:.98rem}
+.sp-fb.ok{background:#f1faf4;border-left:5px solid #1E8A4A}
+.sp-fb.no{background:#fff5f2;border-left:5px solid #C8372B}
+.sp-next,.sp-again{margin-top:14px;background:#C8372B;color:#fff;border:0;border-radius:99px;padding:11px 22px;font:700 .95rem 'DM Sans',sans-serif;cursor:pointer}
+.sp-next:hover,.sp-again:hover{background:#a82a20}
+.sp-res{font-family:'Playfair Display',serif;font-size:1.5rem;margin:6px 0 4px}
+.sp-res span{display:block;font:400 1rem 'DM Sans',sans-serif;color:#5b564d;margin-top:4px}
+.sp-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.sp-links a{font-weight:700;color:#1E6F6B}
+.sp-note{text-align:center;font-size:.82rem;color:#8a8376;margin:12px 0 0}
+@media (prefers-reduced-motion:reduce){.sp-s{transition:none}}
