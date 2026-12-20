@@ -10,3 +10,5 @@ full-size renders of the same subjects, without lettering, would replace them fi
 assets/img-toolkit-hero.webp is a crop of the owner-generated toolkit concept (2026-12-20).
 
 assets/img-paper-hero.webp is a crop of the owner-generated paper-page concept (2026-12-20).
+
+assets/img-fast-hero.webp is a crop of the owner-generated Fast AI concept (2026-12-20).
