@@ -96,7 +96,7 @@ def check_static(cat):
         block = t[t.find('id="mega-hub"'):t.find('id="mega-about"')]
         links = set(re.findall(r'href="([^"]+)"', block))
         for want in ("learn", "build", "research", "resources", "workspace", "career", "write", "challenges"):
-            check(any(x.endswith(f"student-hub/{want}.html") for x in links), f"{p}: hub menu lacks {want}")
+            check(any(x.split("#")[0].endswith(f"student-hub/{want}.html") for x in links), f"{p}: hub menu lacks {want}")
         check(any(x.endswith("student-hub/index.html") or (p.startswith("student-hub/") and x.endswith("index.html"))
                   for x in links), f"{p}: no hub home link")
     nav = read("assets/site-nav.js")

@@ -13,11 +13,11 @@
     if (v && Array.isArray(v.items)) data.items = v.items.filter(function (i) { return i && typeof i.name === 'string' && /^https?:\/\//i.test(i.url); });
   } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); return true; } catch (e) { return false; } }
-  var fields = [].slice.call(root.querySelectorAll('.sh-stage:first-child [name]'));
+  var fields = [].slice.call(root.querySelectorAll('.sh-fields [name]'));
   fields.forEach(function (f) { if (typeof data.profile[f.name] === 'string') f.value = data.profile[f.name]; });
   function p(name) { var f = fields.filter(function (x) { return x.name === name; })[0]; return f.value.trim(); }
   function profile() {
-    return ['Degree wanted: ' + p('level'), 'Destination: ' + p('country'), 'Subject: ' + (p('subject') || 'not decided'),
+    return ['Looking for: ' + p('kind'), 'Funding needed: ' + p('funding'), 'Level: ' + p('level'), 'Destination: ' + p('country'), 'Subject: ' + (p('subject') || 'not decided'),
       'My marks: ' + (p('marks') || 'not given'), 'Nationality: ' + (p('nationality') || 'not given'), 'Start: ' + (p('intake') || 'next intake')].join('\n');
   }
   function fill(t) {
@@ -27,18 +27,26 @@
   var RULES = 'Rules: search the web now and use official university, government and provider pages. Give the direct link and the date you checked it for every claim. ' +
     'Label each as CONFIRMED, NEEDS UNIVERSITY CONFIRMATION, OLD NOTICE or NOT FOUND. Never invent amounts, deadlines or links. ' +
     'Admission minimum, scholarship eligibility and the actual award are three different things. If you cannot open a page, say so.';
+  var ASK = {
+    'Travel grant': 'Find up to 10 travel grants, registration waivers and mobility funds for conferences or visits that fit me. For each: provider, what it covers, who can apply, deadline, documents and official link. Say whether money is paid in advance or repaid after attendance.',
+    'Research opportunity': 'Find up to 10 lab visits, summer research programmes, assistantships, funded internships and fellowships that fit me. For each: host, what is paid, who can apply, deadline, documents, supervisor or contact and official link.',
+    'University application': 'Find up to 10 universities and programmes that fit me. For each: admission requirements, fees, documents, possible supervisors where relevant, funding, deadline and official link.'
+  };
+  var MONEY = 'For each result say separately: full or partial funding; tuition only or living costs too; paid in advance or repaid later; and that being eligible is not the same as being selected or admitted.';
   function main() {
-    return 'Be my free scholarship research assistant. You advise; I decide and apply myself.\n\n' + profile() +
+    var head = 'Be my free academic opportunity research assistant. You advise; I decide and apply myself.\n\n' + profile() + '\n\n';
+    if (ASK[p('kind')]) return head + ASK[p('kind')] + ' ' + MONEY + '\nThen give me the three to check first and one short email to send.\n\n' + RULES;
+    return head + MONEY +
       '\n\nFind up to 10 scholarships, tuition discounts and low-fee universities that fit me, including less famous ones. For each: name, provider, amount and what it covers, who is eligible, deadline, documents, official link, and what is still unknown. ' +
       'Then give me the three to check first and one short email to send to admissions.\n\n' + RULES;
   }
   function queries() {
     var site = SITES[p('country')] ? ' site:' + SITES[p('country')] : '', where = site ? '' : (p('country') === 'Any country' ? '' : ' ' + p('country'));
     var base = [p('level'), p('subject')].filter(Boolean).join(' ') + where;
-    var list = [['Scholarships for international students', 'international students scholarship ' + base + site],
+    var list = p('kind') !== 'Scholarship' ? [[p('kind'), p('kind').toLowerCase() + ' international students ' + base + site]] : [['Scholarships for international students', 'international students scholarship ' + base + site],
       ['Tuition waivers and discounts', 'tuition waiver international ' + base + site],
       ['Official PDF brochures', 'international admission scholarship filetype:pdf ' + base + site]];
-    if (LOCAL[p('country')]) list.push(['In the local language', LOCAL[p('country')] + site]);
+    if (p('kind') === 'Scholarship' && LOCAL[p('country')]) list.push(['In the local language', LOCAL[p('country')] + site]);
     var ul = $('sh-queries'); ul.textContent = '';
     list.forEach(function (q) {
       var li = document.createElement('li'), a = document.createElement('a');
@@ -55,11 +63,21 @@
     $('sh-watch').value = 'Once a week, open the official pages for the scholarships I list. Tell me only what changed: deadline, amount or eligibility, with the link. Do not apply, email or pay anything.' +
       (data.items.length ? '\nMy list:\n' + data.items.map(function (x) { return x.name + ' ' + x.url; }).join('\n') : '');
     queries();
+    mark();
   }
   fields.forEach(function (f) {
     f.addEventListener('input', function () { data.profile[f.name] = f.value; save(); render(); });
   });
   which.addEventListener('change', render);
+  var kinds = [].slice.call(root.querySelectorAll('.sh-kind'));
+  function mark() { kinds.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.kind === p('kind'))); }); }
+  kinds.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = root.querySelector('[name=kind]');
+      f.value = b.dataset.kind; which.value = 0; data.profile.kind = f.value; save(); render();
+      f.closest('.sh-stage').scrollIntoView({ block: 'start' });
+    });
+  });
   $('sh-pcopy').addEventListener('click', function () {
     var box = $('sh-prompt'), say = $('sh-pstatus');
     function manual() { box.select(); say.textContent = 'Selected. Press Ctrl+C, or hold and choose Copy.'; }
@@ -122,4 +140,14 @@
   filter.hidden = false;
   root.hidden = false;
   list(); render(); apply();
+  // the menu's two entries: career.html#scholarships and career.html#grants
+  function fromLink() {
+    var want = { '#scholarships': 'Scholarship', '#grants': 'Travel grant' }[location.hash];
+    if (!want) return;
+    root.querySelector('[name=kind]').value = data.profile.kind = want;
+    which.value = 0; save(); render();
+    root.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', fromLink);
+  fromLink();
 })();

@@ -1,6 +1,8 @@
 {
  "checked_on": "2026-12-20",
  "places": [
+  {"name": "EURAXESS jobs", "url": "https://euraxess.ec.europa.eu/jobs", "levels": ["Master", "PhD"], "region": "Europe", "type": "Research funding", "text": "Research positions and hosting opportunities.", "checked": true},
+  {"name": "ACM SIGWEB student travel grants", "url": "https://www.sigweb.org/community/student-travel-grant", "levels": ["Bachelor", "Master", "PhD"], "region": "North America", "type": "Travel grant", "text": "Conference travel support for students; rules depend on each conference.", "checked": false},
   {
    "name": "Türkiye Scholarships",
    "url": "https://www.turkiyeburslari.gov.tr",

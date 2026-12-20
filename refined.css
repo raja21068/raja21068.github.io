@@ -449,3 +449,8 @@ h1.as-h2{font-size:clamp(36px,4.6vw,56px);font-weight:800;line-height:1.05}
 .fxm-g b{display:block;font-size:14.5px}.fxm-g small{display:block;font-size:12.5px;color:#666;margin-top:1px}
 .fxm-all{align-self:flex-start;font-weight:700;font-size:14.5px;color:#A82C22;text-decoration:none;padding:4px}
 .fxm-all:hover{text-decoration:underline}
+
+.fxm.sh-menu{max-width:none;width:100%}
+.fxm.sh-menu .fxm-goals{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fxm.sh-menu{grid-column:1/-1}
+.fxm.sh-menu .fxm-goals{grid-template-columns:repeat(4,minmax(0,1fr))}

@@ -127,6 +127,12 @@ def page(root, rel, title, desc, body, crumbs):
         extra_js += f'\n<script defer src="{hub}assets/navigator.js"></script>'
     if 'id="sh-theory"' in body:
         extra_js += f'\n<script defer src="{hub}assets/theory.js"></script>'
+    if 'id="sh-dataset"' in body:
+        extra_js += f'\n<script defer src="{hub}assets/data.js"></script>'
+    if 'id="sh-research"' in body:
+        extra_js += f'\n<script defer src="{hub}assets/research.js"></script>'
+    if 'id="sh-zero"' in body:
+        extra_js += f'\n<script defer src="{hub}assets/zero.js"></script>'
     social = "".join(f'<meta property="{k}" content="{e(v)}">\n' for k, v in (
         ("og:type", "website"), ("og:title", full), ("og:description", desc), ("og:url", url),
         ("og:image", SITE + "brand-banner.jpg")))
@@ -224,6 +230,7 @@ def home(cat):
 {art("hero", "")}
 </div>
 {levels(cat)}
+<section class="sh-card sh-promo"><h2>Research with zero budget</h2><p>No paid data, software or hardware. Find out what your computer can really do.</p><a class="sh-btn" href="w/zero-budget-research-planner.html">Plan it free &rarr;</a></section>
 <section aria-labelledby="sh-cats"><h2 id="sh-cats">Browse by need</h2><ul class="sh-grid sh-three">{cats}</ul></section>
 <section><p class="sh-note">Use the AI you already have, then check the result yourself. Also on this site:
 <a href="../solve.html">Discover &amp; Solve</a> and <a href="../fast-ai.html">Fast AI guides</a>.</p></section>
@@ -442,20 +449,32 @@ def finder(root):
                    f'<h3><a class="sh-hit" href="{e(p["url"])}">{e(p["name"])}</a></h3><p>{e(p["text"])}</p>'
                    f'<p class="sh-out">{e(", ".join(p["levels"]))} &middot; {e(p["type"])}. {e(note)}</p></li>')
     pick = lambda key: sorted({p[key] for p in data["places"]})
-    return f"""<section id="finder"><h2>Find a scholarship yourself, free</h2>
+    kinds = "".join(
+        f'<li><button type="button" class="sh-kind" data-kind="{k}" aria-pressed="{str(k == "Scholarship").lower()}">'
+        f'<img src="../assets/funding/{pic}.webp" alt="" width="560" height="315" loading="lazy"><b>{t}</b><span>{d}</span></button></li>'
+        for k, pic, t, d in (
+            ("Scholarship", "scholarships", "Scholarships", "Degrees, tuition waivers, government and university funding."),
+            ("Travel grant", "travel", "Travel grants", "Conference fees, travel and accommodation."),
+            ("Research opportunity", "research", "Research opportunities", "Lab visits, summer research, assistantships and fellowships."),
+            ("University application", "university", "University applications", "Requirements, documents, supervisors and deadlines.")))
+    return f"""<section id="finder"><h2>Find your next opportunity, free</h2>
 <p><a class="sh-hit" href="../study-abroad.html">New: Study abroad, step by step</a></p>
+<p><a class="sh-hit" href="../assets/abroad/scholarship-agent-v4.zip" download>Download the Scholarship Research Agent V4 (ZIP)</a></p>
 <p class="sh-lede">You do not need to pay a consultant to search. Your AI and the official sites do the searching; this page asks the right questions and keeps your results.</p>
 <noscript><p>The three steps need JavaScript. The official list below works without it.</p></noscript>
 <div id="sh-finder" hidden>
+<ul class="sh-kinds">{kinds}</ul>
 <div class="sh-card sh-stage"><h3><span class="sh-num">1</span> Tell it about you</h3>
 <div class="sh-fields">
-<label>Degree you want<select name="level">{opts(("Bachelor", "Master", "PhD"))}</select></label>
+<label>What you are looking for<select name="kind">{opts(("Scholarship", "Travel grant", "Research opportunity", "University application"))}</select></label>
+<label>Your level<select name="level">{opts(("Bachelor", "Master", "PhD", "Postdoc"))}</select></label>
+<label>Funding you need<select name="funding">{opts(("Fully funded", "Partial funding accepted", "Tuition waiver", "Travel and accommodation covered"))}</select></label>
 <label>Country<select name="country">{opts(countries)}</select></label>
-<label>Subject<input name="subject" placeholder="Computer science"></label>
+<label>Subject or research field<input name="subject" placeholder="Computer science"></label>
 <label>Your marks<input name="marks" placeholder="72% or 3.2 of 4"></label>
 <label>Your nationality<input name="nationality"></label>
-<label>When you want to start<input name="intake" placeholder="September 2027"></label>
-</div><p class="sh-note">Saved in this browser only. Never type a passport or bank number.</p></div>
+<label>When<input name="intake" placeholder="September 2027"></label>
+</div><p class="sh-note">Saved in this browser only. Never type a passport or bank number. Card pictures come from the web and belong to their owners.</p></div>
 <div class="sh-card sh-stage"><h3><span class="sh-num">2</span> Let your AI search</h3>
 <p>Use the ChatGPT or Claude you already have. Copy the prompt, turn on web search or deep research, and paste. A free plan is enough to start. If you hit its limit, one paid month costs far less than a consultant; check the current price first.</p>
 <label class="sh-l" for="sh-prompt">Your prompt</label><textarea id="sh-prompt" rows="9"></textarea>
@@ -574,7 +593,7 @@ def theory():
     steps = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in (
         ("Understand", '<a href="w/concept-tutor.html">Concept Tutor</a>'), ("Connect", "Find real uses"), ("Apply", "Try a small exercise"),
         ("Verify", "Test your result"), ("Teach it back", '<a href="w/teach-back-coach.html">Teach-Back Coach</a>')))
-    return (f'<section class="sh-navigator" id="sh-theory"><h2>Class vs. Real World</h2><p>Why am I learning this, and where will I use it?</p>'
+    return (f'<section class="sh-navigator" id="sh-theory"><h2>Class vs. <span class="sh-real">Real World</span></h2><p class="sh-askwhy">Why am I learning this, and where will I use it?</p>'
             f'<ul class="sh-pairs">{pairs}</ul>'
             f'{pic("bridge", "Books and a university joined by a bridge to factories and gears", 708, 397).replace("<img ", "<img class=sh-navpic ")}'
             f'<h3>Turn theory into practice</h3><form><fieldset><legend>Your level</legend>{levels}</fieldset>'
@@ -586,6 +605,113 @@ def theory():
             f'<ol class="sh-five">{steps}</ol>'
             f'<p class="sh-note">Keep notes in <a href="workspace.html">My Workspace</a>. Check what the AI says. '
             f'Example pictures come from the web and belong to their owners.</p></section>')
+
+
+def dataset_finder():
+    """"Find a dataset": a short form that writes a search prompt, on the Dataset Selector page."""
+    def select(name, label, opts):
+        return f'<label class="sh-f">{label}<select name="{name}">' + "".join(f"<option>{e(o)}</option>" for o in opts) + "</select></label>"
+    ram = "".join(f'<label><input type="radio" name="ram" value="{o}"{" checked" if o == "16 GB" else ""}> {o}</label>' for o in ("8 GB", "16 GB", "32 GB", "64 GB or more"))
+    form = ('<label class="sh-f">Research topic<input name="topic" maxlength="300" placeholder="e.g. Energy consumption forecasting"></label>'
+            + select("kind", "Type of data", ("Any", "Tables", "Images", "Text", "Audio", "Time series"))
+            + f'<fieldset><legend>Your computer memory</legend>{ram}</fieldset>'
+            + select("size", "Largest download you want", ("Under 1 GB", "Under 10 GB", "Under 50 GB", "Any size"))
+            + '<fieldset><legend>Graphics card</legend><label><input type="checkbox" name="gpu"> I have one</label></fieldset>')
+    ai = " ".join(f'<a class="sh-btn sh-ghost" href="{u}" target="_blank" rel="noopener">Open {n}</a>' for n, u in AI_LINKS)
+    sources = "".join(f'<li><a class="sh-hit" href="{u}" target="_blank" rel="noopener"><b>{n}</b></a><span>{d}</span></li>' for n, u, d in (
+        ("UCI Repository", "https://archive.ics.uci.edu/", "Tables for machine learning"),
+        ("Kaggle", "https://www.kaggle.com/datasets", "Practical datasets with notebooks"),
+        ("Google Dataset Search", "https://datasetsearch.research.google.com/", "Searches many repositories"),
+        ("Hugging Face", "https://huggingface.co/datasets", "Text, images and audio"),
+        ("OpenML", "https://www.openml.org/", "Machine learning benchmarks"),
+        ("Zenodo", "https://zenodo.org/", "Data shared with research papers")))
+    steps = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in (
+        ("1. Project", '<a href="../build.html">What should I study?</a>'), ("2. Dataset", "You are here"),
+        ("3. Compute", '<a href="zero-budget-research-planner.html">Can my computer run it?</a>'),
+        ("4. Plan", '<a href="experimental-design-planner.html">How do I test it?</a>')))
+    return (f'<section class="sh-navigator" id="sh-dataset"><img class="sh-navpic" src="../../assets/theory/datasets.webp" alt="A laptop with data folders and a magnifying glass" width="900" height="506">'
+            f'<h2>Find a dataset for your research</h2><form>{form}</form>'
+            f'<p class="sh-row"><button type="button" class="sh-btn" id="sh-dataset-copy">Copy my dataset search prompt</button> {ai}</p>'
+            f'<p class="sh-status" role="status"></p>'
+            f'<details><summary>See the prompt</summary><textarea rows="10" readonly aria-label="Your dataset search prompt"></textarea></details>'
+            f'<h3>Or search yourself</h3><ul class="sh-sources">{sources}</ul><ol class="sh-five sh-four-steps">{steps}</ol>'
+            f'<p class="sh-note">Your answers stay in this browser. Open every dataset page and read its licence before you use it.</p></section>')
+
+
+def research_navigator():
+    """"Start your research": six stages, a form that writes instructions, and a Go / No-Go check. On the Research page."""
+    def select(name, label, opts):
+        return f'<label class="sh-f">{label}<select name="{name}">' + "".join(f"<option>{e(o)}</option>" for o in opts) + "</select></label>"
+    cards = "".join(
+        f'<li><a class="sh-stagecard sh-hit" href="{u}"><img src="../assets/{pic}.webp" alt="" width="560" height="315" loading="lazy">'
+        f'<b>{n}. {t}</b><span>{d}</span></a></li>' for n, pic, t, d, u in (
+            (1, "research/idea", "Discover a research idea", "Find a question you can really answer.", "build.html#sh-nav"),
+            (2, "research/novelty", "Evaluate novelty", "Search for competing work and challenge your idea.", "w/research-gap-evaluator.html"),
+            (3, "theory/datasets", "Find suitable datasets", "Check availability, licence, quality and size.", "w/dataset-selector.html"),
+            (4, "research/method", "Design the method", "Hypothesis, baselines and measures.", "w/experimental-design-planner.html"),
+            (5, "funding/research", "Run experiments", "Build, test, analyse and check.", "w/implementation-mentor.html"),
+            (6, "research/write", "Write and publish", "Write what your evidence supports.", "../write-a-paper.html")))
+    levels = "".join(f'<label><input type="radio" name="level" value="{e(o)}"{" checked" if i == 0 else ""}> {e(o)}</label>'
+                     for i, o in enumerate(("Undergraduate", "Master's", "PhD", "Researcher")))
+    form = (f'<fieldset><legend>Your level</legend>{levels}</fieldset>'
+            '<label class="sh-f">Research field or topic<input name="topic" maxlength="300" placeholder="e.g. Artificial intelligence"></label>'
+            + select("stage", "Where you are now", ("I need a research idea", "I have an idea and need to check it", "I need data", "I am designing the method", "I am running experiments", "I am writing"))
+            + select("compute", "Computer you can use", ("Ordinary laptop", "Free cloud computing", "My own graphics card", "University servers"))
+            + select("goal", "Your goal", ("Final-year project", "Master's thesis", "PhD proposal", "Conference paper", "Journal paper")))
+    gate = "".join(
+        f'<label class="sh-f">{n}<small>{q}</small><select name="{n.lower().split()[0]}" data-name="{n}">'
+        + "".join(f"<option>{o}</option>" for o in ("Not checked", "Strong", "Unclear", "Weak")) + "</select></label>"
+        for n, q in (("Novelty", "Has this already been done?"), ("Feasibility", "Can I build it with what I have?"),
+                     ("Data", "Can I get suitable data?"), ("Rigour", "Can I test what I claim?"),
+                     ("Significance", "Does it solve a problem that matters?"), ("Reproducibility", "Could someone else get the same result?")))
+    ai = " ".join(f'<a class="sh-btn sh-ghost" href="{u}" target="_blank" rel="noopener">Open {n}</a>' for n, u in AI_LINKS)
+    return (f'<section class="sh-navigator" id="sh-research"><h2>Start your research</h2><ul class="sh-kinds sh-stages">{cards}</ul>'
+            f'<img class="sh-navpic" src="../assets/research/hero.webp" alt="A small laboratory with books, a screen and a microscope" width="900" height="506" loading="lazy">'
+            f'<h3>Start your research journey</h3><form id="sh-research-form">{form}</form>'
+            f'<p class="sh-row"><button type="button" class="sh-btn" id="sh-research-copy">Copy my research instructions</button> {ai}</p>'
+            f'<p class="sh-status" role="status"></p>'
+            f'<details><summary>See the instructions</summary><textarea rows="12" readonly aria-label="Your research instructions"></textarea></details>'
+            f'<h3 class="sh-gatehead">Go / No-Go check</h3><p>Do this before you spend weeks on an idea. Ask your AI, open its sources, then record your own judgment.</p>'
+            f'<form id="sh-gate">{gate}</form><p class="sh-verdict" role="status"></p>'
+            f'<p class="sh-note">Your answers stay in this browser. This is a way to think, not a measurement or a promise of publication. '
+            f'Talk to your supervisor too. See also the <a href="../research-workbench.html">Research Workbench</a>. Pictures come from the web and belong to their owners.</p></section>')
+
+
+def zero_budget():
+    """"Research with zero budget": four pathways and a form that writes a prompt, on the Zero-Budget Research Planner."""
+    cards = "".join(
+        f'<li><button type="button" class="sh-kind" data-path="{t}" aria-pressed="false">'
+        f'<img src="../../assets/zero/{pic}.webp" alt="" width="560" height="315" loading="lazy"><b>{t}</b><span>{d}</span></button></li>'
+        for pic, t, d in (
+            ("open-data", "Open-data research", "Use public datasets to answer a research question."),
+            ("simulation", "Simulation-based research", "Study systems with computer models and controlled experiments."),
+            ("efficient", "Computationally efficient AI", "Classical machine learning, small models and efficient algorithms."),
+            ("evidence", "Evidence-based research", "Systematic reviews, secondary data and meta-analysis where it fits.")))
+    def radios(name, legend, opts, on):
+        items = "".join(f'<label><input type="radio" name="{name}" value="{e(o)}"{" checked" if o == on else ""}> {e(o)}</label>' for o in opts)
+        return f'<fieldset><legend>{legend}</legend>{items}</fieldset>'
+    form = ('<label class="sh-f">Research interest<input name="topic" maxlength="300" placeholder="e.g. Privacy-preserving AI"></label>'
+            + radios("hardware", "Available hardware", ("Ordinary laptop, no GPU", "Personal GPU", "Free cloud computing"), "Ordinary laptop, no GPU")
+            + radios("time", "Available research time", ("2 weeks", "1 month", "3 months"), "1 month"))
+    ai = " ".join(f'<a class="sh-btn sh-ghost" href="{u}" target="_blank" rel="noopener">Open {n}</a>' for n, u in AI_LINKS if n in ("ChatGPT", "Claude"))
+    steps = "".join(f'<li><b>{a}</b><span><a href="{u}">{t}</a></span></li>' for a, u, t in (
+        ("Is it new?", "research-gap-evaluator.html", "Research Gap Evaluator"), ("Is there data?", "dataset-selector.html", "Dataset Selector"),
+        ("Can my computer do it?", "#sh-zero", "This planner"), ("Is it sound?", "experimental-design-planner.html", "Experiment Planner")))
+    tools = "".join(f'<li><a class="sh-hit" href="{u}" target="_blank" rel="noopener"><b>{n}</b></a><span>{d}</span></li>' for n, u, d in (
+        ("Google Colab", "https://colab.research.google.com/", "Online notebooks with limited free accelerators"),
+        ("Kaggle Notebooks", "https://www.kaggle.com/code", "Data experiments with limited free GPU time"),
+        ("GitHub Codespaces", "https://github.com/features/codespaces", "Cloud coding; use beyond the free quota is charged"),
+        ("Jupyter", "https://jupyter.org/", "Notebooks on your own computer"),
+        ("Ollama", "https://ollama.com/", "Small AI models on your own computer")))
+    return (f'<section class="sh-navigator" id="sh-zero"><h2>Research with zero budget</h2><p>No paid data, software, cloud or new hardware.</p>'
+            f'<ul class="sh-kinds">{cards}</ul><div class="sh-zbox"><h3>Plan research within your resources</h3><form>{form}</form>'
+            f'<p class="sh-zerocost">Additional research budget <b>$0</b></p>'
+            f'<button type="button" class="sh-btn sh-zcopy" id="sh-zero-copy">Copy zero-budget research prompt</button><p class="sh-zai">{ai}</p>'
+            f'<p class="sh-status" role="status"></p>'
+            f'<details><summary>See the prompt</summary><textarea rows="12" readonly aria-label="Your zero-budget prompt"></textarea></details></div>'
+            f'<ol class="sh-five sh-four-steps">{steps}</ol><h3>Free places to run your work</h3><ul class="sh-sources">{tools}</ul>'
+            f'<p class="sh-note">Free limits change and are not guaranteed; check each site. Zero budget means careful science, not lower standards. '
+            f'Pictures come from the web and belong to their owners.</p></section>')
 
 
 def navigator():
@@ -631,6 +757,8 @@ def outputs(root, cat):
             body = category(cat, c)
         if c["id"] == "build":
             body = body.replace("<section>", navigator() + "\n<section>", 1)
+        if c["id"] == "research":
+            body = body.replace("<section", research_navigator() + "\n<section", 1)
         if c["id"] == "learn":
             body = body.replace("<section>", theory() + "\n<section>", 1)
         out[f"{HUB}{c['id']}.html"] = (c["title"], c["summary"], body, crumbs)
@@ -642,7 +770,14 @@ def outputs(root, cat):
     for w in cat["workflows"]:
         if w["status"] == "published":
             c = by_id[w["category"]]
-            out[f"{HUB}w/{w['id']}.html"] = (w["title"], w["description"], workflow(root, cat, w),
+            body = workflow(root, cat, w)
+            if w["id"] == "zero-budget-research-planner":
+                assert '<div class="sh-two"' in body
+                body = body.replace('<div class="sh-two"', zero_budget() + '\n<div class="sh-two"', 1)
+            if w["id"] == "dataset-selector":
+                assert '<div class="sh-two"' in body
+                body = body.replace('<div class="sh-two"', dataset_finder() + '\n<div class="sh-two"', 1)
+            out[f"{HUB}w/{w['id']}.html"] = (w["title"], w["description"], body,
                                               crumbs + [(c["title"], f"{c['id']}.html")])
     return out
 

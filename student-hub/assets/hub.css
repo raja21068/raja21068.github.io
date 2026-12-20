@@ -214,3 +214,51 @@
 .sh-five li{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 6px;border:1px solid var(--sh-line);border-radius:12px;background:#f9f7ed}
 .sh-five a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:760px){.sh-five{grid-template-columns:1fr}.sh-pairs li{gap:6px}.sh-pairs figcaption{font-size:.85rem}}
+
+/* Dataset Selector page: find a dataset */
+.sh-sources{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sh-sources li{padding:6px 12px 10px;border:1px solid var(--sh-line);border-radius:12px;background:#f9f7ed}
+.sh-sources a{display:flex;align-items:center;min-height:44px}
+.sh-five.sh-four-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.sh-sources,.sh-five.sh-four-steps{grid-template-columns:1fr}}
+
+/* Career page: opportunity cards */
+.sh-kinds{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sh-kind{display:flex;flex-direction:column;gap:6px;width:100%;height:100%;padding:8px 8px 12px;text-align:left;font:inherit;color:inherit;cursor:pointer;background:#fffdf7;text-transform:none;letter-spacing:normal;border:2px solid var(--sh-line);border-radius:16px}
+.sh-kind[aria-pressed=true]{border-color:var(--sh-teal);background:#eef5f2}
+.sh-kind img{display:block;width:100%;height:auto;border-radius:10px}
+.sh-kind span{font-size:.9rem}
+@media(max-width:900px){.sh-kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sh-kinds{grid-template-columns:1fr}}
+
+/* Research page: six stages and the Go / No-Go check */
+.sh-kinds.sh-stages{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sh-stagecard{display:flex;flex-direction:column;gap:6px;height:100%;padding:8px 8px 12px;border:2px solid var(--sh-line);border-radius:16px;background:#fffdf7;text-decoration:none}
+.sh-main a.sh-stagecard{color:var(--sh-navy)}
+.sh-stagecard img{display:block;width:100%;height:auto;border-radius:10px}
+.sh-gatehead{margin-top:22px}
+.sh-f small{font-weight:400}
+.sh-verdict{font-weight:700;padding:12px 14px;border-radius:12px;background:#f9f7ed;border:1px solid var(--sh-line)}
+@media(max-width:900px){.sh-kinds.sh-stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sh-kinds.sh-stages{grid-template-columns:1fr}}
+
+/* Zero-budget planner */
+.sh-zbox{max-width:680px;margin:22px auto;padding:22px;border:2px solid var(--sh-line);border-radius:22px;background:#fff;box-shadow:0 8px 24px rgba(20,40,70,.08)}
+.sh-zbox h3{margin-top:0}
+.sh-zbox input[name=topic]{border-radius:999px;padding-left:20px}
+.sh-zbox fieldset{border:0;padding:0;margin:14px 0}
+.sh-zbox fieldset label{display:flex;align-items:center;gap:10px;min-height:44px}
+.sh-zbox fieldset:last-of-type label{display:inline-flex;margin-right:22px}
+.sh-zbox input[type=radio]{width:22px;height:22px;accent-color:var(--sh-teal)}
+.sh-zerocost{background:var(--sh-navy);color:#fff;border-radius:12px;padding:12px 18px}
+.sh-zerocost b{display:block;font-size:1.8rem}
+.sh-zbox .sh-zcopy{width:100%;border-radius:999px;min-height:52px}
+.sh-zai{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sh-zai .sh-btn{text-align:center;justify-content:center;border-radius:999px}
+.sh-zbox input[name=topic]{display:block;box-sizing:border-box;width:100%;max-width:none;min-height:52px}
+.sh-zbox fieldset:first-of-type{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.sh-zbox .sh-zai{margin-top:12px}
+.sh-zbox form{display:block}
+.sh-zbox .sh-f{display:block;width:100%;max-width:none}
+.sh-main p.sh-askwhy,.sh-askwhy{color:#c0342b;font-weight:700;font-size:1.25rem}
+.sh-real{color:#c0342b}
