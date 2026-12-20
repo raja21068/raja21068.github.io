@@ -136,3 +136,8 @@
 @media(max-width:560px){.sh-bar ul{flex-wrap:wrap!important}}
 .sh-file-in{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .sh-file-in:focus+button,label[for=sh-import]:focus-within{outline:3px solid var(--sh-amber)}
+.sh-more{margin-top:14px}
+.sh-more>summary{display:inline-block;cursor:pointer;list-style:none}
+.sh-more>summary::-webkit-details-marker{display:none}
+.sh-more[open]>summary{margin-bottom:14px}
+@media(max-width:560px){.sh-bar ul{display:grid!important;grid-template-columns:repeat(3,auto);justify-content:space-between;width:100%}}

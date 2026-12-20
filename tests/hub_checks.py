@@ -270,7 +270,7 @@ def errors_add(errs, e):
 
 def check_workflows(cat):
     flows = [w for w in cat["workflows"] if w["status"] == "published"]
-    check(len(flows) == 12, f"expected 12 workflows, found {len(flows)}")
+    check(len(flows) == 51, f"expected 51 workflows, found {len(flows)}")
     for w in flows:
         md = read("student-hub/" + w["workflow_path"])
         check(md.startswith("# " + w["title"]), f"{w['id']}: title")

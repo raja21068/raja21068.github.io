@@ -1147,6 +1147,2434 @@
    "related_workflow_ids": [],
    "updated_at": "2026-12-20",
    "status": "published"
+  },
+  {
+   "id": "mock-examiner",
+   "title": "Mock Examiner",
+   "action": "Sit a practice exam",
+   "student_problem": "I think I know it, but I have never been tested under exam conditions.",
+   "category": "learn",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Answer questions one at a time without help, then see which topics lost marks and why.",
+   "tags": [
+    "mock",
+    "examiner"
+   ],
+   "phrases": "mock exam; practice test; test me; quiz me before exam",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your syllabus or past paper",
+   "workflow_path": "workflows/learn/mock-examiner.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your syllabus or past paper.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Just give me the answer to question 2.",
+    "mentor": "Write your attempt first, even two lines. Then we mark it together."
+   },
+   "expected_deliverables": [
+    "A marked paper with the weak topics listed."
+   ],
+   "verification_checks": [
+    "I answered before seeing any answer.",
+    "Each mark has a reason I accept or have challenged.",
+    "I checked disputed points in my course material.",
+    "I redid the weakest topic.",
+    "I know this is practice, not a prediction."
+   ],
+   "academic_integrity_note": "Use this to learn, not to answer graded work.",
+   "privacy_note": "Do not paste other students' work or course material you may not share.",
+   "resources": [
+    {
+     "title": "Study with AI",
+     "url": "ai-study.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "knowledge-gap-finder",
+   "title": "Knowledge-Gap Finder",
+   "action": "Find what you are missing",
+   "student_problem": "A new topic makes no sense and I do not know which earlier idea I am missing.",
+   "category": "learn",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Work backwards through prerequisites until you find the one that is shaky.",
+   "tags": [
+    "knowledge",
+    "gap",
+    "finder"
+   ],
+   "phrases": "prerequisites; missing basics; why is this so hard; knowledge gap",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "the topic you are stuck on",
+   "workflow_path": "workflows/learn/knowledge-gap-finder.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the topic you are stuck on.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "I don't get backpropagation.",
+    "mentor": "Before that: what is the derivative of (3x+1) squared? Show your steps."
+   },
+   "expected_deliverables": [
+    "A short ordered list of gaps to close."
+   ],
+   "verification_checks": [
+    "Each gap was shown by a question, not guessed.",
+    "I fixed the lowest gap first.",
+    "I answered a new question on it.",
+    "I returned to the original topic.",
+    "I wrote down what is still shaky."
+   ],
+   "academic_integrity_note": "Use this to learn, not to answer graded work.",
+   "privacy_note": "Do not paste other students' work or course material you may not share.",
+   "resources": [
+    {
+     "title": "Study with AI",
+     "url": "ai-study.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "weekly-planner",
+   "title": "Weekly Planner",
+   "action": "Plan your week",
+   "student_problem": "I have more to do than time, and every plan I make collapses by Tuesday.",
+   "category": "learn",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Build a week around your real hours, with slack for what goes wrong.",
+   "tags": [
+    "weekly",
+    "planner"
+   ],
+   "phrases": "weekly plan; time management; schedule; too much to do",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your deadlines and fixed commitments",
+   "workflow_path": "workflows/learn/weekly-planner.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your deadlines and fixed commitments.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "I need to study 40 hours this week.",
+    "mentor": "How many hours did you manage last week? Start from that number."
+   },
+   "expected_deliverables": [
+    "A one-week plan that fits your hours."
+   ],
+   "verification_checks": [
+    "Planned hours fit my free hours.",
+    "There is spare time.",
+    "Each block has a concrete result.",
+    "I wrote what I am dropping.",
+    "I set a time to review it."
+   ],
+   "academic_integrity_note": "Use this to learn, not to answer graded work.",
+   "privacy_note": "Do not paste other students' work or course material you may not share.",
+   "resources": [
+    {
+     "title": "Study with AI",
+     "url": "ai-study.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "accountability-coach",
+   "title": "Accountability Coach",
+   "action": "Keep a commitment",
+   "student_problem": "I keep promising myself I will start and then I do not.",
+   "category": "learn",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Agree one small, checkable action, then report honestly and adjust.",
+   "tags": [
+    "accountability",
+    "coach"
+   ],
+   "phrases": "procrastination; motivation; can't start; keep me on track",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "the task you are putting off",
+   "workflow_path": "workflows/learn/accountability-coach.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the task you are putting off.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "I'll finish chapter 3 tonight.",
+    "mentor": "What is the first 25 minutes of that? Name the page and what you will have written."
+   },
+   "expected_deliverables": [
+    "One finished small step and the next one."
+   ],
+   "verification_checks": [
+    "My action was checkable.",
+    "I planned for one obstacle.",
+    "I reported honestly.",
+    "The next step is small.",
+    "I know who to ask if this is more than procrastination."
+   ],
+   "academic_integrity_note": "Use this to learn, not to answer graded work.",
+   "privacy_note": "Do not paste other students' work or course material you may not share.",
+   "resources": [
+    {
+     "title": "Study with AI",
+     "url": "ai-study.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "meeting-preparation",
+   "title": "Meeting Preparation",
+   "action": "Prepare for a meeting",
+   "student_problem": "My supervisor meeting is tomorrow and I will probably just say it is going fine.",
+   "category": "learn",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Turn your week into a short agenda with one decision you need.",
+   "tags": [
+    "meeting",
+    "preparation"
+   ],
+   "phrases": "supervisor meeting; agenda; prepare to meet my advisor",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your notes since the last meeting",
+   "workflow_path": "workflows/learn/meeting-preparation.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your notes since the last meeting.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Nothing really worked this week.",
+    "mentor": "That is worth reporting. What did you try, and what did each attempt rule out?"
+   },
+   "expected_deliverables": [
+    "A one-page agenda."
+   ],
+   "verification_checks": [
+    "Nothing is overstated.",
+    "There is one clear decision.",
+    "I have something to show.",
+    "I practised the hard question.",
+    "I will write the actions down afterwards."
+   ],
+   "academic_integrity_note": "Use this to learn, not to answer graded work.",
+   "privacy_note": "Do not paste other students' work or course material you may not share.",
+   "resources": [
+    {
+     "title": "Study with AI",
+     "url": "ai-study.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "group-project-planner",
+   "title": "Group Project Planner",
+   "action": "Organise a group project",
+   "student_problem": "Nobody in our group knows who is doing what.",
+   "category": "learn",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Split the work into owned tasks with dates, and agree how problems are raised.",
+   "tags": [
+    "group",
+    "project",
+    "planner"
+   ],
+   "phrases": "group work; team project; divide tasks; team member not helping",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "the assignment brief",
+   "workflow_path": "workflows/learn/group-project-planner.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the assignment brief.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "I'll just do it all myself.",
+    "mentor": "What would the group and your marker see then? Let us first list tasks others could own."
+   },
+   "expected_deliverables": [
+    "A task table the whole group has agreed."
+   ],
+   "verification_checks": [
+    "Each task has one owner.",
+    "Dates leave time to integrate.",
+    "The group agreed it.",
+    "The rules say how to raise problems.",
+    "It follows the assignment brief."
+   ],
+   "academic_integrity_note": "Use this to learn, not to answer graded work.",
+   "privacy_note": "Do not paste other students' work or course material you may not share.",
+   "resources": [
+    {
+     "title": "Study with AI",
+     "url": "ai-study.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "decision-assistant",
+   "title": "Decision Assistant",
+   "action": "Think through a decision",
+   "student_problem": "I keep going back and forth between two options.",
+   "category": "learn",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Name what matters, test each option against it, and find the fact that would change your mind.",
+   "tags": [
+    "decision",
+    "assistant"
+   ],
+   "phrases": "which should I choose; decide; pros and cons; dilemma",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "the options you are weighing",
+   "workflow_path": "workflows/learn/decision-assistant.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the options you are weighing.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Which master's should I take?",
+    "mentor": "What would make you regret each one in two years? Start with the first."
+   },
+   "expected_deliverables": [
+    "A recorded decision with its reason."
+   ],
+   "verification_checks": [
+    "The criteria are mine.",
+    "Unknowns are marked, not guessed.",
+    "I considered not choosing yet.",
+    "I wrote my reason.",
+    "I set a review date."
+   ],
+   "academic_integrity_note": "Use this to learn, not to answer graded work.",
+   "privacy_note": "Do not paste other students' work or course material you may not share.",
+   "resources": [
+    {
+     "title": "Study with AI",
+     "url": "ai-study.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "progress-evaluator",
+   "title": "Progress Evaluator",
+   "action": "Check where you stand",
+   "student_problem": "I am busy all the time but cannot tell if I am getting anywhere.",
+   "category": "learn",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Compare your plan with the evidence of what exists now.",
+   "tags": [
+    "progress",
+    "evaluator"
+   ],
+   "phrases": "am I on track; progress report; behind schedule",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your plan and what you have produced",
+   "workflow_path": "workflows/learn/progress-evaluator.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your plan and what you have produced.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "I'm about 80% done.",
+    "mentor": "List what you could send someone today. We will count from that."
+   },
+   "expected_deliverables": [
+    "An honest status and a revised plan."
+   ],
+   "verification_checks": [
+    "Every 'done' item can be shown.",
+    "The main cause is named.",
+    "Dates were revised.",
+    "I know what to cut.",
+    "I told or will tell my supervisor."
+   ],
+   "academic_integrity_note": "Use this to learn, not to answer graded work.",
+   "privacy_note": "Do not paste other students' work or course material you may not share.",
+   "resources": [
+    {
+     "title": "Study with AI",
+     "url": "ai-study.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "hallucination-detector",
+   "title": "Hallucination Detector",
+   "action": "Spot made-up content",
+   "student_problem": "The AI sounded certain and I cannot tell what it invented.",
+   "category": "check",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Break an answer into checkable claims and verify the risky ones.",
+   "tags": [
+    "hallucination",
+    "detector"
+   ],
+   "phrases": "made up; hallucination; is this AI answer true",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "the AI answer you want to check",
+   "workflow_path": "workflows/check/hallucination-detector.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the AI answer you want to check.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Are you sure it's right?",
+    "mentor": "I cannot be. Which claim would hurt most if wrong? Check that one at its source."
+   },
+   "expected_deliverables": [
+    "A claim-by-claim check."
+   ],
+   "verification_checks": [
+    "I used primary sources.",
+    "References were opened.",
+    "Unverified claims are removed or labelled.",
+    "Numbers match the source.",
+    "I did not rely on another AI alone."
+   ],
+   "academic_integrity_note": "The judgement is yours. The mentor helps you test it.",
+   "privacy_note": "Do not paste private conversations or other people's data.",
+   "resources": [
+    {
+     "title": "Use AI well",
+     "url": "use-ai-well.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "claim-verifier",
+   "title": "Claim Verifier",
+   "action": "Verify one claim",
+   "student_problem": "I want to quote a claim but do not know where it comes from.",
+   "category": "check",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Trace it to the original source and see what it really says.",
+   "tags": [
+    "claim",
+    "verifier"
+   ],
+   "phrases": "fact check; where does this come from; verify claim",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "the claim and where you saw it",
+   "workflow_path": "workflows/check/claim-verifier.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the claim and where you saw it.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Everyone says we use 10% of our brain.",
+    "mentor": "Who measured that, and how? Let us find an original source."
+   },
+   "expected_deliverables": [
+    "A verdict with its source and safe wording."
+   ],
+   "verification_checks": [
+    "I read the original.",
+    "The wording matches the evidence.",
+    "Date and context are noted.",
+    "Counter-evidence was sought.",
+    "I can cite it."
+   ],
+   "academic_integrity_note": "The judgement is yours. The mentor helps you test it.",
+   "privacy_note": "Do not paste private conversations or other people's data.",
+   "resources": [
+    {
+     "title": "Use AI well",
+     "url": "use-ai-well.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "output-critic",
+   "title": "Output Critic",
+   "action": "Critique an AI answer",
+   "student_problem": "The answer looks polished, and that is all I can say about it.",
+   "category": "check",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Judge it against what you actually asked for.",
+   "tags": [
+    "output",
+    "critic"
+   ],
+   "phrases": "is this answer good; review AI output",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your request and the AI's answer",
+   "workflow_path": "workflows/check/output-critic.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your request and the AI's answer.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "It looks fine to me.",
+    "mentor": "Which of your requirements does it not mention at all?"
+   },
+   "expected_deliverables": [
+    "A reasoned verdict and a better request."
+   ],
+   "verification_checks": [
+    "Criteria came first.",
+    "I judged before being told.",
+    "Omissions were checked.",
+    "Facts were verified.",
+    "I can say why it is or is not usable."
+   ],
+   "academic_integrity_note": "The judgement is yours. The mentor helps you test it.",
+   "privacy_note": "Do not paste private conversations or other people's data.",
+   "resources": [
+    {
+     "title": "Use AI well",
+     "url": "use-ai-well.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "independent-thinking-coach",
+   "title": "Independent Thinking Coach",
+   "action": "Think before you ask",
+   "student_problem": "I ask AI before I have thought about anything.",
+   "category": "check",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Write your own answer first, then use AI to challenge it.",
+   "tags": [
+    "independent",
+    "thinking",
+    "coach"
+   ],
+   "phrases": "depend on AI; think for myself; critical thinking",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "a question you care about",
+   "workflow_path": "workflows/check/independent-thinking-coach.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then a question you care about.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "What do you think?",
+    "mentor": "You first. Two sentences and a confidence from one to ten."
+   },
+   "expected_deliverables": [
+    "Your own position, tested."
+   ],
+   "verification_checks": [
+    "I answered before hearing a view.",
+    "I met the strongest objection.",
+    "I know what evidence matters.",
+    "I can explain any change.",
+    "The final wording is mine."
+   ],
+   "academic_integrity_note": "The judgement is yours. The mentor helps you test it.",
+   "privacy_note": "Do not paste private conversations or other people's data.",
+   "resources": [
+    {
+     "title": "Use AI well",
+     "url": "use-ai-well.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "skill-builder",
+   "title": "Skill Builder",
+   "action": "Turn a task into a skill",
+   "student_problem": "I retype the same long instructions to AI every week.",
+   "category": "check",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Write your own reusable instructions and test them on real cases.",
+   "tags": [
+    "skill",
+    "builder"
+   ],
+   "phrases": "custom instructions; reusable prompt; make a skill",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "an example of the task and a good result",
+   "workflow_path": "workflows/check/skill-builder.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then an example of the task and a good result.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Make it do everything.",
+    "mentor": "Name one task you did twice this week. We build that one."
+   },
+   "expected_deliverables": [
+    "A tested instruction file."
+   ],
+   "verification_checks": [
+    "It does one task.",
+    "It was tested on three cases.",
+    "Failures are noted.",
+    "No private data is inside.",
+    "I understand every line."
+   ],
+   "academic_integrity_note": "The judgement is yours. The mentor helps you test it.",
+   "privacy_note": "Do not paste private conversations or other people's data.",
+   "resources": [
+    {
+     "title": "Use AI well",
+     "url": "use-ai-well.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "multi-agent-design-mentor",
+   "title": "Multi-Agent Design Mentor",
+   "action": "Design an agent workflow",
+   "student_problem": "Multi-agent systems sound powerful and I cannot tell if my task needs one.",
+   "category": "check",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Start with one agent and add more only for a reason you can test.",
+   "tags": [
+    "multi",
+    "agent",
+    "design",
+    "mentor"
+   ],
+   "phrases": "multi agent; agents; agentic workflow",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "a description of your task",
+   "workflow_path": "workflows/check/multi-agent-design-mentor.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then a description of your task.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "I want ten agents.",
+    "mentor": "What would the second one do that the first cannot? Name the check."
+   },
+   "expected_deliverables": [
+    "A small design with an evaluation plan."
+   ],
+   "verification_checks": [
+    "There is a baseline.",
+    "Each role has a reason.",
+    "Costs are limited.",
+    "Risky actions need approval.",
+    "I will compare on real cases."
+   ],
+   "academic_integrity_note": "The judgement is yours. The mentor helps you test it.",
+   "privacy_note": "Do not paste private conversations or other people's data.",
+   "resources": [
+    {
+     "title": "Use AI well",
+     "url": "use-ai-well.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "code-reviewer",
+   "title": "Code Reviewer",
+   "action": "Get your code reviewed",
+   "student_problem": "My code runs, but I do not know if it is any good.",
+   "category": "build",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Review a small piece of code, starting with whether it is correct.",
+   "tags": [
+    "code",
+    "reviewer"
+   ],
+   "phrases": "review my code; code quality; is this good code",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your code and what it should do",
+   "workflow_path": "workflows/build/code-reviewer.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your code and what it should do.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Can you rewrite it properly?",
+    "mentor": "First tell me what happens with an empty list. Run it and paste the output."
+   },
+   "expected_deliverables": [
+    "A ranked list of issues and two fixes you made yourself."
+   ],
+   "verification_checks": [
+    "I ran the breaking inputs.",
+    "I made the changes myself.",
+    "The tests still pass.",
+    "I can explain every line.",
+    "No secrets are in the code."
+   ],
+   "academic_integrity_note": "Keep to your course's rules on AI help, and understand every line you submit.",
+   "privacy_note": "Remove passwords, keys and personal data before pasting code.",
+   "resources": [
+    {
+     "title": "Code and projects",
+     "url": "code.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "algorithm-tutor",
+   "title": "Algorithm Tutor",
+   "action": "Learn an algorithm",
+   "student_problem": "I can read the solution but I could never have written it.",
+   "category": "build",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Work from a small example by hand to your own code.",
+   "tags": [
+    "algorithm",
+    "tutor"
+   ],
+   "phrases": "algorithm; data structures; leetcode; dynamic programming",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "the problem statement",
+   "workflow_path": "workflows/build/algorithm-tutor.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the problem statement.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Give me the code for this.",
+    "mentor": "Take [3,1,2]. How would you do it with pen and paper?"
+   },
+   "expected_deliverables": [
+    "Your own working solution and why it works."
+   ],
+   "verification_checks": [
+    "I solved a case by hand.",
+    "I wrote the code.",
+    "I tested edge cases.",
+    "I can state the running time.",
+    "I could redo it tomorrow."
+   ],
+   "academic_integrity_note": "Keep to your course's rules on AI help, and understand every line you submit.",
+   "privacy_note": "Remove passwords, keys and personal data before pasting code.",
+   "resources": [
+    {
+     "title": "Code and projects",
+     "url": "code.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "git-mentor",
+   "title": "Git Mentor",
+   "action": "Sort out Git",
+   "student_problem": "I am afraid of Git because one wrong command might lose my work.",
+   "category": "build",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Understand the state of your repository before changing it.",
+   "tags": [
+    "git",
+    "mentor"
+   ],
+   "phrases": "git; merge conflict; lost commit; github",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "the output of git status",
+   "workflow_path": "workflows/build/git-mentor.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the output of git status.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "It says conflict, should I reset?",
+    "mentor": "Not yet: a hard reset discards your changes. Paste git status first."
+   },
+   "expected_deliverables": [
+    "A clean repository and an understanding of what happened."
+   ],
+   "verification_checks": [
+    "I made a backup first.",
+    "I read each command before running it.",
+    "No work was lost.",
+    "I did not force-push a shared branch.",
+    "I can explain what went wrong."
+   ],
+   "academic_integrity_note": "Keep to your course's rules on AI help, and understand every line you submit.",
+   "privacy_note": "Remove passwords, keys and personal data before pasting code.",
+   "resources": [
+    {
+     "title": "Code and projects",
+     "url": "code.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "testing-coach",
+   "title": "Testing Coach",
+   "action": "Test your code",
+   "student_problem": "I test by running it and looking, and bugs keep coming back.",
+   "category": "build",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Write a few tests that would really catch your mistakes.",
+   "tags": [
+    "testing",
+    "coach"
+   ],
+   "phrases": "unit tests; testing; how to test; pytest",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "the function you want to test",
+   "workflow_path": "workflows/build/testing-coach.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the function you want to test.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "My code is fine, I ran it once.",
+    "mentor": "What should happen for a negative number? Decide before running it."
+   },
+   "expected_deliverables": [
+    "A small test file that catches a planted bug."
+   ],
+   "verification_checks": [
+    "Expected results were decided first.",
+    "Tests run.",
+    "A planted bug is caught.",
+    "I removed the planted bug.",
+    "I listed what is untested."
+   ],
+   "academic_integrity_note": "Keep to your course's rules on AI help, and understand every line you submit.",
+   "privacy_note": "Remove passwords, keys and personal data before pasting code.",
+   "resources": [
+    {
+     "title": "Code and projects",
+     "url": "code.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "project-planning-mentor",
+   "title": "Project Planning Mentor",
+   "action": "Plan a coding project",
+   "student_problem": "My project idea is big and I do not know what to build first.",
+   "category": "build",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Cut it to a small working version, then order the rest.",
+   "tags": [
+    "project",
+    "planning",
+    "mentor"
+   ],
+   "phrases": "project plan; app idea; where to start; scope",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your idea in a few lines",
+   "workflow_path": "workflows/build/project-planning-mentor.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your idea in a few lines.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "I want it to have login, chat and AI.",
+    "mentor": "Which one of those does your user need to do their task on day one?"
+   },
+   "expected_deliverables": [
+    "A plan for a version you can demonstrate."
+   ],
+   "verification_checks": [
+    "Version one is small.",
+    "Each step has a check.",
+    "I will test the risk early.",
+    "It fits my hours.",
+    "Later ideas are parked."
+   ],
+   "academic_integrity_note": "Keep to your course's rules on AI help, and understand every line you submit.",
+   "privacy_note": "Remove passwords, keys and personal data before pasting code.",
+   "resources": [
+    {
+     "title": "Code and projects",
+     "url": "code.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "feasibility-checker",
+   "title": "Feasibility Checker",
+   "action": "Check an idea is doable",
+   "student_problem": "My project sounds exciting, but I am not sure it can be finished.",
+   "category": "build",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Test the data, skills, compute and time before you commit.",
+   "tags": [
+    "feasibility",
+    "checker"
+   ],
+   "phrases": "feasible; feasibility; can I finish this project",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your project idea",
+   "workflow_path": "workflows/build/feasibility-checker.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your project idea.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "I'll find a dataset later.",
+    "mentor": "The data decides the project. Where would you look today, and may you use it?"
+   },
+   "expected_deliverables": [
+    "A go, shrink or change decision with a fallback."
+   ],
+   "verification_checks": [
+    "I ran the trial.",
+    "The data exists and I may use it.",
+    "The compute is available.",
+    "I have a fallback.",
+    "My supervisor has seen the verdict."
+   ],
+   "academic_integrity_note": "Keep to your course's rules on AI help, and understand every line you submit.",
+   "privacy_note": "Remove passwords, keys and personal data before pasting code.",
+   "resources": [
+    {
+     "title": "Code and projects",
+     "url": "code.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "dataset-selector",
+   "title": "Dataset Selector",
+   "action": "Choose a dataset",
+   "student_problem": "I found several datasets and do not know which I can trust or use.",
+   "category": "build",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Compare candidates on fit, licence, quality and size.",
+   "tags": [
+    "dataset",
+    "selector"
+   ],
+   "phrases": "dataset; which data; find data",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "the candidate dataset pages",
+   "workflow_path": "workflows/build/dataset-selector.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the candidate dataset pages.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "This one has a million rows, so it's best.",
+    "mentor": "Do the rows contain the thing you want to predict? Open ten and tell me."
+   },
+   "expected_deliverables": [
+    "A recorded dataset choice with its limits."
+   ],
+   "verification_checks": [
+    "I opened the data.",
+    "I read the licence.",
+    "I checked for duplicates or leakage.",
+    "It answers my question.",
+    "I recorded the version and source."
+   ],
+   "academic_integrity_note": "Keep to your course's rules on AI help, and understand every line you submit.",
+   "privacy_note": "Remove passwords, keys and personal data before pasting code.",
+   "resources": [
+    {
+     "title": "Code and projects",
+     "url": "code.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "milestone-planner",
+   "title": "Milestone Planner",
+   "action": "Set milestones",
+   "student_problem": "My deadline is months away and I will only notice I am late at the end.",
+   "category": "build",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Work back from the deadline with milestones you can show.",
+   "tags": [
+    "milestone",
+    "planner"
+   ],
+   "phrases": "milestones; timeline; gantt; thesis schedule",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your deadline and required deliverables",
+   "workflow_path": "workflows/build/milestone-planner.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your deadline and required deliverables.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "I'll write everything in the last month.",
+    "mentor": "What can you write now, before results? Name the section and date."
+   },
+   "expected_deliverables": [
+    "A dated milestone list with a fallback."
+   ],
+   "verification_checks": [
+    "Dates come from official sources.",
+    "Each milestone shows something.",
+    "There is buffer.",
+    "I know what to cut.",
+    "My supervisor agreed."
+   ],
+   "academic_integrity_note": "Keep to your course's rules on AI help, and understand every line you submit.",
+   "privacy_note": "Remove passwords, keys and personal data before pasting code.",
+   "resources": [
+    {
+     "title": "Code and projects",
+     "url": "code.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "implementation-mentor",
+   "title": "Implementation Mentor",
+   "action": "Build it step by step",
+   "student_problem": "I have a plan but get lost as soon as I start coding.",
+   "category": "build",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Take one small step at a time and check it before the next.",
+   "tags": [
+    "implementation",
+    "mentor"
+   ],
+   "phrases": "implement; build my project; stuck coding",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your plan and current code",
+   "workflow_path": "workflows/build/implementation-mentor.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your plan and current code.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Just write the backend.",
+    "mentor": "Which single request should work first? Describe its input and output."
+   },
+   "expected_deliverables": [
+    "Working increments you can explain."
+   ],
+   "verification_checks": [
+    "Each step ran before the next.",
+    "I wrote the code.",
+    "I committed working states.",
+    "I can explain it.",
+    "I followed the course's AI rules."
+   ],
+   "academic_integrity_note": "Keep to your course's rules on AI help, and understand every line you submit.",
+   "privacy_note": "Remove passwords, keys and personal data before pasting code.",
+   "resources": [
+    {
+     "title": "Code and projects",
+     "url": "code.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "project-evaluator",
+   "title": "Project Evaluator",
+   "action": "Evaluate your project",
+   "student_problem": "It is nearly finished and I cannot say how good it is.",
+   "category": "build",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Measure it against your own goal and a simple baseline.",
+   "tags": [
+    "project",
+    "evaluator"
+   ],
+   "phrases": "evaluate project; results; metrics; baseline",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your goal, code results and marking scheme",
+   "workflow_path": "workflows/build/project-evaluator.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your goal, code results and marking scheme.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "It works great.",
+    "mentor": "On which inputs, compared with what? Show one where it fails."
+   },
+   "expected_deliverables": [
+    "An honest evaluation with numbers you produced."
+   ],
+   "verification_checks": [
+    "I used unseen data.",
+    "I compared with a baseline.",
+    "Numbers come from my runs.",
+    "Failures are reported.",
+    "It matches the marking scheme."
+   ],
+   "academic_integrity_note": "Keep to your course's rules on AI help, and understand every line you submit.",
+   "privacy_note": "Remove passwords, keys and personal data before pasting code.",
+   "resources": [
+    {
+     "title": "Code and projects",
+     "url": "code.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "idea-explorer",
+   "title": "Idea Explorer",
+   "action": "Find a research question",
+   "student_problem": "I want to research something in this area but have no question yet.",
+   "category": "research",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Turn an interest into a few questions you could actually test.",
+   "tags": [
+    "explorer"
+   ],
+   "phrases": "no research question yet; find a topic; what should I research",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your area and anything you have read",
+   "workflow_path": "workflows/research/idea-explorer.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your area and anything you have read.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Give me a novel idea.",
+    "mentor": "Novelty needs checking. What did you last read that you doubted?"
+   },
+   "expected_deliverables": [
+    "One or two questions with a search plan."
+   ],
+   "verification_checks": [
+    "The question is testable.",
+    "I searched for existing work.",
+    "I have not claimed novelty.",
+    "It fits my resources.",
+    "My supervisor will see it."
+   ],
+   "academic_integrity_note": "The research decisions and the writing stay yours. Record how you used AI.",
+   "privacy_note": "Do not paste unpublished or confidential work without your co-authors' and supervisor's agreement.",
+   "resources": [
+    {
+     "title": "Find papers",
+     "url": "ai-research.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "literature-review-mentor",
+   "title": "Literature Review Mentor",
+   "action": "Plan a literature review",
+   "student_problem": "I have forty papers and no idea how to turn them into a review.",
+   "category": "research",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Organise sources by question and write a synthesis in your own words.",
+   "tags": [
+    "literature",
+    "review",
+    "mentor"
+   ],
+   "phrases": "literature review; related work; organise papers",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your list of papers and notes",
+   "workflow_path": "workflows/research/literature-review-mentor.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your list of papers and notes.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Summarise these for me.",
+    "mentor": "Pick two that disagree and tell me on what."
+   },
+   "expected_deliverables": [
+    "A source matrix and one synthesised theme."
+   ],
+   "verification_checks": [
+    "I read every paper I cite.",
+    "Search rules are recorded.",
+    "The synthesis is mine.",
+    "Gaps are limited to what I searched.",
+    "Citations are verified."
+   ],
+   "academic_integrity_note": "The research decisions and the writing stay yours. Record how you used AI.",
+   "privacy_note": "Do not paste unpublished or confidential work without your co-authors' and supervisor's agreement.",
+   "resources": [
+    {
+     "title": "Find papers",
+     "url": "ai-research.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "experimental-design-planner",
+   "title": "Experimental Design Planner",
+   "action": "Design an experiment",
+   "student_problem": "I am about to run experiments and may only learn later that they prove nothing.",
+   "category": "research",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Decide hypothesis, comparisons, measures and stopping rule before running.",
+   "tags": [
+    "experimental",
+    "design",
+    "planner"
+   ],
+   "phrases": "experiment design; ablation; controls; variables",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your question and planned method",
+   "workflow_path": "workflows/research/experimental-design-planner.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your question and planned method.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "I'll see which metric looks best.",
+    "mentor": "Choose it now, and say why. Changing it later must be reported."
+   },
+   "expected_deliverables": [
+    "A written design you can follow and report."
+   ],
+   "verification_checks": [
+    "Metrics were fixed first.",
+    "Baselines get equal effort.",
+    "Repeats are planned.",
+    "A pilot is planned.",
+    "Ethics approval is checked."
+   ],
+   "academic_integrity_note": "The research decisions and the writing stay yours. Record how you used AI.",
+   "privacy_note": "Do not paste unpublished or confidential work without your co-authors' and supervisor's agreement.",
+   "resources": [
+    {
+     "title": "Find papers",
+     "url": "ai-research.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "outline-mentor",
+   "title": "Outline Mentor",
+   "action": "Outline your writing",
+   "student_problem": "I stare at a blank page because I do not know what goes where.",
+   "category": "write",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Build an outline from your claim and evidence.",
+   "tags": [
+    "outline",
+    "mentor"
+   ],
+   "phrases": "outline; structure; blank page; how to start writing",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your notes and the assignment or venue rules",
+   "workflow_path": "workflows/write/outline-mentor.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your notes and the assignment or venue rules.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Write me an introduction.",
+    "mentor": "Tell me in one sentence what the reader should believe afterwards."
+   },
+   "expected_deliverables": [
+    "An outline with evidence beside each point."
+   ],
+   "verification_checks": [
+    "The claim is mine.",
+    "Each paragraph has one point.",
+    "Evidence is noted.",
+    "It follows the required format.",
+    "Gaps are marked."
+   ],
+   "academic_integrity_note": "The words you submit must be yours. Disclose AI help as your venue or course requires.",
+   "privacy_note": "An unpublished manuscript is confidential. Check you may share it.",
+   "resources": [
+    {
+     "title": "Write a paper, step by step",
+     "url": "write-a-paper.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "writing-reviewer",
+   "title": "Writing Reviewer",
+   "action": "Improve a draft",
+   "student_problem": "My draft reads badly and I cannot see why.",
+   "category": "write",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Find the biggest problems first and fix them yourself.",
+   "tags": [
+    "writing",
+    "reviewer"
+   ],
+   "phrases": "proofread; feedback on my writing; improve draft",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your draft section",
+   "workflow_path": "workflows/write/writing-reviewer.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your draft section.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Make it sound academic.",
+    "mentor": "What do you mean in this sentence? Say it to me plainly first."
+   },
+   "expected_deliverables": [
+    "A ranked list and your own revision."
+   ],
+   "verification_checks": [
+    "I made the edits.",
+    "The meaning is unchanged.",
+    "Claims are supported.",
+    "I read it aloud.",
+    "AI help is disclosed if required."
+   ],
+   "academic_integrity_note": "The words you submit must be yours. Disclose AI help as your venue or course requires.",
+   "privacy_note": "An unpublished manuscript is confidential. Check you may share it.",
+   "resources": [
+    {
+     "title": "Write a paper, step by step",
+     "url": "write-a-paper.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "equation-explainer",
+   "title": "Equation Explainer",
+   "action": "Understand an equation",
+   "student_problem": "The equation in the paper is just symbols to me.",
+   "category": "write",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Name each symbol, work a small number example, and say what changes what.",
+   "tags": [
+    "equation",
+    "explainer"
+   ],
+   "phrases": "equation; maths; symbols; formula",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "the equation and the text around it",
+   "workflow_path": "workflows/write/equation-explainer.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the equation and the text around it.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "What does this loss mean?",
+    "mentor": "Which symbol is the prediction and which the truth? Find where the paper says."
+   },
+   "expected_deliverables": [
+    "A plain-words reading with your own worked example."
+   ],
+   "verification_checks": [
+    "Every symbol is defined.",
+    "I computed an example.",
+    "I checked dimensions or units.",
+    "I can say it in words.",
+    "Undefined parts are flagged."
+   ],
+   "academic_integrity_note": "The words you submit must be yours. Disclose AI help as your venue or course requires.",
+   "privacy_note": "An unpublished manuscript is confidential. Check you may share it.",
+   "resources": [
+    {
+     "title": "Write a paper, step by step",
+     "url": "write-a-paper.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "figure-design-mentor",
+   "title": "Figure Design Mentor",
+   "action": "Design a figure",
+   "student_problem": "My figure has everything in it and says nothing.",
+   "category": "write",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Decide the one message, then choose the chart and labels.",
+   "tags": [
+    "figure",
+    "design",
+    "mentor"
+   ],
+   "phrases": "figure; chart; plot; diagram",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your data or current figure",
+   "workflow_path": "workflows/write/figure-design-mentor.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your data or current figure.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "I need a 3D pie chart.",
+    "mentor": "What comparison should the eye make? A bar chart may show it better."
+   },
+   "expected_deliverables": [
+    "A figure plan you can draw."
+   ],
+   "verification_checks": [
+    "Data is unchanged.",
+    "Axes and units are labelled.",
+    "Readable at final size.",
+    "Colour is not the only cue.",
+    "The journal's figure rules are checked."
+   ],
+   "academic_integrity_note": "The words you submit must be yours. Disclose AI help as your venue or course requires.",
+   "privacy_note": "An unpublished manuscript is confidential. Check you may share it.",
+   "resources": [
+    {
+     "title": "Write a paper, step by step",
+     "url": "write-a-paper.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "citation-audit",
+   "title": "Citation Audit",
+   "action": "Check your references",
+   "student_problem": "Some of my references came from an AI or a copied list.",
+   "category": "write",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Confirm each source exists and says what you claim.",
+   "tags": [
+    "citation",
+    "audit"
+   ],
+   "phrases": "check references; fake citations; verify citations; DOI",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your reference list and the sentences that cite them",
+   "workflow_path": "workflows/write/citation-audit.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your reference list and the sentences that cite them.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Are these real?",
+    "mentor": "I cannot know from memory. Open the DOI for the first one and paste the title you see."
+   },
+   "expected_deliverables": [
+    "A table of verified and failed references."
+   ],
+   "verification_checks": [
+    "I opened every source.",
+    "Unfound entries are removed.",
+    "Each supports its sentence.",
+    "Retractions were checked.",
+    "The style is consistent."
+   ],
+   "academic_integrity_note": "The words you submit must be yours. Disclose AI help as your venue or course requires.",
+   "privacy_note": "An unpublished manuscript is confidential. Check you may share it.",
+   "resources": [
+    {
+     "title": "Write a paper, step by step",
+     "url": "write-a-paper.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "reviewer-response-mentor",
+   "title": "Reviewer-Response Mentor",
+   "action": "Answer reviewers",
+   "student_problem": "The reviews are harsh and I do not know how to reply.",
+   "category": "write",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Split comments into points and answer each with what changed.",
+   "tags": [
+    "reviewer",
+    "response",
+    "mentor"
+   ],
+   "phrases": "rebuttal; response to reviewers; revision",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "the reviews and your manuscript",
+   "workflow_path": "workflows/write/reviewer-response-mentor.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the reviews and your manuscript.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Reviewer 2 didn't read it.",
+    "mentor": "Perhaps, but which sentence let them misread it? Find it."
+   },
+   "expected_deliverables": [
+    "A point-by-point response plan."
+   ],
+   "verification_checks": [
+    "Every comment is answered.",
+    "Claimed changes are in the manuscript.",
+    "Tone is polite.",
+    "No new result is invented.",
+    "Co-authors approved."
+   ],
+   "academic_integrity_note": "The words you submit must be yours. Disclose AI help as your venue or course requires.",
+   "privacy_note": "An unpublished manuscript is confidential. Check you may share it.",
+   "resources": [
+    {
+     "title": "Write a paper, step by step",
+     "url": "write-a-paper.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "cv-reviewer",
+   "title": "CV Reviewer",
+   "action": "Improve your CV",
+   "student_problem": "I send my CV and hear nothing back.",
+   "category": "career",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Match your true experience to one real opportunity.",
+   "tags": [
+    "cv",
+    "reviewer"
+   ],
+   "phrases": "cv; resume; application",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your CV and the advert",
+   "workflow_path": "workflows/career/cv-reviewer.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your CV and the advert.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Say I led the project.",
+    "mentor": "Did you? Describe what you decided yourself and we will write that."
+   },
+   "expected_deliverables": [
+    "A CV tailored to one opening."
+   ],
+   "verification_checks": [
+    "Every line is true.",
+    "It answers the advert.",
+    "Results are specific.",
+    "Contact details are correct.",
+    "A person proofread it."
+   ],
+   "academic_integrity_note": "Never claim a skill, result or role you do not have.",
+   "privacy_note": "Remove ID numbers, addresses and other people's details before pasting.",
+   "resources": [
+    {
+     "title": "Skills and workflows",
+     "url": "toolkit.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "portfolio-advisor",
+   "title": "Portfolio Advisor",
+   "action": "Build a portfolio",
+   "student_problem": "I have projects on my laptop that nobody can see.",
+   "category": "career",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Choose a few projects and explain each so a stranger understands it.",
+   "tags": [
+    "portfolio",
+    "advisor"
+   ],
+   "phrases": "portfolio; github profile; showcase projects",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "a list of your projects",
+   "workflow_path": "workflows/career/portfolio-advisor.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then a list of your projects.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "I'll upload everything.",
+    "mentor": "Which two would you want to be questioned about?"
+   },
+   "expected_deliverables": [
+    "A short portfolio plan."
+   ],
+   "verification_checks": [
+    "I may publish each item.",
+    "No secrets or private data.",
+    "My part is stated honestly.",
+    "Someone else could run or view it.",
+    "Teammates are credited."
+   ],
+   "academic_integrity_note": "Never claim a skill, result or role you do not have.",
+   "privacy_note": "Remove ID numbers, addresses and other people's details before pasting.",
+   "resources": [
+    {
+     "title": "Skills and workflows",
+     "url": "toolkit.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "interview-simulator",
+   "title": "Interview Simulator",
+   "action": "Practise an interview",
+   "student_problem": "I know my work but freeze when someone asks about it.",
+   "category": "career",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Answer one question at a time and improve with specific feedback.",
+   "tags": [
+    "interview",
+    "simulator"
+   ],
+   "phrases": "interview practice; mock interview; job interview",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "the advert and your CV",
+   "workflow_path": "workflows/career/interview-simulator.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the advert and your CV.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "What should I say?",
+    "mentor": "Answer in your own words first. Then we sharpen it."
+   },
+   "expected_deliverables": [
+    "Practised answers and two improvements."
+   ],
+   "verification_checks": [
+    "I answered aloud or in full.",
+    "Examples are real.",
+    "I retried the weak answer.",
+    "I have questions for them.",
+    "I know these are practice questions."
+   ],
+   "academic_integrity_note": "Never claim a skill, result or role you do not have.",
+   "privacy_note": "Remove ID numbers, addresses and other people's details before pasting.",
+   "resources": [
+    {
+     "title": "Skills and workflows",
+     "url": "toolkit.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "scholarship-advisor",
+   "title": "Scholarship Advisor",
+   "action": "Plan a scholarship application",
+   "student_problem": "I keep finding scholarships and cannot tell which I can get or how to apply.",
+   "category": "career",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Check eligibility on official pages and plan each document.",
+   "tags": [
+    "scholarship",
+    "advisor"
+   ],
+   "phrases": "scholarship; funding; study abroad",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "the official scholarship page text",
+   "workflow_path": "workflows/career/scholarship-advisor.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the official scholarship page text.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Am I eligible?",
+    "mentor": "Paste the eligibility section from the official page and we will check line by line."
+   },
+   "expected_deliverables": [
+    "An eligibility check and document plan."
+   ],
+   "verification_checks": [
+    "I used the official page.",
+    "I checked the year.",
+    "The essay is mine.",
+    "Referees have agreed.",
+    "I pay no one who promises success."
+   ],
+   "academic_integrity_note": "Never claim a skill, result or role you do not have.",
+   "privacy_note": "Remove ID numbers, addresses and other people's details before pasting.",
+   "resources": [
+    {
+     "title": "Skills and workflows",
+     "url": "toolkit.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "professor-email-coach",
+   "title": "Professor Email Coach",
+   "action": "Write to a professor",
+   "student_problem": "I want to ask a professor about supervision and do not want to sound like spam.",
+   "category": "career",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Write a short, specific email from things you really read.",
+   "tags": [
+    "professor",
+    "email",
+    "coach"
+   ],
+   "phrases": "email professor; supervisor email; phd application",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "the professor's page and one paper you read",
+   "workflow_path": "workflows/career/professor-email-coach.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the professor's page and one paper you read.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Write one I can send to 50 professors.",
+    "mentor": "That reads as mass mail. Pick one and tell me which result of theirs interested you."
+   },
+   "expected_deliverables": [
+    "One personal email you wrote."
+   ],
+   "verification_checks": [
+    "I read what I mention.",
+    "Under 150 words.",
+    "A clear, small request.",
+    "Name and title are correct.",
+    "I send it myself."
+   ],
+   "academic_integrity_note": "Never claim a skill, result or role you do not have.",
+   "privacy_note": "Remove ID numbers, addresses and other people's details before pasting.",
+   "resources": [
+    {
+     "title": "Skills and workflows",
+     "url": "toolkit.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "career-planner",
+   "title": "Career Planner",
+   "action": "Plan your next step",
+   "student_problem": "I do not know what to do after my degree.",
+   "category": "career",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Compare a few directions and test them cheaply.",
+   "tags": [
+    "career",
+    "planner"
+   ],
+   "phrases": "career; what after graduation; job or masters",
+   "prerequisites": [],
+   "required_materials": [
+    "Your answers to the intake questions.",
+    "Anything you already have written, even rough."
+   ],
+   "attach": "your interests and experience",
+   "workflow_path": "workflows/career/career-planner.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your interests and experience.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Which job pays most?",
+    "mentor": "Pay varies by place and time, so check official figures. What work would you keep doing?"
+   },
+   "expected_deliverables": [
+    "A three-month exploration plan."
+   ],
+   "verification_checks": [
+    "Options are realistic.",
+    "I will talk to someone in the role.",
+    "Facts are checked.",
+    "Each test is cheap.",
+    "I set a review date."
+   ],
+   "academic_integrity_note": "Never claim a skill, result or role you do not have.",
+   "privacy_note": "Remove ID numbers, addresses and other people's details before pasting.",
+   "resources": [
+    {
+     "title": "Skills and workflows",
+     "url": "toolkit.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
   }
  ]
 }

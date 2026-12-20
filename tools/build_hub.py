@@ -227,9 +227,12 @@ def category(cat, c):
     flows = [w for w in cat["workflows"] if w["category"] == c["id"] and w["status"] == "published"
              and f"{HUB}w/{w['id']}.html" not in used]
     if flows:
-        items = "".join(card(f"w/{w['id']}.html", w["action"], w["description"],
-                             f'<p class="sh-out">You get: {e(w["expected_deliverables"][0])}</p>') for w in flows)
-        out.append(f'<section><h2>Work through it</h2><ul class="sh-grid">{items}</ul></section>')
+        items = [card(f"w/{w['id']}.html", w["action"], w["description"]) for w in flows]
+        more = ""
+        if len(items) > 6:
+            more = (f'<details class="sh-more"><summary class="sh-btn sh-ghost">Show {len(items) - 6} more</summary>'
+                    f'<ul class="sh-grid">{"".join(items[6:])}</ul></details>')
+        out.append(f'<section><h2>Work through it</h2><ul class="sh-grid">{"".join(items[:6])}</ul>{more}</section>')
     guides = "".join(card("../" + g["url"], g["title"], g["description"]) for g in c["guides"] if g["url"] not in used)
     if guides:
         out.append(f'<section><h2>More guides and tools</h2><ul class="sh-grid">{guides}</ul></section>')
