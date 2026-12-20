@@ -1,0 +1,121 @@
+/* Student Hub: plain-words search, copy, and checklist ticks kept in this browser. No network, no AI. */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var SKIP = ' a an and am are can cant could do does dont for from have help how i im in is it me my need not of on or please the this that to want what with you ';
+
+  function words(s) {
+    return String(s).toLowerCase().replace(/['’]/g, '').split(/[^\p{L}\p{N}]+/u).filter(function (w) {
+      return w.length > 1 && SKIP.indexOf(' ' + w + ' ') < 0;
+    });
+  }
+  function hit(query, list) {
+    return list.some(function (w) {
+      return w === query || (query.length > 3 && w.indexOf(query) === 0) || (w.length > 3 && query.indexOf(w) === 0);
+    });
+  }
+  function matchWorkflows(query, items) {
+    var q = words(query);
+    return items.map(function (it, n) {
+      var fields = [[words(it.a), 4], [words(it.p), 3], [words(it.t), 2], [words(it.d), 1]], score = 0;
+      q.forEach(function (w) {
+        fields.forEach(function (f) { if (hit(w, f[0])) score += f[1]; });
+      });
+      if (score && it.kind === 'Workflow') score += 2;
+      return { id: it.id, score: score, n: n };
+    }).filter(function (r) { return r.score > 0; })
+      .sort(function (a, b) { return b.score - a.score || a.n - b.n; })
+      .map(function (r) { return r.id; });
+  }
+
+  /* search */
+  var form = $('sh-search'), data = $('sh-data');
+  if (form && data) {
+    var items = JSON.parse(data.textContent), byId = {};
+    items.forEach(function (i) { byId[i.id] = i; });
+    var box = $('sh-q'), out = $('sh-results'), none = $('sh-none'), status = $('sh-status');
+    var el = function (tag, text, cls) {
+      var e = document.createElement(tag);
+      if (text) e.textContent = text;
+      if (cls) e.className = cls;
+      return e;
+    };
+    var run = function () {
+      var q = box.value.trim(), ids = q ? matchWorkflows(q, items).slice(0, 6) : [];
+      out.textContent = '';
+      ids.forEach(function (id) {
+        var it = byId[id], li = el('li', '', 'sh-card'), h = el('h3'), a = el('a', it.title, 'sh-hit');
+        a.href = it.url; h.appendChild(a);
+        li.appendChild(el('span', it.kind, 'sh-kind')); li.appendChild(h); li.appendChild(el('p', it.text));
+        out.appendChild(li);
+      });
+      none.hidden = !q || ids.length > 0;
+      status.textContent = q && ids.length ? ids.length + (ids.length === 1 ? ' match' : ' matches') : '';
+      try {
+        history.replaceState(history.state, '', q ? '?q=' + encodeURIComponent(q) : location.pathname);
+      } catch (e) { /* file:// or blocked: search still works */ }
+    };
+    form.hidden = false;
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    box.addEventListener('input', run);
+    $('sh-clear').addEventListener('click', function () { box.value = ''; run(); box.focus(); });
+    box.value = new URLSearchParams(location.search).get('q') || '';
+    if (box.value) run();
+  }
+
+  /* copy */
+  var copy = $('sh-copy'), source = $('sh-source');
+  if (copy && source) {
+    var msg = $('sh-copy-status'), pre = source.querySelector('pre');
+    var failed = function () {
+      source.open = true;
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      msg.textContent = 'Copy failed. The text below is selected: press Ctrl+C (or ⌘C), or use Download.';
+    };
+    copy.hidden = false;
+    copy.addEventListener('click', function () {
+      msg.textContent = '';
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return failed();
+      navigator.clipboard.writeText(pre.textContent).then(function () {
+        msg.textContent = 'Copied. Paste it into your AI chat, then add your paper.';
+      }, failed);
+    });
+  }
+
+  /* checklist */
+  var sec = document.querySelector('[data-workflow]');
+  if (sec) {
+    var key = 'sh:v1:ticks:' + sec.getAttribute('data-workflow');
+    var boxes = [].slice.call(sec.querySelectorAll('.sh-checks input'));
+    var progress = $('sh-progress'), warn = $('sh-storage');
+    var count = function () {
+      var n = boxes.filter(function (b) { return b.checked; }).length;
+      progress.textContent = n + ' of ' + boxes.length + ' done';
+    };
+    var saved = [];
+    try {
+      var raw = window.localStorage.getItem(key);
+      if (raw !== null) {
+        saved = JSON.parse(raw);
+        if (!Array.isArray(saved)) throw new Error('shape');
+      }
+    } catch (e) { saved = []; warn.hidden = false; }
+    boxes.forEach(function (b, i) {
+      b.checked = saved.indexOf(i) > -1;
+      b.addEventListener('change', function () {
+        count();
+        try {
+          window.localStorage.setItem(key, JSON.stringify(boxes.reduce(function (a, x, n) {
+            if (x.checked) a.push(n);
+            return a;
+          }, [])));
+        } catch (e) {
+          warn.textContent = 'This browser is not saving ticks. They will be gone when you close the page.';
+          warn.hidden = false;
+        }
+      });
+    });
+    count();
+  }
+})();

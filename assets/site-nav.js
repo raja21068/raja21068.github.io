@@ -9,7 +9,8 @@
   var zh = /^zh/i.test(document.documentElement.lang || '');
   var path = decodeURIComponent(location.pathname.replace(/^.*\/(?=[^/]*$)/, '') || 'index.html');
   var inLab = /\/Research_Lab\//.test(location.pathname);
-  var file = inLab ? '' : (path || 'index.html');
+  var inHub = /\/student-hub\//.test(location.pathname);
+  var file = inLab || inHub ? '' : (path || 'index.html');
   var base = file.replace(/^cn-/, '').replace(/^cn\.html$/, 'index.html');
   var T = zh
     ? { home: '首页', research: '研究', papers: '论文', lab: '实验室', more: '更多', menu: '更多', close: '关闭', main: '主导航',
@@ -54,7 +55,7 @@
 
   function li(rel, label) {
     var href = pageHref(rel);
-    var cur = base === rel && !inLab ? ' aria-current="page"' : '';
+    var cur = (base === rel && !inLab) || (inHub && rel === 'student-hub/index.html') ? ' aria-current="page"' : '';
     return '<li><a href="' + href + '"' + cur + '>' + label + '</a></li>';
   }
   function liExt(href, label) {
@@ -79,7 +80,7 @@
       li('teaching.html', 'Class Video Library') +
       liExt('https://raja21068.github.io/learn.ai/', 'Learn.AI') +
       liExt('https://raja21068.github.io/claude-chatgpt-academic-research-skills', 'Academic Research Skills') + '</ul>') +
-    (zh ? '' : '<p class="grp">Discover &amp; Solve</p><ul>' + li('solve.html', 'Pick your problem: all 10') + li('stats-clinic.html', 'Statistics clinic') + li('research-workbench.html', 'Research Workbench') + li('brand-studio.html', 'Brand Studio') + '</ul>') +
+    (zh ? '' : '<p class="grp">Student Hub</p><ul>' + li('student-hub/index.html', 'Find help for your problem') + li('solve.html', 'Discover &amp; Solve: all 10') + li('stats-clinic.html', 'Statistics clinic') + li('research-workbench.html', 'Research Workbench') + li('brand-studio.html', 'Brand Studio') + '</ul>') +
     (zh ? '' : '<p class="grp">Fast AI Learning</p><ul>' +
       li('fast-ai.html', 'Start here: all 29 guides') + li('use-ai-well.html', 'Use AI Well in 5 Steps') + li('ai-features.html', 'Beyond the Chat Box') + li('prompt-sim.html', 'Prompt Simulator') + li('prompt-ways.html', 'Right in Two Tries') + li('which-ai.html', 'Which AI for Which Task') + li('auto-apply.html', 'Auto-apply for jobs') + li('be-the-ai.html', 'Play: Be the AI') + li('find-the-way.html', 'Play: Find the Route') + li('team-challenge.html', 'Play: Team Challenge') +
       li('ai-pictures.html', 'Images &amp; Logos') + li('ai-figures.html', 'Paper Figures') + li('ai-video-make.html', 'Make a Video') + li('ai-video.html', 'Edit a Video') + li('ai-tasks.html', 'Hand Off &amp; Schedule') +
@@ -165,7 +166,7 @@
   'use strict';
   var me = document.currentScript, root = new URL('../', me ? me.src : location.href).href;
   var file = decodeURIComponent(location.pathname.replace(/^.*\/(?=[^/]*$)/, '') || 'index.html');
-  if (/\/Research_Lab\//.test(location.pathname)) return;
+  if (/\/(Research_Lab|student-hub)\//.test(location.pathname)) return;
   var zh = /^zh/i.test(document.documentElement.lang || '');
   function go() {
     var p = document.querySelector('.foot-bottom p'); if (!p) return;

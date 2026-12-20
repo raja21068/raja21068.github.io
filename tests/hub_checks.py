@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Student Hub checks. Run from repo root:  python tests/hub_checks.py [--shots DIR] [--static]"""
+import copy, functools, http.server, json, re, socketserver, subprocess, sys, threading
+from pathlib import Path
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+sys.dont_write_bytecode = True
+import build_hub  # noqa: E402
+
+FAILS = []
+
+
+def check(cond, msg):
+    if not cond:
+        FAILS.append(msg)
+
+
+def read(p):
+    return (ROOT / p).read_text(encoding="utf-8")
+
+
+def raises(cat, word):
+    try:
+        build_hub.validate(cat, ROOT)
+    except ValueError as e:
+        check(word in str(e), f"validate: message lacks '{word}': {e}")
+    else:
+        FAILS.append(f"validate: accepted catalog with bad {word}")
+
+
+def check_catalog():
+    cat = build_hub.load_catalog(ROOT / "student-hub/data/catalog.json")
+    wf = cat["workflows"][0]
+    check(read("student-hub/" + wf["workflow_path"]).startswith("# Paper Reading Mentor\n"), "workflow header")
+    bad = copy.deepcopy(cat); bad["workflows"].append(copy.deepcopy(wf)); raises(bad, "duplicate")
+    bad = copy.deepcopy(cat); bad["workflows"][0]["workflow_path"] = "workflows/nope.md"; raises(bad, "workflow_path")
+    bad = copy.deepcopy(cat); del bad["workflows"][0]["verification_checks"]; raises(bad, "verification_checks")
+    bad = copy.deepcopy(cat); bad["workflows"][0]["resources"][0]["url"] = "javascript:alert(1)"; raises(bad, "url")
+    return cat
+
+
+def pages(cat):
+    return (["student-hub/index.html"] + [f"student-hub/{c['id']}.html" for c in cat["categories"]]
+            + [f"student-hub/w/{w['id']}.html" for w in cat["workflows"] if w["status"] == "published"])
+
+
+def check_static(cat):
+    before = {p: read(p) for p in pages(cat) + ["sitemap.xml", "assets/search-index.json"] if (ROOT / p).exists()}
+    build_hub.build(ROOT)
+    for p, t in before.items():
+        check(read(p) == t, f"build not idempotent / stale: {p}")
+    sitemap, index = read("sitemap.xml"), json.loads(read("assets/search-index.json"))
+    for p in pages(cat):
+        t = read(p)
+        check(len(re.findall(r"<h1[ >]", t)) == 1, f"{p}: h1 count")
+        for tag in ('rel="canonical"', 'property="og:url"', 'property="og:image"', 'name="twitter:image"', 'name="description"'):
+            check(t.count(tag) == 1, f"{p}: {tag}")
+        if p != "student-hub/index.html":
+            check('aria-label="Breadcrumb"' in t, f"{p}: breadcrumb")
+        check(not re.search(r'class="(?:[^"]* )?fa-[^"]*" data-sh', t), f"{p}: fa- page class")
+        for url in re.findall(r'(?:href|src)="([^"]+)"', t):
+            if re.match(r"(https?:|mailto:|tel:|data:|#)", url):
+                continue
+            target = (ROOT / p).parent / unquote(url.split("#")[0].split("?")[0])
+            check(target.exists(), f"{p}: broken link {url}")
+        u = "https://raja21068.github.io/" + p.replace("student-hub/index.html", "student-hub/")
+        check(sitemap.count(f"<loc>{u}</loc>") == 1, f"sitemap: {u}")
+        check(sum(e["u"] == p for e in index) == 1, f"search index: {p}")
+    # navigation
+    tracked = subprocess.check_output(["git", "ls-files", "*.html"], cwd=ROOT, text=True).split()
+    base_ref = subprocess.check_output(["git", "merge-base", "HEAD", "main"], cwd=ROOT, text=True).strip()
+    mega = []
+    for p in tracked:
+        if p.startswith("student-hub/"):
+            continue
+        r = subprocess.run(["git", "show", f"{base_ref}:{p}"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+        m = re.search(r'id="mega-solve".*?(?=<div class="has-mega")', r.stdout, re.S)
+        if m:
+            mega.append((p, set(re.findall(r'href="([^"]+)"', m.group(0)))))
+    check(len(mega) >= 60, f"nav: only {len(mega)} pages with the header menu")
+    for p, old in mega + [(p, set()) for p in pages(cat)]:
+        t = read(p)
+        check(t.count('id="mega-hub"') == 1, f"{p}: hub menu")
+        check('id="mega-solve"' not in t, f"{p}: old Discover & Solve menu left")
+        block = t[t.find('id="mega-hub"'):t.find('id="mega-about"')]
+        links = set(re.findall(r'href="([^"]+)"', block))
+        check(old <= links, f"{p}: hub menu lost {sorted(old - links)}")
+        check(any(x.endswith("student-hub/index.html") or (p.startswith("student-hub/") and x.endswith("index.html"))
+                  for x in links), f"{p}: no hub home link")
+    nav = read("assets/site-nav.js")
+    check("student-hub/index.html" in nav and "solve.html" in nav, "More sheet links")
+    css = read("student-hub/assets/hub.css")
+    check(not re.search(r"\.fa[-\s{:,.]", css), "hub.css uses an fa class")
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+def check_browser(cat, shots):
+    from playwright.sync_api import sync_playwright
+    socketserver.ThreadingTCPServer.daemon_threads = True
+    srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{srv.server_address[1]}/student-hub/"
+    wf_url = base + "w/paper-reading-mentor.html"
+    md = read("student-hub/" + cat["workflows"][0]["workflow_path"])
+    with sync_playwright() as p:
+        br = p.chromium.launch()
+
+        def open_page(url, errors, **kw):
+            ctx = br.new_context(**kw)
+            ctx.route(re.compile(r"^https?://(?!127\.0\.0\.1)"), lambda r: r.abort())
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: errors.append(str(e)))
+            pg.on("response", lambda r: errors.append(f"{r.status} {r.url}") if r.status >= 400 else None)
+            pg.goto(url)
+            return ctx, pg
+
+        errs = []
+        ctx, pg = open_page(base + "index.html", errs, viewport={"width": 1280, "height": 900},
+                            permissions=["clipboard-read", "clipboard-write"])
+        box = pg.locator("#sh-q")
+        box.fill("cant understand paper")
+        first = pg.locator("#sh-results a").first
+        check("Paper Reading Mentor" in first.inner_text(), "search: paper mentor not first")
+        check("q=cant" in pg.url, "search: query not in URL")
+        for q in ("zzzz", "??!", "看不懂"):
+            box.fill(q)
+            check(pg.locator("#sh-results a").count() == 0 and pg.locator("#sh-none").is_visible(), f"search: no-results {q}")
+        box.fill("<img src=x onerror=window.__x=1>")
+        check(pg.locator("#sh-results img, #sh-status img").count() == 0 and not pg.evaluate("window.__x"), "search: HTML injected")
+        pg.locator("#sh-clear").click()
+        check(box.input_value() == "" and pg.locator("#sh-none").is_hidden(), "search: clear")
+        pg.goto(base + "index.html?q=understand+paper")
+        check(pg.locator("#sh-results a").count() > 0, "search: ?q= not restored")
+
+        # workflow journey
+        pg.goto(wf_url)
+        pg.locator("#sh-copy").click()
+        pg.wait_for_function("document.getElementById('sh-copy-status').textContent !== ''")
+        clip = pg.evaluate("navigator.clipboard.readText()").replace("\r\n", "\n")
+        check(clip == md, "copy: clipboard differs from file")
+        with pg.expect_download() as dl:
+            pg.locator("#sh-download").click()
+        check(dl.value.suggested_filename == "paper-reading-mentor.md", "download name")
+        check(Path(dl.value.path()).read_text(encoding="utf-8") == md, "download content")
+        boxes = pg.locator(".sh-checks input")
+        check(boxes.count() == 5, "five checks")
+        boxes.nth(0).check(); boxes.nth(3).check(); pg.reload()
+        check([boxes.nth(i).is_checked() for i in range(5)] == [True, False, False, True, False], "ticks not kept")
+        check("2 of 5" in pg.locator("#sh-progress").inner_text(), "progress text")
+        pg.evaluate("localStorage.setItem('sh:v1:ticks:paper-reading-mentor','{bad')"); pg.reload()
+        check(boxes.nth(0).is_checked() is False, "corrupt data: ticks should be empty")
+        check(pg.locator("#sh-storage").is_visible(), "corrupt data: no note")
+        boxes.nth(1).check(); pg.reload()
+        check(boxes.nth(1).is_checked(), "corrupt data: not recovered after next tick")
+        check(not errs, f"page errors: {errs[:4]}")
+        # clipboard refused
+        pg.evaluate("() => { navigator.clipboard.writeText = () => Promise.reject(new Error('no')); }")
+        pg.locator("#sh-copy").click()
+        check("Copy failed" in pg.locator("#sh-copy-status").inner_text(), "copy failure message")
+        check(pg.locator("#sh-source").get_attribute("open") is not None, "copy failure: text not shown")
+        ctx.close()
+
+        # storage throws
+        errs = []
+        ctx = br.new_context()
+        ctx.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})")
+        pg = ctx.new_page(); pg.on("pageerror", lambda e: errors_add(errs, e))
+        pg.goto(wf_url)
+        pg.locator(".sh-checks input").nth(0).check()
+        check(pg.locator("#sh-storage").is_visible() and not [e for e in errs if "sh-" in e or "hub" in e], "blocked storage")
+        ctx.close()
+
+        # no JavaScript
+        ctx = br.new_context(java_script_enabled=False)
+        pg = ctx.new_page(); pg.goto(wf_url)
+        check(pg.locator("#sh-download").is_visible() and pg.locator("#sh-source summary").is_visible(), "no-JS workflow")
+        pg.goto(base + "index.html")
+        check(pg.locator("main .sh-tiles a[href='research.html']").is_visible(), "no-JS categories")
+        ctx.close()
+
+        # layout and keyboard
+        for w in (320, 375, 390, 768, 1024, 1440):
+            errs = []
+            ctx, pg = open_page(base + "index.html", errs, viewport={"width": w, "height": 850})
+            for rel in pages(cat):
+                pg.goto(base + rel.replace("student-hub/", ""))
+                over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+                check(over <= 0, f"{rel} @{w}: horizontal overflow {over}px")
+                small = pg.evaluate("""[...document.querySelectorAll('main .sh-hit, main button, main input[type=search], main summary')]
+                    .filter(e=>e.offsetParent && e.getBoundingClientRect().height < 43.5).map(e=>e.textContent.trim().slice(0,30))""")
+                check(not small, f"{rel} @{w}: small targets {small}")
+                if shots and w in (390, 1440):
+                    pg.screenshot(path=str(shots / f"{Path(rel).stem}_{w}.png"), full_page=True)
+            check(not errs, f"@{w}: {errs[:4]}")
+            ctx.close()
+        ctx, pg = open_page(wf_url, [], viewport={"width": 1280, "height": 900})
+        seen = set()
+        for _ in range(90):
+            pg.keyboard.press("Tab")
+            seen.add(pg.evaluate("document.activeElement.id || ''"))
+        check({"sh-download", "sh-copy"} <= seen, "keyboard cannot reach download/copy")
+        ctx.close()
+        br.close()
+    srv.shutdown()
+
+
+def errors_add(errs, e):
+    errs.append(str(e))
+
+
+if __name__ == "__main__":
+    shots = None
+    if "--shots" in sys.argv:
+        shots = Path(sys.argv[sys.argv.index("--shots") + 1]); shots.mkdir(parents=True, exist_ok=True)
+    catalog = check_catalog()
+    check_static(catalog)
+    if "--static" not in sys.argv:
+        check_browser(catalog, shots)
+    print(json.dumps({"pages": len(pages(catalog)), "failures": FAILS}, indent=1, ensure_ascii=False))
+    sys.exit(1 if FAILS else 0)

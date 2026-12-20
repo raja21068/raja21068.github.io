@@ -1,0 +1,364 @@
+{
+ "categories": [
+  {
+   "id": "learn",
+   "title": "Learn and understand",
+   "summary": "Understand a topic, a lecture or an exam syllabus.",
+   "guides": [
+    {
+     "title": "Study with AI, without cheating",
+     "url": "ai-study.html",
+     "description": "Ask for hints and questions instead of answers.",
+     "phrases": "study exam concept explain homework quiz learn lecture"
+    },
+    {
+     "title": "Learning pathways",
+     "url": "learning-paths.html",
+     "description": "Free courses and labs in a suggested order.",
+     "phrases": "course lessons python machine learning beginner"
+    },
+    {
+     "title": "Course slides",
+     "url": "course-slides.html",
+     "description": "Lecture slides to read through.",
+     "phrases": "slides lecture class"
+    }
+   ],
+   "heading": "Practical tasks",
+   "art": "learn",
+   "problems": [
+    {
+     "icon": "book-open",
+     "problem": "Understand a concept",
+     "text": "Ask for hints and questions, then explain it back.",
+     "url": "ai-study.html"
+    },
+    {
+     "icon": "chalkboard-teacher",
+     "problem": "Learn from lectures",
+     "text": "Read the course slides at your own pace.",
+     "url": "course-slides.html"
+    },
+    {
+     "icon": "route",
+     "problem": "Choose what to learn next",
+     "text": "Free courses and labs in a suggested order.",
+     "url": "learning-paths.html"
+    }
+   ],
+   "over": "Study and learn",
+   "lede": "Build a solid understanding, connect ideas, and turn what you study into knowledge you can use."
+  },
+  {
+   "id": "build",
+   "title": "Build a project",
+   "summary": "Choose a project, scope it and get unstuck in code.",
+   "guides": [
+    {
+     "title": "Three taps to your own AI plan",
+     "url": "find-path.html",
+     "description": "Answer three questions and get a short plan.",
+     "phrases": "project idea plan where start fyp topic"
+    },
+    {
+     "title": "Code",
+     "url": "code.html",
+     "description": "Example code by topic.",
+     "phrases": "coding programming error bug example"
+    },
+    {
+     "title": "Build a website or app without coding",
+     "url": "ai-build-app.html",
+     "description": "A guide with a worked example.",
+     "phrases": "website app build"
+    }
+   ],
+   "art": "build",
+   "over": "Projects",
+   "lede": "Find a starting point that fits your interests, skills and time.",
+   "heading": "Where to start",
+   "problems": [
+    {
+     "icon": "lightbulb",
+     "problem": "Find a project idea",
+     "text": "Three taps give you a short plan to begin with.",
+     "url": "find-path.html"
+    },
+    {
+     "icon": "code",
+     "problem": "Start from example code",
+     "text": "Browse working examples by topic.",
+     "url": "code.html"
+    },
+    {
+     "icon": "laptop",
+     "problem": "Build a website or app",
+     "text": "A worked guide, without writing code.",
+     "url": "ai-build-app.html"
+    }
+   ]
+  },
+  {
+   "id": "research",
+   "title": "Do research",
+   "summary": "Read papers, find a gap and choose a method.",
+   "guides": [
+    {
+     "title": "Find a research gap",
+     "url": "research-workbench.html",
+     "description": "From a topic to a gap, using a matrix of real papers.",
+     "phrases": "research gap literature review topic question novelty"
+    },
+    {
+     "title": "Which statistics test?",
+     "url": "stats-clinic.html",
+     "description": "Answer a few questions and get the test and code.",
+     "phrases": "statistics test data analysis survey anova method"
+    },
+    {
+     "title": "Research anything properly",
+     "url": "ai-research.html",
+     "description": "Search with sources and check them.",
+     "phrases": "search sources deep research"
+    }
+   ],
+   "heading": "Research tasks",
+   "art": "research",
+   "lede": "Plan, read, check and organise scholarly work for your assignment, project or thesis.",
+   "problems": [
+    {
+     "icon": "compass",
+     "problem": "I'm not sure where to start",
+     "text": "Turn a topic into one clear question and a recorded search.",
+     "url": "research-workbench.html"
+    },
+    {
+     "icon": "search",
+     "problem": "I can't find reliable sources",
+     "text": "Search with sources and check each one before you use it.",
+     "url": "ai-research.html"
+    },
+    {
+     "icon": "file-alt",
+     "problem": "I don't understand this paper",
+     "text": "Go through problem, method, evidence and limits with a mentor.",
+     "url": "student-hub/w/paper-reading-mentor.html"
+    },
+    {
+     "icon": "chart-bar",
+     "problem": "I don't know which test to use",
+     "text": "Answer a few questions about your data.",
+     "url": "stats-clinic.html"
+    }
+   ],
+   "over": "Research"
+  },
+  {
+   "id": "write",
+   "title": "Write and defend",
+   "summary": "Write a paper or thesis and get ready to defend it.",
+   "guides": [
+    {
+     "title": "Write a research paper, in order",
+     "url": "write-a-paper.html",
+     "description": "Twelve steps with a check for each.",
+     "phrases": "write paper thesis submit journal venue reviewer"
+    },
+    {
+     "title": "Write in your own voice",
+     "url": "ai-write.html",
+     "description": "Edit with AI without losing how you sound.",
+     "phrases": "writing edit grammar voice"
+    },
+    {
+     "title": "Make slides with AI",
+     "url": "ai-slides.html",
+     "description": "From notes to slides you can present.",
+     "phrases": "slides presentation defense viva talk"
+    }
+   ],
+   "art": "write",
+   "over": "Writing",
+   "lede": "Improve your manuscript, check it honestly and get through submission.",
+   "heading": "Your publishing workflow",
+   "problems": [
+    {
+     "icon": "file-alt",
+     "problem": "Improve my draft",
+     "text": "Edit with AI without losing how you sound.",
+     "url": "ai-write.html"
+    },
+    {
+     "icon": "quote-left",
+     "problem": "Check my citations",
+     "text": "Catch references that are wrong or do not exist.",
+     "url": "ai-check.html"
+    },
+    {
+     "icon": "comments",
+     "problem": "Get a paper published",
+     "text": "Journal fit, novelty and reviewer replies.",
+     "url": "solve.html"
+    },
+    {
+     "icon": "clipboard-check",
+     "problem": "Check I am ready to submit",
+     "text": "Twelve ordered steps with a check for each.",
+     "url": "write-a-paper.html"
+    }
+   ]
+  },
+  {
+   "id": "career",
+   "title": "Find opportunities",
+   "summary": "Prepare a CV and applications.",
+   "guides": [
+    {
+     "title": "Get a job with AI",
+     "url": "ai-job.html",
+     "description": "Find openings and prepare; you press Submit.",
+     "phrases": "job cv resume interview career internship apply"
+    },
+    {
+     "title": "Free skills for your CV and PhD applications",
+     "url": "toolkit.html",
+     "description": "Downloadable skills. Third-party tools are untested.",
+     "phrases": "cv phd application scholarship email professor"
+    }
+   ],
+   "art": "career",
+   "over": "Career",
+   "lede": "Prepare your application materials. No scholarship or internship listings yet: none have been verified.",
+   "heading": "Prepare",
+   "problems": [
+    {
+     "icon": "id-card",
+     "problem": "CV and applications",
+     "text": "Downloadable skills for CVs and PhD applications. Third-party tools are untested.",
+     "url": "toolkit.html"
+    },
+    {
+     "icon": "briefcase",
+     "problem": "Find and apply for work",
+     "text": "Find openings and prepare; you press Submit.",
+     "url": "ai-job.html"
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "title": "Check AI work",
+   "summary": "Find out whether an answer is right before you use it.",
+   "guides": [
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "description": "Two minutes of checks before you use an answer.",
+     "phrases": "check verify hallucination fake reference wrong answer true"
+    },
+    {
+     "title": "Stay safe from AI scams",
+     "url": "ai-safe.html",
+     "description": "What to watch for and what never to paste.",
+     "phrases": "scam safe privacy"
+    }
+   ],
+   "art": "check",
+   "over": "AI verification",
+   "lede": "Check claims, evidence and reasoning before you rely on an answer, including AI-written text.",
+   "heading": "Ways to check",
+   "problems": [
+    {
+     "icon": "check-double",
+     "problem": "Is this answer right?",
+     "text": "Two minutes of checks before you use it.",
+     "url": "ai-check.html"
+    },
+    {
+     "icon": "shield-alt",
+     "problem": "Is this a scam?",
+     "text": "What to watch for and what never to paste.",
+     "url": "ai-safe.html"
+    },
+    {
+     "icon": "search",
+     "problem": "Where did this come from?",
+     "text": "Search with sources and open them yourself.",
+     "url": "ai-research.html"
+    }
+   ]
+  }
+ ],
+ "workflows": [
+  {
+   "id": "paper-reading-mentor",
+   "title": "Paper Reading Mentor",
+   "action": "Understand a research paper",
+   "student_problem": "I have a paper to read and I do not really understand it.",
+   "category": "research",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Work through one paper's problem, method, evidence and limits, then write your own reading note.",
+   "tags": [
+    "paper",
+    "reading",
+    "literature",
+    "understand"
+   ],
+   "phrases": "can't understand paper; hard to read research article; explain this study; journal club; too difficult paper",
+   "prerequisites": [],
+   "required_materials": [
+    "The paper as a PDF, or its text. Without the text the mentor will not start.",
+    "Your level, your field and why you are reading it.",
+    "Permission to upload it, if it is unpublished or confidential."
+   ],
+   "workflow_path": "workflows/research/paper-reading-mentor.md",
+   "guide_steps": [
+    "Download or copy the instructions below.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your paper.",
+    "Answer one question at a time. Try before you ask for the explanation.",
+    "Keep the reading note it helps you write."
+   ],
+   "example": {
+    "student": "The method section lost me. What is a 'held-out test set'?",
+    "mentor": "Before I explain: when the authors report accuracy in Table 2, which data do you think the model was tested on, and had it seen that data while training?"
+   },
+   "expected_deliverables": [
+    "A one-page reading note in your own words, with the section, figure or table behind each main claim."
+   ],
+   "verification_checks": [
+    "I can explain the problem and why it matters without looking.",
+    "I can write the method as numbered steps.",
+    "I opened the paper and checked two claims where the note says they are.",
+    "I can name two limits of the study.",
+    "I can answer a question about the paper without the AI."
+   ],
+   "academic_integrity_note": "The note is for your own understanding. Follow your course or supervisor's rules on AI use.",
+   "privacy_note": "Do not upload unpublished, confidential or personal material without permission.",
+   "resources": [
+    {
+     "title": "Find a research gap",
+     "url": "research-workbench.html",
+     "type": "guide"
+    },
+    {
+     "title": "Literature matrix (CSV)",
+     "url": "assets/templates/literature-matrix.csv",
+     "type": "template"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  }
+ ]
+}

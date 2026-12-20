@@ -42,3 +42,7 @@
 }
 @media (prefers-reduced-motion:reduce){.bsheet,.bsheet-bd{transition:none!important}}
 @media print{.bnav,.bsheet,.bsheet-bd{display:none!important}}
+
+/* Student Hub menu: the Discover & Solve links line */
+.fxm .hub-solve{display:flex;flex-wrap:wrap;gap:2px 14px;margin:8px 0 0;font-size:14px;font-weight:600}
+.fxm .hub-solve a{color:#A82C22;display:inline-block;padding:4px 0}
