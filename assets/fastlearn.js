@@ -3,7 +3,7 @@
   var links = [].slice.call(document.querySelectorAll('.fl-g'));
   if (!links.length) return;
   var KEY = 'fl:v1:opened', q = document.getElementById('fl-q'), count = document.getElementById('fl-count');
-  var routes = [].slice.call(document.querySelectorAll('.fl-route'));
+  var routes = [].slice.call(document.querySelectorAll('.fl-cat'));
   function opened() { try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   links.forEach(function (a) {
     a.addEventListener('click', function () {
@@ -18,28 +18,35 @@
     box.hidden = !list.length;
     if (!list.length) return;
     var last = list[list.length - 1];
-    var name = links.filter(function (a) { return a.getAttribute('href') === last; })[0].textContent;
+    var name = links.filter(function (a) { return a.getAttribute('href') === last; })[0].querySelector('b').textContent;
     var l = document.getElementById('fl-last'); l.textContent = name; l.href = last;
     document.getElementById('fl-resume').href = last;
     document.getElementById('fl-done').textContent = list.length + ' of ' + links.length + ' guides opened';
     document.getElementById('fl-fill').style.width = (100 * list.length / links.length) + '%';
   }
-  q.addEventListener('input', function () {
+  var tabs = [].slice.call(document.querySelectorAll('.fl-tabs button')), cat = '';
+  function filter() {
     var words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
     routes.forEach(function (r) {
-      var title = r.querySelector('h3').textContent.toLowerCase(), any = false, hidden = false;
+      var title = r.querySelector('h3').textContent.toLowerCase(), any = false;
       [].forEach.call(r.querySelectorAll('li'), function (li) {
         var text = li.textContent.toLowerCase() + ' ' + title;
         var hit = words.every(function (w) { return text.indexOf(w) > -1; });
         li.hidden = !hit;
-        if (hit) { any = true; shown++; }
+        if (hit) { any = true; }
       });
-      r.hidden = !any;
-      var d = r.querySelector('details');
-      d.open = words.length > 0;
+      r.hidden = !any || (!words.length && cat !== '' && r.dataset.cat !== cat);
+      if (!r.hidden) shown += r.querySelectorAll('li:not([hidden])').length;
     });
     count.textContent = !words.length ? '' : shown ? shown + (shown === 1 ? ' guide matches' : ' guides match') : 'No guide matches that. Try one word, such as slides or email.';
-  });
+  }
+  function pick(k) {
+    cat = k;
+    tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t.dataset.cat === k)); });
+    filter();
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { q.value = ''; pick(t.dataset.cat); }); });
+  q.addEventListener('input', function () { pick(''); });
   window.addEventListener('pageshow', cont);
   cont();
 })();

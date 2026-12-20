@@ -76,6 +76,7 @@ def chrome(root, up):
     script = re.search(r"<script>\s*\(function\(\)\{\s*var btn=.*?</script>", t[end:], re.S).group(0)
     # hub file names (index, research) must not light up the root pages' menu entries
     script = re.sub(r"var here=.*?;\n", "var here='-';\n", script, count=1)
+    header = header.replace(' class="active" aria-current="page">Fast AI<', '>Fast AI<')
     header = header.replace('class="mega-trigger" type="button" aria-expanded="false" aria-controls="mega-hub"',
                             'class="mega-trigger active" aria-current="page" type="button" aria-expanded="false" aria-controls="mega-hub"')
     return relink(header, up), relink(t[start:end], up), script
