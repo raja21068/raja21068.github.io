@@ -8,3 +8,5 @@ The crops are small (about 300-470 px wide), so they look soft on high-resolutio
 full-size renders of the same subjects, without lettering, would replace them file for file.
 
 assets/img-toolkit-hero.webp is a crop of the owner-generated toolkit concept (2026-12-20).
+
+assets/img-paper-hero.webp is a crop of the owner-generated paper-page concept (2026-12-20).

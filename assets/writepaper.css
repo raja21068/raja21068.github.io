@@ -1,0 +1,55 @@
+.wp-hero{background:linear-gradient(100deg,#fdf9f1 45%,#efe2d2);border-bottom:1px solid var(--line)}
+.wp-hero>.wrap:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center}
+.wp-title{border-left:4px solid #8e1b1b;padding:4px 0 4px 18px;margin:28px 0}
+.wp-title h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin:.1em 0}
+.wp-title p{font:italic 1.15rem "EB Garamond",serif;margin:0}
+.wp-hero img{display:block;width:100%;height:auto;align-self:end}
+.wp-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.wp-tabs a{display:flex;align-items:center;min-height:48px;padding:8px 22px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:#fdfaf3;font:600 .95rem "DM Sans",sans-serif;color:#1d1f1e;text-decoration:none}
+.wp-tabs a[aria-current]{background:#8e1b1b;border-color:#8e1b1b;color:#fff}
+#steps .wrap,#samples .wrap,#progress .wrap{max-width:1240px}
+.wp-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}
+.wp-rail{list-style:none;margin:0;padding:8px;border:1px solid var(--line);border-radius:14px;background:#fff;font-family:"DM Sans",sans-serif}
+.wp-rail a{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 8px;border-radius:8px;color:#1d1f1e;text-decoration:none;font-size:.93rem}
+.wp-rail b{flex:0 0 28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:.8rem;background:#fff;color:#1d1f1e}
+.wp-rail a.done b{background:#1f5c56;border-color:#1f5c56;color:#fff}
+.wp-rail a[aria-current]{background:#8e1b1b;color:#fff}
+.wp-stages{min-width:0}
+.wp-stages .wo-step{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start;padding:0;background:none;border:0;box-shadow:none;margin:0 0 18px;scroll-margin-top:90px}
+.wp-stages .wo-step[hidden],#steps[hidden],#samples[hidden],#progress[hidden]{display:none!important}
+.wp-body,.wp-res{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.wp-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.wp-head .n{position:static;flex:0 0 36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#8e1b1b;color:#fff;font-weight:700}
+.wp-stages .wo-step.done .wp-head .n{background:#1f5c56}
+.wp-head h3{margin:0;flex:1 1 220px}
+.wp-head em{font:600 .8rem "DM Sans",sans-serif;font-style:normal;background:#e3efec;border-radius:7px;padding:6px 10px}
+.wp-body h4,.wp-res h4{color:#8e1b1b;margin:18px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+.wp-res h4{margin-top:0}
+.wp-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.wp-nav button{min-height:44px;padding:8px 18px;border-radius:9px;border:1px solid var(--line);background:#fff;font:600 .9rem "DM Sans",sans-serif;cursor:pointer}
+.wp-nav .wp-next{margin-left:auto;background:#8e1b1b;border-color:#8e1b1b;color:#fff}
+.wp-nav [hidden]{display:none}
+.wp-file{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.wp-file h5,.wp-res h5{margin:0 0 4px;font:700 .95rem "DM Sans",sans-serif}
+.wp-file h5 span{font-weight:400;color:#6d675c}
+.wp-file p{margin:0 0 6px;font-size:.88rem}
+.wp-file>div{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:flex-start}
+.wp-file a,.wp-file summary{display:inline-flex;align-items:center;min-height:36px;color:#8e1b1b;font:600 .86rem "DM Sans",sans-serif;cursor:pointer}
+.wp-file details[open]{flex-basis:100%}
+.wp-file pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.75rem;background:#fbf8f0;border-radius:8px;padding:10px;max-height:220px;overflow:auto}
+.wp-res .wp-more{margin-top:14px}
+.wp-res .wo-links{display:flex;flex-direction:column;gap:2px}
+.wp-scroll{overflow-x:auto}
+.wp-scroll table{border-collapse:collapse;width:100%;min-width:460px;font-size:.85rem}
+.wp-scroll caption{text-align:left;font-size:.82rem;color:#6d675c;margin-bottom:6px}
+.wp-scroll th,.wp-scroll td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+#wp-summary li{margin:6px 0}
+@media(max-width:1100px){.wp-stages .wo-step{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){
+  .wp-hero>.wrap:first-child,.wp-grid{grid-template-columns:minmax(0,1fr)}
+  .wp-hero img{display:none}
+  .wp-rail{display:flex;overflow-x:auto;gap:6px}
+  .wp-rail li{flex:0 0 auto}
+  .wp-tabs a{padding:8px 12px;font-size:.85rem}
+}
+#steps.section,#samples.section,#progress.section{padding-top:28px}
