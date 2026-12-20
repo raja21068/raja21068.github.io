@@ -294,5 +294,55 @@
     "Preference, not learning, was measured"
    ]
   ]
- }
+ },
+ "opportunities": [
+  {
+   "name": "EURAXESS",
+   "url": "https://euraxess.ec.europa.eu",
+   "text": "Research jobs and funding in Europe.",
+   "checked": true
+  },
+  {
+   "name": "Erasmus Mundus catalogue",
+   "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+   "text": "Joint master's programmes with scholarships.",
+   "checked": true
+  },
+  {
+   "name": "Fulbright Foreign Student Program",
+   "url": "https://foreign.fulbrightonline.org",
+   "text": "Graduate study in the United States.",
+   "checked": true
+  },
+  {
+   "name": "Study in Japan",
+   "url": "https://www.studyinjapan.go.jp/en/",
+   "text": "Official information, including government scholarships.",
+   "checked": true
+  },
+  {
+   "name": "Campus China",
+   "url": "https://www.campuschina.org",
+   "text": "Chinese government scholarship information.",
+   "checked": false
+  },
+  {
+   "name": "DAAD scholarship database",
+   "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/",
+   "text": "Study and research funding in Germany.",
+   "checked": false
+  },
+  {
+   "name": "Commonwealth Scholarships",
+   "url": "https://cscuk.fcdo.gov.uk",
+   "text": "UK study for Commonwealth countries.",
+   "checked": false
+  },
+  {
+   "name": "HEC Pakistan",
+   "url": "https://www.hec.gov.pk",
+   "text": "Scholarships for Pakistani students.",
+   "checked": false
+  }
+ ]
 }

@@ -52,7 +52,7 @@ def check_catalog():
 def pages(cat):
     return (["student-hub/index.html"] + [f"student-hub/{c['id']}.html" for c in cat["categories"]]
             + [f"student-hub/w/{w['id']}.html" for w in cat["workflows"] if w["status"] == "published"]
-            + [f"student-hub/{n}.html" for n in ("resources", "challenges", "examples")])
+            + [f"student-hub/{n}.html" for n in ("resources", "challenges", "examples", "workspace")])
 
 
 def check_static(cat):
@@ -232,6 +232,26 @@ def check_browser(cat, shots):
         check("Not that one" in lab.locator(".sh-verdict").inner_text(), "lab: wrong answer")
         lab.locator("input[value='2']").check(); lab.locator(".sh-check").click(); pg.reload()
         check("1 of 5 solved" in pg.inner_text("#sh-score"), "lab: solved count not kept")
+        ctx.close()
+        ctx, pg = open_page(base + "workspace.html", [], viewport={"width": 390, "height": 900})
+        check("Nothing saved yet" in pg.inner_text("#sh-progress-list"), "workspace: empty state")
+        pg.evaluate("localStorage.setItem('sh:v1:ticks:concept-tutor','[0,1]'); localStorage.setItem('other','keep')"); pg.reload()
+        check("Concept Tutor: 2 of 5" in pg.inner_text("#sh-progress-list"), "workspace: progress")
+        pg.fill("#sh-notes", "ask about baselines")
+        with pg.expect_download() as dl:
+            pg.click("#sh-export")
+        saved = Path(dl.value.path()).read_text(encoding="utf-8")
+        check("ask about baselines" in saved and "other" not in json.loads(saved)["data"], "workspace: export")
+        pg.on("dialog", lambda d: d.accept())
+        pg.click("#sh-reset")
+        check("Nothing saved yet" in pg.inner_text("#sh-progress-list") and pg.input_value("#sh-notes") == "", "workspace: reset")
+        check(pg.evaluate("localStorage.getItem('other')") == "keep", "workspace: reset touched other data")
+        pg.set_input_files("#sh-import", files=[{"name": "w.json", "mimeType": "application/json", "buffer": saved.encode()}])
+        pg.wait_for_timeout(300)
+        check(pg.input_value("#sh-notes") == "ask about baselines", "workspace: import")
+        pg.set_input_files("#sh-import", files=[{"name": "bad.json", "mimeType": "application/json", "buffer": b"{nope"}])
+        pg.wait_for_timeout(300)
+        check("could not" in pg.inner_text("#sh-work-status"), "workspace: bad import")
         ctx.close()
         ctx, pg = open_page(wf_url, [], viewport={"width": 1280, "height": 900})
         seen = set()

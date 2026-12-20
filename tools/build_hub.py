@@ -82,7 +82,7 @@ def chrome(root, up):
 
 
 BAR = (("Study &amp; Learn", "learn.html"), ("Projects", "build.html"), ("Research", "research.html"),
-       ("Resources", "resources.html"), ("Practice", "challenges.html"))
+       ("Resources", "resources.html"), ("Practice", "challenges.html"), ("My Workspace", "workspace.html"))
 ART = {"hero": (353, 392), "research": (374, 177), "paper": (300, 171), "learn": (466, 253), "build": (397, 272), "write": (424, 207), "check": (423, 203), "career": (442, 207)}
 TILES = (("microscope", "Do research", "research.html"), ("file-alt", "Understand a research paper", "w/paper-reading-mentor.html"),
          ("pencil-alt", "Write &amp; improve", "write.html"), ("check-double", "Check AI work", "check.html"),
@@ -359,14 +359,46 @@ def examples_page(x):
             f'<h3>Before</h3>{table(ex["before"])}<h3>After</h3>{table(ex["after"])}</section>')
 
 
+def opportunities(x):
+    items = "".join(card(o["url"], o["name"], o["text"], f'<p class="sh-out">{e("Link loaded on " + x["checked_on"] + "." if o["checked"] else "Link not checked: our automatic check could not load it.")}</p>')
+                    for o in x["opportunities"])
+    return ('<section><h2>Official places to look</h2><p class="sh-note">These are official sites, not listings from us. '
+            'Dates, eligibility and amounts change: read them there, and never pay anyone who promises a scholarship.</p>'
+            f'<ul class="sh-grid">{items}</ul></section>')
+
+
+def workspace_page(cat, x):
+    info = {"flows": [{"id": w["id"], "title": w["title"], "n": len(w["verification_checks"])} for w in cat["workflows"] if w["status"] == "published"],
+            "labs": len(x["labs"])}
+    data = json.dumps(info, ensure_ascii=False).replace("<", "\\u003c")
+    return f"""<div class="sh-head"><div><span class="sh-over">My Workspace</span><h1>Your saved work</h1>
+<p class="sh-lede">Ticks, exercise results and notes are kept in this browser only. Nothing is uploaded and there is no account.</p></div></div>
+<noscript><p>Saved work needs JavaScript.</p></noscript>
+<div id="sh-work" hidden>
+<section><h2>Progress</h2><ul class="sh-links" id="sh-progress-list"></ul></section>
+<section><h2>Notes</h2><label for="sh-notes">Next steps, questions for your supervisor</label><textarea id="sh-notes" rows="6"></textarea>
+<p id="sh-notes-status" class="sh-status" role="status"></p></section>
+<section><h2>Keep a copy</h2><p>Browsers can clear this data. Export a file to keep it or move it to another device.</p>
+<div class="sh-row"><button type="button" class="sh-btn" id="sh-export">Export</button>
+<label class="sh-btn sh-ghost" for="sh-import">Import a file</label><input type="file" id="sh-import" accept="application/json,.json" class="sh-file-in">
+<button type="button" class="sh-btn sh-ghost" id="sh-reset">Reset</button></div>
+<p id="sh-work-status" class="sh-status" role="status"></p></section>
+</div>
+<script type="application/json" id="sh-info">{data}</script>"""
+
+
 def outputs(root, cat):
     """{path: (title, description, body, breadcrumb)} for every hub page."""
     out = {HUB + "index.html": ("Student Hub", "Find your study, project or research problem, use a portable AI workflow and check the result yourself.", home(cat), None)}
     crumbs = [("Student Hub", "index.html")]
     by_id = {c["id"]: c for c in cat["categories"]}
-    for c in cat["categories"]:
-        out[f"{HUB}{c['id']}.html"] = (c["title"], c["summary"], category(cat, c), crumbs)
     x = json.loads((root / HUB / "data" / "extras.json").read_text(encoding="utf-8"))
+    for c in cat["categories"]:
+        body = category(cat, c)
+        if c["id"] == "career":
+            body += opportunities(x)
+        out[f"{HUB}{c['id']}.html"] = (c["title"], c["summary"], body, crumbs)
+    out[HUB + "workspace.html"] = ("My Workspace", "Your saved ticks, exercise results and notes, kept in this browser.", workspace_page(cat, x), crumbs)
     out[HUB + "resources.html"] = ("Free research resources", "Free places to find papers, data, computing and software.", resources_page(x), crumbs)
     out[HUB + "challenges.html"] = ("Check claims yourself", "Five short exercises in judging claims, with answers.", challenges_page(x), crumbs)
     out[HUB + "examples.html"] = ("Templates and examples", "Blank research templates and one worked example.", examples_page(x), crumbs)

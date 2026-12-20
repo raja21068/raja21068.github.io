@@ -134,3 +134,5 @@
 .sh-main th,.sh-main td{border:1px solid var(--sh-line);padding:8px 10px;text-align:left;font-size:14.5px}
 .sh-lab h2{font-size:20px!important}
 @media(max-width:560px){.sh-bar ul{flex-wrap:wrap!important}}
+.sh-file-in{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.sh-file-in:focus+button,label[for=sh-import]:focus-within{outline:3px solid var(--sh-amber)}

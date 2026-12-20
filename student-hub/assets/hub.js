@@ -168,3 +168,68 @@
   });
   count();
 })();
+
+/* My Workspace: everything the hub saved in this browser, with export, import and reset. */
+(function () {
+  var work = document.getElementById('sh-work');
+  if (!work) return;
+  var info = JSON.parse(document.getElementById('sh-info').textContent);
+  var status = document.getElementById('sh-work-status'), notes = document.getElementById('sh-notes');
+  var NOTES = 'sh:v1:notes';
+  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function list(k) { try { var v = JSON.parse(read(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function keys() {
+    var out = [];
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf('sh:v1:') === 0) out.push(k); } } catch (e) {}
+    return out;
+  }
+  function show() {
+    var ul = document.getElementById('sh-progress-list');
+    ul.textContent = '';
+    function add(text, href) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.className = 'sh-hit'; a.href = href; a.textContent = text; li.appendChild(a); ul.appendChild(li);
+    }
+    info.flows.forEach(function (f) {
+      var n = list('sh:v1:ticks:' + f.id).length;
+      if (n) add(f.title + ': ' + n + ' of ' + f.n + ' checks ticked', 'w/' + f.id + '.html');
+    });
+    var solved = list('sh:v1:labs').length;
+    if (solved) add('Practice: ' + solved + ' of ' + info.labs + ' solved', 'challenges.html');
+    if (!ul.firstChild) add('Nothing saved yet. Start from the hub.', 'index.html');
+    notes.value = read(NOTES) || '';
+  }
+  notes.addEventListener('input', function () {
+    var s = document.getElementById('sh-notes-status');
+    try { localStorage.setItem(NOTES, notes.value); s.textContent = 'Saved.'; } catch (e) { s.textContent = 'Could not save in this browser. Copy your notes elsewhere.'; }
+  });
+  document.getElementById('sh-export').addEventListener('click', function () {
+    var data = {};
+    keys().forEach(function (k) { data[k] = read(k); });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'student-hub', version: 1, data: data }, null, 1)], { type: 'application/json' }));
+    a.download = 'student-hub-work.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    status.textContent = 'Exported.';
+  });
+  document.getElementById('sh-import').addEventListener('change', function (e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    file.text().then(function (text) {
+      var v = JSON.parse(text), ok = 0;
+      if (!v || v.app !== 'student-hub' || typeof v.data !== 'object') throw 0;
+      Object.keys(v.data).forEach(function (k) {
+        if (k.indexOf('sh:v1:') === 0 && typeof v.data[k] === 'string') { localStorage.setItem(k, v.data[k]); ok++; }
+      });
+      show(); status.textContent = 'Imported ' + ok + ' saved items.';
+    }).catch(function () { status.textContent = 'That file could not be imported.'; });
+    e.target.value = '';
+  });
+  document.getElementById('sh-reset').addEventListener('click', function () {
+    if (!confirm('Remove all Student Hub ticks, results and notes from this browser? Export first if you want a copy.')) return;
+    keys().forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    show(); status.textContent = 'Removed.';
+  });
+  show();
+  work.hidden = false;
+})();
