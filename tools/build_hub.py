@@ -464,7 +464,7 @@ def finder(root):
 <noscript><p>The three steps need JavaScript. The official list below works without it.</p></noscript>
 <div id="sh-finder" hidden>
 <ul class="sh-kinds">{kinds}</ul>
-<div class="sh-card sh-stage"><h3><span class="sh-num">1</span> Tell it about you</h3>
+<div class="sh-card sh-stage sh-box"><h3><span class="sh-num">1</span> Tell it about you</h3>
 <div class="sh-fields">
 <label>What you are looking for<select name="kind">{opts(("Scholarship", "Travel grant", "Research opportunity", "University application"))}</select></label>
 <label>Your level<select name="level">{opts(("Bachelor", "Master", "PhD", "Postdoc"))}</select></label>
@@ -475,11 +475,10 @@ def finder(root):
 <label>Your nationality<input name="nationality"></label>
 <label>When<input name="intake" placeholder="September 2027"></label>
 </div><p class="sh-note">Saved in this browser only. Never type a passport or bank number. Card pictures come from the web and belong to their owners.</p></div>
-<div class="sh-card sh-stage"><h3><span class="sh-num">2</span> Let your AI search</h3>
+<div class="sh-card sh-stage sh-box"><h3><span class="sh-num">2</span> Let your AI search</h3>
 <p>Use the ChatGPT or Claude you already have. Copy the prompt, turn on web search or deep research, and paste. A free plan is enough to start. If you hit its limit, one paid month costs far less than a consultant; check the current price first.</p>
 <label class="sh-l" for="sh-prompt">Your prompt</label><textarea id="sh-prompt" rows="9"></textarea>
-<div class="sh-row"><button type="button" class="sh-btn" id="sh-pcopy">Copy prompt</button>
-<a class="sh-btn sh-ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="sh-btn sh-ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a class="sh-btn sh-ghost" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a></div>
+<button type="button" class="sh-btn sh-wide" id="sh-pcopy">Copy prompt</button>{ai_pair()}
 <p id="sh-pstatus" class="sh-status" role="status"></p>
 <details><summary>Search Google yourself (official sites)</summary><ul class="sh-links" id="sh-queries"></ul></details>
 <details><summary>More prompts: discounts, documents, emails, costs</summary>
@@ -489,7 +488,7 @@ def finder(root):
 <details><summary>Let an AI agent watch your deadlines</summary>
 <p>Always-on agents can recheck pages for you: <b>dots</b> in ChatGPT and <b>Claude Duet</b>. At launch in late 2026 both needed paid plans and were not open to everyone, so check what your plan includes. We have not tested them for this. The calendar reminder in step 3 also works, free.</p>
 <label class="sh-l" for="sh-watch">Instruction to give an agent</label><textarea id="sh-watch" rows="4" readonly></textarea></details></div>
-<div class="sh-card sh-stage"><h3><span class="sh-num">3</span> Check it, save it, get reminded</h3>
+<div class="sh-card sh-stage sh-box"><h3><span class="sh-num">3</span> Check it, save it, get reminded</h3>
 <p>Open the official page for every result. If you cannot find it there, treat it as not true.</p>
 <form id="sh-add"><div class="sh-fields">
 <label>Scholarship or university<input name="name" required></label>
@@ -589,19 +588,18 @@ def theory():
                      for i, o in enumerate(("Undergraduate", "Master's", "PhD")))
     fields = "".join(f"<option>{e(o)}</option>" for o in ("Artificial intelligence", "Data science", "Engineering", "Robotics",
                      "Energy and environment", "Health", "Business and finance", "Agriculture", "Not sure yet"))
-    ai = " ".join(f'<a class="sh-btn sh-ghost" href="{u}" target="_blank" rel="noopener">Open {n}</a>' for n, u in AI_LINKS)
     steps = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in (
         ("Understand", '<a href="w/concept-tutor.html">Concept Tutor</a>'), ("Connect", "Find real uses"), ("Apply", "Try a small exercise"),
         ("Verify", "Test your result"), ("Teach it back", '<a href="w/teach-back-coach.html">Teach-Back Coach</a>')))
     return (f'<section class="sh-navigator" id="sh-theory"><h2>Class vs. <span class="sh-real">Real World</span></h2><p class="sh-askwhy">Why am I learning this, and where will I use it?</p>'
             f'<ul class="sh-pairs">{pairs}</ul>'
             f'{pic("bridge", "Books and a university joined by a bridge to factories and gears", 708, 397).replace("<img ", "<img class=sh-navpic ")}'
-            f'<h3>Turn theory into practice</h3><form><fieldset><legend>Your level</legend>{levels}</fieldset>'
+            f'<div class="sh-box"><h3>Turn theory into practice</h3><form><fieldset><legend>Your level</legend>{levels}</fieldset>'
             f'<label class="sh-f">What are you studying?<input name="topic" maxlength="300" placeholder="e.g. Linear algebra"></label>'
             f'<label class="sh-f">Where would you like to use it?<select name="field">{fields}</select></label></form>'
-            f'<p class="sh-row"><button type="button" class="sh-btn" id="sh-theory-copy">Copy my learning prompt</button> {ai}</p>'
+            f'<button type="button" class="sh-btn sh-wide" id="sh-theory-copy">Copy my learning prompt</button>{ai_pair()}'
             f'<p class="sh-status" role="status"></p>'
-            f'<details><summary>See the prompt</summary><textarea rows="10" readonly aria-label="Your learning prompt"></textarea></details>'
+            f'<details><summary>See the prompt</summary><textarea rows="10" readonly aria-label="Your learning prompt"></textarea></details></div>'
             f'<ol class="sh-five">{steps}</ol>'
             f'<p class="sh-note">Keep notes in <a href="workspace.html">My Workspace</a>. Check what the AI says. '
             f'Example pictures come from the web and belong to their owners.</p></section>')
@@ -617,7 +615,6 @@ def dataset_finder():
             + f'<fieldset><legend>Your computer memory</legend>{ram}</fieldset>'
             + select("size", "Largest download you want", ("Under 1 GB", "Under 10 GB", "Under 50 GB", "Any size"))
             + '<fieldset><legend>Graphics card</legend><label><input type="checkbox" name="gpu"> I have one</label></fieldset>')
-    ai = " ".join(f'<a class="sh-btn sh-ghost" href="{u}" target="_blank" rel="noopener">Open {n}</a>' for n, u in AI_LINKS)
     sources = "".join(f'<li><a class="sh-hit" href="{u}" target="_blank" rel="noopener"><b>{n}</b></a><span>{d}</span></li>' for n, u, d in (
         ("UCI Repository", "https://archive.ics.uci.edu/", "Tables for machine learning"),
         ("Kaggle", "https://www.kaggle.com/datasets", "Practical datasets with notebooks"),
@@ -630,10 +627,10 @@ def dataset_finder():
         ("3. Compute", '<a href="zero-budget-research-planner.html">Can my computer run it?</a>'),
         ("4. Plan", '<a href="experimental-design-planner.html">How do I test it?</a>')))
     return (f'<section class="sh-navigator" id="sh-dataset"><img class="sh-navpic" src="../../assets/theory/datasets.webp" alt="A laptop with data folders and a magnifying glass" width="900" height="506">'
-            f'<h2>Find a dataset for your research</h2><form>{form}</form>'
-            f'<p class="sh-row"><button type="button" class="sh-btn" id="sh-dataset-copy">Copy my dataset search prompt</button> {ai}</p>'
+            f'<div class="sh-box"><h2>Find a dataset for your research</h2><form>{form}</form>'
+            f'<button type="button" class="sh-btn sh-wide" id="sh-dataset-copy">Copy my dataset search prompt</button>{ai_pair()}'
             f'<p class="sh-status" role="status"></p>'
-            f'<details><summary>See the prompt</summary><textarea rows="10" readonly aria-label="Your dataset search prompt"></textarea></details>'
+            f'<details><summary>See the prompt</summary><textarea rows="10" readonly aria-label="Your dataset search prompt"></textarea></details></div>'
             f'<h3>Or search yourself</h3><ul class="sh-sources">{sources}</ul><ol class="sh-five sh-four-steps">{steps}</ol>'
             f'<p class="sh-note">Your answers stay in this browser. Open every dataset page and read its licence before you use it.</p></section>')
 
@@ -664,13 +661,12 @@ def research_navigator():
         for n, q in (("Novelty", "Has this already been done?"), ("Feasibility", "Can I build it with what I have?"),
                      ("Data", "Can I get suitable data?"), ("Rigour", "Can I test what I claim?"),
                      ("Significance", "Does it solve a problem that matters?"), ("Reproducibility", "Could someone else get the same result?")))
-    ai = " ".join(f'<a class="sh-btn sh-ghost" href="{u}" target="_blank" rel="noopener">Open {n}</a>' for n, u in AI_LINKS)
     return (f'<section class="sh-navigator" id="sh-research"><h2>Start your research</h2><ul class="sh-kinds sh-stages">{cards}</ul>'
             f'<img class="sh-navpic" src="../assets/research/hero.webp" alt="A small laboratory with books, a screen and a microscope" width="900" height="506" loading="lazy">'
-            f'<h3>Start your research journey</h3><form id="sh-research-form">{form}</form>'
-            f'<p class="sh-row"><button type="button" class="sh-btn" id="sh-research-copy">Copy my research instructions</button> {ai}</p>'
+            f'<div class="sh-box"><h3>Start your research journey</h3><form id="sh-research-form">{form}</form>'
+            f'<button type="button" class="sh-btn sh-wide" id="sh-research-copy">Copy my research instructions</button>{ai_pair()}'
             f'<p class="sh-status" role="status"></p>'
-            f'<details><summary>See the instructions</summary><textarea rows="12" readonly aria-label="Your research instructions"></textarea></details>'
+            f'<details><summary>See the instructions</summary><textarea rows="12" readonly aria-label="Your research instructions"></textarea></details></div>'
             f'<h3 class="sh-gatehead">Go / No-Go check</h3><p>Do this before you spend weeks on an idea. Ask your AI, open its sources, then record your own judgment.</p>'
             f'<form id="sh-gate">{gate}</form><p class="sh-verdict" role="status"></p>'
             f'<p class="sh-note">Your answers stay in this browser. This is a way to think, not a measurement or a promise of publication. '
@@ -714,6 +710,12 @@ def zero_budget():
             f'Pictures come from the web and belong to their owners.</p></section>')
 
 
+def ai_pair():
+    """ChatGPT and Claude side by side, under a form's copy button."""
+    return '<p class="sh-zai">' + "".join(f'<a class="sh-btn sh-ghost" href="{u}" target="_blank" rel="noopener">Open {n}</a>'
+                                        for n, u in AI_LINKS if n in ("ChatGPT", "Claude")) + "</p>"
+
+
 def navigator():
     """"Find your next project": a short form that writes a research prompt, on the Projects page."""
     def radios(name, legend, opts, on):
@@ -731,14 +733,14 @@ def navigator():
             + select("time", "Time you have", ("About 1 month", "About 3 months", "One semester", "A full academic year"))
             + select("hardware", "Computer you can use", ("My own laptop, no graphics card", "Free cloud computing", "My own graphics card", "University servers"))
             + radios("goal", "Your goal", ("Learn a new skill", "Build a portfolio", "Complete a final-year project", "Develop a research proposal"), "Complete a final-year project"))
-    ai = " ".join(f'<a class="sh-btn sh-ghost" href="{u}" target="_blank" rel="noopener">Open {n}</a>' for n, u in AI_LINKS)
     flow = (card(1, "<b>My profile</b>", "Fill in the form above.")
-            + card(2, '<button type="button" class="sh-btn" id="sh-nav-copy">Copy my project prompt</button>', "Paste it into your AI, with web search on.")
+            + card(2, "<b>Copy the prompt</b>", "Paste it into your AI, with web search on.")
             + card(3, "<b>My project plan</b>", "Method, experiments and deliverables. Check the links."))
     return (f'<section class="sh-navigator" id="sh-nav"><img class="sh-navpic" src="../assets/theory/project.webp" alt="A compass above a laptop and books" width="1056" height="592">'
-            f'<h2>Find your next project</h2><form>{form}</form><ul class="sh-flow">{flow}</ul>'
-            f'<p id="sh-nav-status" class="sh-status" role="status"></p><p class="sh-row">{ai}</p>'
-            f'<details><summary>See the prompt</summary><textarea id="sh-nav-out" rows="12" readonly aria-label="Your project prompt"></textarea></details>'
+            f'<div class="sh-box"><h2>Find your next project</h2><form>{form}</form>'
+            f'<button type="button" class="sh-btn sh-wide" id="sh-nav-copy">Copy my project prompt</button>{ai_pair()}'
+            f'<p id="sh-nav-status" class="sh-status" role="status"></p>'
+            f'<details><summary>See the prompt</summary><textarea id="sh-nav-out" rows="12" readonly aria-label="Your project prompt"></textarea></details></div><ul class="sh-flow">{flow}</ul>'
             f'<p class="sh-note">Your answers stay in this browser. The AI can be wrong: open each link and check the data exists before you start.</p></section>')
 
 

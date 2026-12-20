@@ -90,7 +90,7 @@
 <noscript><p>The three steps need JavaScript. The official list below works without it.</p></noscript>
 <div id="sh-finder" hidden>
 <ul class="sh-kinds"><li><button type="button" class="sh-kind" data-kind="Scholarship" aria-pressed="true"><img src="../assets/funding/scholarships.webp" alt="" width="560" height="315" loading="lazy"><b>Scholarships</b><span>Degrees, tuition waivers, government and university funding.</span></button></li><li><button type="button" class="sh-kind" data-kind="Travel grant" aria-pressed="false"><img src="../assets/funding/travel.webp" alt="" width="560" height="315" loading="lazy"><b>Travel grants</b><span>Conference fees, travel and accommodation.</span></button></li><li><button type="button" class="sh-kind" data-kind="Research opportunity" aria-pressed="false"><img src="../assets/funding/research.webp" alt="" width="560" height="315" loading="lazy"><b>Research opportunities</b><span>Lab visits, summer research, assistantships and fellowships.</span></button></li><li><button type="button" class="sh-kind" data-kind="University application" aria-pressed="false"><img src="../assets/funding/university.webp" alt="" width="560" height="315" loading="lazy"><b>University applications</b><span>Requirements, documents, supervisors and deadlines.</span></button></li></ul>
-<div class="sh-card sh-stage"><h3><span class="sh-num">1</span> Tell it about you</h3>
+<div class="sh-card sh-stage sh-box"><h3><span class="sh-num">1</span> Tell it about you</h3>
 <div class="sh-fields">
 <label>What you are looking for<select name="kind"><option>Scholarship</option><option>Travel grant</option><option>Research opportunity</option><option>University application</option></select></label>
 <label>Your level<select name="level"><option>Bachelor</option><option>Master</option><option>PhD</option><option>Postdoc</option></select></label>
@@ -101,11 +101,10 @@
 <label>Your nationality<input name="nationality"></label>
 <label>When<input name="intake" placeholder="September 2027"></label>
 </div><p class="sh-note">Saved in this browser only. Never type a passport or bank number. Card pictures come from the web and belong to their owners.</p></div>
-<div class="sh-card sh-stage"><h3><span class="sh-num">2</span> Let your AI search</h3>
+<div class="sh-card sh-stage sh-box"><h3><span class="sh-num">2</span> Let your AI search</h3>
 <p>Use the ChatGPT or Claude you already have. Copy the prompt, turn on web search or deep research, and paste. A free plan is enough to start. If you hit its limit, one paid month costs far less than a consultant; check the current price first.</p>
 <label class="sh-l" for="sh-prompt">Your prompt</label><textarea id="sh-prompt" rows="9"></textarea>
-<div class="sh-row"><button type="button" class="sh-btn" id="sh-pcopy">Copy prompt</button>
-<a class="sh-btn sh-ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="sh-btn sh-ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a class="sh-btn sh-ghost" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a></div>
+<button type="button" class="sh-btn sh-wide" id="sh-pcopy">Copy prompt</button><p class="sh-zai"><a class="sh-btn sh-ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a><a class="sh-btn sh-ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></p>
 <p id="sh-pstatus" class="sh-status" role="status"></p>
 <details><summary>Search Google yourself (official sites)</summary><ul class="sh-links" id="sh-queries"></ul></details>
 <details><summary>More prompts: discounts, documents, emails, costs</summary>
@@ -115,7 +114,7 @@
 <details><summary>Let an AI agent watch your deadlines</summary>
 <p>Always-on agents can recheck pages for you: <b>dots</b> in ChatGPT and <b>Claude Duet</b>. At launch in late 2026 both needed paid plans and were not open to everyone, so check what your plan includes. We have not tested them for this. The calendar reminder in step 3 also works, free.</p>
 <label class="sh-l" for="sh-watch">Instruction to give an agent</label><textarea id="sh-watch" rows="4" readonly></textarea></details></div>
-<div class="sh-card sh-stage"><h3><span class="sh-num">3</span> Check it, save it, get reminded</h3>
+<div class="sh-card sh-stage sh-box"><h3><span class="sh-num">3</span> Check it, save it, get reminded</h3>
 <p>Open the official page for every result. If you cannot find it there, treat it as not true.</p>
 <form id="sh-add"><div class="sh-fields">
 <label>Scholarship or university<input name="name" required></label>

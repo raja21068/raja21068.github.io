@@ -262,3 +262,19 @@
 .sh-zbox .sh-f{display:block;width:100%;max-width:none}
 .sh-main p.sh-askwhy,.sh-askwhy{color:#c0342b;font-weight:700;font-size:1.25rem}
 .sh-real{color:#c0342b}
+
+/* one box for every "fill in, copy, open your AI" form; same look as the zero-budget planner */
+.sh-main .sh-box{max-width:680px;margin:22px auto;padding:22px;border:2px solid var(--sh-line);border-radius:22px;background:#fff;box-shadow:0 8px 24px rgba(20,40,70,.08)}
+.sh-box>h2,.sh-box>h3{margin-top:0}
+.sh-box form:not(.sh-fields){display:block}
+.sh-box .sh-f{display:block;width:100%;max-width:none;margin:12px 0}
+.sh-box input:not([type=radio]):not([type=checkbox]),.sh-box select{display:block;box-sizing:border-box;width:100%;max-width:none;min-height:52px;border-radius:999px;padding-left:20px}
+.sh-box textarea{box-sizing:border-box;width:100%}
+.sh-box fieldset{border:0;padding:0;margin:14px 0;display:flex;flex-wrap:wrap;gap:0 22px}
+.sh-box fieldset:first-of-type{flex-direction:column;align-items:flex-start}
+.sh-box legend{font-weight:700}
+.sh-box fieldset label{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.sh-box input[type=radio],.sh-box input[type=checkbox]{width:22px;height:22px;accent-color:var(--sh-teal)}
+.sh-box .sh-wide{width:100%;border-radius:999px;min-height:52px}
+.sh-box .sh-zai{margin-top:12px}
+.sh-main .sh-box .sh-fields select,.sh-main .sh-box .sh-fields input{display:block;box-sizing:border-box;width:100%;min-height:52px;border-radius:999px;padding-left:20px;border:1px solid #c9bfa6}
