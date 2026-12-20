@@ -1,5 +1,7 @@
 # Illustration provenance
 
+art/think.webp is a crop of the owner-generated Thinking Lab concept (2026-12-20).
+
 The site owner generated the concept sheets with an AI image tool and supplied them on 2026-12-20,
 saying they may be used. hero, research, paper, learn, build, write, check and career (.webp) are crops of those sheets.
 They are decorative (empty alt text).

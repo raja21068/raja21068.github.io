@@ -169,3 +169,15 @@
 .sh-warn{background:#fbf1de;border-radius:14px;padding:18px 22px}
 .sh-warn li{margin:4px 0}
 @media(max-width:820px){.sh-lab-grid{grid-template-columns:minmax(0,1fr)}}
+
+.sh-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+.sh-pair h3{margin:0 0 8px;font-size:16px}
+.sh-claim{background:#fdf6e6;border-radius:12px;padding:14px}
+.sh-claim p{margin:0 0 8px}
+.sh-teach textarea,.sh-logform textarea,.sh-logform input{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid var(--sh-line);border-radius:10px}
+.sh-teach label,.sh-logform label{display:block;font-weight:600;margin-bottom:4px}
+.sh-logform{max-width:720px}
+.sh-loglist{list-style:none;padding:0;display:grid;gap:12px}
+.sh-levels .sh-levellist{display:flex;flex-wrap:wrap;gap:8px 20px;padding:0;margin:12px 0 0;list-style:none}
+.sh-levels .sh-levellist[hidden]{display:none}
+@media(max-width:700px){.sh-pair{grid-template-columns:1fr}}

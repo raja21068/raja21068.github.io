@@ -250,3 +250,80 @@
   show();
   work.hidden = false;
 })();
+
+/* Study-level buttons. The lists are all visible without JavaScript. */
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('[data-shlevel]'));
+  function show(k) {
+    tabs.forEach(function (b) {
+      var on = b.dataset.shlevel === k;
+      b.setAttribute('aria-expanded', String(on));
+      document.getElementById('sh-level-' + b.dataset.shlevel).hidden = !on;
+    });
+  }
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () { show(b.getAttribute('aria-expanded') === 'true' ? '' : b.dataset.shlevel); });
+  });
+  if (tabs.length) show('');
+})();
+
+/* Teach-back notes in the Thinking Lab, kept in this browser. */
+(function () {
+  [].forEach.call(document.querySelectorAll('[data-teach]'), function (box) {
+    var key = 'sh:v1:teach:' + box.dataset.teach;
+    try { box.value = localStorage.getItem(key) || ''; } catch (e) {}
+    box.addEventListener('input', function () { try { localStorage.setItem(key, box.value); } catch (e) {} });
+  });
+})();
+
+/* My AI-use log. */
+(function () {
+  var form = document.getElementById('sh-log');
+  if (!form) return;
+  var KEY = 'sh:v1:log', FIELDS = ['tool', 'asked', 'got', 'checked', 'changed'];
+  var NAMES = { tool: 'AI tool', asked: 'I asked', got: 'It gave me', checked: 'I checked', changed: 'I changed or decided' };
+  var list = document.getElementById('sh-log-list'), status = document.getElementById('sh-log-status');
+  function load() {
+    try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.filter(function (x) { return x && typeof x === 'object'; }) : []; } catch (e) { return []; }
+  }
+  function save(v) {
+    try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch (e) { status.textContent = 'It could not be saved in this browser.'; return false; }
+  }
+  function lines(x) {
+    return FIELDS.filter(function (f) { return x[f]; }).map(function (f) { return NAMES[f] + ': ' + x[f]; });
+  }
+  function show() {
+    var all = load();
+    list.textContent = '';
+    if (!all.length) { var empty = document.createElement('li'); empty.textContent = 'No entries yet.'; list.appendChild(empty); return; }
+    all.forEach(function (x, i) {
+      var li = document.createElement('li'), h = document.createElement('h3'), del = document.createElement('button');
+      li.className = 'sh-card'; h.textContent = x.date || ''; li.appendChild(h);
+      lines(x).forEach(function (t) { var p = document.createElement('p'); p.textContent = t; li.appendChild(p); });
+      del.type = 'button'; del.className = 'sh-btn sh-ghost'; del.textContent = 'Remove';
+      del.addEventListener('click', function () {
+        if (!window.confirm('Remove this entry from your log?')) return;
+        var v = load(); v.splice(i, 1); if (save(v)) show();
+      });
+      li.appendChild(del); list.appendChild(li);
+    });
+  }
+  form.hidden = false;
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var x = { date: new Date().toLocaleDateString('en-CA') };
+    FIELDS.forEach(function (f) { x[f] = document.getElementById('sh-log-' + f).value.trim(); });
+    if (!x.asked) { status.textContent = 'Write what you asked the AI first.'; return; }
+    var v = load(); v.unshift(x);
+    if (save(v)) { form.reset(); status.textContent = 'Added.'; show(); }
+  });
+  document.getElementById('sh-log-down').addEventListener('click', function () {
+    var all = load();
+    if (!all.length) { status.textContent = 'Add an entry first.'; return; }
+    var text = '# My AI-use log\n\n' + all.map(function (x) { return '## ' + (x.date || '') + '\n\n' + lines(x).map(function (t) { return '- ' + t; }).join('\n'); }).join('\n\n') + '\n';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown' }));
+    a.download = 'ai-use-log.md'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  show();
+})();

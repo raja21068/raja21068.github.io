@@ -85,7 +85,7 @@ def chrome(root, up):
 BAR = (("Study &amp; Learn", "learn.html"), ("Projects", "build.html"), ("Research", "research.html"),
        ("Resources", "resources.html"), ("Practice", "challenges.html"), ("My Workspace", "workspace.html"))
 ART = {"hero": (353, 392), "research": (374, 177), "paper": (300, 171), "learn": (466, 253), "build": (397, 272), "write": (424, 207), "check": (423, 203), "career": (442, 207),
-       "publish": (457, 205), "verify": (442, 202), "opps": (445, 203), "templates": (457, 208)}
+       "think": (360, 152), "publish": (457, 205), "verify": (442, 202), "opps": (445, 203), "templates": (457, 208)}
 TILES = (("microscope", "Do research", "research.html"), ("file-alt", "Understand a research paper", "w/paper-reading-mentor.html"),
          ("pencil-alt", "Write &amp; improve", "write.html"), ("check-double", "Check AI work", "check.html"),
          ("chart-bar", "Analyse data", "../stats-clinic.html"), ("chalkboard-teacher", "Prepare presentations", "../ai-slides.html"),
@@ -187,6 +187,19 @@ def search_items(cat):
     return items
 
 
+LEVELS = (("ug", "Undergraduate", ("concept-tutor", "exam-planner", "coding-error-clinic", "fyp-planner", "cv-reviewer")),
+          ("ms", "Master\'s", ("paper-reading-mentor", "research-gap-evaluator", "methodology-advisor", "writing-reviewer", "scholarship-advisor")),
+          ("phd", "PhD", ("literature-review-mentor", "experimental-design-planner", "outline-mentor", "reviewer-response-mentor", "viva-examiner")))
+
+
+def levels(cat):
+    flows = {w["id"]: w["title"] for w in cat["workflows"] if w["status"] == "published"}
+    tabs = "".join(f'<button type="button" class="sh-btn sh-ghost" data-shlevel="{k}" aria-expanded="false" aria-controls="sh-level-{k}">{n}</button>' for k, n, _ in LEVELS)
+    lists = "".join(f'<ul class="sh-levellist" id="sh-level-{k}" aria-label="{n}">' +
+                    "".join(f'<li><a class="sh-hit" href="w/{i}.html">{e(flows[i])}</a></li>' for i in ids) + "</ul>" for k, n, ids in LEVELS)
+    return f'<section class="sh-levels"><h2>Or start from your level</h2><div class="sh-row">{tabs}</div>{lists}</section>'
+
+
 def home(cat):
     tiles = "".join(f'<li><a href="{h}">{icon(i)}<span>{n}</span></a></li>' for i, n, h in TILES)
     cats = "".join(card(f"{c['id']}.html", c["title"], c["summary"]) for c in cat["categories"])
@@ -206,6 +219,7 @@ def home(cat):
 </div>
 {art("hero", "")}
 </div>
+{levels(cat)}
 <section aria-labelledby="sh-cats"><h2 id="sh-cats">Browse by need</h2><ul class="sh-grid sh-three">{cats}</ul></section>
 <section><p class="sh-note">Use the AI you already have, then check the result yourself. Also on this site:
 <a href="../solve.html">Discover &amp; Solve</a> and <a href="../fast-ai.html">Fast AI guides</a>.</p></section>
@@ -327,7 +341,7 @@ def resources_page(root, x):
                 note = f'Link loaded on {x["checked_on"]}.' if r["checked"] else "Link not checked: the site blocks automatic checks."
                 items += card(r["url"], r["name"], r["text"], f'<p class="sh-out">{e(note)}</p>')
         out.append(f'<section><h2>{e(k)}</h2><ul class="sh-grid">{items}</ul></section>')
-    out.append('<section><p class="sh-note">Sheets and templates from this site are on <a href="../free-resources.html">the free downloads page</a>.</p></section>')
+    out.append('<section><p class="sh-note">Sheets and templates from this site are on <a href="../free-resources.html">the free downloads page</a>. AI, research and study websites are on <a href="../tools.html">Useful websites</a>.</p></section>')
     return "\n".join(out)
 
 
@@ -336,11 +350,18 @@ def challenges_page(x):
     for n, q in enumerate(x["labs"], 1):
         opts = "".join(f'<label class="sh-hit sh-opt"><input type="radio" name="{e(q["id"])}" value="{i}"> <span>{e(o)}</span></label>'
                        for i, o in enumerate(q["options"]))
+        claim = (f'<div class="sh-claim"><h3>The claim</h3><p>{e(q["claim"])}</p>'
+                 '<p class="sh-note">Before you answer: what evidence would prove it?</p></div>') if "claim" in q else ""
+        src = f'<div><h3>The evidence</h3><pre class="sh-src">{e(q["source"])}</pre></div>' if claim else f'<pre class="sh-src">{e(q["source"])}</pre>'
+        if claim:
+            src = f'<div class="sh-pair">{claim}{src}</div>'
         items += (f'<li class="sh-card sh-lab" data-lab="{e(q["id"])}" data-answer="{q["answer"]}"><h2>{n}. {e(q["title"])}</h2>'
-                  f'<pre class="sh-src">{e(q["source"])}</pre><fieldset><legend>{e(q["question"])}</legend>{opts}</fieldset>'
+                  f'{src}<fieldset><legend>{e(q["question"])}</legend>{opts}</fieldset>'
                   f'<button type="button" class="sh-btn sh-check" hidden>Select answer</button><p class="sh-verdict sh-status" role="status"></p>'
-                  f'<details><summary>Reveal explanation</summary><p><b>{e(q["options"][q["answer"]])}</b></p><p>{e(q["why"])}</p></details></li>')
-    head = hero("Practice", "AI Verification Lab", "Build the judgement you need for AI answers: check claims, evidence and reasoning. Five exercises with known answers, no AI needed.", "verify")
+                  f'<details><summary>Reveal explanation</summary><p><b>{e(q["options"][q["answer"]])}</b></p><p>{e(q["why"])}</p></details>'
+                  f'<p class="sh-teach"><label for="sh-teach-{e(q["id"])}">Teach it back: explain the answer to a friend in your own words</label>'
+                  f'<textarea id="sh-teach-{e(q["id"])}" data-teach="{e(q["id"])}" rows="3"></textarea></p></li>')
+    head = hero("Practice", "Independent Thinking Lab", "Read the claim, look at the evidence and decide for yourself before you ask any AI. Eight exercises with known answers.", "think")
     side = ('<aside class="sh-side"><h2>Progress</h2><p class="sh-meter" aria-hidden="true"><i id="sh-fill"></i></p><p id="sh-score" class="sh-status" role="status"></p>'
             '<div class="sh-card"><h3>Focus</h3><p>Check whether each claim is actually supported by the text in front of you.</p></div></aside>')
     pager = ('<p class="sh-row sh-pager" hidden><button type="button" class="sh-btn sh-ghost" id="sh-prevq">&larr; Previous</button>'
@@ -505,6 +526,7 @@ def workspace_page(cat, x):
 <section><h2>Progress</h2><ul class="sh-links" id="sh-progress-list"></ul></section>
 <section><h2>Notes</h2><label for="sh-notes">Next steps, questions for your supervisor</label><textarea id="sh-notes" rows="6"></textarea>
 <p id="sh-notes-status" class="sh-status" role="status"></p></section>
+<section><h2>AI-use log</h2><p><a class="sh-hit" href="log.html">Record how you used AI</a></p></section>
 <section><h2>Keep a copy</h2><p>Browsers can clear this data. Export a file to keep it or move it to another device.</p>
 <div class="sh-row"><button type="button" class="sh-btn" id="sh-export">Export</button>
 <label class="sh-btn sh-ghost" for="sh-import">Import a file</label><input type="file" id="sh-import" accept="application/json,.json" class="sh-file-in">
@@ -512,6 +534,20 @@ def workspace_page(cat, x):
 <p id="sh-work-status" class="sh-status" role="status"></p></section>
 </div>
 <script type="application/json" id="sh-info">{data}</script>"""
+
+
+def log_page():
+    fields = (("tool", "Which AI tool?", 1), ("asked", "What did you ask it?", 3), ("got", "What did it give you?", 3),
+              ("checked", "What did you check, and how?", 3), ("changed", "What did you change or decide yourself?", 3))
+    form = "".join(f'<p><label for="sh-log-{k}">{n}</label>' + (f'<input id="sh-log-{k}" type="text">' if r == 1 else f'<textarea id="sh-log-{k}" rows="{r}"></textarea>') + "</p>"
+                   for k, n, r in fields)
+    return f"""<div class="sh-head"><div><span class="sh-over">My Workspace</span><h1>My AI-use log</h1>
+<p class="sh-lede">Note how you used AI while it is fresh. Download it to show your supervisor. You type it yourself, so it is your record, not proof. It stays in this browser.</p></div></div>
+<noscript><p>The log needs JavaScript.</p></noscript>
+<form id="sh-log" class="sh-logform" hidden>{form}
+<div class="sh-row"><button type="submit" class="sh-btn">Add to my log</button><button type="button" class="sh-btn sh-ghost" id="sh-log-down">Download</button></div>
+<p id="sh-log-status" class="sh-status" role="status"></p></form>
+<section><h2>Entries</h2><ul class="sh-loglist" id="sh-log-list"></ul></section>"""
 
 
 def outputs(root, cat):
@@ -530,7 +566,8 @@ def outputs(root, cat):
         out[f"{HUB}{c['id']}.html"] = (c["title"], c["summary"], body, crumbs)
     out[HUB + "workspace.html"] = ("My Workspace", "Your saved ticks, exercise results and notes, kept in this browser.", workspace_page(cat, x), crumbs)
     out[HUB + "resources.html"] = ("Free research resources", "Free places to find papers, data, computing and software.", resources_page(root, x), crumbs)
-    out[HUB + "challenges.html"] = ("Check claims yourself", "Five short exercises in judging claims, with answers.", challenges_page(x), crumbs)
+    out[HUB + "challenges.html"] = ("Independent Thinking Lab", "Eight short exercises in judging claims and evidence, with answers.", challenges_page(x), crumbs)
+    out[HUB + "log.html"] = ("My AI-use log", "Record what you asked AI, what you checked and what you changed.", log_page(), crumbs)
     out[HUB + "examples.html"] = ("Templates and examples", "Blank research templates and one worked example.", examples_page(x), crumbs)
     for w in cat["workflows"]:
         if w["status"] == "published":

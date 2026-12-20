@@ -81,7 +81,7 @@
       liExt('https://raja21068.github.io/learn.ai/', 'Learn.AI') +
       liExt('https://raja21068.github.io/claude-chatgpt-academic-research-skills', 'Academic Research Skills') + '</ul>') +
     (zh ? '' : '<p class="grp">Student Hub</p><ul>' + li('student-hub/index.html', 'Find help for your problem') + li('student-hub/learn.html', 'Study &amp; Learn') + li('student-hub/build.html', 'Projects') + li('student-hub/research.html', 'Research') + li('student-hub/resources.html', 'Resources') + li('student-hub/workspace.html', 'My Workspace') + li('student-hub/career.html', 'Free scholarship finder') + li('student-hub/write.html', 'Write &amp; publish') + li('student-hub/challenges.html', 'Verification lab') + '</ul>') +
-    (zh ? '' : '<p class="grp">Fast AI Learning</p><ul>' + li('fast-ai.html', 'All 29 guides') + '</ul>') +
+    (zh ? '' : '<p class="grp">Fast AI Learning</p><ul>' + li('fast-ai.html', 'All 29 guides') + li('tools.html', 'Useful websites') + '</ul>') +
     '<p class="grp">' + T.group1 + '</p><ul>' + li('about.html', T.about) + (zh ? li('teaching.html', T.teaching) : '') + li('collaborate.html', T.collab) +
     li('talks.html', T.talks) + (zh ? '' : li('books.html', 'Books for life') + li('lecture-books.html', 'Lecture books &amp; lab manuals')) + li('news.html', T.news) + li('contact.html', T.contact) + '</ul>' +
     (zh ? '' : '<p class="grp">' + T.group2 + '</p><ul>' +

@@ -75,3 +75,15 @@
     }, manual);
   });
 });
+
+/* Copy the prompt that goes with a skill. */
+[].forEach.call(document.querySelectorAll('.wp-copy'), function (b) {
+  b.addEventListener('click', function () {
+    var box = b.closest('.wp-skill'), said = box.querySelector('.wp-said');
+    function manual() { box.querySelector('.wp-pr').open = true; said.textContent = 'Select the prompt below and copy it.'; }
+    if (!navigator.clipboard) return manual();
+    navigator.clipboard.writeText(box.querySelector('.wp-prompt').textContent).then(function () {
+      said.textContent = 'Prompt copied. Paste it into ChatGPT or Claude with the skill files.';
+    }, manual);
+  });
+});
