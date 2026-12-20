@@ -12,3 +12,5 @@ assets/img-toolkit-hero.webp is a crop of the owner-generated toolkit concept (2
 assets/img-paper-hero.webp is a crop of the owner-generated paper-page concept (2026-12-20).
 
 assets/img-fast-hero.webp is a crop of the owner-generated Fast AI concept (2026-12-20).
+
+art/publish, verify, opps and templates .webp are crops of the owner-generated concept (2026-12-20). assets/scholarship/ is the owner's scholarship prompt toolkit.

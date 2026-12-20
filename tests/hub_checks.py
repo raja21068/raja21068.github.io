@@ -95,11 +95,12 @@ def check_static(cat):
         check('id="mega-solve"' not in t, f"{p}: old Discover & Solve menu left")
         block = t[t.find('id="mega-hub"'):t.find('id="mega-about"')]
         links = set(re.findall(r'href="([^"]+)"', block))
-        check(old <= links, f"{p}: hub menu lost {sorted(old - links)}")
+        for want in ("learn", "build", "research", "resources", "workspace", "career", "write", "challenges"):
+            check(any(x.endswith(f"student-hub/{want}.html") for x in links), f"{p}: hub menu lacks {want}")
         check(any(x.endswith("student-hub/index.html") or (p.startswith("student-hub/") and x.endswith("index.html"))
                   for x in links), f"{p}: no hub home link")
     nav = read("assets/site-nav.js")
-    check("student-hub/index.html" in nav and "solve.html" in nav, "More sheet links")
+    check("student-hub/index.html" in nav and "student-hub/career.html" in nav, "More sheet links")
     css = read("student-hub/assets/hub.css")
     check(not re.search(r"\.fa[-\s{:,.]", css), "hub.css uses an fa class")
 

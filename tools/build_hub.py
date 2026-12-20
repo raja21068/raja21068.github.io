@@ -83,7 +83,8 @@ def chrome(root, up):
 
 BAR = (("Study &amp; Learn", "learn.html"), ("Projects", "build.html"), ("Research", "research.html"),
        ("Resources", "resources.html"), ("Practice", "challenges.html"), ("My Workspace", "workspace.html"))
-ART = {"hero": (353, 392), "research": (374, 177), "paper": (300, 171), "learn": (466, 253), "build": (397, 272), "write": (424, 207), "check": (423, 203), "career": (442, 207)}
+ART = {"hero": (353, 392), "research": (374, 177), "paper": (300, 171), "learn": (466, 253), "build": (397, 272), "write": (424, 207), "check": (423, 203), "career": (442, 207),
+       "publish": (457, 205), "verify": (442, 202), "opps": (445, 203), "templates": (457, 208)}
 TILES = (("microscope", "Do research", "research.html"), ("file-alt", "Understand a research paper", "w/paper-reading-mentor.html"),
          ("pencil-alt", "Write &amp; improve", "write.html"), ("check-double", "Check AI work", "check.html"),
          ("chart-bar", "Analyse data", "../stats-clinic.html"), ("chalkboard-teacher", "Prepare presentations", "../ai-slides.html"),
@@ -120,6 +121,7 @@ def page(root, rel, title, desc, body, crumbs):
     if crumbs:
         items = "".join(f'<li><a class="sh-hit" href="{e(hub + h)}">{e(n)}</a></li>' for n, h in crumbs)
         trail = f'<nav class="sh-crumbs" aria-label="Breadcrumb"><ol>{items}<li aria-current="page">{e(title)}</li></ol></nav>'
+    extra_js = f'\n<script defer src="{hub}assets/finder.js"></script>' if 'id="sh-finder"' in body else ""
     social = "".join(f'<meta property="{k}" content="{e(v)}">\n' for k, v in (
         ("og:type", "website"), ("og:title", full), ("og:description", desc), ("og:url", url),
         ("og:image", SITE + "brand-banner.jpg")))
@@ -153,7 +155,7 @@ def page(root, rel, title, desc, body, crumbs):
 </div></main>
 {footer}
 {script}
-<script defer src="{hub}assets/hub.js"></script>
+<script defer src="{hub}assets/hub.js"></script>{extra_js}
 <script defer src="{up}assets/site-nav.js"></script>
 </body>
 </html>
@@ -312,11 +314,11 @@ def workflow(root, cat, w):
 </div>"""
 
 
-def resources_page(x):
+def resources_page(root, x):
     kinds = list(dict.fromkeys(r["type"] for r in x["resources"]))
-    out = [f'<div class="sh-head"><div><span class="sh-over">Resources</span><h1>Free research resources</h1>'
-           f'<p class="sh-lede">Places to find papers, data, computing and software without paying. Free limits and terms change, so check them on each site.</p></div>{art("research", "")}</div>',
-           f'<p><a class="sh-hit" href="examples.html">Templates and examples</a></p>']
+    out = [hero("Resources", "Templates &amp; Examples", "Ready-to-edit templates and a worked example to plan, write and manage your academic work.", "templates"),
+           downloads(root, x),
+           '<section><h2>Free places for papers, data and computing</h2><p class="sh-note">Free limits and terms change, so check them on each site.</p></section>']
     for k in kinds:
         items = ""
         for r in x["resources"]:
@@ -335,11 +337,14 @@ def challenges_page(x):
                        for i, o in enumerate(q["options"]))
         items += (f'<li class="sh-card sh-lab" data-lab="{e(q["id"])}" data-answer="{q["answer"]}"><h2>{n}. {e(q["title"])}</h2>'
                   f'<pre class="sh-src">{e(q["source"])}</pre><fieldset><legend>{e(q["question"])}</legend>{opts}</fieldset>'
-                  f'<button type="button" class="sh-btn sh-check" hidden>Check answer</button><p class="sh-verdict sh-status" role="status"></p>'
-                  f'<details><summary>Show the answer and why</summary><p><b>{e(q["options"][q["answer"]])}</b></p><p>{e(q["why"])}</p></details></li>')
-    return (f'<div class="sh-head"><div><span class="sh-over">Practice</span><h1>Check claims yourself</h1>'
-            f'<p class="sh-lede">Five short exercises with known answers. No AI needed: this is the judgement you use on AI answers.</p>'
-            f'<p id="sh-score" class="sh-status" role="status"></p></div>{art("check", "")}</div><ul class="sh-qs">{items}</ul>')
+                  f'<button type="button" class="sh-btn sh-check" hidden>Select answer</button><p class="sh-verdict sh-status" role="status"></p>'
+                  f'<details><summary>Reveal explanation</summary><p><b>{e(q["options"][q["answer"]])}</b></p><p>{e(q["why"])}</p></details></li>')
+    head = hero("Practice", "AI Verification Lab", "Build the judgement you need for AI answers: check claims, evidence and reasoning. Five exercises with known answers, no AI needed.", "verify")
+    side = ('<aside class="sh-side"><h2>Progress</h2><p class="sh-meter" aria-hidden="true"><i id="sh-fill"></i></p><p id="sh-score" class="sh-status" role="status"></p>'
+            '<div class="sh-card"><h3>Focus</h3><p>Check whether each claim is actually supported by the text in front of you.</p></div></aside>')
+    pager = ('<p class="sh-row sh-pager" hidden><button type="button" class="sh-btn sh-ghost" id="sh-prevq">&larr; Previous</button>'
+             '<button type="button" class="sh-btn sh-ghost" id="sh-nextq">Next exercise &rarr;</button></p>')
+    return f'{head}<h2>Exercise</h2><div class="sh-lab-grid"><div><ul class="sh-qs">{items}</ul>{pager}</div>{side}</div>'
 
 
 def table(rows):
@@ -362,12 +367,130 @@ def examples_page(x):
             f'<h3>Before</h3>{table(ex["before"])}<h3>After</h3>{table(ex["after"])}</section>')
 
 
-def opportunities(x):
-    items = "".join(card(o["url"], o["name"], o["text"], f'<p class="sh-out">{e("Link loaded on " + x["checked_on"] + "." if o["checked"] else "Link not checked: our automatic check could not load it.")}</p>')
-                    for o in x["opportunities"])
-    return ('<section><h2>Official places to look</h2><p class="sh-note">These are official sites, not listings from us. '
-            'Dates, eligibility and amounts change: read them there, and never pay anyone who promises a scholarship.</p>'
-            f'<ul class="sh-grid">{items}</ul></section>')
+def hero(over, title, lede, pic, extra=""):
+    return (f'<div class="sh-head sh-hero2"><div><span class="sh-over">{over}</span><h1>{title}</h1>'
+            f'<p class="sh-lede">{lede}</p>{extra}</div>{art(pic, "")}</div>')
+
+
+def step_cards(cards):
+    items = "".join(f'<li class="sh-card sh-step"><h3>{icon(i)} {t}</h3><p>{d}</p><a class="sh-btn" href="{h}">{b} &rarr;</a></li>'
+                    for i, t, d, b, h in cards)
+    return f'<ul class="sh-grid sh-four">{items}</ul>'
+
+
+def rest(cat, c):
+    """The category page without its own header, for pages that have a designed one."""
+    body = category(cat, c)
+    cut = body.find("<section")
+    return body[cut:] if cut >= 0 else ""
+
+
+def write_page(cat, c):
+    cards = (("search", "Review my manuscript", "A structured check on clarity, structure and rigour.", "Review manuscript", "w/writing-reviewer.html"),
+             ("quote-left", "Check citations", "Check that each reference exists and supports your sentence.", "Check citations", "w/citation-audit.html"),
+             ("comment-alt", "Respond to reviewers", "Plan clear, honest replies to each comment.", "Plan responses", "w/reviewer-response-mentor.html"),
+             ("clipboard-check", "Check submission readiness", "A last check before you submit.", "Check readiness", "w/submission-readiness-checker.html"))
+    return (hero("Write and defend", "Write &amp; Publish", "Improve your manuscript and get through publication with practical tools you can check yourself.", "publish")
+            + f'<section><h2>Your publishing workflow</h2>{step_cards(cards)}</section>' + rest(cat, c).replace('<h2>Your publishing workflow</h2>', '<h2>Other ways in</h2>'))
+
+
+PROMPT_FILES = ("04_Scholarship_Discovery", "02_Country_Discovery", "03_University_Discovery", "05_Grade_and_Award_Analysis",
+                "06_Tuition_Discount_Hunter", "07_Low_Cost_University_Hunter", "08_Hidden_and_Local_Language_Search",
+                "09_Late_Admission_and_Additional_Rounds", "10_Document_Requirement_Extractor", "11_Application_Document_Coach",
+                "12_University_Email_Assistant", "13_Cost_Comparison", "14_Final_Application_Audit", "15_Research_Completeness_Audit")
+
+
+def finder(root):
+    data = json.loads((root / HUB / "data" / "scholarships.json").read_text(encoding="utf-8"))
+    prompts = []
+    for name in PROMPT_FILES:
+        t = (root / HUB / "assets" / "scholarship" / f"{name}.md").read_text(encoding="utf-8")
+        prompts.append({"name": name[3:].replace("_", " "), "text": re.search(r"```text\n(.*?)```", t, re.S).group(1).strip()})
+    blob = json.dumps(prompts, ensure_ascii=False).replace("<", "\\u003c")
+    opts = lambda xs: "".join(f"<option>{x}</option>" for x in xs)
+    countries = ("Any country", "China", "United Kingdom", "Germany", "Japan", "South Korea", "Turkey", "Hungary", "United States", "Canada", "Australia", "Malaysia")
+    places = ""
+    for p in data["places"]:
+        note = f'Link loaded on {data["checked_on"]}.' if p["checked"] else "Link not checked: our automatic check could not load it."
+        places += (f'<li class="sh-card sh-place" data-level="{e(" ".join(p["levels"]))}" data-region="{e(p["region"])}" data-type="{e(p["type"])}">'
+                   f'<h3><a class="sh-hit" href="{e(p["url"])}">{e(p["name"])}</a></h3><p>{e(p["text"])}</p>'
+                   f'<p class="sh-out">{e(", ".join(p["levels"]))} &middot; {e(p["type"])}. {e(note)}</p></li>')
+    pick = lambda key: sorted({p[key] for p in data["places"]})
+    return f"""<section id="finder"><h2>Find a scholarship yourself, free</h2>
+<p class="sh-lede">You do not need to pay a consultant to search. Your AI and the official sites do the searching; this page asks the right questions and keeps your results.</p>
+<noscript><p>The three steps need JavaScript. The official list below works without it.</p></noscript>
+<div id="sh-finder" hidden>
+<div class="sh-card sh-stage"><h3><span class="sh-num">1</span> Tell it about you</h3>
+<div class="sh-fields">
+<label>Degree you want<select name="level">{opts(("Bachelor", "Master", "PhD"))}</select></label>
+<label>Country<select name="country">{opts(countries)}</select></label>
+<label>Subject<input name="subject" placeholder="Computer science"></label>
+<label>Your marks<input name="marks" placeholder="72% or 3.2 of 4"></label>
+<label>Your nationality<input name="nationality"></label>
+<label>When you want to start<input name="intake" placeholder="September 2027"></label>
+</div><p class="sh-note">Saved in this browser only. Never type a passport or bank number.</p></div>
+<div class="sh-card sh-stage"><h3><span class="sh-num">2</span> Let your AI search</h3>
+<p>Use the ChatGPT or Claude you already have. Copy the prompt, turn on web search or deep research, and paste. A free plan is enough to start. If you hit its limit, one paid month costs far less than a consultant; check the current price first.</p>
+<label class="sh-l" for="sh-prompt">Your prompt</label><textarea id="sh-prompt" rows="9"></textarea>
+<div class="sh-row"><button type="button" class="sh-btn" id="sh-pcopy">Copy prompt</button>
+<a class="sh-btn sh-ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="sh-btn sh-ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a class="sh-btn sh-ghost" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a></div>
+<p id="sh-pstatus" class="sh-status" role="status"></p>
+<details><summary>Search Google yourself (official sites)</summary><ul class="sh-links" id="sh-queries"></ul></details>
+<details><summary>More prompts: discounts, documents, emails, costs</summary>
+<label class="sh-l" for="sh-which">Choose a prompt</label><select id="sh-which"></select>
+<p class="sh-note">Fill in anything still in [BRACKETS] before you send it.</p>
+<p><a class="sh-hit" href="assets/scholarship/scholarship-toolkit.zip" download>Download the whole toolkit (ZIP)</a></p></details>
+<details><summary>Let an AI agent watch your deadlines</summary>
+<p>Always-on agents can recheck pages for you: <b>dots</b> in ChatGPT and <b>Claude Duet</b>. At launch in late 2026 both needed paid plans and were not open to everyone, so check what your plan includes. We have not tested them for this. The calendar reminder in step 3 also works, free.</p>
+<label class="sh-l" for="sh-watch">Instruction to give an agent</label><textarea id="sh-watch" rows="4" readonly></textarea></details></div>
+<div class="sh-card sh-stage"><h3><span class="sh-num">3</span> Check it, save it, get reminded</h3>
+<p>Open the official page for every result. If you cannot find it there, treat it as not true.</p>
+<form id="sh-add"><div class="sh-fields">
+<label>Scholarship or university<input name="name" required></label>
+<label>Official link<input name="url" type="url" required placeholder="https://"></label>
+<label>Deadline<input name="deadline" type="date"></label>
+<label>What you checked<select name="status">{opts(("Needs checking", "Confirmed on official page", "Closed"))}</select></label>
+</div><button type="submit" class="sh-btn">Save</button></form>
+<p id="sh-astatus" class="sh-status" role="status"></p>
+<ul id="sh-saved" class="sh-saved"></ul>
+<div class="sh-row"><button type="button" class="sh-btn sh-ghost" id="sh-csv">Download as a spreadsheet</button><button type="button" class="sh-btn sh-ghost" id="sh-ics">Add deadlines to my calendar</button></div></div>
+</div></section>
+<section class="sh-warn"><h2>Before you pay anyone</h2><ul>
+<li>Nobody can guarantee a scholarship or a visa. A promise like that is a warning sign.</li>
+<li>Most applications go through an official portal that you can use yourself. Ask what the fee buys that the portal does not give you.</li>
+<li>Pay application or tuition fees only by the method on the university's own website.</li>
+<li>Never give anyone your email or portal password.</li>
+<li>Never let anyone write false marks, letters or experience for you. It can end your application and your visa.</li>
+<li>Unsure? Email the university's admissions office and ask. That costs nothing.</li></ul></section>
+<section><h2>Official places to look</h2><p class="sh-note">A starting list, not every scholarship and not live. Dates, eligibility and amounts change: read them on the official site.</p>
+<form id="sh-filter" class="sh-fields" hidden>
+<label>Degree level<select name="level"><option value="">All levels</option>{opts(("Bachelor", "Master", "PhD"))}</select></label>
+<label>Region<select name="region"><option value="">All regions</option>{opts(pick("region"))}</select></label>
+<label>Type<select name="type"><option value="">All types</option>{opts(pick("type"))}</select></label>
+</form><p id="sh-fcount" class="sh-status" role="status"></p><ul class="sh-grid">{places}</ul></section>
+<script type="application/json" id="sh-prompts">{blob}</script>"""
+
+
+def career_page(root, cat, c):
+    cards = (("graduation-cap", "Scholarships", "Search for funding yourself in three steps.", "Start", "#finder"),
+             ("flask", "Write to a professor", "A short, specific email about research you read.", "Write it", "w/professor-email-coach.html"),
+             ("id-card", "CV and portfolio", "Build a clear academic CV from your real experience.", "Get started", "w/cv-reviewer.html"),
+             ("users", "Interview practice", "One question at a time, with specific feedback.", "Practise now", "w/interview-simulator.html"))
+    return (hero("Find opportunities", "Career &amp; Opportunities", "Find funding and research experience, and prepare your application, without paying a middleman.", "opps")
+            + f'<section><h2>Find opportunities and prepare</h2>{step_cards(cards)}</section>' + finder(root) + rest(cat, c))
+
+
+def downloads(root, x):
+    cards = ""
+    for i, t, d, f in (("table", "Literature review matrix", "Compare studies side by side.", "../assets/templates/literature-matrix.xlsx"),
+                       ("flask", "Experiment log", "One row per run, including the failures.", "assets/templates/experiment-log.csv"),
+                       ("calendar-alt", "Supervisor meeting agenda", "Plan the meeting and note the actions.", "assets/templates/supervisor-meeting-agenda.md"),
+                       ("check-square", "Paper submission checklist", "Check the paper before you send it.", "assets/templates/paper-submission-checklist.md")):
+        size = max(1, round((root / HUB / f).stat().st_size / 1024))
+        cards += (f'<li class="sh-card sh-step"><h3>{icon(i)} {t}</h3><p>{d}</p><p class="sh-out">{f.rsplit(".", 1)[-1].upper()} &middot; {size} KB</p>'
+                  f'<a class="sh-btn" href="{f}" download>Download</a></li>')
+    return (f'<section><h2>Download useful resources</h2><ul class="sh-grid sh-four">{cards}</ul>'
+            f'<p><a class="sh-hit" href="examples.html">All templates and a worked example &rarr;</a></p></section>')
 
 
 def workspace_page(cat, x):
@@ -397,12 +520,15 @@ def outputs(root, cat):
     by_id = {c["id"]: c for c in cat["categories"]}
     x = json.loads((root / HUB / "data" / "extras.json").read_text(encoding="utf-8"))
     for c in cat["categories"]:
-        body = category(cat, c)
         if c["id"] == "career":
-            body += opportunities(x)
+            body = career_page(root, cat, c)
+        elif c["id"] == "write":
+            body = write_page(cat, c)
+        else:
+            body = category(cat, c)
         out[f"{HUB}{c['id']}.html"] = (c["title"], c["summary"], body, crumbs)
     out[HUB + "workspace.html"] = ("My Workspace", "Your saved ticks, exercise results and notes, kept in this browser.", workspace_page(cat, x), crumbs)
-    out[HUB + "resources.html"] = ("Free research resources", "Free places to find papers, data, computing and software.", resources_page(x), crumbs)
+    out[HUB + "resources.html"] = ("Free research resources", "Free places to find papers, data, computing and software.", resources_page(root, x), crumbs)
     out[HUB + "challenges.html"] = ("Check claims yourself", "Five short exercises in judging claims, with answers.", challenges_page(x), crumbs)
     out[HUB + "examples.html"] = ("Templates and examples", "Blank research templates and one worked example.", examples_page(x), crumbs)
     for w in cat["workflows"]:

@@ -150,6 +150,19 @@
   function count() {
     var n = labs.filter(function (l) { return solved.indexOf(l.dataset.lab) > -1; }).length;
     score.textContent = n + ' of ' + labs.length + ' solved';
+    var fill = document.getElementById('sh-fill');
+    if (fill) fill.style.width = (100 * n / labs.length) + '%';
+  }
+  var pager = document.querySelector('.sh-pager'), at = 0;
+  function show(i) {
+    at = (i + labs.length) % labs.length;
+    labs.forEach(function (l, j) { l.hidden = j !== at; });
+  }
+  if (pager) {
+    pager.hidden = false;
+    document.getElementById('sh-prevq').addEventListener('click', function () { show(at - 1); });
+    document.getElementById('sh-nextq').addEventListener('click', function () { show(at + 1); });
+    show(0);
   }
   labs.forEach(function (lab) {
     var btn = lab.querySelector('.sh-check'), say = lab.querySelector('.sh-verdict');
@@ -196,6 +209,10 @@
     });
     var solved = list('sh:v1:labs').length;
     if (solved) add('Practice: ' + solved + ' of ' + info.labs + ' solved', 'challenges.html');
+    try {
+      var found = JSON.parse(read('sh:v1:finder') || '{}').items;
+      if (found && found.length) add('Scholarship finder: ' + found.length + ' saved', 'career.html#finder');
+    } catch (e) {}
     if (!ul.firstChild) add('Nothing saved yet. Start from the hub.', 'index.html');
     notes.value = read(NOTES) || '';
   }

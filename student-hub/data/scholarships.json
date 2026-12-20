@@ -1,0 +1,190 @@
+{
+ "checked_on": "2026-12-20",
+ "places": [
+  {
+   "name": "Türkiye Scholarships",
+   "url": "https://www.turkiyeburslari.gov.tr",
+   "levels": [
+    "Bachelor",
+    "Master",
+    "PhD"
+   ],
+   "region": "Europe",
+   "type": "Government scholarship",
+   "text": "Turkish government scholarships for international students.",
+   "checked": true
+  },
+  {
+   "name": "Stipendium Hungaricum",
+   "url": "https://stipendiumhungaricum.hu",
+   "levels": [
+    "Bachelor",
+    "Master",
+    "PhD"
+   ],
+   "region": "Europe",
+   "type": "Government scholarship",
+   "text": "Hungarian government programme for students from partner countries.",
+   "checked": true
+  },
+  {
+   "name": "Erasmus Mundus catalogue",
+   "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+   "levels": [
+    "Master"
+   ],
+   "region": "Europe",
+   "type": "Programme scholarship",
+   "text": "Joint master's programmes with scholarships.",
+   "checked": true
+  },
+  {
+   "name": "Swedish Institute scholarships",
+   "url": "https://si.se/en/apply/scholarships/",
+   "levels": [
+    "Master"
+   ],
+   "region": "Europe",
+   "type": "Government scholarship",
+   "text": "Study in Sweden. Check which countries are eligible.",
+   "checked": true
+  },
+  {
+   "name": "Chevening",
+   "url": "https://www.chevening.org",
+   "levels": [
+    "Master"
+   ],
+   "region": "Europe",
+   "type": "Government scholarship",
+   "text": "UK government awards for one-year master's study.",
+   "checked": false
+  },
+  {
+   "name": "Commonwealth Scholarships",
+   "url": "https://cscuk.fcdo.gov.uk",
+   "levels": [
+    "Master",
+    "PhD"
+   ],
+   "region": "Europe",
+   "type": "Government scholarship",
+   "text": "UK scholarships for Commonwealth countries.",
+   "checked": true
+  },
+  {
+   "name": "DAAD scholarship database",
+   "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/",
+   "levels": [
+    "Bachelor",
+    "Master",
+    "PhD"
+   ],
+   "region": "Europe",
+   "type": "Search tool",
+   "text": "Funding for study and research in Germany.",
+   "checked": false
+  },
+  {
+   "name": "EURAXESS",
+   "url": "https://euraxess.ec.europa.eu",
+   "levels": [
+    "PhD"
+   ],
+   "region": "Europe",
+   "type": "Research funding",
+   "text": "Research positions and funding in Europe.",
+   "checked": true
+  },
+  {
+   "name": "Campus China",
+   "url": "https://www.campuschina.org",
+   "levels": [
+    "Bachelor",
+    "Master",
+    "PhD"
+   ],
+   "region": "Asia",
+   "type": "Government scholarship",
+   "text": "Chinese Government Scholarship information and applications.",
+   "checked": false
+  },
+  {
+   "name": "Study in Japan",
+   "url": "https://www.studyinjapan.go.jp/en/",
+   "levels": [
+    "Bachelor",
+    "Master",
+    "PhD"
+   ],
+   "region": "Asia",
+   "type": "Official study portal",
+   "text": "Scholarship and admission information for Japan.",
+   "checked": true
+  },
+  {
+   "name": "Study in Korea",
+   "url": "https://www.studyinkorea.go.kr",
+   "levels": [
+    "Bachelor",
+    "Master",
+    "PhD"
+   ],
+   "region": "Asia",
+   "type": "Official study portal",
+   "text": "Includes the Global Korea Scholarship.",
+   "checked": false
+  },
+  {
+   "name": "HEC Pakistan",
+   "url": "https://www.hec.gov.pk",
+   "levels": [
+    "Bachelor",
+    "Master",
+    "PhD"
+   ],
+   "region": "Asia",
+   "type": "Government scholarship",
+   "text": "Scholarships announced for Pakistani students.",
+   "checked": false
+  },
+  {
+   "name": "Fulbright Foreign Student Program",
+   "url": "https://foreign.fulbrightonline.org",
+   "levels": [
+    "Master",
+    "PhD"
+   ],
+   "region": "North America",
+   "type": "Government scholarship",
+   "text": "Graduate study in the United States.",
+   "checked": true
+  },
+  {
+   "name": "EduCanada scholarships",
+   "url": "https://www.educanada.ca/scholarships-bourses/index.aspx?lang=eng",
+   "levels": [
+    "Bachelor",
+    "Master",
+    "PhD"
+   ],
+   "region": "North America",
+   "type": "Government scholarship",
+   "text": "Canadian awards for international students.",
+   "checked": true
+  },
+  {
+   "name": "Australia Awards",
+   "url": "https://www.dfat.gov.au/people-to-people/australia-awards",
+   "levels": [
+    "Bachelor",
+    "Master",
+    "PhD"
+   ],
+   "region": "Oceania",
+   "type": "Government scholarship",
+   "text": "Australian government awards for partner countries.",
+   "checked": false
+  }
+ ]
+}
