@@ -358,6 +358,794 @@
    ],
    "related_workflow_ids": [],
    "updated_at": "2026-12-20",
+   "status": "published",
+   "attach": "your paper"
+  },
+  {
+   "id": "concept-tutor",
+   "title": "Concept Tutor",
+   "action": "Understand a concept",
+   "student_problem": "I have read about this idea several times and it still does not click.",
+   "category": "learn",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Build one concept from what you already know, try it on a new case, then explain it yourself.",
+   "tags": [
+    "concept",
+    "topic",
+    "learn",
+    "explain"
+   ],
+   "phrases": "don't understand a concept; confused about a topic; explain this theory; stuck on an idea",
+   "prerequisites": [],
+   "required_materials": [
+    "The name of the concept.",
+    "Where you met it: notes, slide or textbook section.",
+    "What you think it means so far, even if wrong."
+   ],
+   "attach": "your notes or the textbook section",
+   "workflow_path": "workflows/learn/concept-tutor.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your notes or the textbook section.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "I know gradient descent goes downhill, but why a learning rate?",
+    "mentor": "Good start. Suppose the slope here is 4. Before I say anything: where do you land if you step the full 4, and if you step a tenth of it?"
+   },
+   "expected_deliverables": [
+    "A short explanation in your own words, with one worked example and its limits."
+   ],
+   "verification_checks": [
+    "I can explain it without looking.",
+    "I solved a new problem without a hint.",
+    "I can name a case where it does not apply.",
+    "I compared the definition with my course material.",
+    "I know what to practise next."
+   ],
+   "academic_integrity_note": "Use this to learn, not to answer graded work.",
+   "privacy_note": "Do not paste other students' work or private course material you may not share.",
+   "resources": [
+    {
+     "title": "Study with AI",
+     "url": "ai-study.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "lecture-reader",
+   "title": "Lecture Reader",
+   "action": "Make sense of a lecture",
+   "student_problem": "The slides are just bullet points and I cannot follow the lecture from them.",
+   "category": "learn",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Go through the slides section by section and turn them into notes you can revise from.",
+   "tags": [
+    "lecture",
+    "slides",
+    "notes"
+   ],
+   "phrases": "lecture slides make no sense; missed a class; turn slides into notes; revise lecture",
+   "prerequisites": [],
+   "required_materials": [
+    "The slides, your notes or a transcript.",
+    "The course name and what was covered before.",
+    "Permission to upload, if the lecturer restricts sharing."
+   ],
+   "attach": "the slides or transcript",
+   "workflow_path": "workflows/learn/lecture-reader.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the slides or transcript.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Slide 9 just says 'bias-variance'. What am I meant to take from it?",
+    "mentor": "Look at slide 8 first. What changed between the two curves there? Tell me in one sentence, then we read slide 9."
+   },
+   "expected_deliverables": [
+    "Revision notes tied to slide numbers, with your own self-test questions."
+   ],
+   "verification_checks": [
+    "I can say the lecture's main thread.",
+    "Each note points to a slide.",
+    "I checked two statements against the slides.",
+    "I answered the self-test without looking.",
+    "I listed what to ask the lecturer."
+   ],
+   "academic_integrity_note": "Follow the course rules on sharing lecture material.",
+   "privacy_note": "Do not upload unpublished, confidential or personal material without permission.",
+   "resources": [
+    {
+     "title": "Course slides",
+     "url": "course-slides.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "teach-back-coach",
+   "title": "Teach-Back Coach",
+   "action": "Check your understanding",
+   "student_problem": "I think I understand, but I am not sure until someone tests me.",
+   "category": "learn",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Explain a topic in your own words and get a gap report against a clear rubric.",
+   "tags": [
+    "explain",
+    "teach",
+    "test",
+    "understanding"
+   ],
+   "phrases": "check my understanding; teach it back; quiz my explanation; do I really know this",
+   "prerequisites": [],
+   "required_materials": [
+    "The topic.",
+    "A reference: notes, textbook section or paper.",
+    "Five minutes to write or say your explanation."
+   ],
+   "attach": "your reference material",
+   "workflow_path": "workflows/learn/teach-back-coach.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your reference material.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Overfitting is when the model is too big.",
+    "mentor": "Sometimes. Can you think of a small model that overfits, or a large one that does not? What would that tell us about your sentence?"
+   },
+   "expected_deliverables": [
+    "A gap report with before and after scores and what to revise."
+   ],
+   "verification_checks": [
+    "I explained it without notes.",
+    "I know which parts were wrong.",
+    "I checked corrections in my reference.",
+    "My second try was better, or I know why not.",
+    "I wrote down what to revise."
+   ],
+   "academic_integrity_note": "A score from an AI is practice feedback, not a grade.",
+   "privacy_note": "Do not upload unpublished, confidential or personal material without permission.",
+   "resources": [
+    {
+     "title": "Study with AI",
+     "url": "ai-study.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "exam-planner",
+   "title": "Exam Planner",
+   "action": "Plan for an exam",
+   "student_problem": "The exam is close and I do not know how to split the time.",
+   "category": "learn",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Make a dated revision plan built on practice and recall, sized to the hours you really have.",
+   "tags": [
+    "exam",
+    "revision",
+    "plan",
+    "schedule"
+   ],
+   "phrases": "exam next week; how to revise; study plan; too many topics not enough time",
+   "prerequisites": [],
+   "required_materials": [
+    "Exam date and format.",
+    "Syllabus or topic list.",
+    "The hours you can honestly give each day.",
+    "Past questions, if your course allows them."
+   ],
+   "attach": "the syllabus",
+   "workflow_path": "workflows/learn/exam-planner.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the syllabus.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "I have six days and nine chapters.",
+    "mentor": "First, which chapters carry most marks, from the syllabus? Then answer one question on chapter 3 so we know if it really is weak."
+   },
+   "expected_deliverables": [
+    "A dated revision plan with recall tasks and a fallback."
+   ],
+   "verification_checks": [
+    "The date and format match the course page.",
+    "Sessions fit my real hours.",
+    "Every session has a recall task.",
+    "I know what to drop if needed.",
+    "I finished today's first session."
+   ],
+   "academic_integrity_note": "Follow exam rules on materials and AI use.",
+   "privacy_note": "Do not paste student numbers or other personal records.",
+   "resources": [
+    {
+     "title": "Study with AI",
+     "url": "ai-study.html",
+     "type": "guide"
+    },
+    {
+     "title": "Get things done",
+     "url": "ai-tasks.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "fyp-planner",
+   "title": "FYP Planner",
+   "action": "Choose and scope a final-year project",
+   "student_problem": "I have to pick a final-year project and everything sounds either trivial or impossible.",
+   "category": "build",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Narrow an idea to a project you can finish, with a baseline, a test, risks and milestones.",
+   "tags": [
+    "fyp",
+    "project",
+    "thesis",
+    "scope"
+   ],
+   "phrases": "choose final year project; project idea; scope my project; capstone topic",
+   "prerequisites": [],
+   "required_materials": [
+    "Your interests and skills.",
+    "Months and weekly hours available.",
+    "Hardware and budget.",
+    "Department rules and marking scheme, if you have them."
+   ],
+   "attach": "your department's project rules",
+   "workflow_path": "workflows/build/fyp-planner.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your department's project rules.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "I want to detect diseases from X-rays with AI.",
+    "mentor": "Which images, and are you allowed to use them? Name a dataset you can open today. If you cannot, what smaller question could you answer with public data?"
+   },
+   "expected_deliverables": [
+    "A one-page project scope to discuss with your supervisor."
+   ],
+   "verification_checks": [
+    "I can state the project in one sentence.",
+    "I opened the data source and read its terms.",
+    "I have a baseline and a measure.",
+    "Each milestone shows something.",
+    "I listed questions for my supervisor."
+   ],
+   "academic_integrity_note": "Declare AI help as your department requires.",
+   "privacy_note": "Do not upload unpublished, confidential or personal material without permission.",
+   "resources": [
+    {
+     "title": "Find a project idea",
+     "url": "find-path.html",
+     "type": "guide"
+    },
+    {
+     "title": "Research plan template (DOCX)",
+     "url": "assets/templates/research-plan-template.docx",
+     "type": "template"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published",
+   "brief": [
+    [
+     "Area",
+     [
+      "Web or mobile app",
+      "Machine learning",
+      "Data analysis",
+      "Embedded or IoT",
+      "Networks or security",
+      "Not sure"
+     ]
+    ],
+    [
+     "Skill level",
+     [
+      "Beginner",
+      "Some projects done",
+      "Confident"
+     ]
+    ],
+    [
+     "Time",
+     [
+      "3 months or less",
+      "4 to 6 months",
+      "7 months or more"
+     ]
+    ],
+    [
+     "Computer",
+     [
+      "Laptop only",
+      "Free online notebooks",
+      "Lab GPU available"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "coding-error-clinic",
+   "title": "Coding Error Clinic",
+   "action": "Fix a coding error",
+   "student_problem": "My code throws an error and I keep changing things at random.",
+   "category": "build",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Reproduce the error, find the cause, make one change and prove it with a test.",
+   "tags": [
+    "code",
+    "error",
+    "bug",
+    "debug"
+   ],
+   "phrases": "code not working; error message; debug my program; exception; wrong output",
+   "prerequisites": [],
+   "required_materials": [
+    "The full error text.",
+    "The smallest code that shows it.",
+    "What you expected to happen.",
+    "Language and version."
+   ],
+   "attach": "the code and the full error",
+   "workflow_path": "workflows/build/coding-error-clinic.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then the code and the full error.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "IndexError on line 12. I changed the loop three times.",
+    "mentor": "Stop changing it for a moment. How long is the list, and what is the last value the index takes? Print both and tell me."
+   },
+   "expected_deliverables": [
+    "A fixed case, a test for it, and the cause in your own words."
+   ],
+   "verification_checks": [
+    "I can reproduce the original error.",
+    "I can explain the cause.",
+    "I changed one thing and reran.",
+    "I added a test and saw it pass.",
+    "I removed secrets before sharing code."
+   ],
+   "academic_integrity_note": "Follow your course rules on AI help with code.",
+   "privacy_note": "Remove passwords, API keys and personal data before pasting code.",
+   "resources": [
+    {
+     "title": "Example code",
+     "url": "code.html",
+     "type": "guide"
+    },
+    {
+     "title": "Use AI safely",
+     "url": "ai-safe.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "research-gap-evaluator",
+   "title": "Research Gap Evaluator",
+   "action": "Test a research gap",
+   "student_problem": "I think I found a gap but I am not sure nobody has done it.",
+   "category": "research",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Challenge a proposed gap, record the searches, and mark it unverified until the evidence is in.",
+   "tags": [
+    "gap",
+    "novelty",
+    "literature",
+    "research question"
+   ],
+   "phrases": "is my idea new; find research gap; novelty check; has this been done",
+   "prerequisites": [],
+   "required_materials": [
+    "Your proposed gap in two sentences.",
+    "The papers you have read.",
+    "The searches you have run."
+   ],
+   "attach": "your literature list",
+   "workflow_path": "workflows/research/research-gap-evaluator.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your literature list.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "Nobody has used federated learning for this.",
+    "mentor": "Which words did you search, and where? Try the task name without 'federated'. What is the closest paper, and what exactly did it not test?"
+   },
+   "expected_deliverables": [
+    "A gap statement with its search record and an honest status."
+   ],
+   "verification_checks": [
+    "The gap is one searchable question.",
+    "I recorded where, what and when I searched.",
+    "I opened the closest paper.",
+    "I can state the difference from it.",
+    "I marked the status honestly."
+   ],
+   "academic_integrity_note": "Report earlier work fairly and cite it.",
+   "privacy_note": "An unpublished idea can be sensitive: check your supervisor is happy for you to paste it.",
+   "resources": [
+    {
+     "title": "Research workbench",
+     "url": "research-workbench.html",
+     "type": "guide"
+    },
+    {
+     "title": "Literature matrix (CSV)",
+     "url": "assets/templates/literature-matrix.csv",
+     "type": "template"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "zero-budget-research-planner",
+   "title": "Zero-Budget Research Planner",
+   "action": "Plan research with no GPU or budget",
+   "student_problem": "I want to do research but I have only a laptop and no money.",
+   "category": "research",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Cut a question down to what free data and modest computing can actually test.",
+   "tags": [
+    "free",
+    "budget",
+    "compute",
+    "gpu"
+   ],
+   "phrases": "no gpu; no funding; research on a laptop; free compute; cannot afford",
+   "prerequisites": [],
+   "required_materials": [
+    "Your question or area.",
+    "Your computer's memory and storage.",
+    "Hours per week and the deadline."
+   ],
+   "attach": "your idea",
+   "workflow_path": "workflows/research/zero-budget-research-planner.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your idea.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "I want to train a language model.",
+    "mentor": "On what memory? What could you learn by testing a small existing model instead? Name one behaviour you could measure on 200 examples."
+   },
+   "expected_deliverables": [
+    "A research plan sized to your machine, with limits stated."
+   ],
+   "verification_checks": [
+    "The data is public and I read its terms.",
+    "I timed one real run.",
+    "The plan fits my deadline with slack.",
+    "I wrote what I cannot claim.",
+    "I checked current free-tier terms."
+   ],
+   "academic_integrity_note": "Report the scale of the study plainly in any paper.",
+   "privacy_note": "Do not move restricted data to an online service.",
+   "resources": [
+    {
+     "title": "Free resources",
+     "url": "free-resources.html",
+     "type": "guide"
+    },
+    {
+     "title": "Research workbench",
+     "url": "research-workbench.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "methodology-advisor",
+   "title": "Methodology Advisor",
+   "action": "Choose a research method",
+   "student_problem": "I have a research question but I do not know how to test it properly.",
+   "category": "research",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Match a method to your question and fix baselines, variables and analysis before collecting results.",
+   "tags": [
+    "method",
+    "experiment",
+    "design",
+    "statistics"
+   ],
+   "phrases": "which method; design my experiment; baseline; how to test my hypothesis; methodology chapter",
+   "prerequisites": [],
+   "required_materials": [
+    "Your research question.",
+    "The data you have or can collect.",
+    "Field conventions or a model paper."
+   ],
+   "attach": "your question",
+   "workflow_path": "workflows/research/methodology-advisor.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your question.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "I'll show my model beats the old one.",
+    "mentor": "On which data, how many runs, and is the old one tuned as hard as yours? What difference would be too small to claim?"
+   },
+   "expected_deliverables": [
+    "A method plan written before the results exist."
+   ],
+   "verification_checks": [
+    "I wrote what would disprove my claim.",
+    "Baselines are fair.",
+    "The analysis was fixed before results.",
+    "I know the test's assumptions.",
+    "I checked whether ethics approval is needed."
+   ],
+   "academic_integrity_note": "Fix the plan before looking at results and report changes.",
+   "privacy_note": "Do not paste participant data.",
+   "resources": [
+    {
+     "title": "Statistics clinic",
+     "url": "stats-clinic.html",
+     "type": "guide"
+    },
+    {
+     "title": "Research workbench",
+     "url": "research-workbench.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published"
+  },
+  {
+   "id": "viva-examiner",
+   "title": "Viva Examiner",
+   "action": "Practise your viva",
+   "student_problem": "I am scared of the viva and have never been questioned about my own work.",
+   "category": "write",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Answer one examiner question at a time and get feedback against a stated rubric.",
+   "tags": [
+    "viva",
+    "defence",
+    "thesis",
+    "oral"
+   ],
+   "phrases": "prepare for viva; thesis defence practice; examiner questions; oral exam",
+   "prerequisites": [],
+   "required_materials": [
+    "Your abstract, method and main results, or the thesis.",
+    "The date and format of the viva.",
+    "Thirty quiet minutes."
+   ],
+   "attach": "your thesis or summary",
+   "workflow_path": "workflows/write/viva-examiner.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your thesis or summary.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "My contribution is a better accuracy.",
+    "mentor": "Better than what, on which data, and by how much? Then tell me why an examiner should care about that amount."
+   },
+   "expected_deliverables": [
+    "A practice record with scores and the pages to reread."
+   ],
+   "verification_checks": [
+    "I can state my contribution in two sentences.",
+    "I can defend the method against one alternative.",
+    "I can name two limits.",
+    "I retried my weakest answer.",
+    "I practised once with a person."
+   ],
+   "academic_integrity_note": "Rehearsal is allowed almost everywhere; using AI during the viva is usually not. Check your rules.",
+   "privacy_note": "Do not upload unpublished, confidential or personal material without permission.",
+   "resources": [
+    {
+     "title": "Write a paper, step by step",
+     "url": "write-a-paper.html",
+     "type": "guide"
+    },
+    {
+     "title": "Check what AI tells you",
+     "url": "ai-check.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
+   "status": "published",
+   "practice": [
+    {
+     "question": "What is the main contribution of your thesis, and how does it differ from existing work?",
+     "covers": [
+      "One sentence on the problem.",
+      "What you did that the closest work did not, named.",
+      "One result that supports it, with its comparison."
+     ]
+    },
+    {
+     "question": "Why did you choose this method rather than a simpler one?",
+     "covers": [
+      "The simpler option, named.",
+      "What it could not do, or that you compared them.",
+      "What your choice costs."
+     ]
+    },
+    {
+     "question": "What could explain your main result apart from your idea?",
+     "covers": [
+      "A specific alternative: data, tuning, chance or leakage.",
+      "What you did to rule it out, or that you did not."
+     ]
+    },
+    {
+     "question": "Where does your work fail?",
+     "covers": [
+      "A concrete setting or case.",
+      "Why, as far as you know.",
+      "What you would try next."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "submission-readiness-checker",
+   "title": "Submission Readiness Checker",
+   "action": "Check before you submit",
+   "student_problem": "I am about to submit and I am afraid of an avoidable rejection.",
+   "category": "write",
+   "academic_stages": [
+    "undergraduate",
+    "master's",
+    "PhD"
+   ],
+   "description": "Go through your manuscript against the venue's own rules and your claims against your evidence.",
+   "tags": [
+    "submit",
+    "submission",
+    "journal",
+    "checklist"
+   ],
+   "phrases": "ready to submit; before submission; desk reject; journal checklist",
+   "prerequisites": [],
+   "required_materials": [
+    "The manuscript.",
+    "The venue's author guidelines, pasted or attached.",
+    "Your results files."
+   ],
+   "attach": "your manuscript and the author guidelines",
+   "workflow_path": "workflows/write/submission-readiness-checker.md",
+   "guide_steps": [
+    "Download or copy the instructions.",
+    "Open an AI chat you already use.",
+    "Attach or paste the instructions, then your manuscript and the author guidelines.",
+    "Answer one question at a time."
+   ],
+   "example": {
+    "student": "It's ready, I just need a quick look.",
+    "mentor": "Paste the author guidelines first. Then: your abstract says 'significantly better'. Which table and which test show that?"
+   },
+   "expected_deliverables": [
+    "A must-fix list with locations, and what remains unchecked."
+   ],
+   "verification_checks": [
+    "I used the venue's current guidelines.",
+    "Every claim has evidence.",
+    "I matched numbers to result files.",
+    "I opened the references.",
+    "All authors approved."
+   ],
+   "academic_integrity_note": "Disclose AI assistance as the venue requires. All authors must approve.",
+   "privacy_note": "A manuscript is confidential: check co-authors agree before you upload it.",
+   "resources": [
+    {
+     "title": "Write a paper, step by step",
+     "url": "write-a-paper.html",
+     "type": "guide"
+    },
+    {
+     "title": "Skills and AI-use disclosure",
+     "url": "toolkit.html",
+     "type": "guide"
+    }
+   ],
+   "related_workflow_ids": [],
+   "updated_at": "2026-12-20",
    "status": "published"
   }
  ]

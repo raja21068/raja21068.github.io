@@ -87,7 +87,7 @@ ART = {"hero": (353, 392), "research": (374, 177), "paper": (300, 171), "learn":
 TILES = (("microscope", "Do research", "research.html"), ("file-alt", "Understand a research paper", "w/paper-reading-mentor.html"),
          ("pencil-alt", "Write &amp; improve", "write.html"), ("check-double", "Check AI work", "check.html"),
          ("chart-bar", "Analyse data", "../stats-clinic.html"), ("chalkboard-teacher", "Prepare presentations", "../ai-slides.html"),
-         ("calendar-alt", "Plan your studies", "../ai-study.html"), ("layer-group", "Free resources", "../free-resources.html"))
+         ("calendar-alt", "Plan your studies", "w/exam-planner.html"), ("layer-group", "Free resources", "../free-resources.html"))
 
 
 def icon(name):
@@ -236,6 +236,27 @@ def category(cat, c):
     return "\n".join(out)
 
 
+def extras(w):
+    """Page tools that only some workflows have: a project brief builder and practice questions."""
+    out = ""
+    if "brief" in w:
+        picks = "".join(f'<label>{e(n)}<select data-label="{e(n)}">' + "".join(f"<option>{e(o)}</option>" for o in opts)
+                        + "</select></label>" for n, opts in w["brief"])
+        out += (f'<section id="sh-brief" hidden><h2>Write your project brief</h2><p>Choose what is true for you, then paste the brief into the chat.</p>'
+                f'<div class="sh-picks">{picks}</div><label for="sh-brief-out">Your brief</label>'
+                f'<textarea id="sh-brief-out" rows="5" readonly></textarea>'
+                f'<button type="button" class="sh-btn" id="sh-brief-copy">Copy brief</button><p id="sh-brief-status" class="sh-status" role="status"></p></section>')
+    if "practice" in w:
+        items = ""
+        for i, q in enumerate(w["practice"]):
+            covers = "".join(f"<li>{e(c)}</li>" for c in q["covers"])
+            items += (f'<li class="sh-card"><label for="sh-a{i}"><b>{e(q["question"])}</b></label><textarea id="sh-a{i}" rows="3"></textarea>'
+                      f'<details><summary>What a strong answer covers</summary><ul class="sh-list">{covers}</ul></details></li>')
+        out += (f'<section class="sh-practice"><h2>Practise a question</h2><p>Answer first, then open the guide and compare. '
+                f'Nothing you type is saved or sent.</p><ul class="sh-qs">{items}</ul></section>')
+    return out
+
+
 def workflow(root, cat, w):
     md = (root / HUB / w["workflow_path"]).read_text(encoding="utf-8")
     li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
@@ -254,16 +275,16 @@ def workflow(root, cat, w):
 
     steps = (
         step(1, "Prepare", f'<ul class="sh-list">{li(w["required_materials"])}</ul><p class="sh-note">{e(w["privacy_note"])}</p>', "file-alt")
-        + step(2, "Download", "<p>Download the workflow file, or copy it. It tells the AI how to mentor you. Keep your paper ready to attach.</p>", "download")
-        + step(3, "Open your AI", '<p>Attach or paste the instructions, then your paper. Answer one question at a time.</p>'
+        + step(2, "Download", f"<p>Download the workflow file, or copy it. It tells the AI how to help you. Keep {e(w['attach'])} ready.</p>", "download")
+        + step(3, "Open your AI", f'<p>Attach or paste the instructions, then {e(w["attach"])}. Answer one question at a time.</p>'
                f'<ul class="sh-links sh-inline">{ai}</ul><p class="sh-note">Third-party services, not tested by this site. Nothing is sent for you.</p>', "laptop")
-        + step(4, "Verify", "<p>Tick each one only when you have done it. The AI saying you understand does not count.</p>"
+        + step(4, "Verify", "<p>Tick each one only when you have done it. The AI saying you are done does not count.</p>"
                f'<ul class="sh-checks">{checks}</ul><p id="sh-progress" class="sh-status" role="status"></p>'
                '<p id="sh-storage" class="sh-note" hidden>This browser did not give back saved ticks, so earlier ones may be missing.</p>'
                f'<p class="sh-note">Ticks stay in this browser only. {e(w["academic_integrity_note"])}</p>', "check-circle"))
     return f"""<div class="sh-head"><div><h1>{e(w['title'])}</h1>
 <p class="sh-lede">{e(w['student_problem'])} {e(w['description'])}</p>
-<p class="sh-out">For {e(", ".join(w['academic_stages']))} students.</p></div>{art("paper", "../")}</div>
+<p class="sh-out">For {e(", ".join(w['academic_stages']))} students.</p></div>{art("paper" if w["id"] == "paper-reading-mentor" else next(c.get("art", "paper") for c in cat["categories"] if c["id"] == w["category"]), "../")}</div>
 <div class="sh-two" data-workflow="{e(w['id'])}">
 <aside>
 <div class="sh-box"><h2>Download the file</h2>
@@ -280,7 +301,7 @@ def workflow(root, cat, w):
 <div>
 <h2>Workflow</h2>
 <ol class="sh-steps">{steps}</ol>
-<details id="sh-source"><summary>Read the full instructions</summary><pre tabindex="0">{e(md)}</pre></details>
+{extras(w)}<details id="sh-source"><summary>Read the full instructions</summary><pre tabindex="0">{e(md)}</pre></details>
 <section><h2>What it looks like</h2>
 <p class="sh-note">Illustrative example, not a real conversation or result.</p>
 <blockquote class="sh-chat"><p><b>Student:</b> {e(w['example']['student'])}</p><p><b>Mentor:</b> {e(w['example']['mentor'])}</p></blockquote></section>

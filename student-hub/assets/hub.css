@@ -119,3 +119,8 @@
   .sh-step>.fas{display:none}
 }
 @media(prefers-reduced-motion:reduce){.sh-main *{transition:none!important;scroll-behavior:auto!important}}
+.sh-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;margin-bottom:12px}
+.sh-main label{font-weight:600;font-size:14.5px}
+.sh-main select,.sh-main textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;margin-bottom:10px;min-height:44px;padding:10px 12px;font:inherit;font-weight:400;color:var(--sh-navy);background:#fff;border:1.5px solid var(--sh-line);border-radius:9px}
+.sh-checks label{font-weight:400;font-size:16px}
+.sh-qs{list-style:none;margin:0;padding:0;display:grid;gap:14px}

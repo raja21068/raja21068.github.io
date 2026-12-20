@@ -119,3 +119,23 @@
     count();
   }
 })();
+
+/* Project brief: turns the four choices into text to paste. Shown only when JavaScript runs. */
+(function () {
+  var box = document.getElementById('sh-brief');
+  if (!box) return;
+  var out = document.getElementById('sh-brief-out');
+  var picks = [].slice.call(box.querySelectorAll('select'));
+  function write() {
+    out.value = 'My project situation:\n' + picks.map(function (s) { return s.dataset.label + ': ' + s.value; }).join('\n');
+  }
+  picks.forEach(function (s) { s.addEventListener('change', write); });
+  document.getElementById('sh-brief-copy').addEventListener('click', function () {
+    var status = document.getElementById('sh-brief-status');
+    function failed() { out.select(); status.textContent = 'Copy failed. The text is selected: press Ctrl+C.'; }
+    if (!navigator.clipboard) return failed();
+    navigator.clipboard.writeText(out.value).then(function () { status.textContent = 'Copied.'; }, failed);
+  });
+  write();
+  box.hidden = false;
+})();

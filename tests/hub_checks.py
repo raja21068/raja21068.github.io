@@ -12,6 +12,14 @@ import build_hub  # noqa: E402
 FAILS = []
 
 
+FINDS = (("I don't understand a concept", "Concept Tutor"), ("lecture slides make no sense", "Lecture Reader"),
+         ("check my understanding", "Teach-Back Coach"), ("exam next week", "Exam Planner"),
+         ("choose final year project", "FYP Planner"), ("my code has an error", "Coding Error Clinic"),
+         ("is my idea new", "Research Gap Evaluator"), ("no gpu", "Zero-Budget Research Planner"),
+         ("which method should I use", "Methodology Advisor"), ("prepare for viva", "Viva Examiner"),
+         ("ready to submit", "Submission Readiness Checker"))
+
+
 def check(cond, msg):
     if not cond:
         FAILS.append(msg)
@@ -124,6 +132,10 @@ def check_browser(cat, shots):
         ctx, pg = open_page(base + "index.html", errs, viewport={"width": 1280, "height": 900},
                             permissions=["clipboard-read", "clipboard-write"])
         box = pg.locator("#sh-q")
+        first = pg.locator("#sh-results a").first
+        for q, title in FINDS:
+            box.fill(q)
+            check(title in (first.inner_text() if first.count() else ""), f"search: {q!r} should find {title} first")
         box.fill("cant understand paper")
         first = pg.locator("#sh-results a").first
         check("Paper Reading Mentor" in first.inner_text(), "search: paper mentor not first")
@@ -199,6 +211,18 @@ def check_browser(cat, shots):
                     pg.screenshot(path=str(shots / f"{Path(rel).stem}_{w}.png"), full_page=True)
             check(not errs, f"@{w}: {errs[:4]}")
             ctx.close()
+        ctx, pg = open_page(base + "w/fyp-planner.html", [], viewport={"width": 390, "height": 900})
+        pg.select_option("#sh-brief select >> nth=2", "3 months or less")
+        brief = pg.input_value("#sh-brief-out")
+        check("Time: 3 months or less" in brief and "Area:" in brief, f"brief: {brief!r}")
+        ctx.close()
+        ctx, pg = open_page(base + "w/viva-examiner.html", [], viewport={"width": 390, "height": 900})
+        check(pg.locator(".sh-practice textarea").count() == 4, "practice: four questions")
+        first_q = pg.locator(".sh-practice li").first
+        check(not first_q.locator("details ul").is_visible(), "practice: answer guide starts closed")
+        first_q.locator("summary").click()
+        check(first_q.locator("details ul").is_visible(), "practice: answer guide opens")
+        ctx.close()
         ctx, pg = open_page(wf_url, [], viewport={"width": 1280, "height": 900})
         seen = set()
         for _ in range(90):
@@ -214,12 +238,25 @@ def errors_add(errs, e):
     errs.append(str(e))
 
 
+def check_workflows(cat):
+    flows = [w for w in cat["workflows"] if w["status"] == "published"]
+    check(len(flows) == 12, f"expected 12 workflows, found {len(flows)}")
+    for w in flows:
+        md = read("student-hub/" + w["workflow_path"])
+        check(md.startswith("# " + w["title"]), f"{w['id']}: title")
+        check(all(f"\n## {n}. " in md for n in range(1, 11)), f"{w['id']}: ten parts")
+        check(len(w["verification_checks"]) == 5, f"{w['id']}: five checks")
+        page = read(f"student-hub/w/{w['id']}.html") if (ROOT / f"student-hub/w/{w['id']}.html").is_file() else ""
+        check(w["id"] == "paper-reading-mentor" or "your paper" not in page.split('id="sh-source"')[0], f"{w['id']}: paper wording")
+
+
 if __name__ == "__main__":
     shots = None
     if "--shots" in sys.argv:
         shots = Path(sys.argv[sys.argv.index("--shots") + 1]); shots.mkdir(parents=True, exist_ok=True)
     catalog = check_catalog()
     check_static(catalog)
+    check_workflows(catalog)
     if "--static" not in sys.argv:
         check_browser(catalog, shots)
     print(json.dumps({"pages": len(pages(catalog)), "failures": FAILS}, indent=1, ensure_ascii=False))
