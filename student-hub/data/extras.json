@@ -1,0 +1,298 @@
+{
+ "checked_on": "2026-12-20",
+ "resources": [
+  {
+   "type": "Papers",
+   "name": "arXiv",
+   "url": "https://arxiv.org",
+   "text": "Preprints in science and engineering. Not peer reviewed.",
+   "checked": true
+  },
+  {
+   "type": "Papers",
+   "name": "CORE",
+   "url": "https://core.ac.uk",
+   "text": "Open access articles gathered from repositories.",
+   "checked": true
+  },
+  {
+   "type": "Papers",
+   "name": "Unpaywall",
+   "url": "https://unpaywall.org",
+   "text": "Finds a legal free copy of a paywalled article.",
+   "checked": true
+  },
+  {
+   "type": "Papers",
+   "name": "DOAJ",
+   "url": "https://doaj.org",
+   "text": "Directory of open access journals.",
+   "checked": false
+  },
+  {
+   "type": "Search",
+   "name": "OpenAlex",
+   "url": "https://openalex.org",
+   "text": "Open index of works, authors and citations.",
+   "checked": true
+  },
+  {
+   "type": "Search",
+   "name": "Semantic Scholar",
+   "url": "https://www.semanticscholar.org",
+   "text": "Paper search with citation links.",
+   "checked": true
+  },
+  {
+   "type": "Search",
+   "name": "Crossref",
+   "url": "https://search.crossref.org",
+   "text": "Check that a reference and its DOI exist.",
+   "checked": true
+  },
+  {
+   "type": "Datasets",
+   "name": "Google Dataset Search",
+   "url": "https://datasetsearch.research.google.com",
+   "text": "Search for datasets across sites.",
+   "checked": true
+  },
+  {
+   "type": "Datasets",
+   "name": "UCI Machine Learning Repository",
+   "url": "https://archive.ics.uci.edu",
+   "text": "Small, well-known datasets.",
+   "checked": true
+  },
+  {
+   "type": "Datasets",
+   "name": "Hugging Face datasets",
+   "url": "https://huggingface.co/datasets",
+   "text": "Datasets for machine learning. Read each licence.",
+   "checked": true
+  },
+  {
+   "type": "Datasets",
+   "name": "Kaggle datasets",
+   "url": "https://www.kaggle.com/datasets",
+   "text": "Community datasets. Read each licence.",
+   "checked": true
+  },
+  {
+   "type": "Datasets",
+   "name": "Zenodo",
+   "url": "https://zenodo.org",
+   "text": "Research data and software with DOIs.",
+   "checked": false
+  },
+  {
+   "type": "Compute",
+   "name": "Google Colab",
+   "url": "https://colab.research.google.com",
+   "text": "Notebooks in the browser. Check the current free limits.",
+   "checked": true
+  },
+  {
+   "type": "Compute",
+   "name": "Kaggle notebooks",
+   "url": "https://www.kaggle.com/code",
+   "text": "Online notebooks. Check the current free limits.",
+   "checked": true
+  },
+  {
+   "type": "Software",
+   "name": "Zotero",
+   "url": "https://www.zotero.org",
+   "text": "Collect and cite references.",
+   "checked": true
+  },
+  {
+   "type": "Software",
+   "name": "Jupyter",
+   "url": "https://jupyter.org",
+   "text": "Notebooks on your own computer.",
+   "checked": true
+  },
+  {
+   "type": "Software",
+   "name": "R",
+   "url": "https://cran.r-project.org",
+   "text": "Statistics and graphics.",
+   "checked": true
+  },
+  {
+   "type": "Software",
+   "name": "JASP",
+   "url": "https://jasp-stats.org",
+   "text": "Statistics with menus.",
+   "checked": true
+  },
+  {
+   "type": "Software",
+   "name": "jamovi",
+   "url": "https://www.jamovi.org",
+   "text": "Statistics with menus.",
+   "checked": true
+  },
+  {
+   "type": "Software",
+   "name": "Git",
+   "url": "https://git-scm.com",
+   "text": "Version control for code and text.",
+   "checked": true
+  },
+  {
+   "type": "Software",
+   "name": "Overleaf",
+   "url": "https://www.overleaf.com",
+   "text": "Write LaTeX in the browser.",
+   "checked": true
+  },
+  {
+   "type": "Software",
+   "name": "Inkscape",
+   "url": "https://inkscape.org",
+   "text": "Draw vector figures.",
+   "checked": true
+  },
+  {
+   "type": "Citations",
+   "name": "DOI lookup",
+   "url": "https://www.doi.org",
+   "text": "Resolve a DOI to see the real record.",
+   "checked": true
+  },
+  {
+   "type": "Citations",
+   "name": "ORCID",
+   "url": "https://orcid.org",
+   "text": "A free identifier for your work.",
+   "checked": false
+  }
+ ],
+ "labs": [
+  {
+   "id": "claim",
+   "title": "Which claim is unsupported?",
+   "source": "Students who used a study schedule had higher average exam scores than students who did not, and reported better time management. The study ran for one term.",
+   "question": "Which claim does the text not support?",
+   "options": [
+    "Schedule users had higher average scores.",
+    "The study ran for one term.",
+    "The schedule improved students' well-being."
+   ],
+   "answer": 2,
+   "why": "Well-being is never mentioned. The text also does not say the schedule caused the higher scores: students were not assigned at random, as far as we are told."
+  },
+  {
+   "id": "points",
+   "title": "Percent or percentage points?",
+   "source": "Accuracy rose from 40% to 50%.",
+   "question": "Which statement is correct?",
+   "options": [
+    "Accuracy rose by 10%.",
+    "Accuracy rose by 10 percentage points, which is 25% more.",
+    "Accuracy rose by 25 percentage points."
+   ],
+   "answer": 1,
+   "why": "50 minus 40 is 10 percentage points. 10 divided by the starting 40 is 25%."
+  },
+  {
+   "id": "bug",
+   "title": "Find the bug",
+   "source": "def average(xs):\n    total = 0\n    for i in range(1, len(xs)):\n        total += xs[i]\n    return total / len(xs)",
+   "question": "What does average([3, 3, 3]) return?",
+   "options": [
+    "3.0",
+    "2.0",
+    "An error"
+   ],
+   "answer": 1,
+   "why": "range starts at 1, so the first item is skipped: 6 divided by 3 is 2.0. A test with equal numbers catches it."
+  },
+  {
+   "id": "leak",
+   "title": "Is the test fair?",
+   "source": "A student scales every feature using the mean of the whole dataset, then splits it into training and test sets.",
+   "question": "What is wrong?",
+   "options": [
+    "Nothing.",
+    "Information from the test set reaches training.",
+    "The test set is now too small."
+   ],
+   "answer": 1,
+   "why": "The mean includes test rows. Split first, then fit the scaling on the training set only."
+  },
+  {
+   "id": "confound",
+   "title": "What else could explain it?",
+   "source": "Towns with more bookshops have higher exam results.",
+   "question": "Which is the safest reading?",
+   "options": [
+    "Bookshops raise exam results.",
+    "Exam results bring bookshops.",
+    "Something else, such as income, may drive both."
+   ],
+   "answer": 2,
+   "why": "An association alone cannot say which causes which, and a third factor can produce both."
+  }
+ ],
+ "templates": [
+  {
+   "name": "Literature review matrix",
+   "file": "../assets/templates/literature-matrix.csv",
+   "text": "Compare studies side by side."
+  },
+  {
+   "name": "Research plan",
+   "file": "../assets/templates/research-plan-template.docx",
+   "text": "Question, method and milestones."
+  },
+  {
+   "name": "Experiment log",
+   "file": "assets/templates/experiment-log.csv",
+   "text": "One row per run, including the ones that failed."
+  },
+  {
+   "name": "Supervisor meeting agenda",
+   "file": "assets/templates/supervisor-meeting-agenda.md",
+   "text": "Arrive with one decision to make."
+  },
+  {
+   "name": "Paper audit",
+   "file": "assets/templates/paper-audit.md",
+   "text": "Seven checks before you trust a paper."
+  }
+ ],
+ "example": {
+  "title": "A literature matrix, before and after",
+  "before": [
+   [
+    "Topic",
+    "Source",
+    "Notes"
+   ],
+   [
+    "AI in education",
+    "Paper A",
+    "Useful"
+   ]
+  ],
+  "after": [
+   [
+    "Question",
+    "Source",
+    "Method",
+    "Main finding",
+    "Limit"
+   ],
+   [
+    "Does feedback timing matter?",
+    "Paper A (invented)",
+    "Survey, 80 students",
+    "Students preferred fast feedback",
+    "Preference, not learning, was measured"
+   ]
+  ]
+ }
+}

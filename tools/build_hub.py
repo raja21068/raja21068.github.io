@@ -82,12 +82,12 @@ def chrome(root, up):
 
 
 BAR = (("Study &amp; Learn", "learn.html"), ("Projects", "build.html"), ("Research", "research.html"),
-       ("Resources", "../free-resources.html"))
+       ("Resources", "resources.html"), ("Practice", "challenges.html"))
 ART = {"hero": (353, 392), "research": (374, 177), "paper": (300, 171), "learn": (466, 253), "build": (397, 272), "write": (424, 207), "check": (423, 203), "career": (442, 207)}
 TILES = (("microscope", "Do research", "research.html"), ("file-alt", "Understand a research paper", "w/paper-reading-mentor.html"),
          ("pencil-alt", "Write &amp; improve", "write.html"), ("check-double", "Check AI work", "check.html"),
          ("chart-bar", "Analyse data", "../stats-clinic.html"), ("chalkboard-teacher", "Prepare presentations", "../ai-slides.html"),
-         ("calendar-alt", "Plan your studies", "w/exam-planner.html"), ("layer-group", "Free resources", "../free-resources.html"))
+         ("calendar-alt", "Plan your studies", "w/exam-planner.html"), ("layer-group", "Free resources", "resources.html"))
 
 
 def icon(name):
@@ -309,6 +309,56 @@ def workflow(root, cat, w):
 </div>"""
 
 
+def resources_page(x):
+    kinds = list(dict.fromkeys(r["type"] for r in x["resources"]))
+    out = [f'<div class="sh-head"><div><span class="sh-over">Resources</span><h1>Free research resources</h1>'
+           f'<p class="sh-lede">Places to find papers, data, computing and software without paying. Free limits and terms change, so check them on each site.</p></div>{art("research", "")}</div>',
+           f'<p><a class="sh-hit" href="examples.html">Templates and examples</a></p>']
+    for k in kinds:
+        items = ""
+        for r in x["resources"]:
+            if r["type"] == k:
+                note = f'Link loaded on {x["checked_on"]}.' if r["checked"] else "Link not checked: the site blocks automatic checks."
+                items += card(r["url"], r["name"], r["text"], f'<p class="sh-out">{e(note)}</p>')
+        out.append(f'<section><h2>{e(k)}</h2><ul class="sh-grid">{items}</ul></section>')
+    out.append('<section><p class="sh-note">Sheets and templates from this site are on <a href="../free-resources.html">the free downloads page</a>.</p></section>')
+    return "\n".join(out)
+
+
+def challenges_page(x):
+    items = ""
+    for n, q in enumerate(x["labs"], 1):
+        opts = "".join(f'<label class="sh-hit sh-opt"><input type="radio" name="{e(q["id"])}" value="{i}"> <span>{e(o)}</span></label>'
+                       for i, o in enumerate(q["options"]))
+        items += (f'<li class="sh-card sh-lab" data-lab="{e(q["id"])}" data-answer="{q["answer"]}"><h2>{n}. {e(q["title"])}</h2>'
+                  f'<pre class="sh-src">{e(q["source"])}</pre><fieldset><legend>{e(q["question"])}</legend>{opts}</fieldset>'
+                  f'<button type="button" class="sh-btn sh-check" hidden>Check answer</button><p class="sh-verdict sh-status" role="status"></p>'
+                  f'<details><summary>Show the answer and why</summary><p><b>{e(q["options"][q["answer"]])}</b></p><p>{e(q["why"])}</p></details></li>')
+    return (f'<div class="sh-head"><div><span class="sh-over">Practice</span><h1>Check claims yourself</h1>'
+            f'<p class="sh-lede">Five short exercises with known answers. No AI needed: this is the judgement you use on AI answers.</p>'
+            f'<p id="sh-score" class="sh-status" role="status"></p></div>{art("check", "")}</div><ul class="sh-qs">{items}</ul>')
+
+
+def table(rows):
+    head = "".join(f"<th scope=\"col\">{e(c)}</th>" for c in rows[0])
+    body = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in rows[1:])
+    return f'<div class="sh-scroll" tabindex="0"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def examples_page(x):
+    items = ""
+    for t in x["templates"]:
+        ext = t["file"].rsplit(".", 1)[-1].upper()
+        items += (f'<li class="sh-card sh-task"><h3>{e(t["name"])}</h3><p>{e(t["text"])}</p><p class="sh-out">{ext}</p>'
+                  f'<a class="sh-btn" href="{e(t["file"])}" download>Download</a></li>')
+    ex = x["example"]
+    return (f'<div class="sh-head"><div><span class="sh-over">Resources</span><h1>Templates and examples</h1>'
+            f'<p class="sh-lede">Blank files to fill in, and one worked example.</p></div>{art("write", "")}</div>'
+            f'<section><h2>Templates</h2><ul class="sh-grid">{items}</ul></section>'
+            f'<section><h2>{e(ex["title"])}</h2><p class="sh-note">Illustrative example with an invented paper.</p>'
+            f'<h3>Before</h3>{table(ex["before"])}<h3>After</h3>{table(ex["after"])}</section>')
+
+
 def outputs(root, cat):
     """{path: (title, description, body, breadcrumb)} for every hub page."""
     out = {HUB + "index.html": ("Student Hub", "Find your study, project or research problem, use a portable AI workflow and check the result yourself.", home(cat), None)}
@@ -316,6 +366,10 @@ def outputs(root, cat):
     by_id = {c["id"]: c for c in cat["categories"]}
     for c in cat["categories"]:
         out[f"{HUB}{c['id']}.html"] = (c["title"], c["summary"], category(cat, c), crumbs)
+    x = json.loads((root / HUB / "data" / "extras.json").read_text(encoding="utf-8"))
+    out[HUB + "resources.html"] = ("Free research resources", "Free places to find papers, data, computing and software.", resources_page(x), crumbs)
+    out[HUB + "challenges.html"] = ("Check claims yourself", "Five short exercises in judging claims, with answers.", challenges_page(x), crumbs)
+    out[HUB + "examples.html"] = ("Templates and examples", "Blank research templates and one worked example.", examples_page(x), crumbs)
     for w in cat["workflows"]:
         if w["status"] == "published":
             c = by_id[w["category"]]

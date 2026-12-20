@@ -124,3 +124,13 @@
 .sh-main select,.sh-main textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;margin-bottom:10px;min-height:44px;padding:10px 12px;font:inherit;font-weight:400;color:var(--sh-navy);background:#fff;border:1.5px solid var(--sh-line);border-radius:9px}
 .sh-checks label{font-weight:400;font-size:16px}
 .sh-qs{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.sh-main fieldset{border:0;padding:0;margin:0 0 10px}
+.sh-main legend{font-weight:700;margin-bottom:4px}
+.sh-opt{display:flex;gap:10px;width:100%;font-weight:400!important}
+.sh-opt input{width:20px;height:20px;accent-color:var(--sh-teal);flex:0 0 20px}
+.sh-main pre.sh-src{max-height:none}
+.sh-scroll{overflow-x:auto;margin-bottom:14px}
+.sh-main table{border-collapse:collapse;background:#fff;min-width:480px;width:100%}
+.sh-main th,.sh-main td{border:1px solid var(--sh-line);padding:8px 10px;text-align:left;font-size:14.5px}
+.sh-lab h2{font-size:20px!important}
+@media(max-width:560px){.sh-bar ul{flex-wrap:wrap!important}}

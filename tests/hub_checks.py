@@ -51,7 +51,8 @@ def check_catalog():
 
 def pages(cat):
     return (["student-hub/index.html"] + [f"student-hub/{c['id']}.html" for c in cat["categories"]]
-            + [f"student-hub/w/{w['id']}.html" for w in cat["workflows"] if w["status"] == "published"])
+            + [f"student-hub/w/{w['id']}.html" for w in cat["workflows"] if w["status"] == "published"]
+            + [f"student-hub/{n}.html" for n in ("resources", "challenges", "examples")])
 
 
 def check_static(cat):
@@ -222,6 +223,15 @@ def check_browser(cat, shots):
         check(not first_q.locator("details ul").is_visible(), "practice: answer guide starts closed")
         first_q.locator("summary").click()
         check(first_q.locator("details ul").is_visible(), "practice: answer guide opens")
+        ctx.close()
+        ctx, pg = open_page(base + "challenges.html", [], viewport={"width": 390, "height": 900})
+        lab = pg.locator(".sh-lab").first
+        lab.locator(".sh-check").click()
+        check("Choose" in lab.locator(".sh-verdict").inner_text(), "lab: empty answer")
+        lab.locator("input[value='0']").check(); lab.locator(".sh-check").click()
+        check("Not that one" in lab.locator(".sh-verdict").inner_text(), "lab: wrong answer")
+        lab.locator("input[value='2']").check(); lab.locator(".sh-check").click(); pg.reload()
+        check("1 of 5 solved" in pg.inner_text("#sh-score"), "lab: solved count not kept")
         ctx.close()
         ctx, pg = open_page(wf_url, [], viewport={"width": 1280, "height": 900})
         seen = set()

@@ -139,3 +139,32 @@
   write();
   box.hidden = false;
 })();
+
+/* Practice exercises: check an answer, remember which were solved in this browser. */
+(function () {
+  var labs = [].slice.call(document.querySelectorAll('.sh-lab'));
+  if (!labs.length) return;
+  var KEY = 'sh:v1:labs', score = document.getElementById('sh-score');
+  var solved = [];
+  try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(v)) solved = v; } catch (e) { solved = []; }
+  function count() {
+    var n = labs.filter(function (l) { return solved.indexOf(l.dataset.lab) > -1; }).length;
+    score.textContent = n + ' of ' + labs.length + ' solved';
+  }
+  labs.forEach(function (lab) {
+    var btn = lab.querySelector('.sh-check'), say = lab.querySelector('.sh-verdict');
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      var pick = lab.querySelector('input:checked');
+      if (!pick) { say.textContent = 'Choose an answer first.'; return; }
+      var right = pick.value === lab.dataset.answer;
+      say.textContent = right ? 'Correct.' : 'Not that one. Look again, or open the answer.';
+      if (right && solved.indexOf(lab.dataset.lab) < 0) {
+        solved.push(lab.dataset.lab);
+        try { localStorage.setItem(KEY, JSON.stringify(solved)); } catch (e) { say.textContent += ' It could not be saved in this browser.'; }
+      }
+      count();
+    });
+  });
+  count();
+})();
