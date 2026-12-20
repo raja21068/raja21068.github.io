@@ -57,4 +57,26 @@ with sync_playwright() as p:
         pg.close()
     br.close()
 print(json.dumps({"failures": FAILS}, indent=1))
-sys.exit(1 if FAILS else 0)
+if FAILS: sys.exit(1)
+
+with sync_playwright() as p:
+    br = p.chromium.launch()
+    for width in (390, 1440):
+        pg = br.new_page(viewport={"width": width, "height": 900})
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.goto(url)
+        pg.locator("#aside-tool").scroll_into_view_if_needed()
+        pg.wait_for_timeout(5000)
+        bad = []
+        if pg.locator("#aside-tool a[href='https://aside.com/download']").count() != 1: bad.append("no download link")
+        if not pg.inner_text("#ad .ad-chat").strip(): bad.append("demo did not run")
+        if pg.evaluate("document.documentElement.scrollWidth - innerWidth") > 0: bad.append("overflow")
+        if errs: bad.append(errs[0])
+        print(width, "aside:", bad or "ok")
+        if shots:
+            shots.mkdir(parents=True, exist_ok=True)
+            pg.locator("#aside-tool").screenshot(path=str(shots / f"aside_{width}.png"))
+        if bad: sys.exit(1)
+        pg.close()
+    br.close()

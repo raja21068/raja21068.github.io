@@ -35,6 +35,7 @@
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/paths.css"><link rel="stylesheet" href="assets/personalos.css"><link rel="stylesheet" href="assets/skills.css"><style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}</style>
 <link rel="stylesheet" href="assets/site-nav.css">
+<link rel="stylesheet" href="assets/agentdemo.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -268,11 +269,12 @@
 <p class="pos-note">Schedules are set up on the desktop, not from the phone. </p>
 <p class="pos-note">"24/7" means whenever your PC is on and awake with Claude Desktop open. Dispatch is a Claude Cowork feature, and availability may be limited, so check <a href="https://support.claude.com/en/articles/13947068-assign-tasks-to-claude-from-anywhere" target="_blank" rel="noopener">the official guide</a>. Schedules are off until you switch them on. Deleting files, sending messages and spending money always ask you first.</p></div>
 </div></section>
-<section class="section alt" id="aside-tool"><div class="wrap">
-<div class="lp" style="max-width:720px"><span class="eyebrow">Tools I use (not mine)</span><h2>Aside: a browser an agent can act inside</h2>
-<p>A third-party AI browser I use myself &mdash; it can act inside websites you're already signed in to. Paid product, free tier, no affiliation on my part.</p>
-<p><a class="btn btn-outline" href="aside-browser.html">Read more &rarr;</a></p></div>
-</div></section>
+<section class="section alt" id="aside-tool"><div class="wrap"><span class="eyebrow">Tools I use (not mine)</span><h2>Aside: a browser an agent can act inside</h2>
+<p class="lede">An agentic browser clicks and types inside sites you are already signed in to. Claude Code can drive it, so your PC does the clicking while Claude does the thinking. Aside is another company&rsquo;s paid product with a free tier, and I have no affiliation. For its own demo video, see <a href="https://aside.com/" target="_blank" rel="noopener">aside.com</a>.</p>
+<div class="ad" id="ad" role="img" aria-label="Animated example of an agentic browser: you give a task, it reads your folder, searches jobs, scores three at once, fills a form and stops at the Review page for you to submit"><div class="ad-top"><i></i><i></i><i></i><em>folder://my-job-folder</em><b>Example run</b></div><div class="ad-body"><div class="ad-side"><h6>Agents</h6><div><span class="d" style="background:#1E6F6B"></span>Research</div><div class="on"><span class="d" style="background:#C8372B"></span>Jobs</div><div><span class="d" style="background:#B07A12"></span>Writing</div><h6>Tasks</h6><div class="on">Find data analyst jobs</div><div>Write an investor report</div><div>Find the recipe on video</div></div><div class="ad-main"><div class="ad-title">Find data analyst jobs for me</div><div class="ad-chat"></div><div class="ad-reply">Reply, @ for context<b>&#9632;</b></div></div><div class="ad-prev"></div></div><div class="ad-ctl"><span>An example I drew. Not a real site, and not any company's screen.</span><button type="button">Pause</button></div><span class="ad-cur"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z" fill="#1D1F1E" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></span></div>
+
+<p style="margin-top:18px"><a class="btn btn-orange" href="https://aside.com/download" target="_blank" rel="noopener">Download Aside <span class="sr-only">from aside.com</span>&#8599;</a> <a class="btn btn-outline" href="aside-browser.html">Connect it to Claude Code &rarr;</a> <a class="btn btn-outline" href="auto-apply.html">Use it to apply for jobs &rarr;</a></p>
+<p class="lp">The download is on the maker&rsquo;s own site. Don&rsquo;t connect it to accounts holding money, grades or other people&rsquo;s data until you have watched it work on something low-stakes.</p></div></section>
 </main>
 
 <a class="to-top" href="#top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
@@ -422,5 +424,6 @@
   });
   document.getElementById('tk-pv-close').addEventListener('click',function(){box.close()});
 })();
-</script></body>
+</script><script src="assets/agentdemo.js?v=1" defer></script>
+</body>
 </html>
