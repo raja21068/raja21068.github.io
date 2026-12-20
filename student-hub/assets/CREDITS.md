@@ -6,3 +6,5 @@ They are decorative (empty alt text).
 
 The crops are small (about 300-470 px wide), so they look soft on high-resolution screens. Separate
 full-size renders of the same subjects, without lettering, would replace them file for file.
+
+assets/img-toolkit-hero.webp is a crop of the owner-generated toolkit concept (2026-12-20).
