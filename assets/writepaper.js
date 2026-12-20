@@ -1,7 +1,7 @@
 /* One step at a time, three tabs and a progress summary. Without this script the page shows everything. */
 (function () {
   var stages = [].slice.call(document.querySelectorAll('.wo-step[data-n]')); if (!stages.length) return;
-  var tabs = [].slice.call(document.querySelectorAll('.wp-tabs a')), rail = [].slice.call(document.querySelectorAll('.wp-rail a'));
+  var tabs = [].slice.call(document.querySelectorAll('.wp-tabs a')), rail = [].slice.call(document.querySelectorAll('.wp-rail a[data-n]'));
   var panels = ['steps', 'samples', 'progress'].map(function (id) { return document.getElementById(id); });
   var KEY = 'wp-step-v1', current = 1;
   try { current = Math.min(stages.length, Math.max(1, parseInt(localStorage.getItem(KEY), 10) || 1)); } catch (e) {}
@@ -16,6 +16,9 @@
     current = n;
     stages.forEach(function (s) { s.hidden = +s.dataset.n !== n; if (!s.hidden) s.classList.add('in'); });
     rail.forEach(function (a) { if (+a.dataset.n === n) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+    [].forEach.call(document.querySelectorAll('.wp-group'), function (g) { g.classList.toggle('open', !!g.querySelector('a[data-n="' + n + '"]')); });
+    var go = document.querySelector('.wp-go');
+    if (go) { go.href = '#stage-' + n; go.textContent = n > 1 ? 'Continue: step ' + n : 'Start step 1'; }
     try { localStorage.setItem(KEY, n); } catch (e) {}
   }
   function summary() {
@@ -48,3 +51,27 @@
   window.addEventListener('hashchange', function () { route(true); });
   route(false); marks();
 })();
+
+/* Copy the prompt that goes with a skill. */
+[].forEach.call(document.querySelectorAll('.wp-copy'), function (b) {
+  b.addEventListener('click', function () {
+    var box = b.closest('.wp-skill, .wp-skills li'), said = box.querySelector('.wp-said');
+    function manual() { box.querySelector('.wp-pr').open = true; said.textContent = 'Select the prompt below and copy it.'; }
+    if (!navigator.clipboard) return manual();
+    navigator.clipboard.writeText(box.querySelector('.wp-prompt').textContent).then(function () {
+      said.textContent = 'Prompt copied. Paste it into ChatGPT or Claude with the skill files.';
+    }, manual);
+  });
+});
+
+/* Copy the prompt that goes with a skill. */
+[].forEach.call(document.querySelectorAll('.wp-copy'), function (b) {
+  b.addEventListener('click', function () {
+    var box = b.closest('.wp-skill'), said = box.querySelector('.wp-said');
+    function manual() { box.querySelector('.wp-pr').open = true; said.textContent = 'Select the prompt below and copy it.'; }
+    if (!navigator.clipboard) return manual();
+    navigator.clipboard.writeText(box.querySelector('.wp-prompt').textContent).then(function () {
+      said.textContent = 'Prompt copied. Paste it into ChatGPT or Claude with the skill files.';
+    }, manual);
+  });
+});
