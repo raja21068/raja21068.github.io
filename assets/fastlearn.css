@@ -51,3 +51,9 @@
 .fl-cat .fl-g small{grid-column:2/span 2;font-size:.9rem;line-height:1.45;opacity:.8}
 .fl-also{margin:28px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px}
 #fl-cont h2{font-size:1.15rem;margin:18px 0 8px}
+#all h2{margin-bottom:18px}
+.fl-hot{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0 6px}
+.fl-hot a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 30px;border-radius:999px;background:#c8372b;color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none;box-shadow:0 8px 20px rgba(200,55,43,.28)}
+.fl-hot a:hover,.fl-hot a:focus-visible{background:#8e1b1b;color:#fff;transform:translateY(-2px)}
+@media(max-width:560px){.fl-hot a{width:100%}}
+@media(prefers-reduced-motion:reduce){.fl-hot a:hover{transform:none}}

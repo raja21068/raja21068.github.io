@@ -29,6 +29,8 @@ with sync_playwright() as p:
         check(pg.locator(".fl-g:visible").count() == 0 and "No guide" in pg.inner_text("#fl-count"), "no match")
         pg.fill("#fl-q", "")
         check(pg.locator(".fl-cat:visible").count() == 6, "reset")
+        hot = pg.eval_on_selector_all(".fl-hot a", "els => els.map(e => e.getAttribute('href'))")
+        check(len(hot) == 3 and all((ROOT / h).is_file() for h in hot), f"hot links {hot}")
         pg.click(".fl-tabs button[data-cat=work]")
         check(pg.locator(".fl-g:visible").count() == 4, f"@{width}: category tab")
         pg.click(".fl-tabs button[data-cat='']")
