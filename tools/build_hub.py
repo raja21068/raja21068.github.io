@@ -197,7 +197,7 @@ def levels(cat):
     tabs = "".join(f'<button type="button" class="sh-btn sh-ghost" data-shlevel="{k}" aria-expanded="false" aria-controls="sh-level-{k}">{n}</button>' for k, n, _ in LEVELS)
     lists = "".join(f'<ul class="sh-levellist" id="sh-level-{k}" aria-label="{n}">' +
                     "".join(f'<li><a class="sh-hit" href="w/{i}.html">{e(flows[i])}</a></li>' for i in ids) + "</ul>" for k, n, ids in LEVELS)
-    return f'<section class="sh-levels"><h2>Or start from your level</h2><div class="sh-row">{tabs}</div>{lists}</section>'
+    return f'<section class="sh-levels"><h2>Or start from your level</h2><div class="sh-row">{tabs}</div>{lists}<p><a class="sh-hit" href="../study-abroad.html">Going abroad? Study abroad, step by step</a></p></section>'
 
 
 def home(cat):
@@ -439,6 +439,7 @@ def finder(root):
                    f'<p class="sh-out">{e(", ".join(p["levels"]))} &middot; {e(p["type"])}. {e(note)}</p></li>')
     pick = lambda key: sorted({p[key] for p in data["places"]})
     return f"""<section id="finder"><h2>Find a scholarship yourself, free</h2>
+<p><a class="sh-hit" href="../study-abroad.html">New: Study abroad, step by step</a></p>
 <p class="sh-lede">You do not need to pay a consultant to search. Your AI and the official sites do the searching; this page asks the right questions and keeps your results.</p>
 <noscript><p>The three steps need JavaScript. The official list below works without it.</p></noscript>
 <div id="sh-finder" hidden>

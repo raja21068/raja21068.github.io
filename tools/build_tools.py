@@ -46,6 +46,7 @@ GROUPS = [
   ("Hugging Face", "https://huggingface.co", "Open AI models and demos."),
   ("Canva for Education", "https://www.canva.com/education/", "Posters and slides.")]),
  ("money", "Scholarships", [
+  ("Study abroad, step by step", "study-abroad.html", "Our free path: your situation, real cost, CV and documents."),
   ("DAAD", "https://www.daad.de/en/", "Official German study and research funding."),
   ("Chevening", "https://www.chevening.org", "UK government scholarships."),
   ("Fulbright", "https://foreign.fulbrightonline.org", "Study in the United States."),
@@ -92,6 +93,8 @@ def build(root=ROOT):
 <meta property="og:description" content="{DESC}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}brand-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}brand-banner.jpg">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#F3EDDD">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
