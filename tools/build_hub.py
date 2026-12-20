@@ -123,6 +123,10 @@ def page(root, rel, title, desc, body, crumbs):
         items = "".join(f'<li><a class="sh-hit" href="{e(hub + h)}">{e(n)}</a></li>' for n, h in crumbs)
         trail = f'<nav class="sh-crumbs" aria-label="Breadcrumb"><ol>{items}<li aria-current="page">{e(title)}</li></ol></nav>'
     extra_js = f'\n<script defer src="{hub}assets/finder.js"></script>' if 'id="sh-finder"' in body else ""
+    if 'id="sh-nav"' in body:
+        extra_js += f'\n<script defer src="{hub}assets/navigator.js"></script>'
+    if 'id="sh-theory"' in body:
+        extra_js += f'\n<script defer src="{hub}assets/theory.js"></script>'
     social = "".join(f'<meta property="{k}" content="{e(v)}">\n' for k, v in (
         ("og:type", "website"), ("og:title", full), ("og:description", desc), ("og:url", url),
         ("og:image", SITE + "brand-banner.jpg")))
@@ -551,6 +555,67 @@ def log_page():
 <section><h2>Entries</h2><ul class="sh-loglist" id="sh-log-list"></ul></section>"""
 
 
+def theory():
+    """"Class vs. Real World": four examples and a form that writes a learning prompt, on the Study & Learn page."""
+    def pic(name, alt, w=338, h=254):
+        return f'<img src="../assets/theory/{name}.webp" alt="{alt}" width="{w}" height="{h}" loading="lazy">'
+    pairs = "".join(
+        f'<li><figure>{pic(a, an)}<figcaption><b>Classroom</b>{an}</figcaption></figure><span aria-hidden="true">&rarr;</span>'
+        f'<figure>{pic(b, bn)}<figcaption><b>Real world</b>{bn}</figcaption></figure></li>'
+        for a, an, b, bn in (("calculus", "Calculus and optimization", "solar", "Optimizing solar energy production"),
+                             ("graph", "Graph theory", "robots", "Robot navigation and route planning"),
+                             ("statistics", "Probability and statistics", "bottles", "Detecting defects in manufacturing"),
+                             ("code", "C programming and data structures", "arm", "Embedded systems and robotics")))
+    levels = "".join(f'<label><input type="radio" name="level" value="{e(o)}"{" checked" if i == 0 else ""}> {e(o)}</label>'
+                     for i, o in enumerate(("Undergraduate", "Master's", "PhD")))
+    fields = "".join(f"<option>{e(o)}</option>" for o in ("Artificial intelligence", "Data science", "Engineering", "Robotics",
+                     "Energy and environment", "Health", "Business and finance", "Agriculture", "Not sure yet"))
+    ai = " ".join(f'<a class="sh-btn sh-ghost" href="{u}" target="_blank" rel="noopener">Open {n}</a>' for n, u in AI_LINKS)
+    steps = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in (
+        ("Understand", '<a href="w/concept-tutor.html">Concept Tutor</a>'), ("Connect", "Find real uses"), ("Apply", "Try a small exercise"),
+        ("Verify", "Test your result"), ("Teach it back", '<a href="w/teach-back-coach.html">Teach-Back Coach</a>')))
+    return (f'<section class="sh-navigator" id="sh-theory"><h2>Class vs. Real World</h2><p>Why am I learning this, and where will I use it?</p>'
+            f'<ul class="sh-pairs">{pairs}</ul>'
+            f'{pic("bridge", "Books and a university joined by a bridge to factories and gears", 708, 397).replace("<img ", "<img class=sh-navpic ")}'
+            f'<h3>Turn theory into practice</h3><form><fieldset><legend>Your level</legend>{levels}</fieldset>'
+            f'<label class="sh-f">What are you studying?<input name="topic" maxlength="300" placeholder="e.g. Linear algebra"></label>'
+            f'<label class="sh-f">Where would you like to use it?<select name="field">{fields}</select></label></form>'
+            f'<p class="sh-row"><button type="button" class="sh-btn" id="sh-theory-copy">Copy my learning prompt</button> {ai}</p>'
+            f'<p class="sh-status" role="status"></p>'
+            f'<details><summary>See the prompt</summary><textarea rows="10" readonly aria-label="Your learning prompt"></textarea></details>'
+            f'<ol class="sh-five">{steps}</ol>'
+            f'<p class="sh-note">Keep notes in <a href="workspace.html">My Workspace</a>. Check what the AI says. '
+            f'Example pictures come from the web and belong to their owners.</p></section>')
+
+
+def navigator():
+    """"Find your next project": a short form that writes a research prompt, on the Projects page."""
+    def radios(name, legend, opts, on):
+        items = "".join(f'<label><input type="radio" name="{name}" value="{e(o)}"{" checked" if o == on else ""}> {e(o)}</label>' for o in opts)
+        return f'<fieldset><legend>{legend}</legend>{items}</fieldset>'
+    def select(name, label, opts):
+        return f'<label class="sh-f">{label}<select name="{name}">' + "".join(f"<option>{e(o)}</option>" for o in opts) + "</select></label>"
+    def text(name, label, hint):
+        return f'<label class="sh-f">{label}<input name="{name}" maxlength="300" placeholder="{hint}"></label>'
+    def card(n, control, hint):
+        return f'<li><span class="sh-navnum">{n}</span>{control}<small>{hint}</small></li>'
+    form = (radios("level", "Your level", ("Undergraduate", "Master's", "PhD"), "Undergraduate")
+            + text("interest", "What interests you?", "e.g. AI for farming")
+            + text("skills", "What can you do already?", "e.g. basic Python")
+            + select("time", "Time you have", ("About 1 month", "About 3 months", "One semester", "A full academic year"))
+            + select("hardware", "Computer you can use", ("My own laptop, no graphics card", "Free cloud computing", "My own graphics card", "University servers"))
+            + radios("goal", "Your goal", ("Learn a new skill", "Build a portfolio", "Complete a final-year project", "Develop a research proposal"), "Complete a final-year project"))
+    ai = " ".join(f'<a class="sh-btn sh-ghost" href="{u}" target="_blank" rel="noopener">Open {n}</a>' for n, u in AI_LINKS)
+    flow = (card(1, "<b>My profile</b>", "Fill in the form above.")
+            + card(2, '<button type="button" class="sh-btn" id="sh-nav-copy">Copy my project prompt</button>', "Paste it into your AI, with web search on.")
+            + card(3, "<b>My project plan</b>", "Method, experiments and deliverables. Check the links."))
+    return (f'<section class="sh-navigator" id="sh-nav"><img class="sh-navpic" src="../assets/theory/project.webp" alt="A compass above a laptop and books" width="1056" height="592">'
+            f'<h2>Find your next project</h2><form>{form}</form><ul class="sh-flow">{flow}</ul>'
+            f'<p id="sh-nav-status" class="sh-status" role="status"></p><p class="sh-row">{ai}</p>'
+            f'<details><summary>See the prompt</summary><textarea id="sh-nav-out" rows="12" readonly aria-label="Your project prompt"></textarea></details>'
+            f'<p class="sh-note">Your answers stay in this browser. The AI can be wrong: open each link and check the data exists before you start.</p></section>')
+
+
 def outputs(root, cat):
     """{path: (title, description, body, breadcrumb)} for every hub page."""
     out = {HUB + "index.html": ("Student Hub", "Find your study, project or research problem, use a portable AI workflow and check the result yourself.", home(cat), None)}
@@ -564,6 +629,10 @@ def outputs(root, cat):
             body = write_page(cat, c)
         else:
             body = category(cat, c)
+        if c["id"] == "build":
+            body = body.replace("<section>", navigator() + "\n<section>", 1)
+        if c["id"] == "learn":
+            body = body.replace("<section>", theory() + "\n<section>", 1)
         out[f"{HUB}{c['id']}.html"] = (c["title"], c["summary"], body, crumbs)
     out[HUB + "workspace.html"] = ("My Workspace", "Your saved ticks, exercise results and notes, kept in this browser.", workspace_page(cat, x), crumbs)
     out[HUB + "resources.html"] = ("Free research resources", "Free places to find papers, data, computing and software.", resources_page(root, x), crumbs)
