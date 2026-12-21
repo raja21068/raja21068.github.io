@@ -196,5 +196,14 @@
     var tab = tabs.filter(function (t) { return t.dataset.book === el.dataset.open; })[0]; if (!tab) return;
     el.addEventListener('click', function () { openModal(tab, el); });
   });
-  if (!root.hasAttribute('data-idle')) load(tabs[0]);
+  if (!root.hasAttribute('data-idle')) {
+    function linkedBook() {
+      return tabs.filter(function (t) { return location.hash === '#' + t.id; })[0];
+    }
+    load(linkedBook() || tabs[0]);
+    window.addEventListener('hashchange', function () {
+      var tab = linkedBook();
+      if (tab && tab.getAttribute('aria-selected') !== 'true') load(tab);
+    });
+  }
 })();

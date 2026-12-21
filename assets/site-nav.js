@@ -33,9 +33,16 @@
   else if (base === 'index.html') tab = 'home';
   else if (base === 'research.html') tab = 'research';
   else if (/^(publications|journal-papers|conference-papers|other-articles|book-chapter|preprints|patents|news)\.html$/.test(base)) tab = 'papers';
+  if (!zh) {
+    if (inHub) tab = 'hub';
+    else if (inLab || tab === 'papers' || tab === 'research' || /^(fedstream|multichain|code|systems|find-the-way)\.html$/.test(base)) tab = 'research';
+    else if (/^(fast-ai|ai-.+|toolkit|teaching|course-slides|write-a-paper|use-ai-well|which-ai|prompt-.+|research-workbench|stats-clinic)\.html$/.test(base)) tab = 'learn';
+  }
   var moreCurrent = tab === 'more';
 
   var I = {
+    hub: '<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 12v5c3 2 7 2 10 0v-5"/>',
+    learn: '<path d="M4 5h6a2 2 0 0 1 2 2v13a4 4 0 0 0-3-2H4zM20 5h-6a2 2 0 0 0-2 2v13a4 4 0 0 1 3-2h5z"/>',
     home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/>',
     research: '<path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/>',
     papers: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/>',
@@ -49,8 +56,9 @@
 
   var nav = document.createElement('nav');
   nav.className = 'bnav'; nav.setAttribute('aria-label', T.main);
-  nav.innerHTML = item('home', p(homeHref), T.home) + item('research', pageHref('research.html'), T.research) +
-    item('papers', p('publications.html'), T.papers) + item('lab', p('Research_Lab/index.html'), T.lab) +
+  nav.innerHTML = item('home', p(homeHref), T.home) + (zh ?
+    item('research', pageHref('research.html'), T.research) + item('papers', p('publications.html'), T.papers) + item('lab', p('Research_Lab/index.html'), T.lab) :
+    item('hub', p('student-hub/index.html'), 'Student Hub') + item('learn', p('fast-ai.html'), 'Learn AI') + item('research', p('research.html'), 'Research')) +
     '<button type="button" id="bn-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="bn-sheet"' + (moreCurrent ? ' class="on"' : '') + '>' + icon('more') + '<span>' + T.more + '</span></button>';
 
   function li(rel, label) {
@@ -72,21 +80,22 @@
   sheet.setAttribute('aria-labelledby', 'bn-title'); sheet.tabIndex = -1;
   sheet.innerHTML = '<div class="grab" aria-hidden="true"></div><header><h2 id="bn-title">' + T.menu + '</h2>' +
     '<button type="button" class="x" aria-label="' + T.close + '">&times;</button></header>' +
+    (zh ? '' : '<p class="grp">Student Hub</p><ul>' + li('student-hub/index.html', 'Find help for your problem') + li('student-hub/learn.html', 'Study &amp; Learn') + li('student-hub/research.html', 'Research') + li('student-hub/build.html', 'Build') + li('student-hub/check.html', 'Evaluate') + li('student-hub/resources.html', 'Resources') + li('resource-library.html', 'Resource Library') + li('student-hub/workspace.html', 'My Workspace') + li('student-hub/career.html#scholarships', 'Free scholarship finder') + li('student-hub/career.html#grants', 'Funding finder') + li('study-abroad.html', 'Study abroad') + li('student-hub/w/zero-budget-research-planner.html#sh-zero', 'Zero-budget research') + li('student-hub/w/dataset-selector.html#sh-dataset', 'Dataset finder') + li('student-hub/write.html', 'Write &amp; publish') + li('student-hub/challenges.html', 'Verification lab') + '</ul>') +
     (zh ? '' : '<p class="grp">' + T.gResearch + '</p><ul>' +
-      li('research.html', 'Research Prototypes') + li('Research_Lab/index.html', T.rl) + li('fedstream.html', 'FedStream in 3D') +
+      li('research.html', 'Research portfolio') + li('research.html#projects', 'Funded Projects') + li('Research_Lab/index.html', T.rl) + li('fedstream.html', 'FedStream in 3D') +
       li('multichain.html', 'Multi-Chain in 3D') + li('code.html', 'Code') + li('systems.html', 'Real Systems') + '</ul>') +
     (zh ? '' : '<p class="grp">' + T.gTeach + '</p><ul>' +
       li('course-slides.html', 'Course Slides') + li('write-a-paper.html', 'Write a Paper') + li('toolkit.html', 'Free AI Skills for Research &amp; Teaching') +
       li('teaching.html', 'Class Video Library') +
       liExt('https://raja21068.github.io/learn.ai/', 'Learn.AI') +
-      liExt('https://raja21068.github.io/claude-chatgpt-academic-research-skills', 'Academic Research Skills') + '</ul>') +
-    (zh ? '' : '<p class="grp">Student Hub</p><ul>' + li('student-hub/index.html', 'Find help for your problem') + li('student-hub/learn.html', 'Study &amp; Learn') + li('student-hub/build.html', 'Projects') + li('student-hub/research.html', 'Research') + li('student-hub/resources.html', 'Resources') + li('student-hub/workspace.html', 'My Workspace') + li('student-hub/career.html#scholarships', 'Free scholarship finder') + li('student-hub/career.html#grants', 'Funding finder') + li('study-abroad.html', 'Study abroad') + li('student-hub/w/zero-budget-research-planner.html#sh-zero', 'Zero-budget research') + li('student-hub/w/dataset-selector.html#sh-dataset', 'Dataset finder') + li('student-hub/write.html', 'Write &amp; publish') + li('student-hub/challenges.html', 'Verification lab') + '</ul>') +
+      liExt('https://raja21068.github.io/claude-chatgpt-academic-research-skills', 'Paper Writing with AI · Academic Research Skills') + li('research-writing-materials.html', 'Research Writing Materials') + '</ul>') +
     (zh ? '' : '<p class="grp">Learn AI by Watching</p><ul>' + li('fast-ai.html', 'All 29 guides') + li('tools.html', 'Useful websites') + '</ul>') +
-    '<p class="grp">' + T.group1 + '</p><ul>' + li('about.html', T.about) + (zh ? li('teaching.html', T.teaching) : '') + li('collaborate.html', T.collab) +
+    '<p class="grp">' + T.group1 + '</p><ul>' + li('about.html', T.about) + (zh ? '' : li('about.html#experience', 'Experience &amp; Education')) + (zh ? li('teaching.html', T.teaching) : '') + li('collaborate.html', T.collab) +
     li('talks.html', T.talks) + (zh ? '' : li('books.html', 'Books for life') + li('lecture-books.html', 'Lecture books &amp; lab manuals')) + li('news.html', T.news) + li('contact.html', T.contact) + '</ul>' +
     (zh ? '' : '<p class="grp">' + T.group2 + '</p><ul>' +
       li('publications.html', 'All publications') + li('journal-papers.html', 'Journal articles') + li('conference-papers.html', 'Conference papers') +
       li('other-articles.html', 'Other articles') + li('book-chapter.html', 'Book chapters') + li('preprints.html', 'Preprints') + li('patents.html', 'Patents &amp; designs') + '</ul>') +
+    (zh ? '' : '<p class="grp">Health &amp; Wellbeing</p><ul>' + liExt('https://raja21068.github.io/workout/', 'Workout') + liExt('https://raja21068.github.io/yoga/', 'Meditation &amp; Yoga') + liExt('https://raja21068.github.io/music/', 'Relaxing Music') + liExt('https://raja21068.github.io/skin/', 'Skincare') + liExt('https://raja21068.github.io/health/', 'Healthy Lifestyle') + '</ul>') +
     '<p class="grp">' + T.group3 + '</p><ul><li><a href="' + p(sw) + '" lang="' + (zh ? 'en' : 'zh-CN') + '" hreflang="' + (zh ? 'en' : 'zh-CN') + '">' + T.lang + '</a></li></ul>' +
     '<a class="cv" href="' + p(cv) + '" target="_blank" rel="noopener">' + T.cv + '</a>';
   var bd = document.createElement('div'); bd.className = 'bsheet-bd'; bd.setAttribute('aria-hidden', 'true');

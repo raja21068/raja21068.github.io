@@ -454,3 +454,16 @@ h1.as-h2{font-size:clamp(36px,4.6vw,56px);font-weight:800;line-height:1.05}
 .fxm.sh-menu .fxm-goals{grid-template-columns:repeat(3,minmax(0,1fr))}
 .fxm.sh-menu{grid-column:1/-1}
 .fxm.sh-menu .fxm-goals{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* V2: the longer brand line must not force horizontal overflow. */
+.brand-text span{letter-spacing:.10em;white-space:normal}
+
+/* Wellbeing remains a dedicated part of every English page's footer. */
+@media(min-width:1121px){.foot-grid.foot-grid-v3{grid-template-columns:1.3fr repeat(4,minmax(0,1fr));gap:24px}}
+@media(min-width:651px) and (max-width:1120px){.foot-grid.foot-grid-v3{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+@media(max-width:650px){.foot-grid.foot-grid-v3{grid-template-columns:1fr;gap:22px}}
+@media(min-width:1121px){
+  #mega-research,#mega-teaching,#mega-about{max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;padding:24px 30px;gap:26px}
+  #mega-research .mega-item,#mega-teaching .mega-item,#mega-about .mega-item{padding:10px 9px;gap:11px}
+  #mega-research .mega-grid,#mega-teaching .mega-grid,#mega-about .mega-grid{align-content:start;gap:5px 15px}
+}

@@ -1,10 +1,20 @@
-# Dr. Rajesh Kumar
+# Dr. Rajesh Kumar — From Research to Practice
 
+> A practical AI and research learning platform for students and early-career researchers. Learn, research, build and evaluate using real examples.
 > Postdoctoral researcher at Beihang University. Research in federated learning, privacy-preserving and healthcare AI, blockchain, medical imaging, cybersecurity and agentic AI. This site also hosts free teaching material and AI skills for academic research.
+
+## Start here
+
+- [Student Hub](https://raja21068.github.io/student-hub/index.html): Learn, research, build and evaluate.
+- [Research in practice](https://raja21068.github.io/index.html#research): ResearchLedger, AutoResearch, blockchain-federated CT, FedStream and Multi-Chain explainers, and an optional constrained route challenge.
+- [Resource Library](https://raja21068.github.io/resource-library.html): Teaching materials, research resources, AI toolkit, books, opportunities and interactive learning.
+- [Lecture book PDF downloads](https://raja21068.github.io/lecture-books.html#downloads): Direct links to the 19 lecture books and manuals.
+- [Evaluate evidence and results](https://raja21068.github.io/student-hub/check.html): Assess methods, evidence, assumptions and limitations.
+- [Data & privacy](https://raja21068.github.io/privacy.html)
 
 ## Research
 
-- [Research Prototypes](https://raja21068.github.io/research.html): Eight research prototypes, each backed by a paper or code.
+- [Research Prototypes](https://raja21068.github.io/research.html): Research portfolio, demonstrations and funded projects.
 - [Research Lab](https://raja21068.github.io/Research_Lab/index.html): Interactive demos, software and case studies.
 - [FedStream in 3D](https://raja21068.github.io/fedstream.html): Federated learning on data streams, explained step by step with an interactive 3D diagram.
 - [Multi-Chain in 3D](https://raja21068.github.io/multichain.html): A teaching explainer of a multi-chain blockchain design for sharing data between organisations.
@@ -21,6 +31,9 @@
 - [Patents & Designs](https://raja21068.github.io/patents.html): Granted invention patents.
 
 ## Teaching
+
+- [Research Writing Materials](https://raja21068.github.io/research-writing-materials.html): Research-writing lecture outline, LaTeX, academic writing, submissions and response-letter materials.
+- [Paper Writing with AI · Academic Research Skills](https://raja21068.github.io/claude-chatgpt-academic-research-skills/): Ready-made academic research skills.
 
 - [Course Slides](https://raja21068.github.io/course-slides.html): Course slide collections on GitHub (Java, databases, machine learning, big data and more).
 - [Write a Paper](https://raja21068.github.io/write-a-paper.html): A twelve-step, ordered checklist for writing a research paper, with sample files for each step.
@@ -78,3 +91,11 @@
 - [Brand & Website Studio](https://raja21068.github.io/brand-studio.html): Make a brand kit, a product motion video and a one-page website with Claude from one business description; a real worked example, paid tools compared, starter prompts and checks.
 - [Find my path](https://raja21068.github.io/find-path.html): Three taps (who you are, what you want, how much time) give a personal 3-step path through the free guides and tools.
 - [Free resources](https://raja21068.github.io/free-resources.html): Five one-page cheat sheets (prompts, checking AI answers, statistics test, research question, safe sharing), research templates, books, courses and tools, all free.
+
+## Student wellbeing
+
+- [Workout](https://raja21068.github.io/workout/)
+- [Meditation & Yoga](https://raja21068.github.io/yoga/)
+- [Relaxing Music](https://raja21068.github.io/music/)
+- [Skincare](https://raja21068.github.io/skin/)
+- [Healthy Lifestyle](https://raja21068.github.io/health/)
