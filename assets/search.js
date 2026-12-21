@@ -2,7 +2,7 @@
 (function(){
 if(window.SiteSearch)return;
 var me=document.currentScript,root=new URL('../',me?me.src:location.href).href,idx=null,box,inp,list,cur=-1,items=[];
-var POP=[['find-path.html','Find my path','Three taps give you a 3-step plan'],['fast-ai.html','Fast AI guides','29 guides with live simulations'],['free-resources.html','Free resources','Cheat sheets, templates, books, tools'],['stats-clinic.html','Statistics clinic','Which test? Code in Python, R and SPSS'],['solve.html','Discover & Solve','Pick a problem, get the route']];
+var POP=[['find-path.html','Find my path','Three taps give you a 3-step plan'],['fast-ai.html','AI-by-watching guides','29 guides with live simulations'],['free-resources.html','Free resources','Cheat sheets, templates, books, tools'],['stats-clinic.html','Statistics clinic','Which test? Code in Python, R and SPSS'],['solve.html','Discover & Solve','Pick a problem, get the route']];
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function load(cb){if(idx)return cb();fetch(root+'assets/search-index.json').then(function(r){return r.json()}).then(function(j){idx=j;cb()}).catch(function(){list.innerHTML='<li class="ss-none">Search could not load. Try the menu instead.</li>'})}
 function score(p,q){var t=p.t.toLowerCase(),h=p.h.toLowerCase(),d=p.d.toLowerCase(),x=p.x.toLowerCase(),s=0;

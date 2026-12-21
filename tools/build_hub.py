@@ -76,7 +76,7 @@ def chrome(root, up):
     script = re.search(r"<script>\s*\(function\(\)\{\s*var btn=.*?</script>", t[end:], re.S).group(0)
     # hub file names (index, research) must not light up the root pages' menu entries
     script = re.sub(r"var here=.*?;\n", "var here='-';\n", script, count=1)
-    header = header.replace(' class="active" aria-current="page">Fast AI<', '>Fast AI<')
+    header = header.replace(' class="active" aria-current="page">Watch AI<', '>Watch AI<')
     header = header.replace('class="mega-trigger" type="button" aria-expanded="false" aria-controls="mega-hub"',
                             'class="mega-trigger active" aria-current="page" type="button" aria-expanded="false" aria-controls="mega-hub"')
     return relink(header, up), relink(t[start:end], up), script
@@ -233,7 +233,7 @@ def home(cat):
 <section class="sh-card sh-promo"><h2>Research with zero budget</h2><p>No paid data, software or hardware. Find out what your computer can really do.</p><a class="sh-btn" href="w/zero-budget-research-planner.html">Plan it free &rarr;</a></section>
 <section aria-labelledby="sh-cats"><h2 id="sh-cats">Browse by need</h2><ul class="sh-grid sh-three">{cats}</ul></section>
 <section><p class="sh-note">Use the AI you already have, then check the result yourself. Also on this site:
-<a href="../solve.html">Discover &amp; Solve</a> and <a href="../fast-ai.html">Fast AI guides</a>.</p></section>
+<a href="../solve.html">Discover &amp; Solve</a> and <a href="../fast-ai.html">AI-by-watching guides</a>.</p></section>
 <script type="application/json" id="sh-data">{data}</script>"""
 
 
