@@ -36,6 +36,163 @@
 <link rel="stylesheet" href="assets/paths.css">
 <link rel="stylesheet" href="assets/site-nav.css"><link rel="stylesheet" href="assets/multichain.css"><link rel="stylesheet" href="assets/pages2.css"><link rel="stylesheet" href="assets/aisim.css"><link rel="stylesheet" href="assets/fastai.css?v=9"><link rel="stylesheet" href="assets/solve.css">
 <link rel="stylesheet" href="assets/resources.css"><link rel="stylesheet" href="assets/home-v3.css">
+<style>
+
+/* Page-local design: no edits to shared site CSS or JavaScript are required. */
+.cv-directory {
+  --cv-bg: #f7f5ee; --cv-paper: #fff; --cv-ink: #202520;
+  --cv-muted: #57615b; --cv-line: #dce0d6; --cv-teal: #246b62;
+  --cv-red: #b93429; --cv-gold: #876421; --cv-radius: 18px;
+  color:var(--cv-ink); background:var(--cv-bg); font-family:var(--sans,Arial,sans-serif);
+  line-height:1.55; overflow:hidden;
+}
+.cv-directory *, .cv-directory *::before,.cv-directory *::after{box-sizing:border-box}
+.cv-directory [hidden]{display:none!important}
+.cv-directory a,.cv-directory button,.cv-directory input,.cv-directory summary{touch-action:manipulation}
+.cv-directory a:focus-visible,.cv-directory button:focus-visible,.cv-directory input:focus-visible,.cv-directory summary:focus-visible{
+  outline:3px solid #246b62;outline-offset:4px
+}
+.cv-directory .cv-shell{width:min(1180px,calc(100% - 64px));margin-inline:auto}
+.cv-directory .cv-hero{padding:42px 0 58px;background:linear-gradient(115deg,#f8f4e8 8%,#f7f6ed 53%,#e7efe5 100%);border-bottom:1px solid #d9ded3}
+.cv-directory .cv-crumb{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:.82rem;font-weight:600;color:var(--cv-muted);margin:0 0 38px}
+.cv-directory .cv-crumb a{text-decoration:none;color:var(--cv-teal)}
+.cv-directory .cv-crumb a:hover{text-decoration:underline}
+.cv-directory .cv-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:52px;align-items:center}
+.cv-directory .cv-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:15px;color:var(--cv-teal);text-transform:uppercase;letter-spacing:.13em;font-weight:700;font-size:.77rem}
+.cv-directory .cv-eyebrow:before{content:"";width:30px;height:3px;background:var(--cv-red);border-radius:3px}
+.cv-directory h1{color:var(--cv-ink);font-family:var(--serif,Georgia,serif);font-size:clamp(2.7rem,4.8vw,4.35rem);line-height:1.03;letter-spacing:-.036em;font-weight:800;margin:0}
+.cv-directory h1 em{font-style:normal;color:var(--cv-teal)}
+.cv-directory .cv-intro{max-width:590px;color:var(--cv-muted);font-size:clamp(1rem,1.5vw,1.13rem);line-height:1.65;margin:20px 0 25px}
+.cv-directory .cv-buttons{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cv-directory .cv-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--cv-teal);border-radius:100px;padding:12px 20px;min-height:48px;line-height:1.2;font-size:.9rem;font-weight:700;background:var(--cv-teal);color:#fff;text-decoration:none}
+.cv-directory .cv-button:hover{background:#185047;border-color:#185047}
+.cv-directory .cv-button.cv-secondary{background:#fff;color:var(--cv-teal);border-color:#bacdc4}
+.cv-directory .cv-button.cv-secondary:hover{background:#ebf4ed;border-color:#246b62}
+.cv-directory .cv-hero-image{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;border-radius:14px}
+.cv-directory .cv-hero-panel{min-width:0;background:#fff;border:1px solid #dce2d9;border-radius:24px;padding:19px;box-shadow:0 16px 48px #33443b13}
+.cv-directory .cv-hero-panel h2{font:700 1.18rem/1.3 var(--sans,Arial,sans-serif);margin:18px 0 7px}
+.cv-directory .cv-hero-panel p{font-size:.92rem;line-height:1.5;margin:0;color:var(--cv-muted)}
+.cv-directory .cv-hero-panel-body{padding:2px 5px 5px}
+.cv-directory .cv-hero-links{display:flex;flex-direction:column;margin-top:11px;gap:0}
+.cv-directory .cv-hero-links a{display:flex;align-items:center;gap:12px;text-decoration:none;padding:12px 0;color:var(--cv-teal);font-size:.91rem;font-weight:700;border-top:1px solid var(--cv-line)}
+.cv-directory .cv-hero-links a:hover{text-decoration:underline}
+.cv-directory .cv-hero-links a i:first-child{width:20px;text-align:center}
+.cv-directory .cv-hero-links a i:last-child{margin-left:auto;font-size:.8rem}
+.cv-directory .cv-shelf{display:flex;align-items:flex-end;justify-content:center;isolation:isolate;position:relative;gap:8px;padding:32px 16px 23px;min-height:228px;background:radial-gradient(ellipse at 50% 95%,#d1dfd1,#edf0e5 66%,#f8f5e9);border-radius:16px;overflow:hidden}
+.cv-directory .cv-shelf a{display:block;width:29%;max-width:140px;position:relative;z-index:1;transition:transform .2s ease}
+.cv-directory .cv-shelf a:first-child{transform:rotate(-8deg) translateY(8px)}
+.cv-directory .cv-shelf a:nth-child(2){z-index:2;transform:translateY(-9px)}
+.cv-directory .cv-shelf a:last-child{transform:rotate(8deg) translateY(8px)}
+.cv-directory .cv-shelf a:hover,.cv-directory .cv-shelf a:focus-visible{z-index:3;transform:translateY(-12px)}
+.cv-directory .cv-shelf img{display:block;width:100%;height:auto;aspect-ratio:640/910;border-radius:5px;box-shadow:4px 10px 20px #20302638}
+.cv-directory .cv-shelf-label{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:15px 4px 2px;color:var(--cv-muted);font-size:.84rem}
+.cv-directory .cv-shelf-label a{font-weight:700;color:var(--cv-teal);text-decoration:none}
+.cv-directory .cv-shelf-label a:hover{text-decoration:underline}
+.cv-directory .cv-content{padding:54px 0 70px;scroll-margin-top:85px}
+.cv-directory .cv-section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}
+.cv-directory .cv-section-heading h2,.cv-directory .cv-course h2{font-family:var(--serif,Georgia,serif);font-size:clamp(1.9rem,3.1vw,2.6rem);line-height:1.14;letter-spacing:-.025em;margin:0}
+.cv-directory .cv-section-heading p,.cv-directory .cv-course .cv-course-intro{color:var(--cv-muted);font-size:.97rem;margin:8px 0 0;max-width:690px}
+.cv-directory .cv-tools{margin:0 0 26px;padding:18px;background:#fff;border:1px solid var(--cv-line);border-radius:var(--cv-radius);box-shadow:0 4px 16px #33443b07}
+.cv-directory .cv-search-row{display:flex;gap:12px;align-items:center}
+.cv-directory .cv-search{min-width:0;display:flex;align-items:center;flex:1;gap:11px;background:#f7f8f4;border:1px solid #cbd6cb;border-radius:10px;padding:0 13px;min-height:48px;cursor:text}
+.cv-directory .cv-search i{color:var(--cv-teal);flex:none}
+.cv-directory .cv-search:focus-within{outline:2px solid var(--cv-teal);outline-offset:2px}
+.cv-directory .cv-search input{display:block;min-width:0;width:100%;font:inherit;font-size:.95rem;color:var(--cv-ink);border:0;background:transparent;outline:none!important;padding:12px 3px}
+.cv-directory .cv-search input::placeholder{color:#727d74}
+.cv-directory .cv-clear{border:0;background:transparent;color:var(--cv-teal);font:700 .86rem var(--sans,Arial,sans-serif);cursor:pointer;padding:10px;flex:none}
+.cv-directory .cv-filters{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.cv-directory .cv-filter{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;min-height:34px;padding:7px 12px;border:1px solid #d5ded1;color:var(--cv-muted);background:#fff;font:600 .8rem/1.2 var(--sans,Arial,sans-serif);border-radius:100px;cursor:pointer;text-align:center}
+.cv-directory .cv-filter:hover{color:var(--cv-teal);border-color:var(--cv-teal)}
+.cv-directory .cv-filter[aria-pressed="true"]{color:#fff;background:var(--cv-teal);border-color:var(--cv-teal)}
+.cv-directory .cv-count{font-size:.81rem;font-weight:600;color:var(--cv-muted);margin:12px 0 0;min-height:1.3em}
+.cv-directory.cv-writing .cv-category:last-child:nth-child(odd){grid-column:1/-1}
+.cv-directory.cv-writing .cv-category:last-child:nth-child(odd) .cv-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cv-directory.cv-writing .cv-category:last-child:nth-child(odd) .cv-list li{border:0}
+.cv-directory .cv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.cv-directory .cv-category{--cv-accent:#286c61;--cv-icon-bg:#e3eee7;min-width:0;border:1px solid #dce0d6;background:#fff;border-radius:var(--cv-radius);box-shadow:0 5px 19px #344a3508;overflow:hidden;scroll-margin-top:95px}
+.cv-directory .cv-category.cv-gold{--cv-accent:#886121;--cv-icon-bg:#f4ebd4}
+.cv-directory .cv-category.cv-red{--cv-accent:#aa392e;--cv-icon-bg:#f7e3df}
+.cv-directory .cv-category.cv-slate{--cv-accent:#3b5d7b;--cv-icon-bg:#e1ebf0}
+.cv-directory .cv-cat-head{display:flex;align-items:center;gap:13px;padding:21px 22px 18px;border-bottom:1px solid var(--cv-line);background:linear-gradient(135deg,#fff,#f9faf5)}
+.cv-directory .cv-cat-icon{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:12px;background:var(--cv-icon-bg);color:var(--cv-accent);font-size:1.05rem}
+.cv-directory .cv-cat-copy{min-width:0;flex:1}
+.cv-directory .cv-cat-head h3{font:700 1.06rem/1.3 var(--sans,Arial,sans-serif);margin:0;color:var(--cv-ink)}
+.cv-directory .cv-cat-head p{font-size:.81rem;color:var(--cv-muted);margin:4px 0 0;line-height:1.4}
+.cv-directory .cv-cat-count{flex:none;font-size:.75rem;font-weight:700;color:var(--cv-accent);white-space:nowrap;border-radius:20px;background:var(--cv-icon-bg);padding:5px 9px;align-self:flex-start}
+.cv-directory .cv-list{list-style:none;padding:5px 16px;margin:0}
+.cv-directory .cv-list li{margin:0;padding:0;list-style:none}
+.cv-directory .cv-list li+li{border-top:1px solid #edf0e8}
+.cv-directory .cv-item{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;align-items:center;gap:10px;padding:13px 7px;min-height:50px;background:transparent;text-decoration:none;color:var(--cv-ink);transition:background .15s}
+.cv-directory .cv-item:hover{background:#f3f7ef;color:var(--cv-teal);border-radius:7px}
+.cv-directory .cv-item-title{font-size:.93rem;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+.cv-directory .cv-item-type{font-size:.68rem;line-height:1.2;white-space:nowrap;color:#5a675e;background:#f1f3ed;padding:5px 7px;border-radius:5px;font-weight:600}
+.cv-directory .cv-item i{font-size:.77rem;color:var(--cv-accent);text-align:center}
+.cv-directory .cv-empty{border:1px dashed #a7b9ab;border-radius:15px;background:#fff;padding:26px;color:var(--cv-muted);text-align:center}
+.cv-directory .cv-empty strong{display:block;font-size:1.07rem;color:var(--cv-ink);margin-bottom:5px}
+.cv-directory .cv-note{font-size:.82rem;line-height:1.55;color:var(--cv-muted);margin:22px 2px 0;display:flex;gap:9px;align-items:flex-start}
+.cv-directory .cv-note i{color:var(--cv-teal);margin-top:4px}
+.cv-directory .cv-note a{color:var(--cv-teal)}
+.cv-directory .cv-course{padding:54px 0 57px;background:#eeefe5;border-block:1px solid var(--cv-line)}
+.cv-directory .cv-modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:24px}
+.cv-directory .cv-module{border-radius:16px;border:1px solid #d6ded3;background:#fff;padding:20px;min-width:0}
+.cv-directory .cv-module h3{font:700 1.08rem/1.3 var(--sans,Arial,sans-serif);margin:0 0 13px}
+.cv-directory .cv-module ol{margin:0;padding-left:25px;color:var(--cv-ink);font-size:.91rem}
+.cv-directory .cv-module li{padding:6px 0}
+.cv-directory .cv-module li::marker{font-weight:700;color:var(--cv-teal)}
+.cv-directory .cv-next{padding:42px 0 58px;background:#fff}
+.cv-directory .cv-next-card{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:24px;align-items:center;background:#203b35;color:#fff;border-radius:22px;padding:27px 33px}
+.cv-directory .cv-next-card h2{color:white;font:700 clamp(1.4rem,2.6vw,2.1rem)/1.2 var(--serif,Georgia,serif);margin:0 0 8px}
+.cv-directory .cv-next-card p{font-size:.93rem;color:#d6e2d7;margin:0;line-height:1.55}
+.cv-directory .cv-next-links{display:grid;gap:8px}
+.cv-directory .cv-next-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:43px;background:#fff;color:#234d43;text-decoration:none;font-size:.9rem;font-weight:700;border-radius:9px;padding:10px 13px}
+.cv-directory .cv-next-links a:hover{background:#e7efe5}
+@media(max-width:940px){
+ .cv-directory .cv-shell{width:calc(100% - 40px)}
+ .cv-directory .cv-hero-grid{gap:27px}
+ .cv-directory .cv-hero-panel{padding:15px}
+ .cv-directory .cv-shelf{min-height:185px}
+ .cv-directory .cv-grid{gap:14px}
+ .cv-directory .cv-cat-head{padding:16px 15px;gap:10px}
+ .cv-directory .cv-cat-icon{width:40px;height:40px}
+ .cv-directory .cv-cat-count{padding:4px 6px}
+ .cv-directory .cv-list{padding:4px 10px}
+ .cv-directory .cv-item{gap:7px}
+ .cv-directory .cv-modules{gap:12px}
+ .cv-directory .cv-module{padding:15px}
+}
+@media(max-width:720px){
+ .cv-directory.cv-writing .cv-category:last-child:nth-child(odd) .cv-list{grid-template-columns:1fr;gap:0}
+.cv-directory.cv-writing .cv-category:last-child:nth-child(odd) .cv-list li+li{border-top:1px solid #edf0e8}
+ .cv-directory .cv-hero{padding:25px 0 36px}
+ .cv-directory .cv-crumb{margin-bottom:25px}
+ .cv-directory .cv-hero-grid,.cv-directory .cv-grid,.cv-directory .cv-modules,.cv-directory .cv-next-card{grid-template-columns:1fr}
+ .cv-directory .cv-shell{width:calc(100% - 32px)}
+ .cv-directory h1{font-size:clamp(2.45rem,9.3vw,3.55rem)}
+ .cv-directory .cv-hero-panel{max-width:540px;width:100%}
+ .cv-directory .cv-shelf{min-height:0;padding:20px 12px 14px}
+ .cv-directory .cv-shelf a{max-width:105px}
+ .cv-directory .cv-content,.cv-directory .cv-course{padding:35px 0 42px}
+ .cv-directory .cv-section-heading{align-items:flex-start;flex-direction:column;gap:6px}
+ .cv-directory .cv-tools{padding:12px}
+ .cv-directory .cv-filters{gap:6px}
+ .cv-directory .cv-filter{padding:7px 9px;font-size:.75rem}
+ .cv-directory .cv-cat-head{padding:16px 14px}
+ .cv-directory .cv-item{min-height:49px;padding:12px 4px}
+ .cv-directory .cv-next{padding:30px 0 42px}
+ .cv-directory .cv-next-card{padding:22px}
+}
+@media(max-width:370px){
+ .cv-directory .cv-shell{width:calc(100% - 24px)}
+ .cv-directory .cv-cat-count{display:none}
+ .cv-directory .cv-item{grid-template-columns:minmax(0,1fr) 16px}
+ .cv-directory .cv-item-type{display:none}
+ .cv-directory .cv-button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .cv-directory *, .cv-directory *::before,.cv-directory *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -134,7 +291,17 @@
 <a href="cn-contact.html" lang="zh">中文</a></nav>
   </div>
 </header>
-<main id="main"><section class="page-hero"><div class="wrap v3-writing-grid"><div><span class="eyebrow">Learn AI · Research writing</span><h1>Research writing materials</h1><p class="lede">The original teaching repository brings together lectures, writing guides, LaTeX, paper examples, submission letters and reviewer-response samples. Browse original materials directly on GitHub.</p><div class="hero-actions"><a class="btn btn-orange" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter">Open original repository →</a><a class="btn btn-outline" href="https://raja21068.github.io/claude-chatgpt-academic-research-skills/">Paper Writing with AI · Skills →</a></div></div><img class="v3-writing-image" src="assets/img-paper-hero.webp" alt="Research writing illustration"></div></section><section class="section"><div class="wrap"><h2>Ten lecture topics</h2><p class="lede">The original README outlines these topics, including Mendeley, LaTeX, figures and other writing tools.</p><ol class="v3-lecture-topics"><li>Writing a research paper</li><li>Improving academic English</li><li>Scientific writing software and tools</li><li>Presenting results</li><li>Presenting methodology and hypotheses</li><li>Literature review and problem definition</li><li>Structuring a coherent research narrative</li><li>Reading and summarizing scientific papers</li><li>Preparing a research proposal</li><li>Understanding journals and conferences</li></ol></div></section><section class="section alt"><div class="wrap"><h2>Explore the original materials</h2><div class="v3-files-grid"><article class="v3-writing-files"><h3>Writing and publishing</h3><p>Lecture slides, writing guides and examples.</p><ul><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/1-%20How%20to%20write%20Great%20Reseach%20Paper.pptx" target="_blank" rel="noopener">Writing a research paper · slides ↗</a></li><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/English%20Writing%20Tips.pptx" target="_blank" rel="noopener">English writing tips · slides ↗</a></li><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/How%20to%20Get%20Published%20in%20Academic%20Journals.pptx" target="_blank" rel="noopener">Academic publication · slides ↗</a></li><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/How-to-write-a-great-research-paper.pdf" target="_blank" rel="noopener">Guide to research papers · PDF ↗</a></li><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/Writing%20a%20review%20article%20in%207%20steps.pdf" target="_blank" rel="noopener">Review article guide · PDF ↗</a></li><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/Chap%20%281%2C%202%29%20Writing%20a%20scientific%20rticale%20%282009%29.pdf" target="_blank" rel="noopener">Scientific writing chapters · PDF ↗</a></li><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/Chaptar%204%2C5%2C6.pdf" target="_blank" rel="noopener">Chapters 4–6 · PDF ↗</a></li><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/Chapter%203%20Paragraphs.pdf%2041%20p.pdf" target="_blank" rel="noopener">Paragraphs · PDF ↗</a></li></ul></article><article class="v3-writing-files"><h3>Tools and examples</h3><p>Use the repository’s examples alongside your own institution or journal template.</p><ul><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/How%20To%20use%20InstallLatex.pptx" target="_blank" rel="noopener">Getting started with LaTeX · slides ↗</a></li><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/Paper%20Samples" target="_blank" rel="noopener">Paper samples ↗</a></li><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/Cover%20Latter" target="_blank" rel="noopener">Cover letter samples ↗</a></li><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/Respone%20of%20Reviewers%20Samples" target="_blank" rel="noopener">Response to reviewers samples ↗</a></li><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/CCF_LIST.pdf" target="_blank" rel="noopener">Conference classification list · PDF ↗</a></li></ul></article><article class="v3-writing-files"><h3>Thesis, presentations and planning</h3><p>Supporting materials for research communication and academic work.</p><ul><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/PHD%20Thesis%20Templete" target="_blank" rel="noopener">PhD thesis templates ↗</a></li><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/PPT-DESIGNS-TEMPLETES" target="_blank" rel="noopener">Presentation design templates ↗</a></li><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/Project%20PPT" target="_blank" rel="noopener">Project presentations ↗</a></li><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/phd%20defense%20presentation" target="_blank" rel="noopener">PhD defense presentation ↗</a></li><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/weekly-work-plan-by-waqas" target="_blank" rel="noopener">Weekly work plan ↗</a></li><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/CV%20TEMPLETES.rar" target="_blank" rel="noopener">CV templates archive ↗</a></li><li><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/How%20to%20Write%20Chinese%20Patent" target="_blank" rel="noopener">Chinese patent writing materials ↗</a></li></ul></article></div><p class="note">These links open the files and folders in the original repository. Some documents or archives may be large. Review each item's license and current suitability before adapting it; examples and old venue lists are not necessarily current requirements.</p><p><a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter">Browse every file in the repository →</a></p></div></section><section class="section"><div class="wrap"><h2>Apply the materials to your own paper</h2><p>Use the site’s existing paper-writing workflow and the AI skills collection together with original examples.</p><p class="v3-text-links"><a href="write-a-paper.html">Write a paper with AI</a><a href="research-workbench.html">Research Workbench</a><a href="student-hub/write.html">Student Hub: Write &amp; defend</a></p></div></section></main>
+<main id="main" class="cv-directory cv-writing"><section class="cv-hero"><div class="cv-shell">
+<nav class="cv-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Research writing materials</span></nav>
+<div class="cv-hero-grid"><div><span class="cv-eyebrow">Academic research skills</span><h1>Research writing<br><em>materials.</em></h1><p class="cv-intro">Explore research-paper writing guides, LaTeX, sample manuscripts, submission letters, reviewer responses and thesis materials from the original teaching collection.</p><div class="cv-buttons"><a class="cv-button" href="#browse">Explore writing materials <i class="fas fa-arrow-down" aria-hidden="true"></i></a><a class="cv-button cv-secondary" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter">Original GitHub repository <i class="fas fa-external-link-alt" aria-hidden="true"></i></a></div></div>
+<aside class="cv-hero-panel" aria-label="AI-assisted research writing"><img class="cv-hero-image" src="assets/img-paper-hero.webp" width="834" height="209" alt="A research manuscript, a writing checklist and academic books"><div class="cv-hero-panel-body"><h2>Apply these materials with AI</h2><p>Keep the method, evidence and claims under your control while AI assists with the writing process.</p><div class="cv-hero-links"><a href="https://raja21068.github.io/claude-chatgpt-academic-research-skills/"><i class="fas fa-tools" aria-hidden="true"></i><span>Paper Writing with AI · Academic Research Skills</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a><a href="write-a-paper.html"><i class="fas fa-pen-fancy" aria-hidden="true"></i><span>Follow the paper-writing workflow</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="research-workbench.html"><i class="fas fa-microscope" aria-hidden="true"></i><span>Open the Research Workbench</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></div></aside></div></div></section><section class="cv-content" id="browse" aria-labelledby="browse-title" data-directory><div class="cv-shell">
+ <div class="cv-section-heading"><div><h2 id="browse-title">Browse research writing materials</h2><p>Find the guide, example or template you need at your current stage.</p></div></div>
+ <div class="cv-tools" hidden><div class="cv-search-row"><label class="cv-search"><i class="fas fa-search" aria-hidden="true"></i><input data-resource-search type="search" aria-label="Search resources" placeholder="Search LaTeX, cover letter, reviewer response…" autocomplete="off"></label><button type="button" class="cv-clear" data-resource-clear hidden>Clear</button></div>
+ <div class="cv-filters" role="group" aria-label="Filter by category"><button type="button" class="cv-filter" data-filter="all" aria-pressed="true">All resources</button><button type="button" class="cv-filter" data-filter="manuscript" aria-pressed="false">Manuscript writing</button><button type="button" class="cv-filter" data-filter="review" aria-pressed="false">Literature review &amp; examples</button><button type="button" class="cv-filter" data-filter="submission" aria-pressed="false">Formatting &amp; journal submission</button><button type="button" class="cv-filter" data-filter="thesis" aria-pressed="false">Thesis, presentations &amp; defense</button><button type="button" class="cv-filter" data-filter="planning" aria-pressed="false">Academic planning &amp; professional materials</button></div><p class="cv-count" data-resource-status role="status" aria-live="polite">20 resources available</p></div>
+ <p class="cv-fallback"><a href="#manuscript">Manuscript writing</a> · <a href="#review">Literature review &amp; examples</a> · <a href="#submission">Formatting &amp; journal submission</a> · <a href="#thesis">Thesis, presentations &amp; defense</a> · <a href="#planning">Academic planning &amp; professional materials</a></p>
+ <div class="cv-grid"><article class="cv-category cv-red" id="manuscript" aria-labelledby="manuscript-h"><header class="cv-cat-head"><span class="cv-cat-icon"><i class="fas fa-pen-nib" aria-hidden="true"></i></span><div class="cv-cat-copy"><h3 id="manuscript-h">Manuscript writing</h3><p>Learn scientific structure, language and paragraph craft.</p></div><span class="cv-cat-count">6 items</span></header><ul class="cv-list"><li data-resource data-keywords="lecture slides manuscript introduction methods"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/1-%20How%20to%20write%20Great%20Reseach%20Paper.pptx" target="_blank" rel="noopener"><span class="cv-item-title">How to write a research paper</span><span class="cv-item-type">PPTX</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li><li data-resource data-keywords="academic language style"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/English%20Writing%20Tips.pptx" target="_blank" rel="noopener"><span class="cv-item-title">English writing tips</span><span class="cv-item-type">PPTX</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li><li data-resource data-keywords="scientific manuscript"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/How-to-write-a-great-research-paper.pdf" target="_blank" rel="noopener"><span class="cv-item-title">Guide to writing a great research paper</span><span class="cv-item-type">PDF</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li><li data-resource data-keywords="scientific article"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/Chap%20%281%2C%202%29%20Writing%20a%20scientific%20rticale%20%282009%29.pdf" target="_blank" rel="noopener"><span class="cv-item-title">Scientific writing: chapters 1–2</span><span class="cv-item-type">PDF</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li><li data-resource data-keywords="structure paragraphs"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/Chapter%203%20Paragraphs.pdf%2041%20p.pdf" target="_blank" rel="noopener"><span class="cv-item-title">Scientific writing: paragraphs (chapter 3)</span><span class="cv-item-type">PDF</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li><li data-resource data-keywords="writing guide"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/Chaptar%204%2C5%2C6.pdf" target="_blank" rel="noopener"><span class="cv-item-title">Scientific writing: chapters 4–6</span><span class="cv-item-type">PDF</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li></ul></article><article class="cv-category cv-teal" id="review" aria-labelledby="review-h"><header class="cv-cat-head"><span class="cv-cat-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span><div class="cv-cat-copy"><h3 id="review-h">Literature review &amp; examples</h3><p>Read existing examples and organize a review article.</p></div><span class="cv-cat-count">2 items</span></header><ul class="cv-list"><li data-resource data-keywords="literature review evidence synthesis"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/Writing%20a%20review%20article%20in%207%20steps.pdf" target="_blank" rel="noopener"><span class="cv-item-title">Writing a review article in seven steps</span><span class="cv-item-type">PDF</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li><li data-resource data-keywords="examples manuscripts papers"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/Paper%20Samples" target="_blank" rel="noopener"><span class="cv-item-title">Research paper samples</span><span class="cv-item-type">Folder</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li></ul></article><article class="cv-category cv-slate" id="submission" aria-labelledby="submission-h"><header class="cv-cat-head"><span class="cv-cat-icon"><i class="fas fa-file-alt" aria-hidden="true"></i></span><div class="cv-cat-copy"><h3 id="submission-h">Formatting &amp; journal submission</h3><p>Prepare files, choose venues and respond to reviewers.</p></div><span class="cv-cat-count">5 items</span></header><ul class="cv-list"><li data-resource data-keywords="latex typesetting formatting installing scientific writing"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/How%20To%20use%20InstallLatex.pptx" target="_blank" rel="noopener"><span class="cv-item-title">Getting started with LaTeX</span><span class="cv-item-type">PPTX</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li><li data-resource data-keywords="academic publication journal submission"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/How%20to%20Get%20Published%20in%20Academic%20Journals.pptx" target="_blank" rel="noopener"><span class="cv-item-title">How to get published in academic journals</span><span class="cv-item-type">PPTX</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li><li data-resource data-keywords="submission letter editor examples"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/Cover%20Latter" target="_blank" rel="noopener"><span class="cv-item-title">Cover letter samples</span><span class="cv-item-type">Folder</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li><li data-resource data-keywords="revision rebuttal peer review response letter"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/Respone%20of%20Reviewers%20Samples" target="_blank" rel="noopener"><span class="cv-item-title">Response to reviewers samples</span><span class="cv-item-type">Folder</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li><li data-resource data-keywords="venues conference classification reference"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/CCF_LIST.pdf" target="_blank" rel="noopener"><span class="cv-item-title">Conference classification list (CCF)</span><span class="cv-item-type">PDF</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li></ul></article><article class="cv-category cv-gold" id="thesis" aria-labelledby="thesis-h"><header class="cv-cat-head"><span class="cv-cat-icon"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i></span><div class="cv-cat-copy"><h3 id="thesis-h">Thesis, presentations &amp; defense</h3><p>Prepare your thesis, slides and research presentations.</p></div><span class="cv-cat-count">4 items</span></header><ul class="cv-list"><li data-resource data-keywords="doctoral dissertation"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/PHD%20Thesis%20Templete" target="_blank" rel="noopener"><span class="cv-item-title">PhD thesis templates</span><span class="cv-item-type">Folder</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li><li data-resource data-keywords="slides ppt"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/PPT-DESIGNS-TEMPLETES" target="_blank" rel="noopener"><span class="cv-item-title">Presentation design templates</span><span class="cv-item-type">Folder</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li><li data-resource data-keywords="research presentation examples"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/Project%20PPT" target="_blank" rel="noopener"><span class="cv-item-title">Project presentations</span><span class="cv-item-type">Folder</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li><li data-resource data-keywords="viva doctoral defense"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/phd%20defense%20presentation" target="_blank" rel="noopener"><span class="cv-item-title">PhD defense presentation</span><span class="cv-item-type">Folder</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li></ul></article><article class="cv-category cv-teal" id="planning" aria-labelledby="planning-h"><header class="cv-cat-head"><span class="cv-cat-icon"><i class="fas fa-calendar-check" aria-hidden="true"></i></span><div class="cv-cat-copy"><h3 id="planning-h">Academic planning &amp; professional materials</h3><p>Organize your research work and professional documents.</p></div><span class="cv-cat-count">3 items</span></header><ul class="cv-list"><li data-resource data-keywords="research planning schedule"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/weekly-work-plan-by-waqas" target="_blank" rel="noopener"><span class="cv-item-title">Weekly work plan</span><span class="cv-item-type">Folder</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li><li data-resource data-keywords="curriculum vitae academic cv"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/blob/main/CV%20TEMPLETES.rar" target="_blank" rel="noopener"><span class="cv-item-title">CV templates archive</span><span class="cv-item-type">RAR</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li><li data-resource data-keywords="intellectual property patent examples"><a class="cv-item" href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter/tree/main/How%20to%20Write%20Chinese%20Patent" target="_blank" rel="noopener"><span class="cv-item-title">Chinese patent writing materials</span><span class="cv-item-type">Folder</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li></ul></article></div>
+ <div class="cv-empty" data-resource-empty hidden><strong>No matching resources</strong><p>Try another keyword or browse all categories.</p><button class="cv-button" type="button" data-resource-reset>Reset search</button></div>
+ <p class="cv-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>Files and folders open in the original GitHub repository. Some may be large; check licenses and current journal or institutional requirements before adapting older materials. <a href="https://github.com/raja21068/How-To-Write-Reaseach-Paper-Latex-Mendely-CoverlLatter-Response-latter">Browse every file in the repository.</a></span></p></div></section><section class="cv-course" id="course-outline" aria-labelledby="course-outline-h"><div class="cv-shell"><h2 id="course-outline-h">Ten lecture topics</h2><p class="cv-course-intro">The original repository outlines these academic writing topics, including Mendeley, LaTeX, figures and other writing tools. Follow the topics in order or revisit the relevant section.</p><div class="cv-modules"><article class="cv-module"><h3>Foundations</h3><ol start="1"><li>Writing a research paper</li><li>Improving academic English</li><li>Scientific writing software and tools</li></ol></article><article class="cv-module"><h3>Structure &amp; evidence</h3><ol start="4"><li>Presenting results</li><li>Presenting methodology and hypotheses</li><li>Literature review and problem definition</li><li>Structuring a coherent research narrative</li><li>Reading and summarizing scientific papers</li></ol></article><article class="cv-module"><h3>Proposals &amp; publication</h3><ol start="9"><li>Preparing a research proposal</li><li>Understanding journals and conferences</li></ol></article></div></div></section><section class="cv-next"><div class="cv-shell"><div class="cv-next-card"><div><h2>Put the materials into practice</h2><p>Combine these examples with the writing workflow, research methods and Student Hub activities.</p></div><div class="cv-next-links"><a href="write-a-paper.html">Write a paper with AI<i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="research-workbench.html">Research Workbench<i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="student-hub/write.html">Student Hub: Write &amp; defend<i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="resource-library.html">Resource Library<i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></div></div></section></main>
 
 
 <a class="to-top" href="#top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
@@ -197,5 +364,61 @@
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
-<script defer src="assets/site-nav.js"></script></body>
+<script defer src="assets/site-nav.js"></script><script>
+
+(function(){
+  'use strict';
+  var root=document.querySelector('.cv-directory');
+  if(!root)return;
+  var panel=root.querySelector('[data-directory]');
+  if(!panel)return;
+  var search=panel.querySelector('[data-resource-search]');
+  var clear=panel.querySelector('[data-resource-clear]');
+  var filterBox=panel.querySelector('.cv-filters');
+  var status=panel.querySelector('[data-resource-status]');
+  var empty=panel.querySelector('[data-resource-empty]');
+  var groups=Array.prototype.slice.call(panel.querySelectorAll('.cv-category'));
+  var buttons=Array.prototype.slice.call(filterBox.querySelectorAll('[data-filter]'));
+  var active='all';
+  function fold(txt){return (txt||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'');}
+  function update(){
+    var q=fold(search.value.trim()), words=q.split(/\s+/).filter(Boolean), count=0;
+    groups.forEach(function(group){
+      var visible=0, selected=active==='all'||group.id===active;
+      var label=fold(group.querySelector('.cv-cat-head').textContent);
+      group.querySelectorAll('li[data-resource]').forEach(function(li){
+        var hay=fold(li.textContent+' '+li.dataset.keywords+' '+label);
+        var show=selected&&words.every(function(word){return hay.indexOf(word)!==-1;});
+        li.hidden=!show;
+        if(show)visible++;
+      });
+      group.hidden=visible===0;
+      group.querySelector('.cv-cat-count').textContent=visible+(visible===1?' item':' items');
+      count+=visible;
+    });
+    status.textContent=count+' '+(count===1?'resource':'resources')+(q?' matching “'+search.value.trim()+'”':' available');
+    empty.hidden=count!==0;
+    clear.hidden=!search.value;
+  }
+  buttons.forEach(function(button){
+    button.addEventListener('click',function(){
+      active=button.dataset.filter;
+      buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});
+      update();
+    });
+  });
+  search.addEventListener('input',update);
+  clear.addEventListener('click',function(){search.value='';search.focus();update();});
+  panel.querySelector('[data-resource-reset]').addEventListener('click',function(){
+    search.value='';active='all';
+    buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.filter==='all'));});
+    update();search.focus();
+  });
+  panel.querySelector('.cv-tools').hidden=false;
+  panel.querySelector('.cv-fallback').hidden=true;
+  update();
+})();
+
+</script>
+</body>
 </html>
