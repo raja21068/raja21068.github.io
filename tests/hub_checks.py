@@ -56,10 +56,13 @@ def pages(cat):
 
 
 def check_static(cat):
-    before = {p: read(p) for p in pages(cat) + ["sitemap.xml", "assets/search-index.json"] if (ROOT / p).exists()}
+    before = {p: (ROOT / p).read_bytes() for p in pages(cat) + ["sitemap.xml", "assets/search-index.json"] if (ROOT / p).exists()}
     build_hub.build(ROOT)
-    for p, t in before.items():
-        check(read(p) == t, f"build not idempotent / stale: {p}")
+    for p, old in before.items():
+        same = read(p) == old.decode("utf-8").replace("\r\n", "\n")
+        check(same, f"page and builder differ (edited by hand, or builder not run): {p}")
+        if (ROOT / p).read_bytes() != old:  # a test must never overwrite the site
+            (ROOT / p).write_bytes(old)
     sitemap, index = read("sitemap.xml"), json.loads(read("assets/search-index.json"))
     for p in pages(cat):
         t = read(p)

@@ -75,15 +75,15 @@ def chrome(root, up):
     end = t.index("</footer>") + len("</footer>")
     script = re.search(r"<script>\s*\(function\(\)\{\s*var btn=.*?</script>", t[end:], re.S).group(0)
     # hub file names (index, research) must not light up the root pages' menu entries
-    script = re.sub(r"var here=.*?;\n", "var here='-';\n", script, count=1)
+    script = re.sub(r"var here=.*?;\n", "var here='student-hub/index.html';\n", script, count=1)
     header = header.replace(' class="active" aria-current="page">Watch AI<', '>Watch AI<')
-    header = header.replace('class="mega-trigger" type="button" aria-expanded="false" aria-controls="mega-hub"',
-                            'class="mega-trigger active" aria-current="page" type="button" aria-expanded="false" aria-controls="mega-hub"')
+    header = header.replace('href="cn-contact.html" lang="zh"', 'href="cn.html" lang="zh"')
     return relink(header, up), relink(t[start:end], up), script
 
 
 BAR = (("Study &amp; Learn", "learn.html"), ("Projects", "build.html"), ("Research", "research.html"),
-       ("Resources", "resources.html"), ("Practice", "challenges.html"), ("My Workspace", "workspace.html"))
+       ("Resources", "resources.html"), ("Practice", "challenges.html"), ("My Workspace", "workspace.html"),
+       ("Evaluate", "check.html"))
 ART = {"hero": (353, 392), "research": (374, 177), "paper": (300, 171), "learn": (466, 253), "build": (397, 272), "write": (424, 207), "check": (423, 203), "career": (442, 207),
        "think": (360, 152), "publish": (457, 205), "verify": (442, 202), "opps": (445, 203), "templates": (457, 208)}
 TILES = (("microscope", "Do research", "research.html"), ("file-alt", "Understand a research paper", "w/paper-reading-mentor.html"),
@@ -202,17 +202,66 @@ LEVELS = (("ug", "Undergraduate", ("concept-tutor", "exam-planner", "coding-erro
           ("phd", "PhD", ("literature-review-mentor", "experimental-design-planner", "outline-mentor", "reviewer-response-mentor", "viva-examiner")))
 
 
+RESEARCHER = (("../research-workbench.html", "Research Workbench"), ("../toolkit.html", "AI skills for research and teaching"),
+              ("../Research_Lab/index.html", "Research Lab"), ("../research-writing-materials.html", "Paper writing resources"),
+              ("../course-slides.html", "Teaching materials"))
+# the learning-path cards on the hub home page
+PATHS = (("learn.html", "Learn", "Understand concepts and apply them."),
+         ("research.html", "Research", "Read papers, find a gap and choose a method."),
+         ("build.html", "Build", "Scope a feasible project and make a prototype."),
+         ("check.html", "Evaluate", "Test evidence, reasoning, assumptions and results."),
+         ("write.html", "Write and defend", "Write a paper or thesis and prepare to defend it."),
+         ("career.html", "Find opportunities", "Find funding and prepare applications."))
+# links from a category page to real research, shown right under its header
+PRACTICE = {
+    "learn": ("Apply a concept from real research", (
+        ("../fedstream.html#learning", "Federated learning: what is shared?"),
+        ("../find-the-way.html", "Route planning: objectives and constraints"),
+        ("check.html", "Evaluate your understanding and evidence"))),
+    "build": ("From research concept to project", (
+        ("../find-the-way.html#learning", "Route planning: define objectives and constraints"),
+        ("../systems.html", "Explore real systems"),
+        ("check.html", "Evaluate your prototype and results"))),
+    "research": ("Learn from research in practice", (
+        ("../Research_Lab/case-studies/blockchain-federated-ct.html", "Blockchain-federated CT research case study"),
+        ("../Research_Lab/case-studies/researchledger.html#learning", "ResearchLedger: connect claims to evidence"),
+        ("check.html", "Evaluate methods, evidence and limitations"))),
+    "check": ("Practise evaluating a real research workflow", (
+        ("../Research_Lab/case-studies/researchledger.html#learning", "Trace a claim to evidence (ResearchLedger activity)"),
+        ("../fedstream.html#learning", "Evaluate a privacy claim (FedStream activity)"),
+        ("log.html", "Record your evidence and process"))),
+}
+
+
+def links(pairs):
+    return "".join(f'<li><a class="sh-hit" href="{e(h)}">{e(n)}</a></li>' for h, n in pairs)
+
+
+def practice(cid):
+    title, pairs = PRACTICE[cid]
+    return f'<section class="sh-card"><h2>{title}</h2><ul>{links(pairs)}</ul></section>'
+
+
+def paths():
+    cards = "".join("\n" + card(*p) for p in PATHS)
+    return (f'<section aria-labelledby="sh-cats"><h2 id="sh-cats">Choose your learning path</h2><ul class="sh-grid sh-three">{cards}</ul>'
+            '<p><a class="sh-hit" href="../index.html#research">Learn from research in practice →</a> · '
+            '<a class="sh-hit" href="../resource-library.html">Search the complete resource library →</a> · '
+            '<a class="sh-hit" href="../fast-ai.html">Learn AI by Watching →</a></p></section>')
+
+
 def levels(cat):
     flows = {w["id"]: w["title"] for w in cat["workflows"] if w["status"] == "published"}
     tabs = "".join(f'<button type="button" class="sh-btn sh-ghost" data-shlevel="{k}" aria-expanded="false" aria-controls="sh-level-{k}">{n}</button>' for k, n, _ in LEVELS)
     lists = "".join(f'<ul class="sh-levellist" id="sh-level-{k}" aria-label="{n}">' +
                     "".join(f'<li><a class="sh-hit" href="w/{i}.html">{e(flows[i])}</a></li>' for i in ids) + "</ul>" for k, n, ids in LEVELS)
-    return f'<section class="sh-levels"><h2>Or start from your level</h2><div class="sh-row">{tabs}</div>{lists}<p><a class="sh-hit" href="../study-abroad.html">Going abroad? Study abroad, step by step</a></p></section>'
+    tabs += '<button type="button" class="sh-btn sh-ghost" data-shlevel="researcher" aria-expanded="false" aria-controls="sh-level-researcher">Researcher &amp; educator</button>'
+    lists += f'<ul class="sh-levellist" id="sh-level-researcher" aria-label="Researcher and educator">{links(RESEARCHER)}</ul>'
+    return f'<section class="sh-levels"><h2>Choose a starting point by academic level</h2><div class="sh-row">{tabs}</div>{lists}<p><a class="sh-hit" href="../study-abroad.html">Going abroad? Study abroad, step by step</a></p></section>'
 
 
 def home(cat):
     tiles = "".join(f'<li><a href="{h}">{icon(i)}<span>{n}</span></a></li>' for i, n, h in TILES)
-    cats = "".join(card(f"{c['id']}.html", c["title"], c["summary"]) for c in cat["categories"])
     data = json.dumps(search_items(cat), ensure_ascii=False).replace("<", "\\u003c")
     return f"""<div class="sh-hero">
 <div>
@@ -229,9 +278,9 @@ def home(cat):
 </div>
 {art("hero", "")}
 </div>
-{levels(cat)}
+{paths()}{levels(cat)}
 <section class="sh-card sh-promo"><h2>Research with zero budget</h2><p>No paid data, software or hardware. Find out what your computer can really do.</p><a class="sh-btn" href="w/zero-budget-research-planner.html">Plan it free &rarr;</a></section>
-<section aria-labelledby="sh-cats"><h2 id="sh-cats">Browse by need</h2><ul class="sh-grid sh-three">{cats}</ul></section>
+
 <section><p class="sh-note">Use the AI you already have, then check the result yourself. Also on this site:
 <a href="../solve.html">Discover &amp; Solve</a> and <a href="../fast-ai.html">AI-by-watching guides</a>.</p></section>
 <script type="application/json" id="sh-data">{data}</script>"""
@@ -239,7 +288,7 @@ def home(cat):
 
 def category(cat, c):
     over = f'<span class="sh-over">{e(c["over"])}</span>' if "over" in c else ""
-    head = f'<div>{over}<h1>{e(c["title"])}</h1><p class="sh-lede">{e(c.get("lede", c["summary"]))}</p></div>'
+    head = f'<div>{over}<h1>{e(c.get("page_title", c["title"]))}</h1><p class="sh-lede">{e(c.get("lede", c["summary"]))}</p></div>'
     picture = art(c["art"], "") if "art" in c else ""
     out = [f'<div class="sh-head">{head}{picture}</div>']
     used = set()
@@ -423,7 +472,9 @@ def write_page(cat, c):
              ("quote-left", "Check citations", "Check that each reference exists and supports your sentence.", "Check citations", "w/citation-audit.html"),
              ("comment-alt", "Respond to reviewers", "Plan clear, honest replies to each comment.", "Plan responses", "w/reviewer-response-mentor.html"),
              ("clipboard-check", "Check submission readiness", "A last check before you submit.", "Check readiness", "w/submission-readiness-checker.html"))
-    return (hero("Write and defend", "Write &amp; Publish", "Improve your manuscript and get through publication with practical tools you can check yourself.", "publish")
+    return (hero("Write and defend", "Write &amp; Publish", "Improve your manuscript and get through publication with practical tools you can check yourself.", "publish").replace(
+                '<p class="sh-lede">', '<p><a href="../research-writing-materials.html">Original research writing materials →</a> · '
+                '<a href="https://raja21068.github.io/claude-chatgpt-academic-research-skills/">Paper Writing with AI skills →</a></p><p class="sh-lede">', 1)
             + f'<section><h2>Your publishing workflow</h2>{step_cards(cards)}</section>' + rest(cat, c).replace('<h2>Your publishing workflow</h2>', '<h2>Other ways in</h2>'))
 
 
@@ -457,7 +508,7 @@ def finder(root):
             ("Travel grant", "travel", "Travel grants", "Conference fees, travel and accommodation."),
             ("Research opportunity", "research", "Research opportunities", "Lab visits, summer research, assistantships and fellowships."),
             ("University application", "university", "University applications", "Requirements, documents, supervisors and deadlines.")))
-    return f"""<section id="finder"><h2>Find your next opportunity, free</h2>
+    return f"""<section id="finder"><span id="scholarships" aria-hidden="true"></span><span id="grants" aria-hidden="true"></span><h2>Find your next opportunity, free</h2>
 <p><a class="sh-hit" href="../study-abroad.html">New: Study abroad, step by step</a></p>
 <p><a class="sh-hit" href="../assets/abroad/scholarship-agent-v4.zip" download>Download the Scholarship Research Agent V4 (ZIP)</a></p>
 <p class="sh-lede">You do not need to pay a consultant to search. Your AI and the official sites do the searching; this page asks the right questions and keeps your results.</p>
@@ -763,7 +814,10 @@ def outputs(root, cat):
             body = body.replace("<section", research_navigator() + "\n<section", 1)
         if c["id"] == "learn":
             body = body.replace("<section>", theory() + "\n<section>", 1)
-        out[f"{HUB}{c['id']}.html"] = (c["title"], c["summary"], body, crumbs)
+        if c["id"] in PRACTICE:  # after the finder blocks above, so that it stays directly under the header
+            head, rest_ = body.split("\n", 1)
+            body = head + practice(c["id"]) + "\n" + rest_
+        out[f"{HUB}{c['id']}.html"] = (c.get("page_title", c["title"]), c.get("page_description", c["summary"]), body, crumbs)
     out[HUB + "workspace.html"] = ("My Workspace", "Your saved ticks, exercise results and notes, kept in this browser.", workspace_page(cat, x), crumbs)
     out[HUB + "resources.html"] = ("Free research resources", "Free places to find papers, data, computing and software.", resources_page(root, x), crumbs)
     out[HUB + "challenges.html"] = ("Independent Thinking Lab", "Eight short exercises in judging claims and evidence, with answers.", challenges_page(x), crumbs)
@@ -798,20 +852,39 @@ def build(root=ROOT):
     for rel, (title, desc, body, crumbs) in out.items():
         write(root / rel, page(root, rel, title, desc, body, crumbs), "\n")
 
+    # sitemap: keep the entries and their order, drop hub pages that are gone, add new ones at the end
     urls = [SITE + (HUB if r == HUB + "index.html" else r) for r in out]
-    sm = (root / "sitemap.xml").read_bytes().decode("utf-8").replace("\r\n", "\n")
-    sm = re.sub(r"  <url>\s*<loc>" + re.escape(SITE + HUB) + r"[^<]*</loc>\s*</url>\n", "", sm)
-    sm = sm.replace("</urlset>", "".join(f"  <url>\n    <loc>{u}</loc>\n  </url>\n" for u in urls) + "</urlset>")
-    write(root / "sitemap.xml", sm, "\r\n")
+    raw = (root / "sitemap.xml").read_bytes().decode("utf-8")
+    sm, seen = raw.replace("\r\n", "\n"), set()
 
+    def keep(m):
+        u = m.group(1)
+        if not u.startswith(SITE + HUB):
+            return m.group(0)
+        if u not in urls or u in seen:
+            return ""
+        seen.add(u)
+        return m.group(0)
+    sm = re.sub(r"  <url>\s*<loc>([^<]*)</loc>.*?</url>\n", keep, sm, flags=re.S)
+    sm = sm.replace("</urlset>", "".join(f"  <url>\n    <loc>{u}</loc>\n  </url>\n" for u in urls if u not in seen) + "</urlset>")
+    write(root / "sitemap.xml", sm, "\r\n" if "\r\n" in raw else "\n")
+
+    # search index: refresh the hub pages in place; keep categories ("k") and links to a part of a page ("page.html#part")
     idx_path = root / "assets" / "search-index.json"
     old = idx_path.read_text(encoding="utf-8")
-    idx = [x for x in json.loads(old) if not x["u"].startswith(HUB)]
+    fresh = {}
     for rel, (title, desc, body, _) in out.items():
         text = re.sub(r"<(script|pre)\b.*?</\1>", " ", body, flags=re.S)
         heads = " ".join(html.unescape(re.sub(r"<[^>]+>", "", h)) for h in re.findall(r"<h2[^>]*>(.*?)</h2>", text, re.S))
         text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", text)).split())
-        idx.append({"u": rel, "t": title, "d": desc, "h": heads, "x": text[:1500]})
+        fresh[rel] = {"u": rel, "t": title, "d": desc, "h": heads, "x": text[:1500], "k": "Student Hub"}
+    idx = []
+    for x in json.loads(old):
+        if x["u"] in fresh:
+            idx.append({**fresh.pop(x["u"]), "k": x.get("k", "Student Hub")})
+        elif not x["u"].startswith(HUB) or ("#" in x["u"] and x["u"].split("#")[0] in out):
+            idx.append(x)
+    idx += fresh.values()
     new = json.dumps(idx, ensure_ascii=False, separators=(",", ":"))
     if new != old:
         idx_path.write_bytes(new.encode("utf-8"))

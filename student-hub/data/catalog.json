@@ -248,6 +248,8 @@
   {
    "id": "check",
    "title": "Check AI work",
+   "page_title": "Evaluate evidence and results",
+   "page_description": "Evaluate methods, evidence, assumptions and limitations before relying on research or AI-supported results.",
    "summary": "Find out whether an answer is right before you use it.",
    "guides": [
     {
@@ -265,7 +267,7 @@
    ],
    "art": "check",
    "over": "AI verification",
-   "lede": "Check claims, evidence and reasoning before you rely on an answer, including AI-written text.",
+   "lede": "Evaluate methods, claims, reasoning, evidence and limitations before relying on AI-supported or research results.",
    "heading": "Ways to check",
    "problems": [
     {
