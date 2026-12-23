@@ -210,8 +210,9 @@
       b.textContent=label;small.textContent=desc;sp.append(b,small);a.append(i,sp);grid.prepend(a);
     }
     add('free-resources.html','Free downloads','Cheat sheets, templates and reference materials.','folder-open');
+    add('which-resource.html','Which resource should I use?','Common questions, each with a short answer and the best page.','question-circle');
     add('resource-library.html','Resource Library','Search courses, books, research tools and writing resources.','layer-group');
-    if(['resource-library.html','free-resources.html'].indexOf(here)!==-1&&trigger){trigger.classList.add('active');trigger.setAttribute('aria-current','page');}
+    if(['resource-library.html','free-resources.html','which-resource.html'].indexOf(here)!==-1&&trigger){trigger.classList.add('active');trigger.setAttribute('aria-current','page');}
   }
   if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
 })();

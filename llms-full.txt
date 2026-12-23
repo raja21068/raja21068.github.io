@@ -1,0 +1,409 @@
+# Dr. Rajesh Kumar: From Research to Practice (full text)
+
+> Free research, writing and AI learning resources for students and early-career researchers, by Dr. Rajesh Kumar.
+> Compiled from the website's own records on 23 December 2026. Each item links to its source. Short version: https://raja21068.github.io/llms.txt
+
+## Profile
+
+- Name: Dr. Rajesh Kumar (瑞嘉 in Chinese patent records)
+- Current post: Postdoctoral Researcher, International Research Center for Complexity Sciences, Hangzhou International Innovation Institute, Beihang University (since January 2026)
+- Also: Research lab and collaboration at the Yangtze Delta Region Institute (Huzhou), University of Electronic Science and Technology of China (UESTC); Associate Researcher and Teaching Fellow there, 2021 to 2025
+- PhD: Computer Science and Technology, UESTC, 2019. Thesis: Android Malware Detection based on Machine Learning
+- Research areas: Federated learning, privacy-preserving and healthcare AI, blockchain, medical imaging, cybersecurity and agentic AI
+- Contact: raja@uestc.edu.cn
+- ORCID: https://orcid.org/0000-0003-0813-7485
+- Google Scholar: https://scholar.google.com/citations?user=2_F5e_YAAAAJ
+- GitHub: https://github.com/raja21068
+
+## Figures
+
+- Publications: 78 (Journal articles, conference papers, chapters and preprints). Source: https://raja21068.github.io/publications.html
+- Granted patents: 7 (Chinese invention patents). Source: https://raja21068.github.io/patents.html
+- Citations: 4,101 (h-index 31, Google Scholar, on 16 December 2026). Source: https://scholar.google.com/citations?user=2_F5e_YAAAAJ
+- Funded projects: 4 (1 active and 3 completed, as of October 2026). Source: https://raja21068.github.io/research.html#projects
+
+## Notes on the content
+
+- The publication list is kept by the author; check each entry with the publisher through its link.
+- Preprints have not been peer reviewed.
+- 3D explainers and simulations are teaching material, not experimental results.
+- AI, health, money and legal guides are general education, not professional advice.
+
+## Common questions
+
+### How do I find a research gap?
+
+Turn your topic into one question, search for the closest studies, compare them in a table, and look for what they leave open. The Research Workbench takes you through seven stages, with free Excel, CSV and Word templates.
+
+- Research Workbench: https://raja21068.github.io/research-workbench.html
+- Research Gap Evaluator: https://raja21068.github.io/student-hub/w/research-gap-evaluator.html
+
+### How do I read a research paper I do not understand?
+
+Work through its problem, method, evidence and limits one at a time, then write your own note. The Paper Reading Mentor gives you a workflow file to use with the AI you already have.
+
+- Paper Reading Mentor: https://raja21068.github.io/student-hub/w/paper-reading-mentor.html
+
+### Which statistical test should I use?
+
+It depends on your question, the type of data, the number of groups and whether measurements are paired. The Statistics Clinic asks up to five questions, then shows a test, its assumptions, and code for Python, R and SPSS.
+
+- Statistics Clinic: https://raja21068.github.io/stats-clinic.html
+
+### Can I do research with no budget and no GPU?
+
+Often yes, if you cut the question down to what free data and modest computing can test. The planner helps you check this before you start.
+
+- Zero-Budget Research Planner: https://raja21068.github.io/student-hub/w/zero-budget-research-planner.html
+- Free research resources: https://raja21068.github.io/student-hub/resources.html
+
+### How do I choose a dataset?
+
+Check availability, licence, quality and fit with your question before you build anything.
+
+- Dataset selector and finder: https://raja21068.github.io/student-hub/w/dataset-selector.html
+
+### How do I write a research paper step by step?
+
+Follow an ordered path from idea to submission instead of starting with the introduction. The guide has twelve steps, with sample files.
+
+- Write a Paper: https://raja21068.github.io/write-a-paper.html
+- Research writing materials and LaTeX files: https://raja21068.github.io/research-writing-materials.html
+
+### How do I reply to journal reviewers?
+
+Answer every comment, say what you changed and where, and explain politely when you disagree. The mentor helps you plan each reply.
+
+- Reviewer-Response Mentor: https://raja21068.github.io/student-hub/w/reviewer-response-mentor.html
+
+### How do I check that my citations are real?
+
+Look up every reference, confirm that it exists, and check that it supports the sentence that cites it. AI tools can invent references, so do this for all of them.
+
+- Citation audit: https://raja21068.github.io/student-hub/w/citation-audit.html
+- Check What AI Tells You: https://raja21068.github.io/ai-check.html
+
+### How do I prepare for my viva or thesis defence?
+
+Practise answering one question at a time and get feedback against a clear rubric.
+
+- Viva Examiner: https://raja21068.github.io/student-hub/w/viva-examiner.html
+
+### Which AI tool should I use for my task?
+
+Choose by task, and try the free option first. The guide compares tools for research, teaching and study, with cautions for each. It was last checked in December 2026.
+
+- Which AI for Which Task: https://raja21068.github.io/which-ai.html
+
+### How do I learn to use AI from the beginning?
+
+Watch a task being done, then try it yourself. The 29 short guides each show AI doing one real task step by step.
+
+- Learn AI by Watching: https://raja21068.github.io/fast-ai.html
+- Use AI Well in 5 Steps: https://raja21068.github.io/use-ai-well.html
+
+### How do I check whether an AI answer is correct?
+
+Check facts, references and numbers against an independent source before you rely on them. The guide gives five two-minute checks.
+
+- Check What AI Tells You: https://raja21068.github.io/ai-check.html
+- Evaluate evidence and results: https://raja21068.github.io/student-hub/check.html
+
+### How can I study with AI without cheating?
+
+Ask for hints, questions and feedback, not finished answers, and follow your course's rules on AI.
+
+- Study with AI, Without Cheating: https://raja21068.github.io/ai-study.html
+- My AI-use log: https://raja21068.github.io/student-hub/log.html
+
+### Where can I get free AI skills for research and teaching?
+
+The toolkit has downloadable skills for research ideas, code, paper writing, review, slides and teaching.
+
+- Free AI Skills for Research & Teaching: https://raja21068.github.io/toolkit.html
+
+### Where can I find free lecture books and lab manuals?
+
+There are 19 lecture books and lab manuals as free PDFs, on subjects such as Python, machine learning and NLP.
+
+- Lecture books and lab manuals: https://raja21068.github.io/lecture-books.html
+
+### Where can I find course slides and recorded classes?
+
+The course page links the slide collections, and the video library has recorded lectures with slides and code.
+
+- Course slides: https://raja21068.github.io/course-slides.html
+- Class Video Library: https://raja21068.github.io/teaching.html
+
+### What is federated learning?
+
+It is a way to train one model across several organisations or devices without collecting their raw data in one place: each trains locally and shares model updates or summaries. That lowers data exposure but does not guarantee privacy by itself.
+
+- FedStream in 3D: https://raja21068.github.io/fedstream.html
+- Blockchain-federated CT case study: https://raja21068.github.io/Research_Lab/case-studies/blockchain-federated-ct.html
+
+### How do I find a scholarship without paying an agent?
+
+Search official sources yourself and check every deadline and rule on the provider's own page. The finder takes you through it in three steps.
+
+- Scholarship and funding finder: https://raja21068.github.io/student-hub/career.html#finder
+- Study abroad, step by step: https://raja21068.github.io/study-abroad.html
+
+### How do I email a professor about research?
+
+Keep it short and specific, and mention a piece of their work that you have actually read.
+
+- Professor email coach: https://raja21068.github.io/student-hub/w/professor-email-coach.html
+
+## Publications (78)
+
+### Journal articles (47)
+
+- ANN-guided multi-objective optimization of SPEEK/MXene nanocomposite membranes for microbial fuel cell wastewater treatment and energy recovery. Mehdi Sedighi, Rajesh Kumar, Mostafa Ghasemi. Biochemical Engineering Journal, 237, 110407, 2027. https://doi.org/10.1016/j.bej.2026.110407
+- A secure, transparent, and decentralised framework for cross-domain healthcare data sharing using blockchain-based EHRs. Riaz Ullah Khan, Rajesh Kumar, Abu Bakar Sharif. Journal of Cyber Security Technology, 10(1), article 2706567, 2026. https://doi.org/10.1080/23742917.2026.2706567
+- Random Forest and differential evolution for maximizing microbial fuel cell performance in wastewater remediation. Kimia Rostami, Rajesh Kumar, Abdalla M. Abdalla, Mehdi Sedighi, Mostafa Ghasemi. Biomass and Bioenergy, 208, 108868, 2026. https://doi.org/10.1016/j.biombioe.2025.108868
+- RePFL: lag-resilient personalized federated learning for skin cancer detection under extreme non-IID heterogeneity. Judith Ayekai Browne, Chen Wenyu, Khalid Odartey Lamptey, Delanyo Kwame Bensah, Edward Mensah Acheampong, Rajesh Kumar, Najma Imtiaz Ali, Nurul A. Emran. Scientific Reports, 2026. https://doi.org/10.1038/s41598-026-64096-5
+- BotWard: A resilient framework for detecting and mitigating botnets in complex social networks through pseudo-random nickname identification. Riaz Ullah Khan, Hanan Aljuaid, Dawar Khan, Rajesh Kumar. Peer-to-Peer Networking and Applications, 18(6), article 303, 2025. https://doi.org/10.1007/s12083-025-02110-9
+- MID-LLM: Enhancing Medical Image Diagnostics With LLMs in a Blockchain AI Framework. Rajesh Kumar, Yunbo Rao, Jay Kumar, Cobbinah B. Mawuli, Waqar Ali, Shaoning Zeng. IEEE Internet of Things Journal, 12(18), 37160–37174, 2025. https://doi.org/10.1109/JIOT.2025.3583408
+- Privacy-preserving federated transfer learning for enhanced liver lesion segmentation in PET-CT imaging. Rajesh Kumar, Shaoning Zeng, Jay Kumar, Zakria, Xinfeng Mao. Artificial Intelligence in Medicine, 169, 103245, 2025. https://doi.org/10.1016/j.artmed.2025.103245
+- Zero-Trust Medical Image Sharing: A Secure and Decentralized Approach Using Blockchain and the IPFS. Ali Shahzad, Wenyu Chen, Yin Zhang, Rajesh Kumar. Symmetry, 17(4), 551, 2025. https://doi.org/10.3390/sym17040551
+- 3DFFL: Privacy-Preserving Federated Few-Shot Learning for 3D Point Clouds in Autonomous Vehicles. Abdullah Aman Khan, Khwaja Mutahir Ahmad, Sidra Shafiq, Waqas Amin, Rajesh Kumar. Scientific Reports, 14, 2024. https://doi.org/10.1038/s41598-024-70326-5
+- An Assisted Diagnosis of Alzheimer's Disease Incorporating Attention Mechanisms Med-3D Transfer Modeling. Yanmei Li, Jinghong Tang, Weiwu Ding, Jian Luo, Naveed Ahmad, Rajesh Kumar. Computers, Materials & Continua, 78(1), 713–733, 2024. https://doi.org/10.32604/cmc.2023.046872
+- An Intelligent Neural Network Model to Detect Red Blood Cells for Various Blood Structure Classification in Microscopic Medical Images. Riaz Ullah Khan, Sultan Almakdi, Mohammed Alshehri, Amin Ul Haq, Aman Ullah, Rajesh Kumar. Heliyon, 10(4), e26149, 2024. https://doi.org/10.1016/j.heliyon.2024.e26149
+- Autonomous Ship Navigation with an Enhanced Safety Collision Avoidance Technique. Hub Ali, Gang Xiong, Qu Tianci, Rajesh Kumar, Xisong Dong, Zhen Shen. ISA Transactions, 144, 271–281, 2024. https://doi.org/10.1016/j.isatra.2023.10.019
+- Blockchain-Based Trusted Tracking Smart Sensing Network to Prevent the Spread of Infectious Diseases. Riaz Ullah Khan, Rajesh Kumar, Amin Ul Haq, Inayat Khan, Mohammad Shabaz, Faheem Khan. IRBM, 2024. https://www.sciencedirect.com/science/article/pii/S1959031824000101
+- Effective Time-Series Data Augmentation with Analytic Wavelets for Bearing Fault Diagnosis. Delanyo Kwame Bensah Kulevome, Hong Wang, Bernard Mawuli Cobbinah, Ernest Smith Mawuli, Rajesh Kumar. Expert Systems with Applications, 249, 123536, 2024. https://doi.org/10.1016/j.eswa.2024.123536
+- Privacy-preserving blockchain-based federated learning for brain tumor segmentation. Rajesh Kumar, Cobbinah M. Bernard, Aman Ullah, Riaz Ullah Khan, Jay Kumar, Delanyo K. B. Kulevome, Rao Yunbo, Shaoning Zeng. Computers in Biology and Medicine, 177, 108646, 2024. https://doi.org/10.1016/j.compbiomed.2024.108646
+- Responsible Recommendation Services with Blockchain Empowered Asynchronous Federated Learning. Waqar Ali, Rajesh Kumar, Xiangmin Zhou, Jie Shao. ACM Transactions on Intelligent Systems and Technology, 15(4), Article 78, 2024. https://doi.org/10.1145/3633520
+- A Context-Enhanced Dirichlet Model for Online Clustering in Short Text Streams. Jay Kumar, Junming Shao, Rajesh Kumar, Salah Ud Din, Cobbinah B. Mawuli, Qinli Yang. Expert Systems with Applications, 228, 120262, 2023. https://doi.org/10.1016/j.eswa.2023.120262
+- Application of No-Light Fault Prediction of PON Based on Deep Learning Method. Wei Jiang, Qiulin Qian, Wangwen Yong, Rajesh Kumar, Junrui Wu, Hanwen Zhang. Computer Communications, 208, 210–219, 2023. https://doi.org/10.1016/j.comcom.2023.06.002
+- Bio-Inspired Circular Polarized UHF RFID Tag Design Using Characteristic Mode Analysis. Abubakar Sharif, Rajesh Kumar, Turke Althobaiti, Abdullah Alhumaidi Alotaibi, Lubna Safi, Naeem Ramzan, Muhammad Ali Imran, Qammer H. Abbasi. IEEE Sensors Journal, 2023. https://ieeexplore.ieee.org/document/10090430
+- LSS: A Locality-Based Structure System to Evaluate the Spreader’s Importance in Social Complex Networks. Aman Ullah, Junming Shao, Qinli Yang, Nasrullah Khan, Cobbinah M. Bernard, Rajesh Kumar. Expert Systems with Applications, 228, 120326, 2023. https://doi.org/10.1016/j.eswa.2023.120326
+- MCNN: A Multi-Level CNN Model for the Classification of Brain Tumors in IoT-Healthcare System. Amin Ul Haq, Jian Ping Li, Rajesh Kumar, Zafar Ali, Inayat Khan, M. Irfan Uddin, Bless Lord Y. Agbley. Journal of Ambient Intelligence and Humanized Computing, 14(5), 4695–4706, 2023. https://doi.org/10.1007/s12652-022-04373-z
+- Nature-Inspired Spider Web Shaped UHF RFID Reader Antenna for IoT and Healthcare. Abubakar Sharif, Rajesh Kumar, Kamran Arshad, Khaled Assaleh, Hassan Tariq Chattha, Muhammad Ali Imran, Qammer H. Abbasi. Scientific Reports, 13, 2023. https://doi.org/10.1038/s41598-023-39825-9
+- Online Semi-Supervised Classification on Multi-Label Evolving High-Dimensional Text Streams. Jay Kumar, Junming Shao, Rajesh Kumar, Salah Ud Din, Cobbinah B. Mawuli, Qinli Yang. IEEE Transactions on Systems, Man, and Cybernetics, 2023. https://ieeexplore.ieee.org/document/10143404
+- Phased Array Antenna Diagnosis from Amplitude-Only Data Using Parallel Deep Learning Models. Delanyo Kwame Bensah Kulevome, Hong Wang, Xuegang Wang, Rajesh Kumar, Bernard Cobbinah. Journal of Applied Remote Sensing, 17(1), 017502, 2023. https://doi.org/10.1117/1.JRS.17.017502
+- Stock Market Index Prediction Using Machine Learning and Deep Learning Techniques. Abdus Saboor, Arif Hussain, Bless Lord Y. Agbley, Amin ul Haq, Jian Ping Li, Rajesh Kumar. Intelligent Automation & Soft Computing, 37(2), 2023. https://www.techscience.com/iasc/v37n2/53230
+- View-Aware Attribute-Guided Network for Vehicle Re-Identification. Saifullah Tumrani, Wazir Ali, Rajesh Kumar, Abdullah Aman Khan, Fayaz Ali Dharejo. Multimedia Systems, 2023. https://doi.org/10.1007/s00530-023-01077-y
+- Addressee Detection Using Facial and Audio Features in Mixed Human-Human and Human-Robot Settings: A Deep Learning Framework. Fiseha B. Tesema, Jason Gu, Wei Song, Hong Wu, Shiqiang Zhu, Zheyuan Lin, Min Huang, Wen Wang, Rajesh Kumar. IEEE Systems, Man, and Cybernetics Magazine, 2022. https://ieeexplore.ieee.org/document/10104108
+- An Online Semantic-Enhanced Graphical Model for Evolving Short Text Stream Clustering. Jay Kumar, Salah Ud Din, Qinli Yang, Rajesh Kumar, Junming Shao. IEEE Transactions on Cybernetics, 52(12), 13809–13820, 2022. https://doi.org/10.1109/TCYB.2021.3108897
+- Blockchain and homomorphic encryption based privacy-preserving model aggregation for medical images. Rajesh Kumar, Jay Kumar, Abdullah Aman Khan, Zakria, Hub Ali, Cobbinah M. Bernard, Riaz Ullah Khan, Shaoning Zeng. Computerized Medical Imaging and Graphics, 102, 102139, 2022. https://doi.org/10.1016/j.compmedimag.2022.102139
+- Multi Scale and Direction Target Detecting in Remote Sensing Images via Modified YOLO-v4. Zakria, Jianhua Deng, Rajesh Kumar, Muhammad Saddam Khokhar, Jingye Cai, Jay Kumar. IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2022. https://ieeexplore.ieee.org/document/9672697
+- Probabilistic Approach to COVID-19 Data Analysis and Forecasting Future Outbreaks Using a Multi-Layer Perceptron Neural Network. Riaz Ullah Khan, Sultan Almakdi, Mohammed Alshehri, Rajesh Kumar, Ikram Ali, Sardar Muhammad Hussain, Amin Ul Haq, Inayat Khan, Aman Ullah, Muhammad Irfan Uddin. Diagnostics, 12(10), 2539, 2022. https://doi.org/10.3390/diagnostics12102539
+- Robust Mobile Robot Navigation in Cluttered Environments Based on Hybrid Adaptive Neuro-Fuzzy Inference and Sensor Fusion. Muhammad Husnain Haider, Zhonglai Wang, Abdullah Aman Khan, Hub Ali, Hao Zheng, Shaban Usman, Rajesh Kumar, M. Usman Maqbool Bhutta, Pengpeng Zhi. Journal of King Saud University - Computer and Information Sciences, 2022. https://www.sciencedirect.com/science/article/pii/S1319157822003135
+- A Federated Learning Approach for Privacy Protection in Context-Aware Recommender Systems. Waqar Ali, Rajesh Kumar, Zhiyi Deng, Yansong Wang, Jie Shao. The Computer Journal, 64(7), 2021. https://academic.oup.com/comjnl/article/64/7/1016/6259634
+- An Efficient and Provably Secure ECC-Based Conditional Privacy-Preserving Authentication for Vehicle-to-Vehicle Communication in VANETs. Ikram Ali, Yong Chen, Niamat Ullah, Rajesh Kumar, Wen He. IEEE Transactions on Vehicular Technology, 2021. https://ieeexplore.ieee.org/document/9321754
+- An Integration of blockchain and AI for secure data sharing and detection of CT images for the hospitals. Rajesh Kumar, WenYong Wang, Jay Kumar, Ting Yang, Abdullah Khan, Wazir Ali, Ikram Ali. Computerized Medical Imaging and Graphics, 87, 101812, 2021. https://doi.org/10.1016/j.compmedimag.2020.101812
+- Blockchain-Federated-Learning and Deep Learning Models for COVID-19 Detection Using CT Imaging. Rajesh Kumar, Abdullah Aman Khan, Jay Kumar, Zakria, Noorbakhsh Amiri Golilarz, Simin Zhang, Yang Ting, Chengyu Zheng, Wenyong Wang. IEEE Sensors Journal, 21(14), 16301–16314, 2021. https://doi.org/10.1109/JSEN.2021.3076767
+- Context-Aware Bidirectional Neural Model for Sindhi Named Entity Recognition. Wazir Ali, Jay Kumar, Zenglin Xu, Rajesh Kumar, Yazhou Ren. Applied Sciences, 11(19), 9038, 2021. https://doi.org/10.3390/app11199038
+- Making Assembly Line in Supply Chain Robust and Secure Using UHF RFID. Abubakar Sharif, Rajesh Kumar, Jun Ouyang, Hasan T. Abbas, Akram Alomainy, Kamran Arshad, Khaled Assaleh, Ayman Althuwayb, Muhammad Ali Imran, Qammer H. Abbasi. Scientific Reports, 11, 2021. https://doi.org/10.1038/s41598-021-97598-5
+- Secure Large-Scale E-Voting System Based on Blockchain Contract Using a Hybrid Consensus Model Combined with Sharding. Yousif Abuidris, Rajesh Kumar, Ting Yang, Joseph Onginjo. ETRI Journal, 43(2), 357–370, 2021. https://doi.org/10.4218/etrij.2019-0362
+- Trends in Vehicle Re-Identification Past, Present, and Future: A Comprehensive Review. Zakria, Jianhua Deng, Yang Hao, Muhammad Saddam Khokhar, Rajesh Kumar, Jingye Cai, Jay Kumar, Muhammad Umar Aftab. Mathematics, 9(24), 3162, 2021. https://doi.org/10.3390/math9243162
+- Adaptive Wavelet Based MRI Brain Image De-Noising. Noorbakhsh Amiri Golilarz, Hui Gao, Rajesh Kumar, Liaqat Ali, Yan Fu, Chun Li. Frontiers in Neuroscience, 2020. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7388743/
+- Efficient Hybrid Clustering Scheme for Data Delivery Using Internet of Things Enabled Vehicular Ad Hoc Networks in Smart City Traffic Congestion. Abida Sharif, Jian Ping Li, Muhammad Asim Saleem, Tanzila Saba, Rajesh Kumar. Journal of Internet Technology, 2020. https://jit.ndhu.edu.tw/article/view/2231
+- Visual Features with Spatio-Temporal-Based Fusion Model for Cross-Dataset Vehicle Re-Identification. Zakria, Jianhua Deng, Jingye Cai, Muhammad Umar Aftab, Muhammad Saddam Khokhar, Rajesh Kumar. Electronics, 9(7), 1083, 2020. https://doi.org/10.3390/electronics9071083
+- A Multimodal Malware Detection Technique for Android IoT Devices Using Various Features. Rajesh Kumar, Xiaosong Zhang, Wenyong Wang, Riaz Ullah Khan, Jay Kumar, Abubaker Sharif. IEEE Access, 7, 64411–64430, 2019. https://doi.org/10.1109/ACCESS.2019.2916886
+- An Adaptive Multi-Layer Botnet Detection Technique Using Machine Learning Classifiers. Riaz Ullah Khan, Xiaosong Zhang, Rajesh Kumar, Abubakar Sharif, Noorbakhsh Amiri Golilarz, Mamoun Alazab. Applied Sciences, 9(11), 2375, 2019. https://doi.org/10.3390/app9112375
+- Efficient and Deep Vehicle Re-Identification Using Multi-Level Feature Extraction. Zakria, Jingye Cai, Jianhua Deng, Muhammad Umar Aftab, Muhammad Saddam Khokhar, Rajesh Kumar. Applied Sciences, 9(7), 1291, 2019. https://doi.org/10.3390/app9071291
+- Research on Data Mining of Permission-Induced Risk for Android IoT Devices. Rajesh Kumar, Xiaosong Zhang, Riaz Ullah Khan, Abubakar Sharif. Applied Sciences, 9(2), 277, 2019. https://doi.org/10.3390/app9020277
+
+### Preprints (6)
+
+- AgentForge: Execution-Grounded Multi-Agent LLM Framework for Autonomous Software Engineering. Rajesh Kumar, Waqar Ali, Junaid Ahmed, Najma Imtiaz Ali, Shaban Usman. arXiv:2604.13120, 2026. https://doi.org/10.48550/arXiv.2604.13120
+- AutoResearch: An Execution-Grounded Multi-Agent Framework for Reliable Research Workflow Automation. Rajesh Kumar, Waqar Ali, Junaid Ahmed, Abdullah Aman Khan, Shaoning Zeng. arXiv:2607.02520, 2026. https://doi.org/10.48550/arXiv.2607.02520
+- Large Language Models Transform Organic Synthesis From Reaction Prediction to Automation. Kartar Kumar Lohana Tharwani, Rajesh Kumar, Sumita, Numan Ahmed, Yong Tang. arXiv:2508.05427, 2025. https://doi.org/10.48550/arXiv.2508.05427
+- Blockchain based Privacy-Preserved Federated Learning for Medical Images: A Case Study of COVID-19 CT Scans. Rajesh Kumar, WenYong Wang, Cheng Yuan, Jay Kumar, Zakria, He Qing, Ting Yang, Abdullah Aman Khan. arXiv:2104.10903, 2021. https://doi.org/10.48550/arXiv.2104.10903
+- Collective Intelligence: Decentralized Learning for Android Malware Detection in IoT with Blockchain. Rajesh Kumar, WenYong Wang, Jay Kumar, Zakria, Ting Yang, Waqar Ali. arXiv:2102.13376, 2021. https://doi.org/10.48550/arXiv.2102.13376
+- Opcode and Gray Scale Techniques for Classification of Malware Binaries. Rajesh Kumar, Riaz Ullah Khan. EasyChair Preprint 641, 2018. https://floc-conference.org/publications/preprint/T9Q2
+
+### Conference papers (19)
+
+- An Ultra-Wideband Tapered Slot Antenna for Medical Microwave Imaging Applications. Ali Raza, Y. Chen, Z. Gong, Y. Ding, Rajesh Kumar. Progress In Electromagnetics Research Symposium, 2024. https://ieeexplore.ieee.org/document/10618710
+- Next-Gen Medical Collaboration Integrating Blockchain for Image Sharing. Rajesh Kumar, Y. Chen, Z. Gong, Z. Al-Huda, Ali Raza. Progress In Electromagnetics Research Symposium, 2024. https://ieeexplore.ieee.org/document/10617922
+- Intelligent Collaborative Control of Multi-Source Heterogeneous Data Streams for Low-Power IoT: A Flow Machine Learning Approach. Haisheng Yu, Rajesh Kumar, Wenyong Wang, Ji Zhang, Zhifeng Liu, Sai Zou, Jiangchuan Yang, Leong Io Hon. International Conference on Algorithms and Architectures for Parallel Processing, 2023. https://doi.org/10.1007/978-981-97-0859-8_22
+- Analyzing and Battling the Emerging Variants of COVID-19 Using Artificial Neural Network and Blockchain. Riaz Ullah Khan, Amin Ul Haq, Sardar Muhammad Hussain, Shakir Ullah, Sultan Almakdi, Rajesh Kumar, Hasrat Hussain Shah, Jianping Li. International Computer Conference on Wavelet Active Media Technology and Information Processing, 2021. https://ieeexplore.ieee.org/document/9674142
+- Blockchain Based Monitoring on Trustless Supply Chain Processes. Ali Shahzad, Chen Wenyu, Rajesh Kumar. International Conference on Cloud Computing and Big Data Analytics, 2021. https://ieeexplore.ieee.org/document/9442512
+- Neural Joint Model for Part-of-Speech Tagging and Entity Extraction. Wazir Ali, Rajesh Kumar, Yong Dai, Jay Kumar, Saifullah Tumrani. International Conference on Machine Learning and Computing, 2021. https://doi.org/10.1145/3457682.3457718
+- A Non-Parametric Multi-Lingual Clustering Model for Temporal Short Text. Jay Kumar, Rajesh Kumar, Amin Ul Haq, Sidra Shafiq. International Computer Conference on Wavelet Active Media Technology and Information Processing, 2020. https://ieeexplore.ieee.org/document/9317342
+- Elimination of Irrelevant Features and Heart Disease Recognition by Employing Machine Learning Algorithms Using Clinical Data. Huaiyu Wen, Sufang Li, Amin Ul Haq, Jian Ping Li, Rajesh Kumar, Abdus Saboor, Tao Jiang. International Computer Conference on Wavelet Active Media Technology and Information Processing, 2020. https://ieeexplore.ieee.org/document/9317351
+- H3DNN: 3D Deep Learning Based Detection of COVID-19 Virus Using Lungs Computed Tomography. Abdullah Aman Khan, Sidra Shafiq, Rajesh Kumar, Jay Kumar, Amin Ul Haq. International Computer Conference on Wavelet Active Media Technology and Information Processing, 2020. https://ieeexplore.ieee.org/document/9317357
+- A Hybrid Technique to Detect Botnets, Based on P2P Traffic Similarity. Riaz Ullah Khan, Rajesh Kumar, Mamoun Alazab, Xiaosong Zhang. Cybersecurity and Cyberforensics Conference, 2019. https://ieeexplore.ieee.org/document/8854561
+- A Survey of Blockchain Based on E-Voting Systems. Yousif Abuidris, Rajesh Kumar, Wang Wenyong. Proceedings of the 2019 2nd International Conference on Blockchain Technology and Applications, 99–104, 2019. https://doi.org/10.1145/3376044.3376060
+- An Improved Convolutional Neural Network Model for Intrusion Detection in Networks. Riaz Ullah Khan, Xiaosong Zhang, Mamoun Alazab, Rajesh Kumar. Cybersecurity and Cyberforensics Conference, 2019. https://ieeexplore.ieee.org/document/8854549
+- Effective and Explainable Detection of Android Malware Based on Machine Learning Algorithms. Rajesh Kumar, Xiaosong Zhang, Riaz Ullah Khan, Jay Kumar, Ijaz Ahad. International Conference on Computing and Artificial Intelligence (ICCAI), 35–40, 2018. https://doi.org/10.1145/3194452.3194465
+- Evaluating the Performance of ResNet Model Based on Image Recognition. Riaz Ullah Khan, Xiaosong Zhang, Rajesh Kumar, Emelia Opoku Aboagye. International Conference on Computing and Artificial Intelligence, 2018. https://doi.org/10.1145/3194452.3194461
+- Malicious Code Detection Based on Image Processing Using Deep Learning. Rajesh Kumar, Xiaosong Zhang, Riaz Ullah Khan, Ijaz Ahad, Jay Kumar. International Conference on Computing and Artificial Intelligence (ICCAI), 81–85, 2018. https://doi.org/10.1145/3194452.3194459
+- Probabilistic Time Context Framework for Big Data Collaborative Recommendation. Emelia Opoku Aboagye, Gee C. James, Gao Jianbin, Rajesh Kumar, Riaz Ullah Khan. International Conference on Computing and Artificial Intelligence, 2018. https://doi.org/10.1145/3194452.3194458
+- Analysis of ResNet Model for Malicious Code Detection. Riaz Ullah Khan, Xiaosong Zhang, Rajesh Kumar, Hussain Ahmad Tariq. International Computer Conference on Wavelet Active Media Technology and Information Processing, 2017. https://ieeexplore.ieee.org/document/8301487
+- Internet of Things—Smart Traffic Management System for Smart Cities Using Big Data Analytics. Abida Sharif, Jianping Li, Mudassir Khalil, Rajesh Kumar, Muhammad Irfan Sharif, Atiqa Sharif. International Computer Conference on Wavelet Active Media Technology and Information Processing, 2017. https://ieeexplore.ieee.org/document/8301496
+- Malicious URL Detection Using Multi-Layer Filtering Model. Rajesh Kumar, Xiaosong Zhang, Hussain Ahmad Tariq, Riaz Ullah Khan. International Computer Conference on Wavelet Active Media Technology and Information Processing, 2017. https://ieeexplore.ieee.org/document/8301457
+
+### Book chapters (1)
+
+- A Survey of Intelligent Techniques for Android Malware Detection. Rajesh Kumar, Mamoun Alazab, WenYong Wang. Malware Analysis Using Artificial Intelligence and Deep Learning (Springer), 121–162, 2021. https://doi.org/10.1007/978-3-030-62582-5_5
+
+### Other peer-reviewed articles (5)
+
+- Analysis of ResNet and GoogLeNet Models for Malware Detection. Riaz Ullah Khan, Xiaosong Zhang, Rajesh Kumar. Journal of Computer Virology and Hacking Techniques, 15(1), 29–37, 2019. https://doi.org/10.1007/s11416-018-0324-z
+- Simple and Efficient Computational Intelligence Strategies for Effective Collaborative Decisions. Emelia Opoku Aboagye, Rajesh Kumar. Future Internet, 11(1), 24, 2019. https://doi.org/10.3390/fi11010024
+- Evaluating the Performance of Deep Neural Networks for Health Decision Making. Emelia Opoku Aboagye, Gee C. James, Rajesh Kumar. Procedia Computer Science, 131, 866–872, 2018. https://doi.org/10.1016/j.procs.2018.04.288
+- Optimizing a Deep Learning Model in Order to Have a Robust Neural Network Topology. Riaz Ullah Khan, Rajesh Kumar, Nawsher Khan, Xiaosong Zhang, Ijaz Ahad. International Journal of Modeling and Optimization, 8, 2018. http://www.ijmo.org/vol8/639-K0029.pdf
+- Modelling Choice Selection System of a Public Sector General University in Pakistan. R. K. Tharwani, H. N. Nizamani, Q. U. A. Nizamani, Y. Khatari, F. H. Chandio, M. S. Abbasi. Sindh University Research Journal, 2016. https://sujo-old.usindh.edu.pk/index.php/SURJ/article/view/2741
+
+## Student Hub workflows (51)
+
+Free guided workflows to use with any AI assistant.
+
+- [Paper Reading Mentor](https://raja21068.github.io/student-hub/w/paper-reading-mentor.html): Work through one paper's problem, method, evidence and limits, then write your own reading note.
+- [Concept Tutor](https://raja21068.github.io/student-hub/w/concept-tutor.html): Build one concept from what you already know, try it on a new case, then explain it yourself.
+- [Lecture Reader](https://raja21068.github.io/student-hub/w/lecture-reader.html): Go through the slides section by section and turn them into notes you can revise from.
+- [Teach-Back Coach](https://raja21068.github.io/student-hub/w/teach-back-coach.html): Explain a topic in your own words and get a gap report against a clear rubric.
+- [Exam Planner](https://raja21068.github.io/student-hub/w/exam-planner.html): Make a dated revision plan built on practice and recall, sized to the hours you really have.
+- [FYP Planner](https://raja21068.github.io/student-hub/w/fyp-planner.html): Narrow an idea to a project you can finish, with a baseline, a test, risks and milestones.
+- [Coding Error Clinic](https://raja21068.github.io/student-hub/w/coding-error-clinic.html): Reproduce the error, find the cause, make one change and prove it with a test.
+- [Research Gap Evaluator](https://raja21068.github.io/student-hub/w/research-gap-evaluator.html): Challenge a proposed gap, record the searches, and mark it unverified until the evidence is in.
+- [Zero-Budget Research Planner](https://raja21068.github.io/student-hub/w/zero-budget-research-planner.html): Cut a question down to what free data and modest computing can actually test.
+- [Methodology Advisor](https://raja21068.github.io/student-hub/w/methodology-advisor.html): Match a method to your question and fix baselines, variables and analysis before collecting results.
+- [Viva Examiner](https://raja21068.github.io/student-hub/w/viva-examiner.html): Answer one examiner question at a time and get feedback against a stated rubric.
+- [Submission Readiness Checker](https://raja21068.github.io/student-hub/w/submission-readiness-checker.html): Go through your manuscript against the venue's own rules and your claims against your evidence.
+- [Mock Examiner](https://raja21068.github.io/student-hub/w/mock-examiner.html): Answer questions one at a time without help, then see which topics lost marks and why.
+- [Knowledge-Gap Finder](https://raja21068.github.io/student-hub/w/knowledge-gap-finder.html): Work backwards through prerequisites until you find the one that is shaky.
+- [Weekly Planner](https://raja21068.github.io/student-hub/w/weekly-planner.html): Build a week around your real hours, with slack for what goes wrong.
+- [Accountability Coach](https://raja21068.github.io/student-hub/w/accountability-coach.html): Agree one small, checkable action, then report honestly and adjust.
+- [Meeting Preparation](https://raja21068.github.io/student-hub/w/meeting-preparation.html): Turn your week into a short agenda with one decision you need.
+- [Group Project Planner](https://raja21068.github.io/student-hub/w/group-project-planner.html): Split the work into owned tasks with dates, and agree how problems are raised.
+- [Decision Assistant](https://raja21068.github.io/student-hub/w/decision-assistant.html): Name what matters, test each option against it, and find the fact that would change your mind.
+- [Progress Evaluator](https://raja21068.github.io/student-hub/w/progress-evaluator.html): Compare your plan with the evidence of what exists now.
+- [Hallucination Detector](https://raja21068.github.io/student-hub/w/hallucination-detector.html): Break an answer into checkable claims and verify the risky ones.
+- [Claim Verifier](https://raja21068.github.io/student-hub/w/claim-verifier.html): Trace it to the original source and see what it really says.
+- [Output Critic](https://raja21068.github.io/student-hub/w/output-critic.html): Judge it against what you actually asked for.
+- [Independent Thinking Coach](https://raja21068.github.io/student-hub/w/independent-thinking-coach.html): Write your own answer first, then use AI to challenge it.
+- [Skill Builder](https://raja21068.github.io/student-hub/w/skill-builder.html): Write your own reusable instructions and test them on real cases.
+- [Multi-Agent Design Mentor](https://raja21068.github.io/student-hub/w/multi-agent-design-mentor.html): Start with one agent and add more only for a reason you can test.
+- [Code Reviewer](https://raja21068.github.io/student-hub/w/code-reviewer.html): Review a small piece of code, starting with whether it is correct.
+- [Algorithm Tutor](https://raja21068.github.io/student-hub/w/algorithm-tutor.html): Work from a small example by hand to your own code.
+- [Git Mentor](https://raja21068.github.io/student-hub/w/git-mentor.html): Understand the state of your repository before changing it.
+- [Testing Coach](https://raja21068.github.io/student-hub/w/testing-coach.html): Write a few tests that would really catch your mistakes.
+- [Project Planning Mentor](https://raja21068.github.io/student-hub/w/project-planning-mentor.html): Cut it to a small working version, then order the rest.
+- [Feasibility Checker](https://raja21068.github.io/student-hub/w/feasibility-checker.html): Test the data, skills, compute and time before you commit.
+- [Dataset Selector](https://raja21068.github.io/student-hub/w/dataset-selector.html): Compare candidates on fit, licence, quality and size.
+- [Milestone Planner](https://raja21068.github.io/student-hub/w/milestone-planner.html): Work back from the deadline with milestones you can show.
+- [Implementation Mentor](https://raja21068.github.io/student-hub/w/implementation-mentor.html): Take one small step at a time and check it before the next.
+- [Project Evaluator](https://raja21068.github.io/student-hub/w/project-evaluator.html): Measure it against your own goal and a simple baseline.
+- [Idea Explorer](https://raja21068.github.io/student-hub/w/idea-explorer.html): Turn an interest into a few questions you could actually test.
+- [Literature Review Mentor](https://raja21068.github.io/student-hub/w/literature-review-mentor.html): Organise sources by question and write a synthesis in your own words.
+- [Experimental Design Planner](https://raja21068.github.io/student-hub/w/experimental-design-planner.html): Decide hypothesis, comparisons, measures and stopping rule before running.
+- [Outline Mentor](https://raja21068.github.io/student-hub/w/outline-mentor.html): Build an outline from your claim and evidence.
+- [Writing Reviewer](https://raja21068.github.io/student-hub/w/writing-reviewer.html): Find the biggest problems first and fix them yourself.
+- [Equation Explainer](https://raja21068.github.io/student-hub/w/equation-explainer.html): Name each symbol, work a small number example, and say what changes what.
+- [Figure Design Mentor](https://raja21068.github.io/student-hub/w/figure-design-mentor.html): Decide the one message, then choose the chart and labels.
+- [Citation Audit](https://raja21068.github.io/student-hub/w/citation-audit.html): Confirm each source exists and says what you claim.
+- [Reviewer-Response Mentor](https://raja21068.github.io/student-hub/w/reviewer-response-mentor.html): Split comments into points and answer each with what changed.
+- [CV Reviewer](https://raja21068.github.io/student-hub/w/cv-reviewer.html): Match your true experience to one real opportunity.
+- [Portfolio Advisor](https://raja21068.github.io/student-hub/w/portfolio-advisor.html): Choose a few projects and explain each so a stranger understands it.
+- [Interview Simulator](https://raja21068.github.io/student-hub/w/interview-simulator.html): Answer one question at a time and improve with specific feedback.
+- [Scholarship Advisor](https://raja21068.github.io/student-hub/w/scholarship-advisor.html): Check eligibility on official pages and plan each document.
+- [Professor Email Coach](https://raja21068.github.io/student-hub/w/professor-email-coach.html): Write a short, specific email from things you really read.
+- [Career Planner](https://raja21068.github.io/student-hub/w/career-planner.html): Compare a few directions and test them cheaply.
+
+## All main pages
+
+### Start here
+
+- [Student Hub](https://raja21068.github.io/student-hub/index.html): Learn, research, build and evaluate.
+- [Research in practice](https://raja21068.github.io/index.html#research): ResearchLedger, AutoResearch, blockchain-federated CT, FedStream and Multi-Chain explainers, and an optional constrained route challenge.
+- [Resource Library](https://raja21068.github.io/resource-library.html): Teaching materials, research resources, AI toolkit, books, opportunities and interactive learning.
+- [Lecture book PDF downloads](https://raja21068.github.io/lecture-books.html#downloads): Direct links to the 19 lecture books and manuals.
+- [Evaluate evidence and results](https://raja21068.github.io/student-hub/check.html): Assess methods, evidence, assumptions and limitations.
+- [Data & privacy](https://raja21068.github.io/privacy.html)
+- [Which resource should I use?](https://raja21068.github.io/which-resource.html): Common questions about research, writing, AI, courses and funding, each with a short answer and the best free page on this site.
+- [Facts and sources](https://raja21068.github.io/facts.html): Who Dr. Rajesh Kumar is, the figures behind this site, where to check them, and how to cite the work.
+- [Full text version](https://raja21068.github.io/llms-full.txt): Profile, all publications with links, common questions and resources in one plain-text file.
+
+### Research
+
+- [Research Prototypes](https://raja21068.github.io/research.html): Research portfolio, demonstrations and funded projects.
+- [Research Lab](https://raja21068.github.io/Research_Lab/index.html): Interactive demos, software and case studies.
+- [FedStream in 3D](https://raja21068.github.io/fedstream.html): Federated learning on data streams, explained step by step with an interactive 3D diagram.
+- [Multi-Chain in 3D](https://raja21068.github.io/multichain.html): A teaching explainer of a multi-chain blockchain design for sharing data between organisations.
+- [Code](https://raja21068.github.io/code.html): Curated, open-source repositories: AI agents, federated learning, blockchain and security tools.
+- [Real Systems](https://raja21068.github.io/systems.html): University admission, exam and fee systems built 2012-2016, with an interactive database explorer.
+
+### Publications
+
+- [All Publications](https://raja21068.github.io/publications.html): Searchable list of all publications.
+- [Journal Articles](https://raja21068.github.io/journal-papers.html)
+- [Conference Papers](https://raja21068.github.io/conference-papers.html)
+- [Preprints](https://raja21068.github.io/preprints.html)
+- [Book Chapters](https://raja21068.github.io/book-chapter.html)
+- [Patents & Designs](https://raja21068.github.io/patents.html): Granted invention patents.
+
+### Teaching
+
+- [Research Writing Materials](https://raja21068.github.io/research-writing-materials.html): Research-writing lecture outline, LaTeX, academic writing, submissions and response-letter materials.
+- [Paper Writing with AI · Academic Research Skills](https://raja21068.github.io/claude-chatgpt-academic-research-skills/): Ready-made academic research skills.
+
+- [Course Slides](https://raja21068.github.io/course-slides.html): Course slide collections on GitHub (Java, databases, machine learning, big data and more).
+- [Write a Paper](https://raja21068.github.io/write-a-paper.html): A twelve-step, ordered checklist for writing a research paper, with sample files for each step.
+- [Free AI Skills for Research & Teaching](https://raja21068.github.io/toolkit.html): Free, downloadable AI skills for research idea generation, research code, paper writing, peer review (Referee), paper slides, posters, figures, grants, patents, PhD applications, a personal memory system (PersonalOS), a teacher toolkit (rubrics, quizzes, assignment redesign for the AI era, lesson plans, syllabus design, grading consistency, feedback, an AI-use policy, and differentiated/accessible materials), and a student toolkit (a hint-first study tutor, study notes and self-tests, a literature review matrix, and an AI-use disclosure statement).
+- [Which AI for Which Task](https://raja21068.github.io/which-ai.html): A neutral guide to which AI tool fits each research, teaching and study task, with free options first, cautions, and a matching free skill for each task. Checked December 2026.
+- [Use AI Well in 5 Steps](https://raja21068.github.io/use-ai-well.html): A short visual guide to the three common mistakes (no search first, no sample, short vague prompts) and five steps that fix them, with a prompt builder and a printable one-page card.
+- [Learn AI by Watching](https://raja21068.github.io/fast-ai.html): Hub for twenty-nine short guides, each built around a step-by-step simulation of AI doing a real task.
+- [Make and Edit Images with AI](https://raja21068.github.io/ai-pictures.html): Remove and replace backgrounds, change one part of a photo with a keep clause, design a logo as a vector, clothes on a model, posts with correct text, a consistent brand look.
+- [Make Paper Figures with AI](https://raja21068.github.io/ai-figures.html): Journal-safe figures: charts as code from data, editable method diagrams, flowcharts, graphical abstracts, animated figures, and what journals allow.
+- [Make a Video with AI](https://raja21068.github.io/ai-video-make.html): Everyday videos from the clips on your phone: daily vlogs, trip recaps, birthday montages, cooking reels, product videos, pet videos, faceless story channels; and letting Claude Code edit locally with ffmpeg and Whisper from a sample video.
+- [Edit a Video with AI](https://raja21068.github.io/ai-video.html): Cut ums and silences, auto captions, long video to Shorts, clean bad sound, remove the background, cut to the music beat.
+- [Prompt Simulator](https://raja21068.github.io/prompt-sim.html): Switch the six parts of a prompt on and off and watch a simulated answer improve, for six everyday tasks.
+- [Get It Right in One or Two Tries](https://raja21068.github.io/prompt-ways.html): Eight ways to prompt with a reference (search for examples first, your own sample, top websites, papers, an image, logos, questions first, improve my prompt), with a real logo demo and a question answered from PubMed papers.
+- [Hand Off a Task and Schedule It](https://raja21068.github.io/ai-tasks.html): Write a task once as a 4-part brief and let ChatGPT Scheduled tasks or Claude run it weekly.
+- [Automate Your PC, Control It From Your Phone](https://raja21068.github.io/ai-automate.html): Claude Code + PersonalOS + Aside Browser on your PC, driven from your phone with Remote Control.
+- [Check What AI Tells You](https://raja21068.github.io/ai-check.html): Five two-minute checks that catch made-up facts, fake references and wrong numbers; prompts that make the AI check itself.
+- [Write and Edit in Your Own Voice with AI](https://raja21068.github.io/ai-write.html): Edit instead of rewrite, give writing samples, hard emails, posts, shortening and translation.
+- [Study with AI, Without Cheating](https://raja21068.github.io/ai-study.html): Students: explain, quiz, feedback and study plans with AI as a tutor. Teachers: AI policies, why detectors fail, grading the process.
+- [Get a Job with AI](https://raja21068.github.io/ai-job.html): Match a CV honestly to each job, short cover letters, company research and interview practice by voice.
+- [Make Slides with AI](https://raja21068.github.io/ai-slides.html): From a document to a clear deck: outline first, one idea per slide, template, speaker notes; Gamma, Copilot, Canva, Claude.
+- [Spreadsheets with AI](https://raja21068.github.io/ai-sheets.html): Formulas from plain words, fixing errors, cleaning data, summaries and charts in Excel and Google Sheets.
+- [Build a Website or App Without Coding](https://raja21068.github.io/ai-build-app.html): Plan, build one screen at a time, add data and login, test and publish, with a security checklist.
+- [Stay Safe from AI Scams and Protect Your Data](https://raja21068.github.io/ai-safe.html): Family code word and call-back rules against voice-clone calls, deepfake video calls, phishing, fake photos; privacy settings.
+- [Ask AI About Your Health, Safely](https://raja21068.github.io/ai-health.html): Understand test results, symptoms and medicine leaflets and prepare questions for a doctor, with your name removed and warning signs first.
+- [Read Contracts, Leases and Official Letters with AI](https://raja21068.github.io/ai-letters.html): Plain key points, risky clauses and a polite reply for leases, phone contracts, official letters and forms.
+- [Research Anything Properly with AI](https://raja21068.github.io/ai-research.html): Search mode, deep research and your own files; a research brief; checking sources for purchases, business ideas, topics and claims.
+- [Money at Home: Budgets and Bills with AI](https://raja21068.github.io/ai-money.html): A budget from a statement with account numbers removed, bills explained, forgotten subscriptions, saving goals; no investment tips.
+- [Run Your Small Shop with AI](https://raja21068.github.io/ai-shop.html): Customer replies from your own price list, invoices, bookkeeping from receipt photos, review replies and a week of posts.
+- [Plan a Trip with AI](https://raja21068.github.io/ai-trip.html): A relaxed day-by-day plan, checking invented places against official sites, packing, and camera and voice on the trip.
+- [Translate and Learn a Language with AI](https://raja21068.github.io/ai-language.html): Camera translation, two-way voice interpreting, writing in the right tone and a daily speaking tutor.
+- [AI for Your Parents: A 20-Minute Setup](https://raja21068.github.io/ai-parents.html): Set up voice-first AI for an older parent: big text, camera for letters and medicines, scam rules and a printable card.
+- [Beyond the Chat Box](https://raja21068.github.io/ai-features.html): Where to click for the ChatGPT and Claude features most people never use: projects, memory, connectors, skills and plugins, deep research, voice with camera, files and data, scheduled tasks, small apps.
+- [Build an AI Agent for One Job](https://raja21068.github.io/ai-agents.html): The six parts of an agent, three ways to build one, and eight ready job cards: support, inbox, research digest, lead follow-up, social posts, teaching assistant, meeting notes, invoices.
+- [Find Customers and Collaborators with an AI Agent](https://raja21068.github.io/ai-outreach.html): An agentic browser researches public posts and drafts personal notes; you send them yourself, within LinkedIn rules.
+- [Aside Browser](https://raja21068.github.io/aside-browser.html): A third-party AI browser (not my own tool) that can act inside logged-in websites. What it is, use cases for researchers and teachers, cautions, and how to connect it to Claude Code.
+- [Class Video Library](https://raja21068.github.io/teaching.html): Recorded lectures with slides and code.
+
+### About
+
+- [Bio](https://raja21068.github.io/about.html): Research aim, experience and education.
+- [Talks & Awards](https://raja21068.github.io/talks.html)
+- [Collaborate](https://raja21068.github.io/collaborate.html): How to work together on papers and projects.
+- [Contact](https://raja21068.github.io/contact.html)
+- [News](https://raja21068.github.io/news.html): Recent papers, preprints and releases.
+
+### Optional
+
+- [Books for Life](https://raja21068.github.io/books.html): Free books with a page-by-page reader.
+- [Lecture Books & Lab Manuals](https://raja21068.github.io/lecture-books.html): Python, machine learning, NLP and intelligent systems.
+
+### Discover & Solve
+- [Discover and Solve](https://raja21068.github.io/solve.html): Pick your problem, not a course. Ten real problems (research, statistics, AI at work, careers, publishing, small business, learning paths, reproducibility, coding, checking AI answers), each with research evidence, a route through existing guides, tools, a privacy warning, how to check the result and a starter prompt.
+- [Statistics Clinic](https://raja21068.github.io/stats-clinic.html): Answer up to five questions and get the right statistical test, its assumptions, code for Python, R and SPSS, and a real worked analysis.
+- [Research Workbench](https://raja21068.github.io/research-workbench.html): Seven stages from topic to research gap: a question builder with a search string, a literature matrix of six real PubMed papers, gap finding, method choice, and free Excel, CSV and Word templates.
+- [Brand & Website Studio](https://raja21068.github.io/brand-studio.html): Make a brand kit, a product motion video and a one-page website with Claude from one business description; a real worked example, paid tools compared, starter prompts and checks.
+- [Find my path](https://raja21068.github.io/find-path.html): Three taps (who you are, what you want, how much time) give a personal 3-step path through the free guides and tools.
+- [Free resources](https://raja21068.github.io/free-resources.html): Five one-page cheat sheets (prompts, checking AI answers, statistics test, research question, safe sharing), research templates, books, courses and tools, all free.
+
+### Student wellbeing
+
+- [Workout](https://raja21068.github.io/workout/)
+- [Meditation & Yoga](https://raja21068.github.io/yoga/)
+- [Relaxing Music](https://raja21068.github.io/music/)
+- [Skincare](https://raja21068.github.io/skin/)
+- [Healthy Lifestyle](https://raja21068.github.io/health/)

@@ -1,0 +1,34 @@
+{
+ "checked": "2026-12-23",
+ "groups": [
+  {"id": "research", "title": "Research", "items": [
+   {"q": "How do I find a research gap?", "a": "Turn your topic into one question, search for the closest studies, compare them in a table, and look for what they leave open. The Research Workbench takes you through seven stages, with free Excel, CSV and Word templates.", "links": [["research-workbench.html", "Research Workbench"], ["student-hub/w/research-gap-evaluator.html", "Research Gap Evaluator"]]},
+   {"q": "How do I read a research paper I do not understand?", "a": "Work through its problem, method, evidence and limits one at a time, then write your own note. The Paper Reading Mentor gives you a workflow file to use with the AI you already have.", "links": [["student-hub/w/paper-reading-mentor.html", "Paper Reading Mentor"]]},
+   {"q": "Which statistical test should I use?", "a": "It depends on your question, the type of data, the number of groups and whether measurements are paired. The Statistics Clinic asks up to five questions, then shows a test, its assumptions, and code for Python, R and SPSS.", "links": [["stats-clinic.html", "Statistics Clinic"]]},
+   {"q": "Can I do research with no budget and no GPU?", "a": "Often yes, if you cut the question down to what free data and modest computing can test. The planner helps you check this before you start.", "links": [["student-hub/w/zero-budget-research-planner.html", "Zero-Budget Research Planner"], ["student-hub/resources.html", "Free research resources"]]},
+   {"q": "How do I choose a dataset?", "a": "Check availability, licence, quality and fit with your question before you build anything.", "links": [["student-hub/w/dataset-selector.html", "Dataset selector and finder"]]}
+  ]},
+  {"id": "writing", "title": "Writing and publishing", "items": [
+   {"q": "How do I write a research paper step by step?", "a": "Follow an ordered path from idea to submission instead of starting with the introduction. The guide has twelve steps, with sample files.", "links": [["write-a-paper.html", "Write a Paper"], ["research-writing-materials.html", "Research writing materials and LaTeX files"]]},
+   {"q": "How do I reply to journal reviewers?", "a": "Answer every comment, say what you changed and where, and explain politely when you disagree. The mentor helps you plan each reply.", "links": [["student-hub/w/reviewer-response-mentor.html", "Reviewer-Response Mentor"]]},
+   {"q": "How do I check that my citations are real?", "a": "Look up every reference, confirm that it exists, and check that it supports the sentence that cites it. AI tools can invent references, so do this for all of them.", "links": [["student-hub/w/citation-audit.html", "Citation audit"], ["ai-check.html", "Check What AI Tells You"]]},
+   {"q": "How do I prepare for my viva or thesis defence?", "a": "Practise answering one question at a time and get feedback against a clear rubric.", "links": [["student-hub/w/viva-examiner.html", "Viva Examiner"]]}
+  ]},
+  {"id": "ai", "title": "Learning and using AI", "items": [
+   {"q": "Which AI tool should I use for my task?", "a": "Choose by task, and try the free option first. The guide compares tools for research, teaching and study, with cautions for each. It was last checked in December 2026.", "links": [["which-ai.html", "Which AI for Which Task"]]},
+   {"q": "How do I learn to use AI from the beginning?", "a": "Watch a task being done, then try it yourself. The 29 short guides each show AI doing one real task step by step.", "links": [["fast-ai.html", "Learn AI by Watching"], ["use-ai-well.html", "Use AI Well in 5 Steps"]]},
+   {"q": "How do I check whether an AI answer is correct?", "a": "Check facts, references and numbers against an independent source before you rely on them. The guide gives five two-minute checks.", "links": [["ai-check.html", "Check What AI Tells You"], ["student-hub/check.html", "Evaluate evidence and results"]]},
+   {"q": "How can I study with AI without cheating?", "a": "Ask for hints, questions and feedback, not finished answers, and follow your course's rules on AI.", "links": [["ai-study.html", "Study with AI, Without Cheating"], ["student-hub/log.html", "My AI-use log"]]},
+   {"q": "Where can I get free AI skills for research and teaching?", "a": "The toolkit has downloadable skills for research ideas, code, paper writing, review, slides and teaching.", "links": [["toolkit.html", "Free AI Skills for Research & Teaching"]]}
+  ]},
+  {"id": "teaching", "title": "Courses, books and teaching", "items": [
+   {"q": "Where can I find free lecture books and lab manuals?", "a": "There are 19 lecture books and lab manuals as free PDFs, on subjects such as Python, machine learning and NLP.", "links": [["lecture-books.html", "Lecture books and lab manuals"]]},
+   {"q": "Where can I find course slides and recorded classes?", "a": "The course page links the slide collections, and the video library has recorded lectures with slides and code.", "links": [["course-slides.html", "Course slides"], ["teaching.html", "Class Video Library"]]},
+   {"q": "What is federated learning?", "a": "It is a way to train one model across several organisations or devices without collecting their raw data in one place: each trains locally and shares model updates or summaries. That lowers data exposure but does not guarantee privacy by itself.", "links": [["fedstream.html", "FedStream in 3D"], ["Research_Lab/case-studies/blockchain-federated-ct.html", "Blockchain-federated CT case study"]]}
+  ]},
+  {"id": "career", "title": "Funding and career", "items": [
+   {"q": "How do I find a scholarship without paying an agent?", "a": "Search official sources yourself and check every deadline and rule on the provider's own page. The finder takes you through it in three steps.", "links": [["student-hub/career.html#finder", "Scholarship and funding finder"], ["study-abroad.html", "Study abroad, step by step"]]},
+   {"q": "How do I email a professor about research?", "a": "Keep it short and specific, and mention a piece of their work that you have actually read.", "links": [["student-hub/w/professor-email-coach.html", "Professor email coach"]]}
+  ]}
+ ]
+}

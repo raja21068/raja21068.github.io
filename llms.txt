@@ -11,6 +11,9 @@
 - [Lecture book PDF downloads](https://raja21068.github.io/lecture-books.html#downloads): Direct links to the 19 lecture books and manuals.
 - [Evaluate evidence and results](https://raja21068.github.io/student-hub/check.html): Assess methods, evidence, assumptions and limitations.
 - [Data & privacy](https://raja21068.github.io/privacy.html)
+- [Which resource should I use?](https://raja21068.github.io/which-resource.html): Common questions about research, writing, AI, courses and funding, each with a short answer and the best free page on this site.
+- [Facts and sources](https://raja21068.github.io/facts.html): Who Dr. Rajesh Kumar is, the figures behind this site, where to check them, and how to cite the work.
+- [Full text version](https://raja21068.github.io/llms-full.txt): Profile, all publications with links, common questions and resources in one plain-text file.
 
 ## Research
 

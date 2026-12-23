@@ -1,5 +1,6 @@
 """Writes study-abroad.html: one path from "what can I apply for?" to the documents.
 Header and footer come from fast-ai.html. Pictures: tools/render_art.py. Run: python tools/build_abroad.py"""
+import jsonld
 from build_hub import ROOT, SITE, chrome, e, write
 
 TITLE = "Study abroad, step by step"
@@ -96,6 +97,7 @@ def build(root=ROOT):
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/site-nav.css">
 <link rel="stylesheet" href="assets/abroad.css">
+{jsonld.script(url, TITLE, DESC, "CollectionPage")}
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to main content</a>

@@ -1,5 +1,6 @@
 """Writes tools.html (useful links for students). Header and footer come from fast-ai.html.
 Run: python tools/build_tools.py"""
+import jsonld
 from build_hub import ROOT, SITE, chrome, e, write
 
 # (id, tab name, [(name, url, one line)])
@@ -103,6 +104,7 @@ def build(root=ROOT):
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/site-nav.css">
 <link rel="stylesheet" href="assets/tools.css">
+{jsonld.script(url, TITLE, DESC, "CollectionPage")}
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to main content</a>

@@ -13,7 +13,9 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://raja21068.github.io/"
+import jsonld  # noqa: E402  (same folder)
+
+SITE = jsonld.SITE
 HUB = "student-hub/"
 TEMPLATE = "fast-ai.html"
 REQUIRED = ("id", "title", "action", "student_problem", "category", "academic_stages", "description", "tags",
@@ -75,9 +77,10 @@ def chrome(root, up):
     end = t.index("</footer>") + len("</footer>")
     script = re.search(r"<script>\s*\(function\(\)\{\s*var btn=.*?</script>", t[end:], re.S).group(0)
     # hub file names (index, research) must not light up the root pages' menu entries
-    script = re.sub(r"var here=.*?;\n", "var here='student-hub/index.html';\n", script, count=1)
+    script = re.sub(r"var here=.*?;\n", "var here='student-hub/index.html';\n" if up else "var here='-';\n", script, count=1)
     header = header.replace(' class="active" aria-current="page">Watch AI<', '>Watch AI<')
-    header = header.replace('href="cn-contact.html" lang="zh"', 'href="cn.html" lang="zh"')
+    if up:
+        header = header.replace('href="cn-contact.html" lang="zh"', 'href="cn.html" lang="zh"')
     return relink(header, up), relink(t[start:end], up), script
 
 
@@ -133,6 +136,12 @@ def page(root, rel, title, desc, body, crumbs):
         extra_js += f'\n<script defer src="{hub}assets/research.js"></script>'
     if 'id="sh-zero"' in body:
         extra_js += f'\n<script defer src="{hub}assets/zero.js"></script>'
+    trail_ld = [(n, SITE + HUB + ("" if h == "index.html" else h)) for n, h in crumbs or ()]
+    if rel.startswith(HUB + "w/"):
+        kind, more = "LearningResource", {"isAccessibleForFree": True, "learningResourceType": "Guided workflow"}
+    else:
+        kind, more = ("WebPage" if rel.endswith(("log.html", "workspace.html")) else "CollectionPage"), {}
+    ld = jsonld.script(url, title, desc, kind, trail_ld, **more)
     social = "".join(f'<meta property="{k}" content="{e(v)}">\n' for k, v in (
         ("og:type", "website"), ("og:title", full), ("og:description", desc), ("og:url", url),
         ("og:image", SITE + "brand-banner.jpg")))
@@ -154,6 +163,7 @@ def page(root, rel, title, desc, body, crumbs):
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="{up}assets/site-nav.css">
 <link rel="stylesheet" href="{hub}assets/hub.css">
+{ld}
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to main content</a>
