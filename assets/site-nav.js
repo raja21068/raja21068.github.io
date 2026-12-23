@@ -80,7 +80,7 @@
   sheet.setAttribute('aria-labelledby', 'bn-title'); sheet.tabIndex = -1;
   sheet.innerHTML = '<div class="grab" aria-hidden="true"></div><header><h2 id="bn-title">' + T.menu + '</h2>' +
     '<button type="button" class="x" aria-label="' + T.close + '">&times;</button></header>' +
-    (zh ? '' : '<p class="grp">Student Hub</p><ul>' + li('student-hub/index.html', 'Find help for your problem') + li('student-hub/learn.html', 'Study &amp; Learn') + li('student-hub/research.html', 'Research') + li('student-hub/build.html', 'Build') + li('student-hub/check.html', 'Evaluate') + li('student-hub/resources.html', 'Resources') + li('resource-library.html', 'Resource Library') + li('student-hub/workspace.html', 'My Workspace') + li('student-hub/career.html#scholarships', 'Free scholarship finder') + li('student-hub/career.html#grants', 'Funding finder') + li('study-abroad.html', 'Study abroad') + li('student-hub/w/zero-budget-research-planner.html#sh-zero', 'Zero-budget research') + li('student-hub/w/dataset-selector.html#sh-dataset', 'Dataset finder') + li('student-hub/write.html', 'Write &amp; publish') + li('student-hub/challenges.html', 'Verification lab') + '</ul>') +
+    (zh ? '' : '<p class="grp">Student Hub</p><ul>' + li('student-hub/index.html', 'Find help for your problem') + li('student-hub/learn.html', 'Study &amp; Learn') + li('student-hub/research.html', 'Research') + li('student-hub/build.html', 'Build') + li('student-hub/check.html', 'Evaluate') + li('student-hub/resources.html', 'Student templates') + li('resource-library.html', 'Resource Library') + li('student-hub/workspace.html', 'My Workspace') + li('student-hub/career.html#scholarships', 'Free scholarship finder') + li('student-hub/career.html#grants', 'Funding finder') + li('study-abroad.html', 'Study abroad') + li('student-hub/w/zero-budget-research-planner.html#sh-zero', 'Zero-budget research') + li('student-hub/w/dataset-selector.html#sh-dataset', 'Dataset finder') + li('student-hub/write.html', 'Write &amp; publish') + li('student-hub/challenges.html', 'Verification lab') + '</ul>') +
     (zh ? '' : '<p class="grp">' + T.gResearch + '</p><ul>' +
       li('research.html', 'Research portfolio') + li('research.html#projects', 'Funded Projects') + li('Research_Lab/index.html', T.rl) + li('fedstream.html', 'FedStream in 3D') +
       li('multichain.html', 'Multi-Chain in 3D') + li('code.html', 'Code') + li('systems.html', 'Real Systems') + '</ul>') +
@@ -88,7 +88,7 @@
       li('course-slides.html', 'Course Slides') + li('write-a-paper.html', 'Write a Paper') + li('toolkit.html', 'Free AI Skills for Research &amp; Teaching') +
       li('teaching.html', 'Class Video Library') +
       liExt('https://raja21068.github.io/learn.ai/', 'Learn.AI') +
-      liExt('https://raja21068.github.io/claude-chatgpt-academic-research-skills', 'Paper Writing with AI · Academic Research Skills') + li('research-writing-materials.html', 'Research Writing Materials') + '</ul>') +
+      liExt('https://raja21068.github.io/claude-chatgpt-academic-research-skills', 'Paper Writing with AI · Academic Research Skills') + li('research-writing-materials.html', 'Research Writing Materials') + li('research-workbench.html', 'Research Workbench') + '</ul>') +
     (zh ? '' : '<p class="grp">Learn AI by Watching</p><ul>' + li('fast-ai.html', 'All 29 guides') + li('tools.html', 'Useful websites') + '</ul>') +
     '<p class="grp">' + T.group1 + '</p><ul>' + li('about.html', T.about) + (zh ? '' : li('about.html#experience', 'Experience &amp; Education')) + (zh ? li('teaching.html', T.teaching) : '') + li('collaborate.html', T.collab) +
     li('talks.html', T.talks) + (zh ? '' : li('books.html', 'Books for life') + li('lecture-books.html', 'Lecture books &amp; lab manuals')) + li('news.html', T.news) + li('contact.html', T.contact) + '</ul>' +
@@ -149,12 +149,17 @@
   var root = new URL('../', base).href;
   var zh = /^zh/i.test(document.documentElement.lang || '');
   function ready(fn){ if (document.body) fn(); else document.addEventListener('DOMContentLoaded', fn); }
+  var searchLoading=false;
   function open(){
     if (window.SiteSearch) { window.SiteSearch.open(); return; }
-    var s = document.createElement('script'); s.src = root + 'assets/search.js'; document.head.appendChild(s);
+    if(searchLoading)return;searchLoading=true;
+    var s=document.createElement('script');s.src=root+'assets/search.js';
+    s.onload=function(){searchLoading=false;};
+    s.onerror=function(){searchLoading=false;s.remove();};
+    document.head.appendChild(s);
   }
   ready(function(){
-    var wrap = document.querySelector('.site-header .wrap'); if (!wrap || wrap.querySelector('.nav-search')) return;
+    var wrap=document.querySelector('.site-header .wrap, .site-header .header-row, .cs-header .wrap'); if(!wrap||wrap.querySelector('.nav-search'))return;
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = root + 'assets/search.css'; document.head.appendChild(l);
     var b = document.createElement('button'); b.type = 'button'; b.className = 'nav-search'; b.setAttribute('aria-label', zh ? '搜索网站' : 'Search the site');
     b.innerHTML = '<i class="fas fa-search" aria-hidden="true"></i><span>' + (zh ? '搜索' : 'Search') + '</span><kbd>/</kbd>';
@@ -184,4 +189,29 @@
     }).catch(function () {});
   }
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+})();
+
+/* V4: Books remains in the menu, grouped under Resources. English only. */
+(function(){
+  'use strict';
+  var script=document.currentScript,root=new URL('../',script?script.src:location.href).href;
+  function go(){
+    if(/^zh/i.test(document.documentElement.lang||''))return;
+    var menu=document.getElementById('mega-books');if(!menu)return;
+    var trigger=menu.parentElement.querySelector('.mega-trigger'),grid=menu.querySelector('.mega-grid');
+    if(trigger)Array.prototype.forEach.call(trigger.childNodes,function(n){if(n.nodeType===3&&n.nodeValue.indexOf('Books')!==-1)n.nodeValue=n.nodeValue.replace('Books','Resources');});
+    if(!grid)return;
+    var here=location.pathname.split('/').pop()||'index.html';
+    function add(path,label,desc,icon){
+      if(Array.from(grid.querySelectorAll('a')).some(function(x){return x.href===root+path;}))return;
+      var a=document.createElement('a');a.className='mega-item';a.href=root+path;
+      var i=document.createElement('i');i.className='fas fa-'+icon;i.setAttribute('aria-hidden','true');
+      var sp=document.createElement('span'),b=document.createElement('b'),small=document.createElement('small');
+      b.textContent=label;small.textContent=desc;sp.append(b,small);a.append(i,sp);grid.prepend(a);
+    }
+    add('free-resources.html','Free downloads','Cheat sheets, templates and reference materials.','folder-open');
+    add('resource-library.html','Resource Library','Search courses, books, research tools and writing resources.','layer-group');
+    if(['resource-library.html','free-resources.html'].indexOf(here)!==-1&&trigger){trigger.classList.add('active');trigger.setAttribute('aria-current','page');}
+  }
+  if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
 })();

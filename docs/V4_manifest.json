@@ -1,0 +1,126 @@
+{
+  "base_commit": "343294d3fca7fc1a2b36c3a12a5879bc46b82cfb",
+  "base_repository": "raja21068/raja21068.github.io",
+  "files": [
+    {
+      "path": "Research_Lab/case-studies/autoresearch.html",
+      "action": "replace",
+      "base_sha256": "bea806be2cd62a6b5b5eb7554ba76c3b9c83daa9745967c4b123c6a3eb608ff4",
+      "v4_sha256": "efeab7baf510319e96f22ec1485d504dac5b163481b7584bbf736cd379a4c428"
+    },
+    {
+      "path": "Research_Lab/case-studies/blockchain-federated-ct.html",
+      "action": "replace",
+      "base_sha256": "94002d8661eed9ee19a854676111c0b256eee7e3529b8cc119bedd0c295da6d0",
+      "v4_sha256": "84971b4a55fd244fb8ab31afb3542db065ebfb966f4833988c1d1433c765bb88"
+    },
+    {
+      "path": "assets/home-v3.css",
+      "action": "replace",
+      "base_sha256": "d9d5acd1c63450c1f06db9f30a5d205b46d20803c71d0506b772f827afe1ecff",
+      "v4_sha256": "b83fc0f74b5650e0a97ab170a32722335874cff4916213e42ceed152564d9f64"
+    },
+    {
+      "path": "assets/search-index.json",
+      "action": "replace",
+      "base_sha256": "f60aaeeaa8b1b57d00a5a54d108d597d1d8dfe1ae73638c7ebc1858424050a1e",
+      "v4_sha256": "f1b9e730a878d621a34e5bfe38cbcd704c0f37b075c6344505c6a54701e6fd79"
+    },
+    {
+      "path": "assets/search.css",
+      "action": "replace",
+      "base_sha256": "905069ea0412a2ee8f173f5dc66afed3500661a0d63269b3678d5be307f0abcf",
+      "v4_sha256": "5ca7ac81ec7baba74f18159f0fb4e6fa8d85bb5b6fc837f3b82dd148dd7b2c15"
+    },
+    {
+      "path": "assets/search.js",
+      "action": "replace",
+      "base_sha256": "b41f37dc03f5cdf9305dbca921063f56a73dacc1626af49a53a4857569298842",
+      "v4_sha256": "e3b6513fefa800d7ff68115fcb97be335058ae58fc5fb44f316672f2d02c6b25"
+    },
+    {
+      "path": "assets/site-nav.js",
+      "action": "replace",
+      "base_sha256": "597814b2c80dd550ddcef8ebd765ce504e9e48cc2ec7041681952417c98bc2fe",
+      "v4_sha256": "03d571f9d360358b7ccd246a7e6731a94b0e85ccabca7faab53799122b56cfd8"
+    },
+    {
+      "path": "assets/updated.json",
+      "action": "replace",
+      "base_sha256": "f76f2dd60626b7203fb071f764d11a80236731760fd1777792ad008360417565",
+      "v4_sha256": "13379b57adbd1f3971a1350fc4ee9e20176c8a1c9165da84ad4e9034272171c1"
+    },
+    {
+      "path": "fast-ai.html",
+      "action": "replace",
+      "base_sha256": "781813263b391e2d20d0db2d71607d4d0ff15c54401756ede69e8f75d693e83c",
+      "v4_sha256": "10392cdcb8cd62548389f709e97b96806e077b960b97f027f995ea9428bb312d"
+    },
+    {
+      "path": "index.html",
+      "action": "replace",
+      "base_sha256": "c093ceecb3df07d353bd143ac83e7eb729c9d443c18ea58d6203543b6e143cab",
+      "v4_sha256": "085a0be0b1e0e3506cb8d6f2b2a43da232477b9b6847981996e163bb4c0318bd"
+    },
+    {
+      "path": "llms.txt",
+      "action": "replace",
+      "base_sha256": "53536ef1994836c5af2aeaa66327d2fc8c201bd1a10b8773baed7668f5d37da3",
+      "v4_sha256": "aa5222f2df9b86eb1e111d0d9029466b98eb3e31d77bf05924d5fa020744c372"
+    },
+    {
+      "path": "refined.css",
+      "action": "replace",
+      "base_sha256": "924cf7f3c979415eef3d8eb97297c4413fd6b4f7789277f1689fdc47d64482ba",
+      "v4_sha256": "c27b0721a56e4fb6123ff9d11df36682ee9990ef19a428913999bbb0251c8af9"
+    },
+    {
+      "path": "research-workbench.html",
+      "action": "replace",
+      "base_sha256": "070f125ab7b926c84ee9b779f5e70941ba5c4f69ddb0a056faa6230372182d29",
+      "v4_sha256": "feae45eee6386725f9dea490b52d1813805226582492702596aad21cfa6e194f"
+    },
+    {
+      "path": "research-writing-materials.html",
+      "action": "replace",
+      "base_sha256": "a39b51a2d004fdb10f5237989bee240228a0982a461376cd8e4e9b92a78bec76",
+      "v4_sha256": "5e62c16c8dcea5c9ff6d3480f64eb5543494affcb1c32d8debe5f736f09a408d"
+    },
+    {
+      "path": "research.html",
+      "action": "replace",
+      "base_sha256": "1a2bf2bcef52cc0955d4eb5852301430af3b2703c98d2c9f8a7b2915ed023261",
+      "v4_sha256": "55cfbf79a264cf6c6545128aea2e804d4bdf7c4f79909a818ecaa13217937279"
+    },
+    {
+      "path": "resource-library.html",
+      "action": "replace",
+      "base_sha256": "cce2ec191fb820b5f2490326ae065f7874d34c44cd430cc04bf26d3a01a77599",
+      "v4_sha256": "a586d69a6b4299bd0eda901c0c8ad9db6dc0249608e534fb0e499c1d5c8de335"
+    },
+    {
+      "path": "sitemap.xml",
+      "action": "replace",
+      "base_sha256": "aff0ae005f6af4f5b8d9db65938349bb404a1881bfa570c93dbc8ac62a323631",
+      "v4_sha256": "0c2c3cb7d5bf52cba29f9204267cb9b3daef87e7d75063eb6cecccf4060d028d"
+    },
+    {
+      "path": "student-hub/index.html",
+      "action": "replace",
+      "base_sha256": "87803861b740aa598e6826ad57879a652cf946805524def29542ce801985be35",
+      "v4_sha256": "4f4099812154036c3fea11f840bf2a5c87dacb0ae484013852d4f019cabc111a"
+    },
+    {
+      "path": "tests/v4_search_smoke.js",
+      "action": "add",
+      "base_sha256": null,
+      "v4_sha256": "a1fb2a91e66b3f265a7298a7e7156b658e63c55d8498d5aca3f0108e2e2a079e"
+    },
+    {
+      "path": "write-a-paper.html",
+      "action": "replace",
+      "base_sha256": "dce57645bdcd6ea09120b23c8457b76b36963a3dd0c3d5b1bf41e54037dbf73e",
+      "v4_sha256": "f612a923f464f6ba0baeacbfacd935a130312fc707b1f0ffa5d73a8bb41aca89"
+    }
+  ]
+}

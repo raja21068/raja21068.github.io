@@ -1,6 +1,6 @@
 # Dr. Rajesh Kumar — From Research to Practice
 
-> A practical AI and research learning platform for students and early-career researchers. Learn, research, build and evaluate using real examples.
+> A practical AI and research learning platform for students and early-career researchers. Learn, research, build, evaluate and share using real examples, while prioritizing wellbeing.
 > Postdoctoral researcher at Beihang University. Research in federated learning, privacy-preserving and healthcare AI, blockchain, medical imaging, cybersecurity and agentic AI. This site also hosts free teaching material and AI skills for academic research.
 
 ## Start here

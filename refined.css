@@ -467,3 +467,17 @@ h1.as-h2{font-size:clamp(36px,4.6vw,56px);font-weight:800;line-height:1.05}
   #mega-research .mega-item,#mega-teaching .mega-item,#mega-about .mega-item{padding:10px 9px;gap:11px}
   #mega-research .mega-grid,#mega-teaching .mega-grid,#mega-about .mega-grid{align-content:start;gap:5px 15px}
 }
+
+/* V4 reusable journey rail; does not alter the theme or existing application internals. */
+.v4-journey{padding:19px 0 21px;border-block:1px solid var(--line);background:var(--paper)}
+.v4-journey-wrap{display:grid;grid-template-columns:minmax(125px,.58fr) minmax(0,2.42fr);gap:19px;align-items:center}
+.v4-journey-wrap>strong{font:700 1rem/1.35 var(--sans);color:var(--ink)}
+.v4-journey-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.v4-journey-links>a{position:relative;display:flex;flex-direction:column;justify-content:center;padding:12px 28px 12px 12px;color:var(--ink);text-decoration:none;min-width:0;border:1px solid var(--line);border-radius:10px;background:#fff}
+.v4-journey-links>a>span{font:700 .89rem/1.35 var(--sans)}
+.v4-journey-links>a>small{font:400 .77rem/1.4 var(--sans);color:var(--muted);margin-top:5px}
+.v4-journey-links>a>i{position:absolute;right:10px;top:14px;color:#1E6F6B;font-size:.72rem}
+.v4-journey-links>a:hover{border-color:#1E6F6B}
+.v4-journey a:focus-visible,.v3-home a:focus-visible,.site-header a:focus-visible,.site-header button:focus-visible{outline:3px solid #1E6F6B;outline-offset:4px}
+@media(max-width:900px){.v4-journey-wrap{grid-template-columns:1fr;gap:10px}}
+@media(max-width:620px){.v4-journey-links{grid-template-columns:1fr}.v4-journey-links>a{padding:12px 28px 12px 12px}}
