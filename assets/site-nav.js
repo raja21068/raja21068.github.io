@@ -36,11 +36,66 @@
   else if (base === 'index.html') tab = 'home';
   else if (base === 'research.html') tab = 'research';
   else if (/^(publications|journal-papers|conference-papers|other-articles|book-chapter|preprints|patents|news)\.html$/.test(base)) tab = 'papers';
-  if (!zh) {
-    if (inHub || /^(study-abroad|ai-job|auto-apply)\.html$/.test(base)) tab = 'hub';
-    else if (inLab || tab === 'papers' || tab === 'research' || /^(fedstream|multichain|code|systems|find-the-way)\.html$/.test(base)) tab = 'research';
-    else if (/^(fast-ai|ai-.+|toolkit|teaching|course-slides|write-a-paper|use-ai-well|which-ai|prompt-.+|research-workbench|stats-clinic)\.html$/.test(base)) tab = 'learn';
-  }
+  /* The one list of menu links for English pages: desktop menus and the phone "More" menu both use it.
+     Each menu: [id of the desktop panel, name, links]; each link: [address, name, short help, icon]. */
+  var MENU = [
+    ['mega-hub', 'Scholarships &amp; Jobs', [
+      ['student-hub/index.html', 'Choose your goal', 'Start with the problem you need to solve.', 'compass'],
+      ['student-hub/career.html#scholarships', 'Scholarship finder', 'Find funding you can apply for yourself.', 'graduation-cap'],
+      ['student-hub/career.html#grants', 'Funding and grants', 'Research, travel and project funding.', 'hand-holding-usd'],
+      ['student-hub/w/professor-email-coach.html', 'Email a professor', 'Write a short, honest first email.', 'envelope'],
+      ['study-abroad.html', 'Study abroad', 'The steps from choice to application.', 'globe'],
+      ['ai-job.html#job-finder', 'Job and internship finder', 'Search for roles and prepare your application.', 'briefcase'],
+      ['auto-apply.html', 'Auto-apply guide', 'Use an AI browser, with your review.', 'paper-plane'],
+      ['student-hub/workspace.html', 'My Workspace', 'Your saved notes and progress.', 'folder-open']]],
+    ['mega-teaching', 'Learn AI', [
+      ['fast-ai.html', 'All 29 guides', 'Pick a task, watch, practise and check.', 'play-circle'],
+      ['fast-ai.html#learn-basics', 'Learn AI from scratch', 'Better prompts and checked answers.', 'lightbulb'],
+      ['fast-ai.html#learn-work', 'Use AI in everyday work', 'Study, email, research and planning.', 'briefcase'],
+      ['fast-ai.html#learn-create', 'Create slides and documents', 'Slides, documents, figures and video.', 'file-powerpoint'],
+      ['fast-ai.html#learn-build', 'Build apps and automate', 'Websites, apps and repeated tasks.', 'code'],
+      ['fast-ai.html#learn-advanced', 'Advanced AI skills', 'Agents, connectors and reusable skills.', 'cogs'],
+      ['https://raja21068.github.io/learn.ai/', 'Learn.AI course', 'Lessons with labs in your browser.', 'laptop-code'],
+      ['find-path.html', 'Find My Path', 'Three taps to your own plan.', 'route']]],
+    ['mega-research', 'Research', [
+      ['research.html', 'Your research journey', 'All five stages on one page.', 'flask'],
+      ['research.html#research-discover', 'Find a topic or gap', 'A question worth answering.', 'search'],
+      ['research.html#research-design', 'Design a study', 'Method, data and experiments.', 'drafting-compass'],
+      ['stats-clinic.html', 'Statistics Clinic', 'Which statistical test should I use?', 'chart-bar'],
+      ['write-a-paper.html', 'Write a paper', 'From outline to submission, with AI.', 'pen-nib'],
+      ['student-hub/check.html', 'Check your evidence', 'Test claims, results and citations.', 'check-circle'],
+      ['research-workbench.html', 'Research Workbench', 'Plan your project step by step.', 'clipboard-list'],
+      ['research.html#research-portfolio', 'Real research projects', 'Lab, prototypes and case studies.', 'project-diagram']]],
+    ['mega-books', 'Resources', [
+      ['resource-library.html', 'Search everything', 'One library for every free resource.', 'search'],
+      ['toolkit.html', 'Claude and ChatGPT skills', '31 free skills for research, teaching and study.', 'download'],
+      ['research-writing-materials.html', 'Templates and guides', 'Paper formats, examples and checklists.', 'file-alt'],
+      ['resource-library.html#resources-courses', 'Courses and books', 'Lectures, slides, manuals and books.', 'book-open'],
+      ['tools.html', 'Useful websites', 'Trusted places for papers, data and code.', 'link']]],
+    ['mega-about', 'About', [
+      ['about.html', 'Profile', 'Background, experience and CV.', 'user'],
+      ['publications.html', 'Publications', 'Papers, chapters, preprints and patents.', 'file-alt'],
+      ['talks.html', 'Talks and awards', 'Keynotes, invited talks and honours.', 'microphone'],
+      ['news.html', 'News', 'Latest papers and updates.', 'newspaper'],
+      ['teaching.html', 'Teaching', 'Recorded classes and course work.', 'chalkboard-teacher'],
+      ['code.html', 'Code', 'Open code and project repositories.', 'code'],
+      ['collaborate.html', 'Collaborate', 'Work together on research.', 'handshake'],
+      ['contact.html', 'Contact', 'Email and profiles.', 'envelope']]]
+  ];
+  function url(h) { return /^https:/.test(h) ? h : root + h; }
+  /* which menu the current page belongs to */
+  var MENU_OF = (function () {
+    if (zh) return '';
+    if (inHub) return /\/(research|write|check)\.html$/.test(location.pathname) ? 'mega-research' : /\/(learn|build|challenges|log)\.html$/.test(location.pathname) ? 'mega-teaching' : /\/(resources|examples)\.html$/.test(location.pathname) ? 'mega-books' : 'mega-hub';
+    if (inLab || /^(research|research-brief|research-workbench|agentic-lab|write-a-paper|stats-clinic|fedstream|multichain|systems|find-the-way)\.html$/.test(base)) return 'mega-research';
+    if (/^(study-abroad|ai-job|auto-apply)\.html$/.test(base)) return 'mega-hub';
+    if (/^(fast-ai|ai-.+|use-ai-well|which-ai|prompt-.+|find-path|learning-paths|be-the-ai|team-challenge|brand-studio|solve)\.html$/.test(base)) return 'mega-teaching';
+    if (/^(resource-library|free-resources|which-resource|tools|toolkit|research-writing-materials|books|lecture-books|course-slides|aside-browser)\.html$/.test(base)) return 'mega-books';
+    if (/^(about|contact|collaborate|talks|news|teaching|code|publications|journal-papers|conference-papers|other-articles|book-chapter|preprints|patents|facts)\.html$/.test(base)) return 'mega-about';
+    return '';
+  })();
+
+  if (!zh && tab !== 'home') tab = { 'mega-hub': 'hub', 'mega-teaching': 'learn', 'mega-research': 'research' }[MENU_OF] || 'more';
   var moreCurrent = tab === 'more';
 
   var I = {
@@ -61,7 +116,7 @@
   nav.className = 'bnav'; nav.setAttribute('aria-label', T.main);
   nav.innerHTML = item('home', p(homeHref), T.home) + (zh ?
     item('research', pageHref('research.html'), T.research) + item('papers', p('publications.html'), T.papers) + item('lab', p('Research_Lab/index.html'), T.lab) :
-    item('hub', p('student-hub/index.html'), 'For Students') + item('learn', p('fast-ai.html'), 'Learn AI') + item('research', p('research.html'), 'Research')) +
+    item('hub', p('student-hub/index.html'), 'Scholarships') + item('learn', p('fast-ai.html'), 'Learn AI') + item('research', p('research.html'), 'Research')) +
     '<button type="button" id="bn-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="bn-sheet"' + (moreCurrent ? ' class="on"' : '') + '>' + icon('more') + '<span>' + T.more + '</span></button>';
 
   function li(rel, label) {
@@ -83,23 +138,10 @@
   sheet.setAttribute('aria-labelledby', 'bn-title'); sheet.tabIndex = -1;
   sheet.innerHTML = '<div class="grab" aria-hidden="true"></div><header><h2 id="bn-title">' + T.menu + '</h2>' +
     '<button type="button" class="x" aria-label="' + T.close + '">&times;</button></header>' +
-    (zh ? '' : '<p class="grp">For Students</p><ul>' + li('student-hub/index.html', 'Choose your goal') + li('student-hub/career.html#scholarships', 'Find financial support') + li('ai-job.html#job-finder', 'Get a job or internship') + li('student-hub/learn.html', 'Succeed in university') + li('student-hub/build.html', 'Gain practical experience') + li('student-hub/research.html', 'Complete a thesis') + li('student-hub/check.html', 'Evaluate') + li('student-hub/resources.html', 'Student templates') + li('resource-library.html', 'Resource Library') + li('student-hub/workspace.html', 'My Workspace') + li('student-hub/career.html#scholarships', 'Free scholarship finder') + li('student-hub/career.html#grants', 'Funding finder') + li('study-abroad.html', 'Study abroad') + li('student-hub/w/zero-budget-research-planner.html#sh-zero', 'Zero-budget research') + li('student-hub/w/dataset-selector.html#sh-dataset', 'Dataset finder') + li('student-hub/write.html', 'Write &amp; publish') + li('student-hub/challenges.html', 'Verification lab') + '</ul>') +
-    (zh ? '' : '<p class="grp">Research</p><ul>' + li('research.html#research-discover', 'Discover a research idea') + li('research.html#research-design', 'Design and conduct research') + li('research.html#research-analyse', 'Analyse data and create figures') + li('research.html#research-publish', 'Write and publish a paper') + li('research.html#research-portfolio', 'Explore real research projects') + 
-      li('research.html', 'Research portfolio') + li('research.html#projects', 'Funded Projects') + li('Research_Lab/index.html', T.rl) + li('fedstream.html', 'FedStream in 3D') +
-      li('multichain.html', 'Multi-Chain in 3D') + li('code.html', 'Code') + li('systems.html', 'Real Systems') + '</ul>') +
-    (zh ? '' : '<p class="grp">' + T.gTeach + '</p><ul>' +
-      li('course-slides.html', 'Course Slides') + li('write-a-paper.html', 'Write a Paper') + li('toolkit.html', 'Free AI Skills for Research &amp; Teaching') +
-      li('teaching.html', 'Class Video Library') +
-      liExt('https://raja21068.github.io/learn.ai/', 'Learn.AI') +
-      liExt('https://raja21068.github.io/claude-chatgpt-academic-research-skills', 'Paper Writing with AI · Academic Research Skills') + li('research-writing-materials.html', 'Research Writing Materials') + li('research-workbench.html', 'Research Workbench') + '</ul>') +
-    (zh ? '' : '<p class="grp">Learn AI</p><ul>' + li('fast-ai.html', 'All 29 guides') + li('fast-ai.html#learn-basics', 'Learn AI from scratch') + li('fast-ai.html#learn-work', 'Use AI in everyday work') + li('fast-ai.html#learn-create', 'Create presentations and documents') + li('fast-ai.html#learn-build', 'Build apps and automate tasks') + li('fast-ai.html#learn-advanced', 'Develop advanced AI skills') + li('tools.html', 'Useful websites') + '</ul>') +
-    (zh ? '' : '<p class="grp">Resources</p><ul>' + li('resource-library.html', 'Search the resource library') + li('resource-library.html#resources-skills', 'Download free AI skills') + li('resource-library.html#resources-courses', 'Access free courses and books') + li('resource-library.html#resources-tools', 'Find research tools and templates') + li('resource-library.html#resources-automation', 'Explore PersonalOS and Aside Browser') + '</ul>') +
-    '<p class="grp">' + T.group1 + '</p><ul>' + li('about.html', T.about) + (zh ? '' : li('about.html#experience', 'Experience &amp; Education')) + (zh ? li('teaching.html', T.teaching) : '') + li('collaborate.html', T.collab) +
-    li('talks.html', T.talks) + (zh ? '' : li('books.html', 'Books for life') + li('lecture-books.html', 'Lecture books &amp; lab manuals')) + li('news.html', T.news) + li('contact.html', T.contact) + '</ul>' +
-    (zh ? '' : '<p class="grp">' + T.group2 + '</p><ul>' +
-      li('publications.html', 'All publications') + li('journal-papers.html', 'Journal articles') + li('conference-papers.html', 'Conference papers') +
-      li('other-articles.html', 'Other articles') + li('book-chapter.html', 'Book chapters') + li('preprints.html', 'Preprints') + li('patents.html', 'Patents &amp; designs') + '</ul>') +
-    (zh ? '' : '<p class="grp">Health &amp; Wellbeing</p><ul>' + liExt('https://raja21068.github.io/workout/', 'Workout') + liExt('https://raja21068.github.io/yoga/', 'Meditation &amp; Yoga') + liExt('https://raja21068.github.io/music/', 'Relaxing Music') + liExt('https://raja21068.github.io/skin/', 'Skincare') + liExt('https://raja21068.github.io/health/', 'Healthy Lifestyle') + '</ul>') +
+    (zh ? '<p class="grp">' + T.group1 + '</p><ul>' + li('about.html', T.about) + li('teaching.html', T.teaching) + li('collaborate.html', T.collab) + li('talks.html', T.talks) + li('news.html', T.news) + li('contact.html', T.contact) + '</ul>' :
+      MENU.map(function (m) {
+        return '<p class="grp">' + m[1] + '</p><ul>' + m[2].map(function (e) { return /^https:/.test(e[0]) ? liExt(e[0], e[1]) : li(e[0], e[1]); }).join('') + '</ul>';
+      }).join('')) +
     '<p class="grp">' + T.group3 + '</p><ul><li><a href="' + p(sw) + '" lang="' + (zh ? 'en' : 'zh-CN') + '" hreflang="' + (zh ? 'en' : 'zh-CN') + '">' + T.lang + '</a></li></ul>' +
     '<a class="cv" href="' + p(cv) + '" target="_blank" rel="noopener">' + T.cv + '</a>';
   var bd = document.createElement('div'); bd.className = 'bsheet-bd'; bd.setAttribute('aria-hidden', 'true');
@@ -143,7 +185,25 @@
     var mq = window.matchMedia('(min-width:821px)');
     (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function (e) { if (e.matches) close(); });
   }
-  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+  /* desktop menus: the HTML in each page is the fallback without JavaScript; its links are replaced from MENU */
+  function menus() {
+    MENU.forEach(function (m) {
+      var menu = document.getElementById(m[0]); if (!menu) return;
+      var par = menu.parentElement, t = par.querySelector('.mega-trigger'), grid = menu.querySelector('.mega-grid'), side = menu.querySelector('.mega-side');
+      if (!t || !grid) return;
+      t.firstChild.nodeValue = m[1].replace('&amp;', '&') + ' ';
+      grid.innerHTML = m[2].map(function (e) {
+        return '<a class="mega-item" href="' + url(e[0]) + '"' + (/^https:/.test(e[0]) ? ' target="_blank" rel="noopener"' : '') + '><i class="fas fa-' + e[3] + '" aria-hidden="true"></i><span><b>' + e[1] + '</b><small>' + e[2] + '</small></span></a>';
+      }).join('');
+      if (side) side.remove();
+      menu.classList.add('mega-one');
+      var on = MENU_OF === m[0]; t.classList.toggle('active', on);
+      if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) { par.classList.remove('open'); t.setAttribute('aria-expanded', 'false'); } });
+    });
+  }
+  function start() { mount(); if (!zh) menus(); }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 
 /* Search button (all pages): loads assets/search.js on first use. Press "/" to open. */
@@ -193,132 +253,4 @@
     }).catch(function () {});
   }
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
-})();
-
-/* V4: Books remains in the menu, grouped under Resources. English only. */
-(function(){
-  'use strict';
-  var script=document.currentScript,root=new URL('../',script?script.src:location.href).href;
-  function go(){
-    if(/^zh/i.test(document.documentElement.lang||''))return;
-    var menu=document.getElementById('mega-books');if(!menu)return;
-    var trigger=menu.parentElement.querySelector('.mega-trigger'),grid=menu.querySelector('.mega-grid');
-    if(trigger)Array.prototype.forEach.call(trigger.childNodes,function(n){if(n.nodeType===3&&n.nodeValue.indexOf('Books')!==-1)n.nodeValue=n.nodeValue.replace('Books','Resources');});
-    if(!grid)return;
-    var here=location.pathname.split('/').pop()||'index.html';
-    function add(path,label,desc,icon){
-      if(Array.from(grid.querySelectorAll('a')).some(function(x){return x.href===root+path;}))return;
-      var a=document.createElement('a');a.className='mega-item';a.href=root+path;
-      var i=document.createElement('i');i.className='fas fa-'+icon;i.setAttribute('aria-hidden','true');
-      var sp=document.createElement('span'),b=document.createElement('b'),small=document.createElement('small');
-      b.textContent=label;small.textContent=desc;sp.append(b,small);a.append(i,sp);grid.prepend(a);
-    }
-    add('free-resources.html','Free downloads','Cheat sheets, templates and reference materials.','folder-open');
-    add('which-resource.html','Which resource should I use?','Common questions, each with a short answer and the best page.','question-circle');
-    add('resource-library.html','Resource Library','Search courses, books, research tools and writing resources.','layer-group');
-    if(['resource-library.html','free-resources.html','which-resource.html'].indexOf(here)!==-1&&trigger){trigger.classList.add('active');trigger.setAttribute('aria-current','page');}
-  }
-  if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
-})();
-/* V13: first tab is outcome-led on all existing English pages without replacing their HTML. */
-(function(){
- 'use strict';
- var script=document.currentScript,root=new URL('../',script?script.src:location.href).href;
- function go(){
-  if(/^zh/i.test(document.documentElement.lang||''))return;
-  var menu=document.getElementById('mega-hub');if(!menu)return;
-  var parent=menu.parentElement,trigger=parent.querySelector('.mega-trigger'),grid=menu.querySelector('.mega-grid'),side=menu.querySelector('.mega-side');
-  if(!trigger||!grid||!side)return;
-  var path=location.pathname, current=/\/student-hub\//.test(path)||/\/(study-abroad|ai-job|auto-apply)\.html$/.test(path);
-  if(current){
-   parent.parentElement.querySelectorAll('.mega-trigger').forEach(function(t){if(t!==trigger){t.classList.remove('active');t.removeAttribute('aria-current');}});
-   trigger.classList.add('active');trigger.setAttribute('aria-current','page');
-  }
-  if(parent.dataset.studentNav==='v13')return;
-  parent.dataset.studentNav='v13';
-  Array.prototype.forEach.call(trigger.childNodes,function(n){if(n.nodeType===3&&n.nodeValue.indexOf('Student Hub')!==-1)n.nodeValue=n.nodeValue.replace('Student Hub','For Students');});
-  var entries=[
-   ['student-hub/index.html','For Students','Start with the problem you need to solve.','graduation-cap'],
-   ['student-hub/career.html#scholarships','Find financial support','Find funding, compare costs and apply independently.','globe'],
-   ['ai-job.html#job-finder','Get a job or internship','Search for suitable roles and prepare applications.','briefcase'],
-   ['student-hub/learn.html','Succeed in university','Understand lectures and prepare for exams.','book-open'],
-   ['student-hub/build.html','Gain practical experience','Final-year projects, practical skills and portfolios.','code'],
-   ['student-hub/research.html','Complete a thesis','Develop a question, method and credible evidence.','microscope']
-  ];
-  var previous=Array.from(menu.querySelectorAll('a[href]')), chosen=new Set(entries.map(function(e){return root+e[0];}));
-  var legacy=previous.filter(function(a){return !chosen.has(a.href);});
-  grid.replaceChildren();side.replaceChildren();
-  entries.forEach(function(e){
-   var a=document.createElement('a');a.href=root+e[0];a.className='mega-item';
-   var i=document.createElement('i');i.className='fas fa-'+e[3];i.setAttribute('aria-hidden','true');
-   var span=document.createElement('span'),b=document.createElement('b'),small=document.createElement('small');b.textContent=e[1];small.textContent=e[2];span.append(b,small);a.append(i,span);grid.appendChild(a);
-  });
-  var label=document.createElement('span');label.className='mega-label';label.textContent='Tools & resources';side.appendChild(label);
-  var seen=new Set();
-  function link(rel,text){var a=document.createElement('a');a.href=root+rel;a.textContent=text;side.appendChild(a);seen.add(a.href);}
-  link('student-hub/career.html#scholarships','Scholarship finder');link('auto-apply.html','AI job search & auto-apply guide');
-  legacy.forEach(function(a){if(seen.has(a.href))return;var b=document.createElement('a');b.href=a.href;b.textContent=(a.querySelector('b')||a).textContent.trim();side.appendChild(b);seen.add(a.href);});
- }
- if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
-})();
-
-/* V15: outcome-based Learn AI navigation; preserve the existing links. */
-(function(){
- 'use strict';
- var script=document.currentScript,root=new URL('../',script?script.src:location.href).href;
- function go(){
-  if(/^zh/i.test(document.documentElement.lang||''))return;
-  var menu=document.getElementById('mega-teaching');if(!menu)return;
-  var grid=menu.querySelector('.mega-grid'),side=menu.querySelector('.mega-side');if(!grid||!side)return;
-  menu.addEventListener('click',function(e){if(!e.target.closest('a'))return;var parent=menu.parentElement,t=parent.querySelector('.mega-trigger');parent.classList.remove('open');if(t)t.setAttribute('aria-expanded','false');});
-  var entries=[['fast-ai.html','All 29 practical AI guides','Pick a task, watch, practise and verify.','play-circle'],['fast-ai.html#learn-basics','Learn AI from scratch','6 practical guides.','lightbulb'],['fast-ai.html#learn-work','Use AI in everyday work','10 practical guides.','briefcase'],['fast-ai.html#learn-create','Create presentations and documents','8 practical guides.','file-powerpoint'],['fast-ai.html#learn-build','Build apps and automate tasks','3 practical guides.','code'],['fast-ai.html#learn-advanced','Develop advanced AI skills','2 practical guides.','cogs']];
-  var old=Array.from(menu.querySelectorAll('a[href]')),chosen=new Set(entries.map(function(e){return root+e[0];})),seen=new Set();
-  grid.replaceChildren();side.replaceChildren();
-  entries.forEach(function(e){var a=document.createElement('a');a.href=root+e[0];a.className='mega-item';var i=document.createElement('i');i.className='fas fa-'+e[3];i.setAttribute('aria-hidden','true');var sp=document.createElement('span'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=e[1];sm.textContent=e[2];sp.append(b,sm);a.append(i,sp);grid.appendChild(a);});
-  var label=document.createElement('span');label.className='mega-label';label.textContent='Courses & specialist resources';side.appendChild(label);
-  old.forEach(function(a){if(chosen.has(a.href)||seen.has(a.href))return;var b=document.createElement('a');b.href=a.href;b.textContent=(a.querySelector('b')||a).textContent.trim();if(a.target){b.target=a.target;b.rel=a.rel||'noopener';}side.appendChild(b);seen.add(a.href);});
- }
- if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
-})();
-
-/* V16: research outcome navigation, with original record and project links retained. */
-(function(){
- 'use strict';
- var script=document.currentScript,root=new URL('../',script?script.src:location.href).href;
- function go(){
-  if(/^zh/i.test(document.documentElement.lang||''))return;
-  var menu=document.getElementById('mega-research');if(!menu)return;
-  var grid=menu.querySelector('.mega-grid'),side=menu.querySelector('.mega-side');if(!grid||!side)return;
-  menu.addEventListener('click',function(e){if(!e.target.closest('a'))return;var p=menu.parentElement,t=p.querySelector('.mega-trigger');p.classList.remove('open');if(t)t.setAttribute('aria-expanded','false');});
-  var entries=[['research.html','Research journey','Find the right stage and practical tools.','flask'],['research.html#research-discover','Discover a research idea','Find a question worth answering.','lightbulb'],['research.html#research-design','Design and conduct research','Turn your question into a testable method.','flask'],['research.html#research-analyse','Analyse data and create figures','Make the results understandable and defensible.','chart-bar'],['research.html#research-publish','Write and publish a paper','Build a clear manuscript from your evidence.','pen-nib'],['research.html#research-portfolio','Explore real research projects','See the methods put into practice.','microscope']];
-  var previous=Array.from(menu.querySelectorAll('a[href]')),chosen=new Set(entries.map(function(e){return root+e[0];})),seen=new Set();
-  grid.replaceChildren();side.replaceChildren();
-  entries.forEach(function(e){var a=document.createElement('a');a.href=root+e[0];a.className='mega-item';var i=document.createElement('i');i.className='fas fa-'+e[3];i.setAttribute('aria-hidden','true');var sp=document.createElement('span'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=e[1];sm.textContent=e[2];sp.append(b,sm);a.append(i,sp);grid.appendChild(a);});
-  var label=document.createElement('span');label.className='mega-label';label.textContent='Research record & projects';side.appendChild(label);
-  previous.forEach(function(a){if(chosen.has(a.href)||seen.has(a.href))return;var b=document.createElement('a');b.href=a.href;b.textContent=(a.querySelector('b')||a).textContent.trim();if(a.target){b.target=a.target;b.rel=a.rel||'noopener';}side.appendChild(b);seen.add(a.href);});
- }
- if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
-})();
-
-/* V17: resource goals without losing the existing book and directory links. */
-(function(){
- 'use strict';
- var script=document.currentScript,root=new URL('../',script?script.src:location.href).href;
- function go(){
-  if(/^zh/i.test(document.documentElement.lang||''))return;
-  var menu=document.getElementById('mega-books');if(!menu)return;
-  var grid=menu.querySelector('.mega-grid'),side=menu.querySelector('.mega-side');if(!grid||!side)return;
-  var parent=menu.parentElement,t=parent.querySelector('.mega-trigger');
-  if(t)Array.from(t.childNodes).forEach(function(n){if(n.nodeType===3)n.nodeValue=n.nodeValue.replace('Books','Resources');});
-  menu.addEventListener('click',function(e){if(!e.target.closest('a'))return;parent.classList.remove('open');if(t)t.setAttribute('aria-expanded','false');});
-  var entries=[['resource-library.html','Search the resource library','layer-group','Browse all categories and search by task.'],['resource-library.html#resources-skills','Download free AI skills','download','Reusable skills for research, teaching and studying.'],['resource-library.html#resources-courses','Access free courses and books','book-open','Courses, class slides, lecture manuals and wellbeing books.'],['resource-library.html#resources-tools','Find research tools and templates','folder-open','Templates, research guides, statistics and useful websites.'],['resource-library.html#resources-automation','Explore PersonalOS and Aside Browser','laptop-code','Learn local AI workflows and browser-assisted tasks.']];
-  var previous=Array.from(menu.querySelectorAll('a[href]')),chosen=new Set(entries.map(function(e){return root+e[0];})),seen=new Set();
-  grid.replaceChildren();side.replaceChildren();
-  entries.forEach(function(e){var a=document.createElement('a');a.href=root+e[0];a.className='mega-item';var i=document.createElement('i');i.className='fas fa-'+e[2];i.setAttribute('aria-hidden','true');var sp=document.createElement('span'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=e[1];sm.textContent=e[3];sp.append(b,sm);a.append(i,sp);grid.appendChild(a);});
-  var label=document.createElement('span');label.className='mega-label';label.textContent='Direct resources';side.appendChild(label);
-  function add(h,text,target){var a=document.createElement('a');a.href=new URL(h,root).href;if(chosen.has(a.href)||seen.has(a.href))return;a.textContent=text;if(target){a.target=target;a.rel='noopener';}side.appendChild(a);seen.add(a.href);}
-  [['toolkit.html','AI Skills Toolkit'],['free-resources.html','Free downloads'],['which-resource.html','Which resource should I use?'],['books.html','Books for life'],['lecture-books.html','Lecture books and manuals'],['aside-browser.html','Aside Browser']].forEach(function(e){add(e[0],e[1]);});
-  previous.forEach(function(a){add(a.href,(a.querySelector('b')||a).textContent.trim(),a.target);});
- }
- if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
 })();

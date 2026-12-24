@@ -50,3 +50,5 @@
 /* the extra "Tools" tab needs a little room on small laptop screens */
 @media (min-width:1121px) and (max-width:1366px){.site-header .wrap{gap:10px}.site-header .mega-trigger{padding:7px 5px}}
 @media (min-width:1121px) and (max-width:1263px){.site-header .wrap{gap:6px}.site-header .mega-trigger,.site-header .nav a{font-size:12.5px}.site-header .mega-trigger{padding:7px 2px}.site-header .nav{gap:2px}.site-header .nav>a{padding-left:3px;padding-right:3px}}
+/* Shorter menus: one list of links, no side column */
+@media (min-width:1121px){.site-header .mega.mega-one{grid-template-columns:1fr;width:min(860px,calc(100vw - 48px))}}
