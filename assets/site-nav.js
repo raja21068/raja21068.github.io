@@ -93,6 +93,7 @@
       liExt('https://raja21068.github.io/learn.ai/', 'Learn.AI') +
       liExt('https://raja21068.github.io/claude-chatgpt-academic-research-skills', 'Paper Writing with AI · Academic Research Skills') + li('research-writing-materials.html', 'Research Writing Materials') + li('research-workbench.html', 'Research Workbench') + '</ul>') +
     (zh ? '' : '<p class="grp">Learn AI</p><ul>' + li('fast-ai.html', 'All 29 guides') + li('fast-ai.html#learn-basics', 'Learn AI from scratch') + li('fast-ai.html#learn-work', 'Use AI in everyday work') + li('fast-ai.html#learn-create', 'Create presentations and documents') + li('fast-ai.html#learn-build', 'Build apps and automate tasks') + li('fast-ai.html#learn-advanced', 'Develop advanced AI skills') + li('tools.html', 'Useful websites') + '</ul>') +
+    (zh ? '' : '<p class="grp">Resources</p><ul>' + li('resource-library.html', 'Search the resource library') + li('resource-library.html#resources-skills', 'Download free AI skills') + li('resource-library.html#resources-courses', 'Access free courses and books') + li('resource-library.html#resources-tools', 'Find research tools and templates') + li('resource-library.html#resources-automation', 'Explore PersonalOS and Aside Browser') + '</ul>') +
     '<p class="grp">' + T.group1 + '</p><ul>' + li('about.html', T.about) + (zh ? '' : li('about.html#experience', 'Experience &amp; Education')) + (zh ? li('teaching.html', T.teaching) : '') + li('collaborate.html', T.collab) +
     li('talks.html', T.talks) + (zh ? '' : li('books.html', 'Books for life') + li('lecture-books.html', 'Lecture books &amp; lab manuals')) + li('news.html', T.news) + li('contact.html', T.contact) + '</ul>' +
     (zh ? '' : '<p class="grp">' + T.group2 + '</p><ul>' +
@@ -295,6 +296,29 @@
   entries.forEach(function(e){var a=document.createElement('a');a.href=root+e[0];a.className='mega-item';var i=document.createElement('i');i.className='fas fa-'+e[3];i.setAttribute('aria-hidden','true');var sp=document.createElement('span'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=e[1];sm.textContent=e[2];sp.append(b,sm);a.append(i,sp);grid.appendChild(a);});
   var label=document.createElement('span');label.className='mega-label';label.textContent='Research record & projects';side.appendChild(label);
   previous.forEach(function(a){if(chosen.has(a.href)||seen.has(a.href))return;var b=document.createElement('a');b.href=a.href;b.textContent=(a.querySelector('b')||a).textContent.trim();if(a.target){b.target=a.target;b.rel=a.rel||'noopener';}side.appendChild(b);seen.add(a.href);});
+ }
+ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
+})();
+
+/* V17: resource goals without losing the existing book and directory links. */
+(function(){
+ 'use strict';
+ var script=document.currentScript,root=new URL('../',script?script.src:location.href).href;
+ function go(){
+  if(/^zh/i.test(document.documentElement.lang||''))return;
+  var menu=document.getElementById('mega-books');if(!menu)return;
+  var grid=menu.querySelector('.mega-grid'),side=menu.querySelector('.mega-side');if(!grid||!side)return;
+  var parent=menu.parentElement,t=parent.querySelector('.mega-trigger');
+  if(t)Array.from(t.childNodes).forEach(function(n){if(n.nodeType===3)n.nodeValue=n.nodeValue.replace('Books','Resources');});
+  menu.addEventListener('click',function(e){if(!e.target.closest('a'))return;parent.classList.remove('open');if(t)t.setAttribute('aria-expanded','false');});
+  var entries=[['resource-library.html','Search the resource library','layer-group','Browse all categories and search by task.'],['resource-library.html#resources-skills','Download free AI skills','download','Reusable skills for research, teaching and studying.'],['resource-library.html#resources-courses','Access free courses and books','book-open','Courses, class slides, lecture manuals and wellbeing books.'],['resource-library.html#resources-tools','Find research tools and templates','folder-open','Templates, research guides, statistics and useful websites.'],['resource-library.html#resources-automation','Explore PersonalOS and Aside Browser','laptop-code','Learn local AI workflows and browser-assisted tasks.']];
+  var previous=Array.from(menu.querySelectorAll('a[href]')),chosen=new Set(entries.map(function(e){return root+e[0];})),seen=new Set();
+  grid.replaceChildren();side.replaceChildren();
+  entries.forEach(function(e){var a=document.createElement('a');a.href=root+e[0];a.className='mega-item';var i=document.createElement('i');i.className='fas fa-'+e[2];i.setAttribute('aria-hidden','true');var sp=document.createElement('span'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=e[1];sm.textContent=e[3];sp.append(b,sm);a.append(i,sp);grid.appendChild(a);});
+  var label=document.createElement('span');label.className='mega-label';label.textContent='Direct resources';side.appendChild(label);
+  function add(h,text,target){var a=document.createElement('a');a.href=new URL(h,root).href;if(chosen.has(a.href)||seen.has(a.href))return;a.textContent=text;if(target){a.target=target;a.rel='noopener';}side.appendChild(a);seen.add(a.href);}
+  [['toolkit.html','AI Skills Toolkit'],['free-resources.html','Free downloads'],['which-resource.html','Which resource should I use?'],['books.html','Books for life'],['lecture-books.html','Lecture books and manuals'],['aside-browser.html','Aside Browser']].forEach(function(e){add(e[0],e[1]);});
+  previous.forEach(function(a){add(a.href,(a.querySelector('b')||a).textContent.trim(),a.target);});
  }
  if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
 })();
