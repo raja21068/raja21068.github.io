@@ -76,7 +76,7 @@
      Google can record outgoing addresses by itself, so pause it while such a link is opened. */
   function guard(e) {
     var a = on && e.target.closest && e.target.closest('a[href]');
-    if (!a || !a.search || a.hostname === location.hostname) return;
+    if (!a || !a.search || a.hasAttribute('data-share') || a.hostname === location.hostname) return;
     window['ga-disable-' + ID] = true;
     setTimeout(function () { if (on) window['ga-disable-' + ID] = false; }, 1000);
   }

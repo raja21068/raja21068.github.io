@@ -8,6 +8,7 @@
   var root = new URL('../', me ? me.src : location.href).href;
   /* visitor statistics, only after consent (see analytics.js) */
   var an = document.createElement('script'); an.src = root + 'assets/analytics.js'; document.head.appendChild(an);
+  var sh = document.createElement('script'); sh.src = root + 'assets/share.js'; document.head.appendChild(sh);
   var zh = /^zh/i.test(document.documentElement.lang || '');
   var path = decodeURIComponent(location.pathname.replace(/^.*\/(?=[^/]*$)/, '') || 'index.html');
   var inLab = /\/Research_Lab\//.test(location.pathname);
@@ -91,7 +92,7 @@
       li('teaching.html', 'Class Video Library') +
       liExt('https://raja21068.github.io/learn.ai/', 'Learn.AI') +
       liExt('https://raja21068.github.io/claude-chatgpt-academic-research-skills', 'Paper Writing with AI · Academic Research Skills') + li('research-writing-materials.html', 'Research Writing Materials') + li('research-workbench.html', 'Research Workbench') + '</ul>') +
-    (zh ? '' : '<p class="grp">Learn AI by Watching</p><ul>' + li('fast-ai.html', 'All 29 guides') + li('tools.html', 'Useful websites') + '</ul>') +
+    (zh ? '' : '<p class="grp">Learn AI</p><ul>' + li('fast-ai.html', 'All 29 guides') + li('fast-ai.html#learn-basics', 'Learn AI from scratch') + li('fast-ai.html#learn-work', 'Use AI in everyday work') + li('fast-ai.html#learn-create', 'Create presentations and documents') + li('fast-ai.html#learn-build', 'Build apps and automate tasks') + li('fast-ai.html#learn-advanced', 'Develop advanced AI skills') + li('tools.html', 'Useful websites') + '</ul>') +
     '<p class="grp">' + T.group1 + '</p><ul>' + li('about.html', T.about) + (zh ? '' : li('about.html#experience', 'Experience &amp; Education')) + (zh ? li('teaching.html', T.teaching) : '') + li('collaborate.html', T.collab) +
     li('talks.html', T.talks) + (zh ? '' : li('books.html', 'Books for life') + li('lecture-books.html', 'Lecture books &amp; lab manuals')) + li('news.html', T.news) + li('contact.html', T.contact) + '</ul>' +
     (zh ? '' : '<p class="grp">' + T.group2 + '</p><ul>' +
@@ -256,6 +257,25 @@
   function link(rel,text){var a=document.createElement('a');a.href=root+rel;a.textContent=text;side.appendChild(a);seen.add(a.href);}
   link('student-hub/career.html#scholarships','Scholarship finder');link('auto-apply.html','AI job search & auto-apply guide');
   legacy.forEach(function(a){if(seen.has(a.href))return;var b=document.createElement('a');b.href=a.href;b.textContent=(a.querySelector('b')||a).textContent.trim();side.appendChild(b);seen.add(a.href);});
+ }
+ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
+})();
+
+/* V15: outcome-based Learn AI navigation; preserve the existing links. */
+(function(){
+ 'use strict';
+ var script=document.currentScript,root=new URL('../',script?script.src:location.href).href;
+ function go(){
+  if(/^zh/i.test(document.documentElement.lang||''))return;
+  var menu=document.getElementById('mega-teaching');if(!menu)return;
+  var grid=menu.querySelector('.mega-grid'),side=menu.querySelector('.mega-side');if(!grid||!side)return;
+  menu.addEventListener('click',function(e){if(!e.target.closest('a'))return;var parent=menu.parentElement,t=parent.querySelector('.mega-trigger');parent.classList.remove('open');if(t)t.setAttribute('aria-expanded','false');});
+  var entries=[['fast-ai.html','All 29 practical AI guides','Pick a task, watch, practise and verify.','play-circle'],['fast-ai.html#learn-basics','Learn AI from scratch','6 practical guides.','lightbulb'],['fast-ai.html#learn-work','Use AI in everyday work','10 practical guides.','briefcase'],['fast-ai.html#learn-create','Create presentations and documents','8 practical guides.','file-powerpoint'],['fast-ai.html#learn-build','Build apps and automate tasks','3 practical guides.','code'],['fast-ai.html#learn-advanced','Develop advanced AI skills','2 practical guides.','cogs']];
+  var old=Array.from(menu.querySelectorAll('a[href]')),chosen=new Set(entries.map(function(e){return root+e[0];})),seen=new Set();
+  grid.replaceChildren();side.replaceChildren();
+  entries.forEach(function(e){var a=document.createElement('a');a.href=root+e[0];a.className='mega-item';var i=document.createElement('i');i.className='fas fa-'+e[3];i.setAttribute('aria-hidden','true');var sp=document.createElement('span'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=e[1];sm.textContent=e[2];sp.append(b,sm);a.append(i,sp);grid.appendChild(a);});
+  var label=document.createElement('span');label.className='mega-label';label.textContent='Courses & specialist resources';side.appendChild(label);
+  old.forEach(function(a){if(chosen.has(a.href)||seen.has(a.href))return;var b=document.createElement('a');b.href=a.href;b.textContent=(a.querySelector('b')||a).textContent.trim();if(a.target){b.target=a.target;b.rel=a.rel||'noopener';}side.appendChild(b);seen.add(a.href);});
  }
  if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
 })();

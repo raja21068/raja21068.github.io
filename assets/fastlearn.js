@@ -30,7 +30,9 @@
     routes.forEach(function (r) {
       var title = r.querySelector('h3').textContent.toLowerCase(), any = false;
       [].forEach.call(r.querySelectorAll('li'), function (li) {
-        var text = li.textContent.toLowerCase() + ' ' + title;
+        var a=li.querySelector('a'), alias=a ? (a.getAttribute('href')||'').replace(/[-.]/g,' ') : '';
+        if(a&&a.getAttribute('href')==='ai-slides.html')alias+=' ppt powerpoint presentation';
+        var text = li.textContent.toLowerCase() + ' ' + title + ' ' + alias;
         var hit = words.every(function (w) { return text.indexOf(w) > -1; });
         li.hidden = !hit;
         if (hit) { any = true; }
@@ -38,15 +40,16 @@
       r.hidden = !any || (!words.length && cat !== '' && r.dataset.cat !== cat);
       if (!r.hidden) shown += r.querySelectorAll('li:not([hidden])').length;
     });
-    count.textContent = !words.length ? '' : shown ? shown + (shown === 1 ? ' guide matches' : ' guides match') : 'No guide matches that. Try one word, such as slides or email.';
+    count.textContent = !words.length ? (cat ? shown + ' guides in this path' : '') : shown ? shown + (shown === 1 ? ' guide matches' : ' guides match') : 'No guide matches that. Try one word, such as slides or email.';
   }
   function pick(k) {
     cat = k;
     tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t.dataset.cat === k)); });
     filter();
   }
-  tabs.forEach(function (t) { t.addEventListener('click', function () { q.value = ''; pick(t.dataset.cat); }); });
+  tabs.forEach(function (t) { t.addEventListener('click', function () { q.value = ''; pick(t.dataset.cat); if(t.dataset.cat){var section=routes.find(function(r){return r.dataset.cat===t.dataset.cat;});if(section)section.scrollIntoView({block:'start'});} }); });
   q.addEventListener('input', function () { pick(''); });
-  window.addEventListener('pageshow', cont);
-  cont();
+  function routeHash(){var id=location.hash.slice(1),section=routes.find(function(r){return r.id===id;});if(section){q.value='';pick('');requestAnimationFrame(function(){section.scrollIntoView({block:'start'});});}}
+  window.addEventListener('hashchange',routeHash);window.addEventListener('pageshow',function(){cont();routeHash();});
+  cont();routeHash();
 })();

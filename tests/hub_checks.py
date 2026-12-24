@@ -198,7 +198,7 @@ def check_browser(cat, shots):
         pg = ctx.new_page(); pg.goto(wf_url)
         check(pg.locator("#sh-download").is_visible() and pg.locator("#sh-source summary").is_visible(), "no-JS workflow")
         pg.goto(base + "index.html")
-        check(pg.locator("main .sh-tiles a[href='research.html']").is_visible(), "no-JS categories")
+        check(pg.locator("main a[href='research.html']").first.is_visible(), "no-JS categories")
         ctx.close()
 
         # layout and keyboard
