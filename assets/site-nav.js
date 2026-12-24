@@ -6,6 +6,8 @@
   if (window.__bnav) return; window.__bnav = true;
   var me = document.currentScript;
   var root = new URL('../', me ? me.src : location.href).href;
+  /* visitor statistics, only after consent (see analytics.js) */
+  var an = document.createElement('script'); an.src = root + 'assets/analytics.js'; document.head.appendChild(an);
   var zh = /^zh/i.test(document.documentElement.lang || '');
   var path = decodeURIComponent(location.pathname.replace(/^.*\/(?=[^/]*$)/, '') || 'index.html');
   var inLab = /\/Research_Lab\//.test(location.pathname);

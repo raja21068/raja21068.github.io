@@ -17,6 +17,7 @@ if "--shots" in sys.argv:
     SHOTS = Path(sys.argv[sys.argv.index("--shots") + 1]); SHOTS.mkdir(parents=True, exist_ok=True)
 
 pages = [p for p in subprocess.check_output(["git", "ls-files", "*.html"], cwd=ROOT, text=True).split() if p != "404.html" and not p.startswith("tools/")]  # 404 is noindex, served at any depth; tools/ holds build files
+pages = [p for p in pages if not re.fullmatch(r"google[0-9a-f]+\.html", p)]  # Search Console verification file, not a page
 pages = [p for p in pages if not re.search(r'<meta name="robots" content="[^"]*noindex', (ROOT / p).read_text(encoding="utf-8"))]  # noindex pages stay out of the sitemap
 fails, notes = [], []
 def fail(m): fails.append(m)
