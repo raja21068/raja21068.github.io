@@ -85,14 +85,14 @@ def chrome(root, up):
 
 
 BAR = (("Study &amp; Learn", "learn.html"), ("Projects", "build.html"), ("Research", "research.html"),
-       ("Resources", "resources.html"), ("Practice", "challenges.html"), ("My Workspace", "workspace.html"),
+       ("Resources", "../resource-library.html"), ("Practice", "challenges.html"), ("My Workspace", "workspace.html"),
        ("Evaluate", "check.html"))
 ART = {"hero": (353, 392), "research": (374, 177), "paper": (300, 171), "learn": (466, 253), "build": (397, 272), "write": (424, 207), "check": (423, 203), "career": (442, 207),
        "think": (360, 152), "publish": (457, 205), "verify": (442, 202), "opps": (445, 203), "templates": (457, 208)}
 TILES = (("microscope", "Do research", "research.html"), ("file-alt", "Understand a research paper", "w/paper-reading-mentor.html"),
          ("pencil-alt", "Write &amp; improve", "write.html"), ("check-double", "Check AI work", "check.html"),
          ("chart-bar", "Analyse data", "../stats-clinic.html"), ("chalkboard-teacher", "Prepare presentations", "../ai-slides.html"),
-         ("calendar-alt", "Plan your studies", "w/exam-planner.html"), ("layer-group", "Free resources", "resources.html"))
+         ("calendar-alt", "Plan your studies", "w/exam-planner.html"), ("layer-group", "Free resources", "../resource-library.html"))
 
 
 def icon(name):
@@ -399,22 +399,6 @@ def workflow(root, cat, w):
 </div>"""
 
 
-def resources_page(root, x):
-    kinds = list(dict.fromkeys(r["type"] for r in x["resources"]))
-    out = [hero("Resources", "Templates &amp; Examples", "Ready-to-edit templates and a worked example to plan, write and manage your academic work.", "templates"),
-           downloads(root, x),
-           '<section><h2>Free places for papers, data and computing</h2><p class="sh-note">Free limits and terms change, so check them on each site.</p></section>']
-    for k in kinds:
-        items = ""
-        for r in x["resources"]:
-            if r["type"] == k:
-                note = f'Link loaded on {x["checked_on"]}.' if r["checked"] else "Link not checked: the site blocks automatic checks."
-                items += card(r["url"], r["name"], r["text"], f'<p class="sh-out">{e(note)}</p>')
-        out.append(f'<section><h2>{e(k)}</h2><ul class="sh-grid">{items}</ul></section>')
-    out.append('<section><p class="sh-note">Sheets and templates from this site are on <a href="../free-resources.html">the free downloads page</a>. AI, research and study websites are on <a href="../tools.html">Useful websites</a>.</p></section>')
-    return "\n".join(out)
-
-
 def challenges_page(x):
     items = ""
     for n, q in enumerate(x["labs"], 1):
@@ -437,26 +421,6 @@ def challenges_page(x):
     pager = ('<p class="sh-row sh-pager" hidden><button type="button" class="sh-btn sh-ghost" id="sh-prevq">&larr; Previous</button>'
              '<button type="button" class="sh-btn sh-ghost" id="sh-nextq">Next exercise &rarr;</button></p>')
     return f'{head}<h2>Exercise</h2><div class="sh-lab-grid"><div><ul class="sh-qs">{items}</ul>{pager}</div>{side}</div>'
-
-
-def table(rows):
-    head = "".join(f"<th scope=\"col\">{e(c)}</th>" for c in rows[0])
-    body = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in rows[1:])
-    return f'<div class="sh-scroll" tabindex="0"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
-
-
-def examples_page(x):
-    items = ""
-    for t in x["templates"]:
-        ext = t["file"].rsplit(".", 1)[-1].upper()
-        items += (f'<li class="sh-card sh-task"><h3>{e(t["name"])}</h3><p>{e(t["text"])}</p><p class="sh-out">{ext}</p>'
-                  f'<a class="sh-btn" href="{e(t["file"])}" download>Download</a></li>')
-    ex = x["example"]
-    return (f'<div class="sh-head"><div><span class="sh-over">Resources</span><h1>Templates and examples</h1>'
-            f'<p class="sh-lede">Blank files to fill in, and one worked example.</p></div>{art("write", "")}</div>'
-            f'<section><h2>Templates</h2><ul class="sh-grid">{items}</ul></section>'
-            f'<section><h2>{e(ex["title"])}</h2><p class="sh-note">Illustrative example with an invented paper.</p>'
-            f'<h3>Before</h3>{table(ex["before"])}<h3>After</h3>{table(ex["after"])}</section>')
 
 
 def hero(over, title, lede, pic, extra=""):
@@ -829,10 +793,8 @@ def outputs(root, cat):
             body = head + practice(c["id"]) + "\n" + rest_
         out[f"{HUB}{c['id']}.html"] = (c.get("page_title", c["title"]), c.get("page_description", c["summary"]), body, crumbs)
     out[HUB + "workspace.html"] = ("My Workspace", "Your saved ticks, exercise results and notes, kept in this browser.", workspace_page(cat, x), crumbs)
-    out[HUB + "resources.html"] = ("Free research resources", "Free places to find papers, data, computing and software.", resources_page(root, x), crumbs)
     out[HUB + "challenges.html"] = ("Independent Thinking Lab", "Eight short exercises in judging claims and evidence, with answers.", challenges_page(x), crumbs)
     out[HUB + "log.html"] = ("My AI-use log", "Record what you asked AI, what you checked and what you changed.", log_page(), crumbs)
-    out[HUB + "examples.html"] = ("Templates and examples", "Blank research templates and one worked example.", examples_page(x), crumbs)
     for w in cat["workflows"]:
         if w["status"] == "published":
             c = by_id[w["category"]]

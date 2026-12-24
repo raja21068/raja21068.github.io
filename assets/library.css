@@ -1,0 +1,49 @@
+/* Resource Library: one page for questions, downloads, courses and websites */
+.cv-directory .rl-find{margin:0 0 18px;font:800 clamp(1.7rem,3vw,2.3rem)/1.15 var(--serif,Georgia,serif);letter-spacing:-.02em}
+.cv-directory .rv17-access span a{display:inline;margin:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px}
+.rl-part{position:relative;margin-top:52px;scroll-margin-top:85px}
+.rl-part>h2{margin:0;font:800 clamp(1.7rem,2.8vw,2.3rem)/1.15 var(--serif,Georgia,serif);letter-spacing:-.02em;color:#202520}
+.rl-lede{margin:8px 0 22px;color:#57615b}
+.rl-anchor{position:absolute;top:0;scroll-margin-top:85px}
+.cv-directory .cv-category{position:relative;scroll-margin-top:85px}
+.rl-part ul{list-style:none;margin:0;padding:0}
+.rl-group{scroll-margin-top:85px}
+.rl-group>h3{margin:0 0 10px;font:700 1.08rem/1.3 var(--sans,Arial,sans-serif);color:#202520}
+.rl-sub{margin:-4px 0 12px;color:#57615b;font-size:.93rem}
+.rl-qs{columns:2;column-gap:28px}
+.rl-qs .rl-group{break-inside:avoid;margin:0 0 26px}
+.rl-q,.rl-example,.rl-sites{background:#fff;border:1px solid #dce0d6;border-radius:12px}
+.rl-q{margin-bottom:8px}
+.rl-part summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:11px 16px;cursor:pointer;list-style:none;font-weight:600;line-height:1.35;color:#202520}
+.rl-part summary::-webkit-details-marker{display:none}
+.rl-part summary::after{content:"+";flex:none;margin-left:auto;color:#246b62;font-size:1.35rem;line-height:1}
+.rl-part details[open]>summary::after{content:"\2212"}
+.rl-part summary:hover{color:#246b62}
+.rl-q>div{padding:0 16px 14px;font-size:.95rem;color:#414a45}
+.rl-q p{margin:0 0 8px}
+.rl-q li a{display:inline-flex;align-items:center;min-height:36px;color:#246b62;font-weight:700}
+.rl-group+.rl-group{margin-top:26px}.rl-qs .rl-group+.rl-group{margin-top:0}
+.rl-files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rl-files a{display:flex;align-items:center;gap:14px;height:100%;min-height:74px;padding:14px 16px;background:#fff;border:1px solid #dce0d6;border-radius:12px;color:#202520;text-decoration:none}
+.rl-files a:hover{border-color:#246b62}
+.rl-files i{flex:none;width:24px;text-align:center;color:#246b62;font-size:1.2rem}
+.rl-files span{min-width:0}.rl-files b,.rl-files small{display:block;line-height:1.35}.rl-files small{margin-top:3px;color:#57615b;font-size:.86rem}
+.rl-files em{margin-left:auto;padding:3px 8px;border-radius:6px;background:#e7efe5;color:#1f5a52;font:700 .74rem/1.4 var(--sans,Arial,sans-serif)}
+.rl-example{margin-top:18px}
+.rl-example>div{padding:4px 16px 18px}.rl-example h4{margin:14px 0 6px;font:700 .95rem/1.3 var(--sans,Arial,sans-serif)}
+.rl-scroll{overflow-x:auto}.rl-scroll table{width:100%;min-width:560px;border-collapse:collapse;font-size:.9rem}
+.rl-scroll th,.rl-scroll td{padding:9px 11px;border:1px solid #dce0d6;text-align:left;vertical-align:top}.rl-scroll th{background:#eef3ea}
+.rl-sites{margin-bottom:10px;scroll-margin-top:85px}
+.rl-sites summary i{width:24px;text-align:center;color:#246b62}
+.rl-sites summary em{margin-left:auto;font-style:normal}.rl-part .rl-sites summary::after{margin-left:0}
+.rl-sites ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 18px;padding:4px 16px 16px}
+.rl-sites li a{display:block;height:100%;padding:10px 8px;border-radius:8px;color:#202520;text-decoration:none}
+.rl-sites li a:hover{background:#eef3ea}
+.rl-sites b{display:block;color:#246b62;text-decoration:underline;text-underline-offset:3px}.rl-sites small{display:block;margin-top:2px;color:#57615b;font-size:.87rem;line-height:1.4}
+.rl-note{margin:16px 0 0;color:#57615b;font-size:.88rem}.rl-note a{color:#246b62}
+@media(max-width:980px){.rl-files,.rl-sites ul{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.rl-qs{columns:1}.rl-files,.rl-sites ul{grid-template-columns:1fr}.rl-part{margin-top:42px}}
+@media print{.rl-part details>*{display:block}}
+@media(min-width:821px){.cv-directory .rl-part .cv-grid{display:block;columns:2;column-gap:20px}.cv-directory .rl-part .cv-category{break-inside:avoid;margin:0 0 20px}}
+.rl-part li[id],.rl-part details[id]{scroll-margin-top:85px}
+.rl-part li:target>a{outline:2px solid #246b62;outline-offset:2px}

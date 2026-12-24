@@ -71,7 +71,7 @@
       ['toolkit.html', 'Claude and ChatGPT skills', '31 free skills for research, teaching and study.', 'download'],
       ['research-writing-materials.html', 'Templates and guides', 'Paper formats, examples and checklists.', 'file-alt'],
       ['resource-library.html#resources-courses', 'Courses and books', 'Lectures, slides, manuals and books.', 'book-open'],
-      ['tools.html', 'Useful websites', 'Trusted places for papers, data and code.', 'link']]],
+      ['resource-library.html#websites', 'Useful websites', 'Trusted places for papers, data and code.', 'link']]],
     ['mega-about', 'About', [
       ['about.html', 'Profile', 'Background, experience and CV.', 'user'],
       ['publications.html', 'Publications', 'Papers, chapters, preprints and patents.', 'file-alt'],

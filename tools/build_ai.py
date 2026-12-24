@@ -191,6 +191,7 @@ def register():
 
 
 if __name__ == "__main__":
+    raise SystemExit("Retired: which-resource.html is now part of resource-library.html, and the other pages are edited by hand. Running this would undo that.")
     footers(); static_ld(); which(); facts(); llms(); register()
     build_abroad.build(ROOT); build_tools.build(ROOT); build_hub.build(ROOT)
     print("built which-resource.html, facts.html, llms-full.txt")

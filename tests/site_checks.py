@@ -19,8 +19,16 @@ if "--shots" in sys.argv:
 pages = [p for p in subprocess.check_output(["git", "ls-files", "*.html"], cwd=ROOT, text=True).split() if p != "404.html" and not p.startswith("tools/")]  # 404 is noindex, served at any depth; tools/ holds build files
 pages = [p for p in pages if not re.fullmatch(r"google[0-9a-f]+\.html", p)]  # Search Console verification file, not a page
 pages = [p for p in pages if not re.search(r'<meta name="robots" content="[^"]*noindex', (ROOT / p).read_text(encoding="utf-8"))]  # noindex pages stay out of the sitemap
+moved = [p for p in pages if 'http-equiv="refresh"' in (ROOT / p).read_text(encoding="utf-8")]  # old addresses that only forward
+pages = [p for p in pages if p not in moved]
 fails, notes = [], []
 def fail(m): fails.append(m)
+for p in moved:
+    t = (ROOT / p).read_text(encoding="utf-8")
+    to = re.search(r'http-equiv="refresh" content="0; url=([^"#]+)#([^"]+)"', t)
+    dest = (ROOT / p).parent / to[1] if to else None
+    if not to or not dest.exists() or f'id="{to[2]}"' not in dest.read_text(encoding="utf-8"): fail(f"{p}: forwards to a missing place")
+    if BASE + p in (ROOT / "sitemap.xml").read_text(encoding="utf-8"): fail(f"{p}: forwarding page in the sitemap")
 
 # ---------------- static ----------------
 def url_for(rel):

@@ -52,7 +52,7 @@ def check_catalog():
 def pages(cat):
     return (["student-hub/index.html"] + [f"student-hub/{c['id']}.html" for c in cat["categories"]]
             + [f"student-hub/w/{w['id']}.html" for w in cat["workflows"] if w["status"] == "published"]
-            + [f"student-hub/{n}.html" for n in ("resources", "challenges", "examples", "workspace", "log")])
+            + [f"student-hub/{n}.html" for n in ("challenges", "workspace", "log")])
 
 
 def check_static(cat):
@@ -85,20 +85,20 @@ def check_static(cat):
     base_ref = subprocess.check_output(["git", "merge-base", "HEAD", "main"], cwd=ROOT, text=True).strip()
     mega = []
     for p in tracked:
-        if p.startswith("student-hub/"):
+        if p.startswith("student-hub/") or 'http-equiv="refresh"' in read(p):  # hub pages are checked below; forwarding pages have no menu
             continue
         r = subprocess.run(["git", "show", f"{base_ref}:{p}"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         m = re.search(r'id="mega-solve".*?(?=<div class="has-mega")', r.stdout, re.S)
         if m:
             mega.append((p, set(re.findall(r'href="([^"]+)"', m.group(0)))))
-    check(len(mega) >= 60, f"nav: only {len(mega)} pages with the header menu")
+    check(len(mega) >= 59, f"nav: only {len(mega)} pages with the header menu")
     for p, old in mega + [(p, set()) for p in pages(cat)]:
         t = read(p)
         check(t.count('id="mega-hub"') == 1, f"{p}: hub menu")
         check('id="mega-solve"' not in t, f"{p}: old Discover & Solve menu left")
         block = t[t.find('id="mega-hub"'):t.find('id="mega-about"')]
         links = set(re.findall(r'href="([^"]+)"', block))
-        for want in ("learn", "build", "research", "resources", "workspace", "career", "write", "challenges"):
+        for want in ("learn", "build", "research", "workspace", "career", "write", "challenges"):
             check(any(x.split("#")[0].endswith(f"student-hub/{want}.html") for x in links), f"{p}: hub menu lacks {want}")
         check(any(x.endswith("student-hub/index.html") or (p.startswith("student-hub/") and x.endswith("index.html"))
                   for x in links), f"{p}: no hub home link")

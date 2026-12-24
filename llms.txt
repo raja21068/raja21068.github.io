@@ -7,11 +7,11 @@
 
 - [Student Hub](https://raja21068.github.io/student-hub/index.html): Learn, research, build and evaluate.
 - [Research in practice](https://raja21068.github.io/index.html#research): ResearchLedger, AutoResearch, blockchain-federated CT, FedStream and Multi-Chain explainers, and an optional constrained route challenge.
-- [Resource Library](https://raja21068.github.io/resource-library.html): Teaching materials, research resources, AI toolkit, books, opportunities and interactive learning.
+- [Resource Library](https://raja21068.github.io/resource-library.html): Common questions with answers, five cheat sheets, seven research templates, courses, books, AI skills and useful websites, in one searchable page.
 - [Lecture book PDF downloads](https://raja21068.github.io/lecture-books.html#downloads): Direct links to the 19 lecture books and manuals.
 - [Evaluate evidence and results](https://raja21068.github.io/student-hub/check.html): Assess methods, evidence, assumptions and limitations.
 - [Data & privacy](https://raja21068.github.io/privacy.html)
-- [Which resource should I use?](https://raja21068.github.io/which-resource.html): Common questions about research, writing, AI, courses and funding, each with a short answer and the best free page on this site.
+- [Which resource should I use?](https://raja21068.github.io/resource-library.html#questions): Common questions about research, writing, AI, courses and funding, each with a short answer and the best free page on this site.
 - [Facts and sources](https://raja21068.github.io/facts.html): Who Dr. Rajesh Kumar is, the figures behind this site, where to check them, and how to cite the work.
 - [Full text version](https://raja21068.github.io/llms-full.txt): Profile, all publications with links, common questions and resources in one plain-text file.
 
@@ -93,7 +93,6 @@
 - [Research Workbench](https://raja21068.github.io/research-workbench.html): Seven stages from topic to research gap: a question builder with a search string, a literature matrix of six real PubMed papers, gap finding, method choice, and free Excel, CSV and Word templates.
 - [Brand & Website Studio](https://raja21068.github.io/brand-studio.html): Make a brand kit, a product motion video and a one-page website with Claude from one business description; a real worked example, paid tools compared, starter prompts and checks.
 - [Find my path](https://raja21068.github.io/find-path.html): Three taps (who you are, what you want, how much time) give a personal 3-step path through the free guides and tools.
-- [Free resources](https://raja21068.github.io/free-resources.html): Five one-page cheat sheets (prompts, checking AI answers, statistics test, research question, safe sharing), research templates, books, courses and tools, all free.
 
 ## Student wellbeing
 

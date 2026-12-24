@@ -73,6 +73,7 @@ DESC = "AI tools, research and study websites, scholarships and free entertainme
 
 
 def build(root=ROOT):
+    raise SystemExit("Retired: tools.html is now the Useful websites part of resource-library.html. Edit that page.")
     header, footer, script = chrome(root, "")
     header = header.replace('class="mega-trigger active" aria-current="page"', 'class="mega-trigger"')
     header = header.replace('<a href="tools.html">Tools</a>', '<a href="tools.html" class="active" aria-current="page">Tools</a>')
