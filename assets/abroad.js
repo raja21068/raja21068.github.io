@@ -26,7 +26,7 @@
     })).join('\n');
   }
 
-  all('.sa-levels button').forEach(function (b) { b.addEventListener('click', function () { data.level = b.dataset.level; keep(); show(); }); });
+  all('.sa-levels button').forEach(function (b) { b.addEventListener('click', function () { data.level = b.dataset.level; keep(); show(); routeStep(); }); });
   all('.sa-rail button').forEach(function (b) { b.addEventListener('click', function () { data.step = b.dataset.step; keep(); show(); }); });
   all('.sa-fields [data-k]').forEach(function (f) {
     f.value = data[f.dataset.k] || '';
@@ -48,5 +48,18 @@
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   });
-  show();
+  function routeStep() {
+    var target=document.getElementById(location.hash.slice(1)), step=target&&target.closest('.sa-step');
+    if(!step)return;
+    var notice=document.getElementById('v8-study-route-note');
+    if(step.id==='professor'&&data.level!=='research'){
+      if(!notice){notice=document.createElement('p');notice.id='v8-study-route-note';notice.setAttribute('role','status');notice.className='sh-status';document.querySelector('.sa-levels').after(notice);}
+      notice.textContent='Choose Research as your study level to open the professor search step.';
+      document.querySelector('.sa-levels').scrollIntoView({block:'start'});return;
+    }
+    if(notice)notice.remove();
+    data.step=step.id;keep();show();
+    requestAnimationFrame(function(){target.scrollIntoView({block:'start'});});
+  }
+  show();routeStep();window.addEventListener('hashchange',routeStep);
 }());

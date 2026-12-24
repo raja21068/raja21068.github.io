@@ -37,8 +37,11 @@
 <link rel="stylesheet" href="refined.css">
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/site-nav.css">
+
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="assets/brand-v7.css"><link rel="stylesheet" href="assets/brand-v8.css">
 </head>
-<body>
+<body data-brand-v7="true" data-brand-v8="true" data-v8-family="credibility-page">
 <a class="skip" href="#main">Skip to main content</a>
 
 <header class="site-header">
@@ -151,24 +154,27 @@
       <span class="eyebrow">News</span>
       <h1>News &amp; publications</h1>
       <p class="lede">Recent papers, preprints and software releases, and a selection of representative work.</p>
-      <nav class="jumps" aria-label="On this page"><span>On this page</span><a href="#news">Latest news</a><a href="#publications">Selected publications</a><a href="publications.html">Full list</a></nav>
+      <nav class="jumps" aria-label="On this page"><span>On this page</span><a data-v8-priority="primary" href="#news">Latest news</a><a href="#publications">Selected publications</a><a href="publications.html">Full list</a></nav>
     </div>
     <aside class="facts reveal"><dl><div><dt>78</dt><dd>Publications</dd></div><div><dt>7</dt><dd>Granted patents</dd></div><div><dt>2026</dt><dd>Latest preprint</dd></div></dl></aside>
   </div>
 </section>
+<!-- V8 page outline: news.html -->
+<div class="v8-action-deck v8-deck-outline-only" aria-label="On this page"><details class="v8-outline"><summary>On this page</summary><div><a class="v8-section-link" href="#v8-072">News</a><a class="v8-section-link" href="#v8-080">Publications</a></div></details></div>
+
 
 <!-- NEWS -->
 <section class="section" id="news">
   <div class="wrap split">
-    <div class="reveal"><span class="eyebrow">Latest</span><h2 style="margin-top:10px">News</h2><p class="lede">Recent papers, preprints, software and teaching releases.</p></div>
+    <div class="reveal"><span class="eyebrow">Latest</span><h2 id="v8-072" style="margin-top:10px">News</h2><p class="lede">Recent papers, preprints, software and teaching releases.</p></div>
     <ul class="news reveal">
-      <li><time>2026</time><span>Launched <a href="https://raja21068.github.io/claude-chatgpt-academic-research-skills" target="_blank" rel="noopener">Academic Research Skills</a>, a free guided website for writing research papers with Claude and ChatGPT skills.</span></li>
-      <li><time>Jul 2026</time><span>Preprint: <a href="https://doi.org/10.48550/arXiv.2607.02520" target="_blank" rel="noopener">AutoResearch</a>, an execution-grounded multi-agent framework for research workflow automation.</span></li>
-      <li><time>2026</time><span>Software: <a href="https://github.com/raja21068/ResearchLedger" target="_blank" rel="noopener">ResearchLedger v2.0.1</a>, an evidence-first research automation prototype, is public on GitHub.</span></li>
-      <li><time>2026</time><span>Paper: <a href="https://doi.org/10.1038/s41598-026-64096-5" target="_blank" rel="noopener">RePFL</a>, lag-resilient personalized federated learning for skin cancer detection, in <i>Scientific Reports</i>.</span></li>
-      <li><time>Apr 2026</time><span>Preprint: <a href="https://doi.org/10.48550/arXiv.2604.13120" target="_blank" rel="noopener">AgentForge</a>, a multi-agent LLM framework for autonomous software engineering.</span></li>
-      <li><time>2025</time><span>Paper: <a href="https://doi.org/10.1109/JIOT.2025.3583408" target="_blank" rel="noopener">MID-LLM</a>, LLM-enhanced medical image diagnostics in a blockchain AI framework, in <i>IEEE Internet of Things Journal</i>.</span></li>
-      <li><time>2025</time><span>Paper: <a href="https://doi.org/10.1016/j.artmed.2025.103245" target="_blank" rel="noopener">Federated transfer learning for liver lesion segmentation</a> in PET-CT imaging, in <i>Artificial Intelligence in Medicine</i>.</span></li>
+      <li><time>2026</time><span>Launched <a id="v8-073" href="https://raja21068.github.io/claude-chatgpt-academic-research-skills" target="_blank" rel="noopener">Academic Research Skills</a>, a free guided website for writing research papers with Claude and ChatGPT skills.</span></li>
+      <li><time>Jul 2026</time><span>Preprint: <a id="v8-074" href="https://doi.org/10.48550/arXiv.2607.02520" target="_blank" rel="noopener">AutoResearch</a>, an execution-grounded multi-agent framework for research workflow automation.</span></li>
+      <li><time>2026</time><span>Software: <a id="v8-075" href="https://github.com/raja21068/ResearchLedger" target="_blank" rel="noopener">ResearchLedger v2.0.1</a>, an evidence-first research automation prototype, is public on GitHub.</span></li>
+      <li><time>2026</time><span>Paper: <a id="v8-076" href="https://doi.org/10.1038/s41598-026-64096-5" target="_blank" rel="noopener">RePFL</a>, lag-resilient personalized federated learning for skin cancer detection, in <i>Scientific Reports</i>.</span></li>
+      <li><time>Apr 2026</time><span>Preprint: <a id="v8-077" href="https://doi.org/10.48550/arXiv.2604.13120" target="_blank" rel="noopener">AgentForge</a>, a multi-agent LLM framework for autonomous software engineering.</span></li>
+      <li><time>2025</time><span>Paper: <a id="v8-078" href="https://doi.org/10.1109/JIOT.2025.3583408" target="_blank" rel="noopener">MID-LLM</a>, LLM-enhanced medical image diagnostics in a blockchain AI framework, in <i>IEEE Internet of Things Journal</i>.</span></li>
+      <li><time>2025</time><span>Paper: <a id="v8-079" href="https://doi.org/10.1016/j.artmed.2025.103245" target="_blank" rel="noopener">Federated transfer learning for liver lesion segmentation</a> in PET-CT imaging, in <i>Artificial Intelligence in Medicine</i>.</span></li>
     </ul>
   </div>
 </section>
@@ -177,16 +183,16 @@
 <section class="section alt" id="publications">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><span class="eyebrow">Selected work</span><h2>Publications</h2><p class="lede">Representative papers. The full list has 78 publications.</p></div>
+      <div><span class="eyebrow">Selected work</span><h2 id="v8-080">Publications</h2><p class="lede">Representative papers. The full list has 78 publications.</p></div>
       <a class="btn btn-dark" href="publications.html">Full publication list</a>
     </div>
     <ul class="pubs reveal">
-      <li><span class="yr">2026</span><div><a href="https://doi.org/10.48550/arXiv.2607.02520" target="_blank" rel="noopener">AutoResearch: An Execution-Grounded Multi-Agent Framework for Reliable Research Workflow Automation</a><p><b>R. Kumar</b>, W. Ali, J. Ahmed, A. A. Khan, S. Zeng. arXiv preprint arXiv:2607.02520, 2026.</p></div></li>
-      <li><span class="yr">2021</span><div><a href="https://doi.org/10.1109/JSEN.2021.3076767" target="_blank" rel="noopener">Blockchain-Federated-Learning and Deep Learning Models for COVID-19 Detection Using CT Imaging</a><p><b>R. Kumar</b>, A. A. Khan, J. Kumar, et al. <i>IEEE Sensors Journal</i>, 21(14), 16301&ndash;16314, 2021.</p></div></li>
-      <li><span class="yr">2021</span><div><a href="https://doi.org/10.1016/j.compmedimag.2020.101812" target="_blank" rel="noopener">An Integration of Blockchain and AI for Secure Data Sharing and Detection of CT Images for the Hospitals</a><p><b>R. Kumar</b>, W. Wang, J. Kumar, et al. <i>Computerized Medical Imaging and Graphics</i>, 87, 101812, 2021.</p></div></li>
-      <li><span class="yr">2021</span><div><a href="https://ieeexplore.ieee.org/document/9321754" target="_blank" rel="noopener">An Efficient and Provably Secure ECC-Based Conditional Privacy-Preserving Authentication for Vehicle-to-Vehicle Communication in VANETs</a><p>I. Ali, Y. Chen, N. Ullah, <b>R. Kumar</b>, W. He. <i>IEEE Transactions on Vehicular Technology</i>, 2021.</p></div></li>
-      <li><span class="yr">2021</span><div><a href="https://doi.org/10.4218/etrij.2019-0362" target="_blank" rel="noopener">Secure Large-Scale E-Voting System Based on Blockchain Contract Using a Hybrid Consensus Model Combined with Sharding</a><p>Y. Abuidris, <b>R. Kumar</b>, T. Yang, J. Onginjo. <i>ETRI Journal</i>, 43(2), 357&ndash;370, 2021.</p></div></li>
-      <li><span class="yr">2019</span><div><a href="https://doi.org/10.1109/ACCESS.2019.2916886" target="_blank" rel="noopener">A Multimodal Malware Detection Technique for Android IoT Devices Using Various Features</a><p><b>R. Kumar</b>, X. Zhang, W. Wang, et al. <i>IEEE Access</i>, 7, 64411&ndash;64430, 2019.</p></div></li>
+      <li><span class="yr">2026</span><div><a id="v8-082" href="https://doi.org/10.48550/arXiv.2607.02520" target="_blank" rel="noopener">AutoResearch: An Execution-Grounded Multi-Agent Framework for Reliable Research Workflow Automation</a><p><b>R. Kumar</b>, W. Ali, J. Ahmed, A. A. Khan, S. Zeng. arXiv preprint arXiv:2607.02520, 2026.</p></div></li>
+      <li><span class="yr">2021</span><div><a id="v8-083" href="https://doi.org/10.1109/JSEN.2021.3076767" target="_blank" rel="noopener">Blockchain-Federated-Learning and Deep Learning Models for COVID-19 Detection Using CT Imaging</a><p><b>R. Kumar</b>, A. A. Khan, J. Kumar, et al. <i>IEEE Sensors Journal</i>, 21(14), 16301&ndash;16314, 2021.</p></div></li>
+      <li><span class="yr">2021</span><div><a id="v8-084" href="https://doi.org/10.1016/j.compmedimag.2020.101812" target="_blank" rel="noopener">An Integration of Blockchain and AI for Secure Data Sharing and Detection of CT Images for the Hospitals</a><p><b>R. Kumar</b>, W. Wang, J. Kumar, et al. <i>Computerized Medical Imaging and Graphics</i>, 87, 101812, 2021.</p></div></li>
+      <li><span class="yr">2021</span><div><a id="v8-085" href="https://ieeexplore.ieee.org/document/9321754" target="_blank" rel="noopener">An Efficient and Provably Secure ECC-Based Conditional Privacy-Preserving Authentication for Vehicle-to-Vehicle Communication in VANETs</a><p>I. Ali, Y. Chen, N. Ullah, <b>R. Kumar</b>, W. He. <i>IEEE Transactions on Vehicular Technology</i>, 2021.</p></div></li>
+      <li><span class="yr">2021</span><div><a id="v8-086" href="https://doi.org/10.4218/etrij.2019-0362" target="_blank" rel="noopener">Secure Large-Scale E-Voting System Based on Blockchain Contract Using a Hybrid Consensus Model Combined with Sharding</a><p>Y. Abuidris, <b>R. Kumar</b>, T. Yang, J. Onginjo. <i>ETRI Journal</i>, 43(2), 357&ndash;370, 2021.</p></div></li>
+      <li><span class="yr">2019</span><div><a id="v8-087" href="https://doi.org/10.1109/ACCESS.2019.2916886" target="_blank" rel="noopener">A Multimodal Malware Detection Technique for Android IoT Devices Using Various Features</a><p><b>R. Kumar</b>, X. Zhang, W. Wang, et al. <i>IEEE Access</i>, 7, 64411&ndash;64430, 2019.</p></div></li>
     </ul>
     <div class="cats">
       <a class="cat reveal" href="journal-papers.html"><b>Journal papers</b><span>Peer-reviewed publications in leading journals</span></a>
@@ -206,6 +212,9 @@
 
 <a class="to-top" href="#top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
 
+
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="Suggested next step"><div class="v8-shell"><div><span class="v8-deck-label">Continue your journey</span><h2>Research &amp; prototypes</h2><p>Research areas, funded projects and prototypes of Dr. Rajesh Kumar: federated learning, medical imaging AI, blockchain security and agentic research automation.</p></div><div class="v8-actions"><a class="v8-action-primary" href="research.html">Open next resource</a><a class="v8-action-secondary" href="research.html">Back to Research &amp; prototypes</a></div></div></aside>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid foot-grid-v3"><div><span class="brand-text" style="color:#F3EDDD">Rajesh Kumar<span style="color:#E8705F">From Research to Practice</span></span><p style="margin-top:18px;max-width:320px">Practical AI and research learning for students and early-career researchers.</p><div class="socials">
@@ -265,5 +274,7 @@
 })();
 </script>
 <script defer src="assets/site-nav.js"></script>
+
+<script defer src="assets/brand-v8.js"></script>
 </body>
 </html>

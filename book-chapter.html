@@ -76,15 +76,21 @@ footer{padding:20px 0 35px;color:#827780;text-align:center;font-size:.78rem}
 <meta name="theme-color" content="#F3EDDD"/>
 <link rel="stylesheet" href="assets/pubs.css">
 <link rel="stylesheet" href="assets/site-nav.css">
-</head>
-<body><nav aria-label="Research portfolio sections" class="nav"><div class="wrap"><a class="home-brand" href="index.html" aria-label="Rajesh Kumar, home"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#1D1F1E" stroke-width="1.6" fill="none"><line x1="20" y1="20" x2="20" y2="5"/><line x1="20" y1="20" x2="34" y2="13"/><line x1="20" y1="20" x2="33" y2="30"/><line x1="20" y1="20" x2="9" y2="33"/><line x1="20" y1="20" x2="6" y2="14"/><circle cx="20" cy="20" r="5.5" stroke-width="2.2"/><circle cx="34" cy="13" r="3"/><circle cx="33" cy="30" r="3"/><circle cx="9" cy="33" r="3"/><circle cx="6" cy="14" r="3"/></g><circle cx="20" cy="5" r="3.4" fill="none" stroke="#C8372B" stroke-width="1.8"/><circle cx="20" cy="20" r="2" fill="#1D1F1E"/></svg><span class="bt">Rajesh Kumar<small>Research, done better</small></span></a><div class="nav-items"><a href="index.html">Home</a><a href="Research_Lab/index.html">Research Lab</a><a href="publications.html">All papers</a><a href="journal-papers.html">Journals</a><a href="conference-papers.html">Conferences</a><a href="other-articles.html">Other articles</a><a aria-current="page" href="book-chapter.html">Book chapters</a><a href="preprints.html">Preprints</a><a href="patents.html">Patents &amp; designs</a></div></div></nav>
-<header class="hero"><div class="wrap"><p class="eyebrow">Rajesh Kumar · Academic publications</p>
-<h1>Book chapters</h1><p>Published book chapters with author sequence and scholarly source links.</p></div></header>
 
-<main class="wrap"><section aria-label="Page introduction" class="intro"><div><h2>Publication list</h2><p>Full titles, authors, publication details and original source links.</p></div><div class="count">1 records</div></section>
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="assets/brand-v7.css"><link rel="stylesheet" href="assets/brand-v8.css">
+</head>
+<body data-brand-v7="true" data-brand-v8="true" data-v8-family="publication-index"><nav aria-label="Research portfolio sections" class="nav"><div class="wrap"><a class="home-brand" href="index.html" aria-label="Rajesh Kumar, home"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#1D1F1E" stroke-width="1.6" fill="none"><line x1="20" y1="20" x2="20" y2="5"/><line x1="20" y1="20" x2="34" y2="13"/><line x1="20" y1="20" x2="33" y2="30"/><line x1="20" y1="20" x2="9" y2="33"/><line x1="20" y1="20" x2="6" y2="14"/><circle cx="20" cy="20" r="5.5" stroke-width="2.2"/><circle cx="34" cy="13" r="3"/><circle cx="33" cy="30" r="3"/><circle cx="9" cy="33" r="3"/><circle cx="6" cy="14" r="3"/></g><circle cx="20" cy="5" r="3.4" fill="none" stroke="#C8372B" stroke-width="1.8"/><circle cx="20" cy="20" r="2" fill="#1D1F1E"/></svg><span class="bt">Rajesh Kumar<small>From Research to Practice</small></span></a><div class="nav-items"><a href="index.html">Home</a><a href="Research_Lab/index.html">Research Lab</a><a href="publications.html">All papers</a><a href="journal-papers.html">Journals</a><a href="conference-papers.html">Conferences</a><a href="other-articles.html">Other articles</a><a aria-current="page" href="book-chapter.html">Book chapters</a><a href="preprints.html">Preprints</a><a href="patents.html">Patents &amp; designs</a></div></div></nav>
+<header class="hero"><div class="wrap"><p class="eyebrow">Rajesh Kumar · Academic publications</p>
+<h1>Book chapters</h1><p>Published book chapters with author sequence and scholarly source links.</p>
+<!-- V8 page-specific actions: book-chapter.html -->
+<div class="v8-action-deck" aria-label="Explore this page"><span class="v8-deck-label">Explore this page</span><div class="v8-actions"><a class="v8-action-primary" href="#search">Search this publication list</a><a class="v8-action-secondary" href="#year">Filter by year</a></div><details class="v8-outline"><summary>On this page</summary><div><a class="v8-section-link" href="#v8-012">Publication list</a></div></details></div>
+</div></header>
+
+<main class="wrap"><section aria-label="Page introduction" class="intro"><div><h2 id="v8-012">Publication list</h2><p>Full titles, authors, publication details and original source links.</p></div><div class="count">1 records</div></section>
 <div aria-label="Browse by type" class="category-strip"><a href="journal-papers.html">Journal articles <b>47</b></a><a href="other-articles.html">Other peer-reviewed articles <b>5</b></a><a href="conference-papers.html">Conference papers <b>19</b></a><a href="book-chapter.html">Book chapters <b>1</b></a><a href="preprints.html">Preprints <b>6</b></a></div>
 <div aria-label="Search papers" class="tools" role="search">
-<div class="search"><label for="search">Search papers, authors or venues</label><input autocomplete="off" id="search" placeholder="Search by keyword, title or author…" type="search"/></div>
+<div class="search"><label for="search">Search papers, authors or venues</label><input data-v8-priority="primary" autocomplete="off" id="search" placeholder="Search by keyword, title or author…" type="search"/></div>
 <div><label for="year">Publication year</label><select id="year"><option value="">All years</option></select></div>
 <div><label for="sort">Sort</label><select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></div></div>
 <div class="results"><span aria-live="polite" id="count">1 of 1 publications</span><span>Publication year as listed in the CV</span></div>
@@ -97,11 +103,16 @@ footer{padding:20px 0 35px;color:#827780;text-align:center;font-size:.78rem}
 <td class="year" data-label="Year">2021</td>
 <td class="position" data-label="Author order">1 of 3</td>
 <td class="citations" data-label="Legacy citations">—</td>
-<td class="link-cell" data-label="Publication link"><a aria-label="Open publication: A Survey of Intelligent Techniques for Android Malware Detection" class="outlink" href="https://doi.org/10.1007/978-3-030-62582-5_5" rel="noopener noreferrer" target="_blank">View paper ↗</a></td>
+<td class="link-cell" data-label="Publication link"><a id="v8-022" aria-label="Open publication: A Survey of Intelligent Techniques for Android Malware Detection" class="outlink" href="https://doi.org/10.1007/978-3-030-62582-5_5" rel="noopener noreferrer" target="_blank">View paper ↗</a></td>
 </tr></tbody></table>
 <p class="empty" hidden="" id="empty">No papers matched these filters.</p>
 <section aria-label="Source notes" class="notes"><p><strong>* Citation notes:</strong> Publication details and author sequence are sourced from the supplied CV.tex. Original citation counts are retained only as a historical snapshot from the uploaded HTML and have not been verified or refreshed. A dash means no citation count was available.</p><p><strong>Future-year listing:</strong> The Biochemical Engineering Journal entry carries publication year 2027 in CV.tex, although this list was updated in October 2026. That year is reproduced from the CV, not independently verified.</p><p><strong>Classification:</strong> "Evaluating the Performance of Deep Neural Networks for Health Decision Making" is included under Other peer-reviewed articles, in line with CV.tex, rather than Conferences.</p></section>
-</main><footer class="site-foot"><div class="wrap"><div class="ft-brand">Rajesh Kumar<small>Research, done better</small></div><nav aria-label="Footer"><a href="index.html">Home</a><a href="Research_Lab/index.html">Research Lab</a><a href="publications.html">Publications</a><a href="patents.html">Patents</a><a href="teaching.html">Teaching</a><a href="mailto:raja@uestc.edu.cn">Email</a><a href="cn.html" lang="zh">中文</a></nav><p class="src">&copy; 2026 Dr. Rajesh Kumar<span style="margin:0 10px">&middot;</span>Rajesh Kumar · Publications · Source: supplied CV.tex</p></div></footer>
+</main>
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="Suggested next step"><div class="v8-shell"><div><span class="v8-deck-label">Continue your journey</span><h2>All publications</h2><p>Complete publication list of Dr. Rajesh Kumar: journal articles, conference papers, book chapters, other articles and preprints, with search and links to publishers.</p></div><div class="v8-actions"><a class="v8-action-primary" href="publications.html">Open next resource</a><a class="v8-action-secondary" href="research.html">Back to Research &amp; prototypes</a></div></div></aside>
+<footer class="site-foot"><div class="wrap"><div class="ft-brand">Rajesh Kumar<small>From Research to Practice</small></div><nav aria-label="Footer"><a href="index.html">Home</a><a href="Research_Lab/index.html">Research Lab</a><a href="publications.html">Publications</a><a href="patents.html">Patents</a><a href="teaching.html">Teaching</a><a href="mailto:raja@uestc.edu.cn">Email</a><a href="cn.html" lang="zh">中文</a></nav><p class="src">&copy; 2026 Dr. Rajesh Kumar<span style="margin:0 10px">&middot;</span>Rajesh Kumar · Publications · Source: supplied CV.tex</p></div></footer>
+<nav class="brand-v7-wellbeing" aria-label="Health &amp; wellbeing"><div class="brand-v7-bound"><strong>Health &amp; wellbeing</strong><a href="https://raja21068.github.io/workout/">Workout</a><a href="https://raja21068.github.io/yoga/">Meditation &amp; Yoga</a><a href="https://raja21068.github.io/music/">Relaxing Music</a><a href="https://raja21068.github.io/skin/">Skincare</a><a href="https://raja21068.github.io/health/">Healthy Lifestyle</a></div></nav>
+
 <script>
 (function () {
   const table=document.querySelector('#papers');
@@ -143,4 +154,6 @@ footer{padding:20px 0 35px;color:#827780;text-align:center;font-size:.78rem}
 </script>
 <script defer src="assets/pubs.js"></script>
 <script defer src="assets/site-nav.js"></script>
+
+<script defer src="assets/brand-v8.js"></script>
 </body></html>

@@ -162,7 +162,11 @@
     pager.hidden = false;
     document.getElementById('sh-prevq').addEventListener('click', function () { show(at - 1); });
     document.getElementById('sh-nextq').addEventListener('click', function () { show(at + 1); });
-    show(0);
+    function routeLab() {
+      var target=document.getElementById(location.hash.slice(1)), lab=target&&target.closest('.sh-lab');
+      if(lab){show(labs.indexOf(lab));requestAnimationFrame(function(){target.scrollIntoView({block:'start'});});}
+    }
+    show(0); routeLab(); window.addEventListener('hashchange',routeLab);
   }
   labs.forEach(function (lab) {
     var btn = lab.querySelector('.sh-check'), say = lab.querySelector('.sh-verdict');

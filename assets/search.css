@@ -24,3 +24,14 @@
 .ss-more{align-self:center;margin:5px 12px 12px;padding:10px 17px;border-radius:999px;border:1px solid var(--orange,#C8372B);background:var(--orange,#C8372B);color:#fff;font:700 13px var(--sans,'DM Sans',sans-serif);cursor:pointer}
 .ss input:focus-visible,.ss select:focus-visible,.ss button:focus-visible,.ss a:focus-visible,.nav-search:focus-visible{outline:3px solid #1E6F6B;outline-offset:2px}
 @media(max-width:600px){.ss{padding:12px 9px}.ss-box{max-height:calc(100dvh - 24px);border-radius:12px}.ss-in{padding:9px 11px;gap:7px}.ss-in input{font-size:16px}.ss-filter{padding:9px 11px;gap:7px}.ss-status{width:100%;margin:0}.ss-list{padding:5px}.ss-list li a{padding:10px 9px}.ss-list li a b{font-size:14px}}
+/* V8 search: task-first entry, actual source context, two compatible facets. */
+.ss-intro{padding:17px 18px 9px;background:var(--paper,#FBF8F0);flex:none}
+.ss-intro strong{display:block;font:750 19px/1.2 var(--sans,'DM Sans',sans-serif);color:var(--ink,#1D1F1E)}
+.ss-intro small{display:block;color:var(--muted,#6b655c);font-size:13px;margin-top:5px}
+.ss-suggestions{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line,#dfd7c7);flex:none}
+.ss-suggestions button{border:1px solid var(--line,#dfd7c7);background:#fff;color:#1e6f6b;padding:6px 10px;border-radius:8px;font:650 12px/1.3 var(--sans,'DM Sans',sans-serif);cursor:pointer;min-height:32px}
+.ss-suggestions button:hover{border-color:#1e6f6b}
+.ss-filter{gap:7px 9px}.ss-filter label{white-space:nowrap}.ss-filter select{min-width:0;max-width:calc(100% - 85px)}
+.ss-list .ss-source{font-size:11.5px;color:#1e6f6b;margin-top:4px;overflow-wrap:anywhere}
+.ss-list li a b{overflow-wrap:anywhere}
+@media(max-width:600px){.ss-intro{padding:12px 13px 7px}.ss-intro strong{font-size:17px}.ss-intro small{font-size:12px}.ss-suggestions{padding:6px 9px}.ss-suggestions button{font-size:12px;padding:7px 9px}.ss-filter{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px}.ss-filter select{max-width:100%;width:100%;min-height:36px}.ss-status{grid-column:1/-1}.ss-box{max-height:calc(100dvh - 24px)}}

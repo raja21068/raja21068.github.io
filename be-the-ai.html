@@ -35,8 +35,11 @@
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/paths.css">
 <link rel="stylesheet" href="assets/site-nav.css"><link rel="stylesheet" href="assets/multichain.css"><link rel="stylesheet" href="assets/pages2.css"><link rel="stylesheet" href="assets/aisim.css"><link rel="stylesheet" href="assets/fastai.css?v=9"><link rel="stylesheet" href="assets/solve.css">
-<link rel="stylesheet" href="assets/beai.css"></head>
-<body>
+<link rel="stylesheet" href="assets/beai.css">
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="assets/brand-v7.css"><link rel="stylesheet" href="assets/brand-v8.css">
+</head>
+<body data-brand-v7="true" data-brand-v8="true" data-v8-family="interactive-tool-demonstration">
 <a class="skip" href="#main">Skip to main content</a>
 
 <header class="site-header">
@@ -135,15 +138,18 @@
 </header>
 <main id="main">
 <span id="top"></span>
-<section class="page-hero"><div class="wrap"><span class="eyebrow">Play &middot; 1 minute &middot; free</span><h1>Be the AI: guess the next word</h1><p class="lede">ChatGPT and Claude work by predicting the next word, again and again. Try it. Pick the word that comes next, then see what a tiny AI would pick.</p></div></section>
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Play &middot; 1 minute &middot; free</span><h1>Be the AI: guess the next word</h1><p class="lede">ChatGPT and Claude work by predicting the next word, again and again. Try it. Pick the word that comes next, then see what a tiny AI would pick.</p>
+<!-- V8 page-specific actions: be-the-ai.html -->
+<div class="v8-action-deck" aria-label="Use this workflow"><span class="v8-deck-label">Use this workflow</span><div class="v8-actions"><a class="v8-action-primary" href="#ba">Guess the next word</a><a class="v8-action-secondary" href="ai-check.html">Learn to check AI answers</a></div></div>
+</div></section>
 <section class="section" id="ba"><div class="wrap">
 <div class="ba-game" id="ba-game">
   <div class="ba-score" aria-live="polite"><span>You <b id="ba-you">0</b></span><span class="ba-r" id="ba-round">Round 1 of 8</span><span>Tiny AI <b id="ba-ai">0</b></span></div>
   <p class="ba-q" id="ba-q"></p>
   <div class="ba-opts" id="ba-opts"></div>
   <p class="ba-msg" id="ba-msg" aria-live="polite"></p>
-  <button type="button" class="btn btn-dark" id="ba-next" hidden>Next &rarr;</button>
-  <div class="ba-end" id="ba-end" hidden><b id="ba-end-t"></b><p id="ba-end-p"></p><p class="ba-why">What you just saw: the tiny AI only remembers the last two words. You read the whole sentence, so you can use meaning. ChatGPT and Claude do the same job, predicting the next word, but they have read vastly more text and can look back across whole pages. That is also why they can sound sure and still be wrong.</p><button type="button" class="btn btn-orange" id="ba-again">Play again</button> <a class="link-arrow" href="index.html#foolai">Next: can you fool an AI? &rarr;</a></div>
+  <button data-v8-priority="primary" type="button" class="btn btn-dark" id="ba-next" hidden>Next &rarr;</button>
+  <div class="ba-end" id="ba-end" hidden><b id="ba-end-t"></b><p id="ba-end-p"></p><p class="ba-why">What you just saw: the tiny AI only remembers the last two words. You read the whole sentence, so you can use meaning. ChatGPT and Claude do the same job, predicting the next word, but they have read vastly more text and can look back across whole pages. That is also why they can sound sure and still be wrong.</p><button type="button" class="btn btn-orange" id="ba-again">Play again</button> <a class="link-arrow" href="ai-check.html">Next: check what AI tells you &rarr;</a></div>
 </div>
 <p class="ba-note" id="ba-note">The tiny AI is a simple word-counting model built from the text of this website. It is not ChatGPT, and the sentences come from this site&rsquo;s own pages. Nothing you pick is sent anywhere.</p>
 </div></section>
@@ -154,6 +160,9 @@
 
 <a class="to-top" href="#top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
 
+
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="Suggested next step"><div class="v8-shell"><div><span class="v8-deck-label">Continue your journey</span><h2>Check what AI tells you</h2><p>Watch how to catch made-up facts, fake references and wrong numbers in AI answers with five two-minute checks, and prompts that make ChatGPT, Gemini or Claude check themselves.</p></div><div class="v8-actions"><a class="v8-action-primary" href="ai-check.html">Open next resource</a><a class="v8-action-secondary" href="student-hub/research.html">Back to Do research</a></div></div></aside>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid foot-grid-v3"><div><span class="brand-text" style="color:#F3EDDD">Rajesh Kumar<span style="color:#E8705F">From Research to Practice</span></span><p style="margin-top:18px;max-width:320px">Practical AI and research learning for students and early-career researchers.</p><div class="socials">
@@ -212,5 +221,7 @@
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
-<script defer src="assets/site-nav.js"></script><script defer src="assets/aisim.js"></script></body>
+<script defer src="assets/site-nav.js"></script><script defer src="assets/aisim.js"></script>
+<script defer src="assets/brand-v8.js"></script>
+</body>
 </html>

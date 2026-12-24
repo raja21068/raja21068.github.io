@@ -159,10 +159,10 @@
     document.head.appendChild(s);
   }
   ready(function(){
-    var wrap=document.querySelector('.site-header .wrap, .site-header .header-row, .cs-header .wrap'); if(!wrap||wrap.querySelector('.nav-search'))return;
+    var wrap=document.querySelector('.site-header .wrap, .site-header .header-row, .cs-header .wrap, nav[aria-label="Research portfolio sections"] > .wrap'); if(!wrap||wrap.querySelector('.nav-search'))return;
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = root + 'assets/search.css'; document.head.appendChild(l);
     var b = document.createElement('button'); b.type = 'button'; b.className = 'nav-search'; b.setAttribute('aria-label', zh ? '搜索网站' : 'Search the site');
-    b.innerHTML = '<i class="fas fa-search" aria-hidden="true"></i><span>' + (zh ? '搜索' : 'Search') + '</span><kbd>/</kbd>';
+    b.innerHTML = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>' + (zh ? '搜索' : 'Search') + '</span><kbd>/</kbd>';
     wrap.appendChild(b);
     b.addEventListener('click', open);
     document.addEventListener('keydown', function(e){

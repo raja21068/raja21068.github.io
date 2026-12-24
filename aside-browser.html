@@ -37,8 +37,11 @@
 <link rel="stylesheet" href="assets/site-nav.css"><link rel="stylesheet" href="assets/multichain.css"><link rel="stylesheet" href="assets/pages2.css">
 <style>main code{white-space:pre-wrap;overflow-wrap:anywhere}</style>
 <link rel="stylesheet" href="assets/agentdemo.css?v=1">
+
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="assets/brand-v7.css"><link rel="stylesheet" href="assets/brand-v8.css">
 </head>
-<body>
+<body data-brand-v7="true" data-brand-v8="true" data-v8-family="lesson-tutorial">
 <a class="skip" href="#main">Skip to main content</a>
 
 <header class="site-header">
@@ -140,28 +143,31 @@
 <span id="top"></span>
 <section class="page-hero"><div class="wrap"><div class="reveal"><span class="eyebrow">Tools I Use (Not Mine)</span><h1>Aside Browser</h1>
 <p class="lede">A third-party AI browser that can act inside websites you're already signed in to &mdash; not a skill I wrote, just something I use myself. Paid product (free tier available), about a year old, no affiliation on my part. Read the cautions below before you connect it to anything.</p>
-<p><a class="btn btn-orange" href="#connect">Connect it to Claude Code</a> <a class="btn btn-outline" href="https://aside.com" target="_blank" rel="noopener">Aside's own site</a></p></div></div></section>
+<p><a data-v8-priority="primary" class="btn btn-orange" href="#connect">Connect it to Claude Code</a> <a id="v8-069" class="btn btn-outline" href="https://aside.com" target="_blank" rel="noopener">Aside's own site</a></p></div></div></section>
+<!-- V8 page outline: aside-browser.html -->
+<div class="v8-action-deck v8-deck-outline-only" aria-label="On this page"><details class="v8-outline"><summary>On this page</summary><div><a class="v8-section-link" href="#v8-070">A browser an agent can act inside</a><a class="v8-section-link" href="#v8-075">Where this could help a researcher or teacher</a><a class="v8-section-link" href="#v8-076">Paper submission portals</a><a class="v8-section-link" href="#v8-077">Posting and networking</a><a class="v8-section-link" href="#v8-078">Library and database search</a><a class="v8-section-link" href="#v8-079">Course administration</a><a class="v8-section-link" href="#v8-081">Before you connect it to anything</a><a class="v8-section-link" href="#v8-082">Connect it to Claude Code</a></div></details></div>
+
 
 <section class="section alt"><div class="wrap p2">
-<span class="eyebrow">What it is</span><h2>A browser an agent can act inside</h2>
-<p class="lede" style="max-width:760px"><a href="https://aside.com" target="_blank" rel="noopener"><b>Aside</b></a> is a Chromium-based desktop browser with a built-in AI agent. Instead of calling a website's API, it clicks and types inside websites you're already signed in to &mdash; a journal's submission portal, your library's database, your LinkedIn account &mdash; the same way you would by hand, only automated. It ships a CLI, a local MCP server, and a skill that lets an agent like Claude Code drive it directly. It is a separate company's product: I have no affiliation with it, and it can change its pricing or shut down like any startup.</p>
+<span class="eyebrow">What it is</span><h2 id="v8-070">A browser an agent can act inside</h2>
+<p class="lede" style="max-width:760px"><a id="v8-071" href="https://aside.com" target="_blank" rel="noopener"><b>Aside</b></a> is a Chromium-based desktop browser with a built-in AI agent. Instead of calling a website's API, it clicks and types inside websites you're already signed in to &mdash; a journal's submission portal, your library's database, your LinkedIn account &mdash; the same way you would by hand, only automated. It ships a CLI, a local MCP server, and a skill that lets an agent like Claude Code drive it directly. It is a separate company's product: I have no affiliation with it, and it can change its pricing or shut down like any startup.</p>
 <div class="ad" id="ad" role="img" aria-label="Animated example of an agentic browser: you give a task, it reads your folder, searches jobs, scores three at once, fills a form and stops at the Review page for you to submit"><div class="ad-top"><i></i><i></i><i></i><em>folder://my-job-folder</em><b>Example run</b></div><div class="ad-body"><div class="ad-side"><h6>Agents</h6><div><span class="d" style="background:#1E6F6B"></span>Research</div><div class="on"><span class="d" style="background:#C8372B"></span>Jobs</div><div><span class="d" style="background:#B07A12"></span>Writing</div><h6>Tasks</h6><div class="on">Find data analyst jobs</div><div>Write an investor report</div><div>Find the recipe on video</div></div><div class="ad-main"><div class="ad-title">Find data analyst jobs for me</div><div class="ad-chat"></div><div class="ad-reply">Reply, @ for context<b>&#9632;</b></div></div><div class="ad-prev"></div></div><div class="ad-ctl"><span>An example I drew. Not a real site, and not any company's screen.</span><button type="button">Pause</button></div><span class="ad-cur"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z" fill="#1D1F1E" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></span></div>
 <figure style="margin:14px 0 18px;max-width:800px"><img src="images/agent-browser-demo.gif" width="800" height="450" loading="lazy" alt="An example agentic browser: you type a task, the agent reads a page, saves a file, then pauses and asks before sending an email" style="width:100%;height:auto;border-radius:14px;border:2px solid #1D1F1E"><figcaption style="font:400 .82rem/1.5 'DM Sans',sans-serif;color:#5a574a;margin-top:6px">An example of how an agentic browser works. My own drawing, not Aside's screen and not a real site.</figcaption></figure>
 </div></section>
 
 <section class="section"><div class="wrap p2">
-<span class="eyebrow">Possible uses</span><h2>Where this could help a researcher or teacher</h2>
+<span class="eyebrow">Possible uses</span><h2 id="v8-075">Where this could help a researcher or teacher</h2>
 <p class="lede" style="max-width:760px">These are the kinds of repetitive, logged-in-website tasks this sort of tool is built for. I have not verified every one of these myself end to end &mdash; treat this as "what it's designed to do," not a list of case studies.</p>
 <div class="lp-grid lp-2">
-<article class="lp"><h2>Paper submission portals</h2><p>Many journal and conference systems (ScholarOne, EasyChair, OpenReview, a publisher's own portal) need the same repetitive steps each time: logging in, re-entering author details, uploading files to the right slot, confirming metadata. An agent that can act inside your already-logged-in portal session could handle the repetitive parts while you still make every real decision (what to submit, what to say in the cover letter).</p></article>
-<article class="lp"><h2>Posting and networking</h2><p>Drafting and posting a short note about a new paper or talk to LinkedIn or X, from inside your own logged-in account, is the same kind of repetitive, logged-in task &mdash; write once, let the agent place it, you approve before it sends.</p></article>
-<article class="lp"><h2>Library and database search</h2><p>Running the same search across several institution-gated databases that require your login each time, so you're not retyping the same query into five different portals.</p></article>
-<article class="lp"><h2>Course administration</h2><p>Repetitive logged-in tasks inside a learning-management system &mdash; posting the same announcement to several sections, checking a roster &mdash; the same category of work as the <a href="toolkit.html">Teacher Toolkit</a> skills, but for tasks that live inside a website rather than a document.</p></article>
+<article class="lp"><h2 id="v8-076">Paper submission portals</h2><p>Many journal and conference systems (ScholarOne, EasyChair, OpenReview, a publisher's own portal) need the same repetitive steps each time: logging in, re-entering author details, uploading files to the right slot, confirming metadata. An agent that can act inside your already-logged-in portal session could handle the repetitive parts while you still make every real decision (what to submit, what to say in the cover letter).</p></article>
+<article class="lp"><h2 id="v8-077">Posting and networking</h2><p>Drafting and posting a short note about a new paper or talk to LinkedIn or X, from inside your own logged-in account, is the same kind of repetitive, logged-in task &mdash; write once, let the agent place it, you approve before it sends.</p></article>
+<article class="lp"><h2 id="v8-078">Library and database search</h2><p>Running the same search across several institution-gated databases that require your login each time, so you're not retyping the same query into five different portals.</p></article>
+<article class="lp"><h2 id="v8-079">Course administration</h2><p>Repetitive logged-in tasks inside a learning-management system &mdash; posting the same announcement to several sections, checking a roster &mdash; the same category of work as the <a href="toolkit.html">Teacher Toolkit</a> skills, but for tasks that live inside a website rather than a document.</p></article>
 </div>
 </div></section>
 
 <section class="section alt"><div class="wrap p2">
-<span class="eyebrow">Read first</span><h2>Before you connect it to anything</h2>
+<span class="eyebrow">Read first</span><h2 id="v8-081">Before you connect it to anything</h2>
 <ul style="max-width:720px;line-height:1.7">
 <li><b>Never let it act unattended on anything irreversible.</b> No payment, no deletion, no message sent, without you watching it happen. Treat it exactly as you would a new assistant: useful for the repetitive part, not for the decision.</li>
 <li><b>Don't connect it to accounts holding money, grades, or other people's data</b> until you've watched it work on something low-stakes first.</li>
@@ -170,8 +176,8 @@
 </div></section>
 
 <section class="section" id="connect"><div class="wrap p2">
-<span class="eyebrow">Setup</span><h2>Connect it to Claude Code</h2>
-<p class="lede" style="max-width:720px">These are Aside's own steps, from <a href="https://docs.aside.com/help/developers" target="_blank" rel="noopener">its developer docs</a>, not something I wrote or tested end-to-end myself.</p>
+<span class="eyebrow">Setup</span><h2 id="v8-082">Connect it to Claude Code</h2>
+<p class="lede" style="max-width:720px">These are Aside's own steps, from <a id="v8-083" href="https://docs.aside.com/help/developers" target="_blank" rel="noopener">its developer docs</a>, not something I wrote or tested end-to-end myself.</p>
 <ol style="max-width:720px;line-height:1.8">
 <li><b>Install the CLI.</b> macOS/Linux, in a terminal:<br><code style="display:inline-block;background:#F3EDDD;padding:8px 12px;border-radius:8px;margin:6px 0">curl -fsSL https://releases.aside.com/install.sh | bash</code><br>On Windows, install from Settings &rarr; Developers in the Aside app.</li>
 <li><b>Sign in.</b><br><code style="display:inline-block;background:#F3EDDD;padding:8px 12px;border-radius:8px;margin:6px 0">aside login</code><br>Approve the code under Settings &rarr; Devices until it shows &ldquo;Signed in as &hellip;&rdquo;.</li>
@@ -187,7 +193,7 @@
 }</code></pre>
 If Aside's Settings page shows an absolute path for the CLI, use that path instead of <code>"aside"</code>.</li>
 </ol>
-<p class="lede" style="max-width:720px">Full docs, troubleshooting and the Windows install command: <a href="https://docs.aside.com/help/developers" target="_blank" rel="noopener">docs.aside.com/help/developers</a>.</p>
+<p class="lede" style="max-width:720px">Full docs, troubleshooting and the Windows install command: <a id="v8-085" href="https://docs.aside.com/help/developers" target="_blank" rel="noopener">docs.aside.com/help/developers</a>.</p>
 </div></section>
 
 </main>
@@ -195,6 +201,9 @@ If Aside's Settings page shows an absolute path for the CLI, use that path inste
 
 <a class="to-top" href="#top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
 
+
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="Suggested next step"><div class="v8-shell"><div><span class="v8-deck-label">Continue your journey</span><h2>Auto-apply with an agentic browser</h2><p>Put your CV, facts and answers in one folder, give it to an agentic browser, and let it find jobs, score them and fill applications, stopping at the Review page so you press Submit.</p></div><div class="v8-actions"><a class="v8-action-primary" href="auto-apply.html">Open next resource</a><a class="v8-action-secondary" href="student-hub/learn.html">Back to Learn AI</a></div></div></aside>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid foot-grid-v3"><div><span class="brand-text" style="color:#F3EDDD">Rajesh Kumar<span style="color:#E8705F">From Research to Practice</span></span><p style="margin-top:18px;max-width:320px">Practical AI and research learning for students and early-career researchers.</p><div class="socials">
@@ -254,5 +263,7 @@ If Aside's Settings page shows an absolute path for the CLI, use that path inste
 })();
 </script>
 <script defer src="assets/site-nav.js"></script><script src="assets/agentdemo.js?v=1" defer></script>
+
+<script defer src="assets/brand-v8.js"></script>
 </body>
 </html>

@@ -35,8 +35,11 @@
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/paths.css">
 <link rel="stylesheet" href="assets/site-nav.css"><link rel="stylesheet" href="assets/multichain.css"><link rel="stylesheet" href="assets/pages2.css"><link rel="stylesheet" href="assets/aisim.css"><link rel="stylesheet" href="assets/fastai.css?v=9"><link rel="stylesheet" href="assets/solve.css">
-<link rel="stylesheet" href="assets/maze.css?v=4"></head>
-<body>
+<link rel="stylesheet" href="assets/maze.css?v=4">
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="assets/brand-v7.css"><link rel="stylesheet" href="assets/brand-v8.css">
+</head>
+<body data-brand-v7="true" data-brand-v8="true" data-v8-family="interactive-tool-demonstration">
 <a class="skip" href="#main">Skip to main content</a>
 
 <header class="site-header">
@@ -135,7 +138,10 @@
 </header>
 <main id="main">
 <span id="top"></span>
-<section class="page-hero"><div class="wrap"><span class="eyebrow">Play &middot; 1 minute &middot; free</span><h1>Find the one right route</h1><p class="lede">Plan a path under constraints. Six worlds, one right route each. Drag along the paths (or use Q E A D Z C) to reach the goal before the fuel or clock runs out. Every level adds more paths.</p></div></section>
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Play &middot; 1 minute &middot; free</span><h1>Find the one right route</h1><p class="lede">Plan a path under constraints. Six worlds, one right route each. Drag along the paths (or use Q E A D Z C) to reach the goal before the fuel or clock runs out. Every level adds more paths.</p>
+<!-- V8 page-specific actions: find-the-way.html -->
+<div class="v8-action-deck" aria-label="Use this workflow"><span class="v8-deck-label">Use this workflow</span><div class="v8-actions"><a class="v8-action-primary" href="#mz">Play the route challenge</a><a class="v8-action-secondary" href="#mz-new">Start a new maze</a><a class="v8-action-secondary" href="#learning">Learn what the game teaches</a></div><details class="v8-outline"><summary>On this page</summary><div><a class="v8-section-link" href="#v8-085">Reflect on the decision, not just the score</a></div></details></div>
+</div></section>
 <section class="section" id="mz"><div class="wrap">
 <div class="mz-game">
   <div class="mz-hud">
@@ -146,7 +152,7 @@
   <div class="mz-board"><canvas id="mz-cv" tabindex="0" aria-label="Hexagon maze. Drag along the passages, or use the keys Q, E, A, D, Z and C, to move to the goal."></canvas></div>
   <div class="mz-pad" aria-label="Move buttons"><button type="button" data-d="4" aria-label="North-west">&#8598;</button><button type="button" data-d="5" aria-label="North-east">&#8599;</button><button type="button" data-d="0" aria-label="East">&rarr;</button><button type="button" data-d="3" aria-label="West">&larr;</button><button type="button" data-d="2" aria-label="South-west">&#8601;</button><button type="button" data-d="1" aria-label="South-east">&#8600;</button></div>
   <p class="mz-msg" id="mz-msg" aria-live="polite"></p>
-  <div class="mz-result" id="mz-result" hidden><p class="mz-ai" id="mz-ai"></p><div class="mz-btns"><button type="button" class="btn btn-orange" id="mz-again">Next level</button><button type="button" class="btn btn-outline" id="mz-learn-btn">What did I learn?</button><button type="button" class="btn btn-outline" id="mz-show">Show the one route</button></div></div>
+  <div class="mz-result" id="mz-result" hidden><p class="mz-ai" id="mz-ai"></p><div class="mz-btns"><button type="button" class="btn btn-orange" id="mz-again">Next level</button><button data-v8-priority="primary" type="button" class="btn btn-outline" id="mz-learn-btn">What did I learn?</button><button type="button" class="btn btn-outline" id="mz-show">Show the one route</button></div></div>
   <div class="mz-foot"><button type="button" class="btn btn-outline" id="mz-new"><i class="fas fa-redo" aria-hidden="true"></i> New maze</button><span>More games: <a href="team-challenge.html">Team challenge</a> &middot; <a href="be-the-ai.html">Be the AI</a></span></div>
 </div>
 </div></section>
@@ -193,12 +199,15 @@
   <p class="mz-learn-small">These diagrams are a teaching model, not a description of one particular product.</p>
 </div></section>
 <script defer src="assets/maze.js?v=4"></script>
-<section class="section alt" id="learning"><div class="wrap"><span class="eyebrow">Research to Practice · learning activity</span><h2>Reflect on the decision, not just the score</h2><p>After a level, ask: what was the objective, what were the constraints and which choices were feasible?</p><details><summary>Would a shortest route always be best?</summary><p>Not necessarily. A route can be short but infeasible under fuel or time limits, or less desirable under other costs. Define the objective and constraints before comparing routes.</p></details><details><summary>How would you test a route-planning algorithm?</summary><p>Use multiple maps and constraint settings, compare with a defined baseline, and report success rate, cost and runtime separately. This browser game is a concept illustration, not a benchmark or experiment.</p></details><p><a href="student-hub/build.html">Build a project</a> · <a href="student-hub/check.html">Evaluate</a> · <a href="ai-agents.html">Learn about AI agents</a> · <a href="index.html#research">Research in practice</a></p></div></section>
+<section class="section alt" id="learning"><div class="wrap"><span class="eyebrow">Research to Practice · learning activity</span><h2 id="v8-085">Reflect on the decision, not just the score</h2><p>After a level, ask: what was the objective, what were the constraints and which choices were feasible?</p><details><summary>Would a shortest route always be best?</summary><p>Not necessarily. A route can be short but infeasible under fuel or time limits, or less desirable under other costs. Define the objective and constraints before comparing routes.</p></details><details><summary>How would you test a route-planning algorithm?</summary><p>Use multiple maps and constraint settings, compare with a defined baseline, and report success rate, cost and runtime separately. This browser game is a concept illustration, not a benchmark or experiment.</p></details><p><a href="student-hub/build.html">Build a project</a> · <a href="student-hub/check.html">Evaluate</a> · <a href="ai-agents.html">Learn about AI agents</a> · <a href="index.html#research">Research in practice</a></p></div></section>
 </main>
 
 
 <a class="to-top" href="#top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
 
+
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="Suggested next step"><div class="v8-shell"><div><span class="v8-deck-label">Continue your journey</span><h2>Team challenge: three agents, one budget</h2><p>A short game about multi-agent AI: send three agents down three routes on a map with an energy budget, then choose whose route the team uses.</p></div><div class="v8-actions"><a class="v8-action-primary" href="team-challenge.html">Open next resource</a><a class="v8-action-secondary" href="student-hub/research.html">Back to Do research</a></div></div></aside>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid foot-grid-v3"><div><span class="brand-text" style="color:#F3EDDD">Rajesh Kumar<span style="color:#E8705F">From Research to Practice</span></span><p style="margin-top:18px;max-width:320px">Practical AI and research learning for students and early-career researchers.</p><div class="socials">
@@ -257,5 +266,7 @@
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
-<script defer src="assets/site-nav.js"></script><script defer src="assets/aisim.js"></script></body>
+<script defer src="assets/site-nav.js"></script><script defer src="assets/aisim.js"></script>
+<script defer src="assets/brand-v8.js"></script>
+</body>
 </html>

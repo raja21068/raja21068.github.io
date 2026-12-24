@@ -1,0 +1,143 @@
+/* V7 | From Research to Practice. Shared brand and journey components.
+   Deliberately scoped: do not recolor scientific charts, tables, canvases, or game controls. */
+body[data-brand-v7] {
+  --v7-ink:#1D1F1E; --v7-text:#2a2a28; --v7-muted:#6b655c;
+  --v7-paper:#FBF8F0; --v7-cream:#F3EDDD; --v7-line:#dfd7c7;
+  --v7-red:#C8372B; --v7-red-dark:#A82C22; --v7-teal:#1e6f6b;
+  --v7-teal-pale:#dcece7; --v7-white:#fff;
+  --v7-font:"DM Sans","Helvetica Neue",system-ui,Arial,sans-serif;
+  --v7-radius:14px;
+  --cream:var(--v7-cream); --paper:var(--v7-paper); --ink:var(--v7-ink);
+  --orange:var(--v7-red); --orange-dark:var(--v7-red-dark);
+}
+body[data-brand-v7] .site-header {
+  background:var(--v7-paper);border-bottom:1px solid var(--v7-line);
+}
+body[data-brand-v7] .site-header .brand-text {font-family:var(--v7-font);color:var(--v7-ink);font-weight:800;}
+body[data-brand-v7] .site-header .brand-text span{color:var(--v7-red);text-transform:none;letter-spacing:.06em}
+body[data-brand-v7] .site-header .mega-trigger,
+body[data-brand-v7] .site-header .nav>a,body[data-brand-v7] .site-header .menu-btn{color:var(--v7-ink)}
+body[data-brand-v7] .site-header .nav-search{color:var(--v7-ink)}
+body[data-brand-v7] .site-footer,body[data-brand-v7] .site-foot,body[data-brand-v7] .cs-footer{
+  background:var(--v7-ink);color:var(--v7-cream)
+}
+body[data-brand-v7] .site-footer h4,body[data-brand-v7] .site-foot h4,body[data-brand-v7] .cs-footer h4{font-family:var(--v7-font);color:var(--v7-paper)}
+body[data-brand-v7] .site-footer .brand-text{font-family:var(--v7-font);color:var(--v7-paper)!important}
+body[data-brand-v7] .site-footer .brand-text span{color:#E8705F!important}
+body[data-brand-v7] .site-foot a,body[data-brand-v7] .cs-footer a{color:var(--v7-cream)}
+body[data-brand-v7] .site-foot a:hover,body[data-brand-v7] .cs-footer a:hover{text-decoration:underline}
+body[data-brand-v7] .sh-main{
+ --sh-navy:var(--v7-ink); --sh-teal:var(--v7-teal); --sh-teal-dark:#174540;
+ --sh-bg:var(--v7-paper); --sh-line:var(--v7-line);
+}
+body[data-brand-v7] .sh-main h1,body[data-brand-v7] .sh-main h2,
+body[data-brand-v7] .sh-main h3 {font-family:var(--v7-font);letter-spacing:-.025em}
+body[data-brand-v7] .sh-main h1 {font-size:clamp(32px,4.75vw,50px);line-height:1.13}
+body[data-brand-v7] .sh-main .sh-card,body[data-brand-v7] .sh-main .sh-tiles a{border-radius:var(--v7-radius);border-color:var(--v7-line)}
+body[data-brand-v7] .sh-main .sh-btn:not(.sh-ghost){background:var(--v7-red);border-color:var(--v7-red);color:#fff}
+body[data-brand-v7] .sh-main .sh-btn:not(.sh-ghost):hover{background:var(--v7-red-dark);border-color:var(--v7-red-dark)}
+body[data-brand-v7] .sh-main .sh-btn.sh-ghost{color:var(--v7-teal);border-color:var(--v7-line)}
+/* Only the chrome and specified non-interactive headline styles are normalized. */
+body[data-brand-v7] .page-hero h1,body[data-brand-v7] .wp-hero h1,body[data-brand-v7] .cv-hero h1{
+ font-family:var(--v7-font);letter-spacing:-.035em;line-height:1.12;overflow-wrap:anywhere
+}
+body[data-brand-v7] .page-hero:not(.about-hero),body[data-brand-v7] .wp-hero{
+ background:linear-gradient(120deg,var(--v7-paper),var(--v7-cream))
+}
+body[data-brand-v7] .page-hero:not(.about-hero) h1,body[data-brand-v7] .wp-hero h1{color:var(--v7-ink)}
+body[data-brand-v7] .page-hero:not(.about-hero) .lede,body[data-brand-v7] .wp-hero .lede{color:var(--v7-muted)}
+/* Component base: high contrast, no dependency on icon fonts or JS. */
+body[data-brand-v7] .brand-v7-route,body[data-brand-v7] .brand-v7-next,body[data-brand-v7] .brand-v7-wellbeing {
+ box-sizing:border-box;font-family:var(--v7-font);line-height:1.45;color:var(--v7-ink);width:100%;isolation:isolate;text-align:left
+}
+body[data-brand-v7] .brand-v7-route *,body[data-brand-v7] .brand-v7-next *,body[data-brand-v7] .brand-v7-wellbeing *{box-sizing:border-box}
+body[data-brand-v7] .brand-v7-bound{
+ margin:0 auto;max-width:1200px;width:100%;padding:0 24px;min-width:0
+}
+body[data-brand-v7] .brand-v7-route{
+ background:var(--v7-paper);border-bottom:1px solid var(--v7-line);padding:12px 0
+}
+body[data-brand-v7] .brand-v7-route .brand-v7-bound{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center
+}
+body[data-brand-v7] .brand-v7-kicker{
+ display:block;font-size:11px;letter-spacing:.085em;text-transform:uppercase;font-weight:800;color:var(--v7-red)
+}
+body[data-brand-v7] .brand-v7-current{
+ display:block;font-weight:800;font-size:16px;color:var(--v7-ink);letter-spacing:-.015em;margin-top:3px
+}
+body[data-brand-v7] .brand-v7-route .brand-v7-parent a{
+ font-size:12px;color:var(--v7-teal);text-decoration:none;font-weight:700
+}
+body[data-brand-v7] .brand-v7-parent a:hover{text-decoration:underline}
+body[data-brand-v7] .brand-v7-steps{
+ display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;margin:0;padding:0
+}
+body[data-brand-v7] .brand-v7-steps a{
+ flex:0 1 auto;display:inline-flex;align-items:center;gap:6px;justify-content:center;
+ padding:8px 10px;min-height:38px;border:1px solid var(--v7-line);border-radius:8px;
+ background:white;color:var(--v7-ink);font-size:14px;font-weight:700;text-decoration:none;white-space:normal
+}
+body[data-brand-v7] .brand-v7-steps a .brand-v7-n{color:var(--v7-muted);font-size:10px}
+body[data-brand-v7] .brand-v7-steps a[data-current="true"]{
+ background:var(--v7-teal-pale);color:#174540;border-color:#aacdc4
+}
+body[data-brand-v7] .brand-v7-steps a[data-current="true"] .brand-v7-n{color:#174540}
+body[data-brand-v7] .brand-v7-steps a:hover{border-color:var(--v7-teal);color:var(--v7-teal)}
+body[data-brand-v7] .brand-v7-next{
+ background:var(--v7-cream);border-top:1px solid var(--v7-line);padding:38px 0;
+}
+body[data-brand-v7] .brand-v7-next .brand-v7-panel{
+ background:white;border:1px solid var(--v7-line);border-radius:var(--v7-radius);
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,.65fr);gap:24px;align-items:center;padding:26px;
+}
+body[data-brand-v7] .brand-v7-next h2{
+ margin:6px 0 8px;color:var(--v7-ink);font-family:var(--v7-font);font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.025em
+}
+body[data-brand-v7] .brand-v7-next p{font-size:15px;color:var(--v7-muted);max-width:620px;margin:0;line-height:1.6}
+body[data-brand-v7] .brand-v7-next .brand-v7-actions{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:0}
+body[data-brand-v7] .brand-v7-next .brand-v7-btn{
+ display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 17px;min-height:48px;
+ border:1px solid var(--v7-red);border-radius:9px;color:white;background:var(--v7-red);font-weight:750;font-size:14px;
+ text-decoration:none;line-height:1.35;overflow-wrap:anywhere
+}
+body[data-brand-v7] .brand-v7-next .brand-v7-btn:hover{background:var(--v7-red-dark);border-color:var(--v7-red-dark)}
+body[data-brand-v7] .brand-v7-next .brand-v7-secondary{color:var(--v7-teal);font-weight:700;text-decoration:none;padding:8px 0;font-size:13px}
+body[data-brand-v7] .brand-v7-next .brand-v7-secondary:hover{text-decoration:underline}
+body[data-brand-v7] .brand-v7-wellbeing{background:var(--v7-ink);color:var(--v7-cream);padding:16px 0;border-top:1px solid #504b42}
+body[data-brand-v7] .brand-v7-wellbeing .brand-v7-bound{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+body[data-brand-v7] .brand-v7-wellbeing strong{font-size:13px}
+body[data-brand-v7] .brand-v7-wellbeing a{font-size:13px;color:var(--v7-cream);text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+body[data-brand-v7] .brand-v7-route a:focus-visible,body[data-brand-v7] .brand-v7-next a:focus-visible,
+body[data-brand-v7] .brand-v7-wellbeing a:focus-visible{outline:3px solid var(--v7-teal);outline-offset:3px}
+@media(max-width:800px){
+ body[data-brand-v7] .brand-v7-bound{padding:0 18px}
+ body[data-brand-v7] .brand-v7-route .brand-v7-bound{grid-template-columns:minmax(0,1fr);gap:9px}
+ body[data-brand-v7] .brand-v7-steps{justify-content:flex-start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ body[data-brand-v7] .brand-v7-steps a{min-width:0;min-height:44px;text-align:center;gap:3px;padding:7px 4px;font-size:13px;line-height:1.25}
+ body[data-brand-v7] .brand-v7-steps a .brand-v7-n{display:none}
+ body[data-brand-v7] .brand-v7-next{padding:24px 0}
+ body[data-brand-v7] .brand-v7-next .brand-v7-panel{grid-template-columns:minmax(0,1fr);padding:19px;gap:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-brand-v7] .brand-v7-route *,body[data-brand-v7] .brand-v7-next *{transition:none!important;animation:none!important}
+}
+
+body[data-brand-v7] .cv-directory{--cv-ink:var(--v7-ink);--cv-teal:var(--v7-teal);--cv-muted:var(--v7-muted);--cv-line:var(--v7-line)}
+body[data-brand-v7] .cv-directory .cv-hero{background:linear-gradient(120deg,var(--v7-paper),var(--v7-cream));border-color:var(--v7-line)}
+body[data-brand-v7] .cv-directory .cv-hero h1 em{font-style:normal;color:var(--v7-red)}
+body[data-brand-v7] .cv-directory .cv-hero-panel,body[data-brand-v7] .cv-directory .cv-category{border-color:var(--v7-line)}
+body[data-brand-v7] .sh-main .sh-over{color:var(--v7-red)}
+
+/* Reduce repeated nav chrome on the 63 Student Hub pages while preserving every original link. */
+body[data-brand-v7] .brand-v7-hub-menu{background:var(--v7-paper);border-bottom:1px solid var(--v7-line);font-family:var(--v7-font)}
+body[data-brand-v7] .brand-v7-hub-menu>summary{max-width:1200px;margin:0 auto;padding:8px 24px;display:list-item;color:var(--v7-teal);font-size:13px;font-weight:700;min-height:40px;cursor:pointer}
+body[data-brand-v7] .brand-v7-hub-menu[open]>summary{border-bottom:1px solid var(--v7-line)}
+body[data-brand-v7] .brand-v7-hub-menu .sh-bar{background:var(--v7-paper);border:0}
+body[data-brand-v7] .brand-v7-hub-menu .sh-bar .sh-brand{font-family:var(--v7-font);font-size:16px;border-left:0;padding-left:0;color:var(--v7-ink);min-height:40px}
+body[data-brand-v7] .brand-v7-hub-menu .sh-bar .sh-hit{color:var(--v7-ink);min-height:40px}
+body[data-brand-v7] .brand-v7-hub-menu .sh-bar li a[aria-current]{border-bottom-color:var(--v7-red)}
+body[data-brand-v7] .brand-v7-hub-menu .sh-bar nav ul{flex-wrap:wrap;gap:0 12px}
+@media(max-width:800px){
+ body[data-brand-v7] .brand-v7-hub-menu>summary{padding-left:18px;padding-right:18px;min-height:44px}
+}

@@ -94,26 +94,32 @@ button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #bd8
 <link href="site-theme.css" rel="stylesheet"/>
 <meta name="theme-color" content="#F3EDDD"/>
 <link rel="stylesheet" href="assets/site-nav.css">
-</head><body><nav aria-label="Research portfolio sections" class="site-nav"><div class="wrap"><a class="home-brand" href="index.html" aria-label="Rajesh Kumar, home"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#1D1F1E" stroke-width="1.6" fill="none"><line x1="20" y1="20" x2="20" y2="5"/><line x1="20" y1="20" x2="34" y2="13"/><line x1="20" y1="20" x2="33" y2="30"/><line x1="20" y1="20" x2="9" y2="33"/><line x1="20" y1="20" x2="6" y2="14"/><circle cx="20" cy="20" r="5.5" stroke-width="2.2"/><circle cx="34" cy="13" r="3"/><circle cx="33" cy="30" r="3"/><circle cx="9" cy="33" r="3"/><circle cx="6" cy="14" r="3"/></g><circle cx="20" cy="5" r="3.4" fill="none" stroke="#C8372B" stroke-width="1.8"/><circle cx="20" cy="20" r="2" fill="#1D1F1E"/></svg><span class="bt">Rajesh Kumar<small>Research, done better</small></span></a><div class="nav-items"><a href="index.html">Home</a><a href="Research_Lab/index.html">Research Lab</a><a href="publications.html">All papers</a><a href="journal-papers.html">Journals</a><a href="conference-papers.html">Conferences</a><a href="other-articles.html">Other articles</a><a href="book-chapter.html">Book chapters</a><a href="preprints.html">Preprints</a><a aria-current="page" href="patents.html">Patents &amp; designs</a></div></div></nav>
+
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="assets/brand-v7.css"><link rel="stylesheet" href="assets/brand-v8.css">
+</head><body data-brand-v7="true" data-brand-v8="true" data-v8-family="publication-index"><nav aria-label="Research portfolio sections" class="site-nav"><div class="wrap"><a class="home-brand" href="index.html" aria-label="Rajesh Kumar, home"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#1D1F1E" stroke-width="1.6" fill="none"><line x1="20" y1="20" x2="20" y2="5"/><line x1="20" y1="20" x2="34" y2="13"/><line x1="20" y1="20" x2="33" y2="30"/><line x1="20" y1="20" x2="9" y2="33"/><line x1="20" y1="20" x2="6" y2="14"/><circle cx="20" cy="20" r="5.5" stroke-width="2.2"/><circle cx="34" cy="13" r="3"/><circle cx="33" cy="30" r="3"/><circle cx="9" cy="33" r="3"/><circle cx="6" cy="14" r="3"/></g><circle cx="20" cy="5" r="3.4" fill="none" stroke="#C8372B" stroke-width="1.8"/><circle cx="20" cy="20" r="2" fill="#1D1F1E"/></svg><span class="bt">Rajesh Kumar<small>From Research to Practice</small></span></a><div class="nav-items"><a href="index.html">Home</a><a href="Research_Lab/index.html">Research Lab</a><a href="publications.html">All papers</a><a href="journal-papers.html">Journals</a><a href="conference-papers.html">Conferences</a><a href="other-articles.html">Other articles</a><a href="book-chapter.html">Book chapters</a><a href="preprints.html">Preprints</a><a aria-current="page" href="patents.html">Patents &amp; designs</a></div></div></nav>
 <header class="hero"><div class="wrap">
 <div class="eyebrow">Research portfolio · Intellectual property</div>
 <h1>Patents &amp; Registered Designs</h1>
 <p>Chinese invention patents and published applications naming 瑞嘉 (Ruijia), with two UK registered-design records retained separately from the earlier page. UK-design ownership is not attributed to 瑞嘉 without supporting evidence.</p>
+<!-- V8 page-specific actions: patents.html -->
+<div class="v8-action-deck" aria-label="Explore this page"><span class="v8-deck-label">Explore this page</span><div class="v8-actions"><a class="v8-action-primary" href="#q">Search patents and designs</a><a class="v8-action-secondary" href="#v8-013">Print or save the register</a></div><details class="v8-outline"><summary>On this page</summary><div><a class="v8-section-link" href="#list-title">Patent and design register</a></div></details></div>
+
 <div class="hero-meta"><span class="meta-chip">Updated: 20 October 2026</span><span class="meta-chip">China · United Kingdom</span><span class="meta-chip">9 inventor-matched patents · 2 UK-design records</span></div>
 </div></header>
 
 <main class="wrap main">
 <section aria-label="Patent status overview" class="stat-grid"><div class="stat-card green"><div class="stat-title">Granted invention patents</div><div class="stat-value">7</div><div class="stat-description">Chinese grant publications</div></div><div class="stat-card amber"><div class="stat-title">Published applications</div><div class="stat-value">2</div><div class="stat-description">Listed without known adverse event</div></div><div class="stat-card blue"><div class="stat-title">UK design records</div><div class="stat-value">2</div><div class="stat-description">One certificate · one institutional report</div></div><div class="stat-card"><div class="stat-title">First-listed patent inventor</div><div class="stat-value">5</div><div class="stat-description">Chinese patent entries</div></div></section>
 <section aria-labelledby="list-title">
-<div class="section-header"><div><h2 id="list-title">Patent and design register</h2><p>Granted patents first, followed by published applications and separately identified UK registered designs. Use the filters to view each category.</p></div><button class="btn" onclick="window.print()" type="button">Print / Save as PDF ↗</button></div>
-<div class="toolbar"><input aria-label="Search entries" class="search" id="q" placeholder="Search patents, numbers, or keywords…" type="search"/><nav aria-label="Filter by status" class="filters"><button aria-pressed="true" class="filter" data-filter="all" type="button">All (11)</button><button aria-pressed="false" class="filter" data-filter="granted" type="button">Granted (7)</button><button aria-pressed="false" class="filter" data-filter="pending" type="button">Published applications (2)</button><button aria-pressed="false" class="filter" data-filter="design" type="button">UK designs (2)</button></nav></div>
+<div class="section-header"><div><h2 id="list-title">Patent and design register</h2><p>Granted patents first, followed by published applications and separately identified UK registered designs. Use the filters to view each category.</p></div><button id="v8-013" class="btn" onclick="window.print()" type="button">Print / Save as PDF ↗</button></div>
+<div class="toolbar"><input data-v8-priority="primary" aria-label="Search entries" class="search" id="q" placeholder="Search patents, numbers, or keywords…" type="search"/><nav aria-label="Filter by status" class="filters"><button aria-pressed="true" class="filter" data-filter="all" type="button">All (11)</button><button aria-pressed="false" class="filter" data-filter="granted" type="button">Granted (7)</button><button aria-pressed="false" class="filter" data-filter="pending" type="button">Published applications (2)</button><button aria-pressed="false" class="filter" data-filter="design" type="button">UK designs (2)</button></nav></div>
 <div class="result-count" id="count" role="status">Showing 11 of 11 records · UK designs listed separately from Chinese patents</div>
 <div class="table-wrap"><table><thead><tr><th>#</th><th>Title / verification note</th><th>Status</th><th>Application / design number</th><th>Published source</th><th>Filing / registration date</th><th>Grant date</th><th>Inventor / proprietor position</th><th>Country</th></tr></thead><tbody><tr data-jurisdiction="China" data-search="1 1 Blockchain-Enhanced Cyclic Distillation-Guided Channel Decoupling for Personalized Federated Learning Separate inventor entry 瑞嘉 appears first in the granted patent record. Granted CN202310612029.4 CN116701928B ↗ 25 May 2023 21 Apr 2026 1 of 4 (瑞嘉) China" data-status="granted">
 <td class="num">1</td>
 <td class="title-cell"><span class="patent-title">Blockchain-Enhanced Cyclic Distillation-Guided Channel Decoupling for Personalized Federated Learning</span><span class="record-note">Separate inventor entry 瑞嘉 appears first in the granted patent record.</span></td>
 <td><span class="status status-granted">Granted</span></td>
 <td class="mono number-cell">CN202310612029.4</td>
-<td><a class="source" href="https://patents.google.com/patent/CN116701928B/en" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN116701928B <span aria-hidden="true">↗</span></a></td>
+<td><a id="v8-020" class="source" href="https://patents.google.com/patent/CN116701928B/en" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN116701928B <span aria-hidden="true">↗</span></a></td>
 <td class="date-cell">25 May 2023</td>
 <td class="date-cell">21 Apr 2026</td>
 <td class="pos">1 of 4 (瑞嘉)</td>
@@ -123,7 +129,7 @@ button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #bd8
 <td class="title-cell"><span class="patent-title">Autonomous Navigation and Obstacle Avoidance System Based on Deep Learning</span><span class="record-note">First-listed inventor in the Chinese grant publication.</span></td>
 <td><span class="status status-granted">Granted</span></td>
 <td class="mono number-cell">CN202310444452.8</td>
-<td><a class="source" href="https://patents.google.com/patent/CN116430868B/en" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN116430868B <span aria-hidden="true">↗</span></a></td>
+<td><a id="v8-021" class="source" href="https://patents.google.com/patent/CN116430868B/en" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN116430868B <span aria-hidden="true">↗</span></a></td>
 <td class="date-cell">19 Apr 2023</td>
 <td class="date-cell">17 Mar 2026</td>
 <td class="pos">1 of 5 (瑞嘉)</td>
@@ -133,7 +139,7 @@ button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #bd8
 <td class="title-cell"><span class="patent-title">Online Semi-Supervised Classification Based on Multi-Label Evolving High-Dimensional Text Streams</span><span class="record-note">First-listed inventor; grant-stage publication.</span></td>
 <td><span class="status status-granted">Granted</span></td>
 <td class="mono number-cell">CN202310752440.1</td>
-<td><a class="source" href="https://patents.google.com/patent/CN116861287B/en" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN116861287B <span aria-hidden="true">↗</span></a></td>
+<td><a id="v8-022" class="source" href="https://patents.google.com/patent/CN116861287B/en" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN116861287B <span aria-hidden="true">↗</span></a></td>
 <td class="date-cell">25 Jun 2023</td>
 <td class="date-cell">25 Nov 2025</td>
 <td class="pos">1 of 5 (瑞嘉)</td>
@@ -143,7 +149,7 @@ button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #bd8
 <td class="title-cell"><span class="patent-title">Context-Enhanced Dirichlet Model for Online Clustering of Short Text Streams</span><span class="record-note">First-listed inventor; grant-stage publication.</span></td>
 <td><span class="status status-granted">Granted</span></td>
 <td class="mono number-cell">CN202211504585.1</td>
-<td><a class="source" href="https://patents.google.com/patent/CN115827861B/en" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN115827861B <span aria-hidden="true">↗</span></a></td>
+<td><a id="v8-023" class="source" href="https://patents.google.com/patent/CN115827861B/en" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN115827861B <span aria-hidden="true">↗</span></a></td>
 <td class="date-cell">29 Nov 2022</td>
 <td class="date-cell">18 Jul 2025</td>
 <td class="pos">1 of 5 (瑞嘉)</td>
@@ -153,7 +159,7 @@ button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #bd8
 <td class="title-cell"><span class="patent-title">Enhanced Ultra-High-Frequency Antenna and Platform-Fault-Tolerant RFID Tag</span><span class="record-note">B-stage publication and inventor list available through PatSnap; not yet reliably indexed as a B-stage Google Patents page.</span></td>
 <td><span class="status status-granted">Granted</span></td>
 <td class="mono number-cell">CN202211388226.4</td>
-<td><a class="source" href="https://eureka.patsnap.com/patent/CN115618913B" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN115618913B <span aria-hidden="true">↗</span></a></td>
+<td><a id="v8-024" class="source" href="https://eureka.patsnap.com/patent/CN115618913B" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN115618913B <span aria-hidden="true">↗</span></a></td>
 <td class="date-cell">08 Nov 2022</td>
 <td class="date-cell">08 Sep 2026</td>
 <td class="pos">1 of 5 (瑞嘉)</td>
@@ -163,7 +169,7 @@ button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #bd8
 <td class="title-cell"><span class="patent-title">Multi-Layer Response System for Botnets Based on Complex Social Networks</span><span class="record-note">Grant publication independently lists 瑞嘉 as the fourth inventor.</span></td>
 <td><span class="status status-granted">Granted</span></td>
 <td class="mono number-cell">CN202311634838.1</td>
-<td><a class="source" href="https://patents.google.com/patent/CN117879863B/en" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN117879863B <span aria-hidden="true">↗</span></a></td>
+<td><a id="v8-025" class="source" href="https://patents.google.com/patent/CN117879863B/en" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN117879863B <span aria-hidden="true">↗</span></a></td>
 <td class="date-cell">30 Nov 2023</td>
 <td class="date-cell">31 Dec 2024</td>
 <td class="pos">4 of 4 (瑞嘉)</td>
@@ -173,7 +179,7 @@ button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #bd8
 <td class="title-cell"><span class="patent-title">Blockchain-Based Interoperability for Heterogeneous and Untrusted Devices</span><span class="record-note">Grant publication independently lists 瑞嘉 as the fifth inventor.</span></td>
 <td><span class="status status-granted">Granted</span></td>
 <td class="mono number-cell">CN202410782042.9</td>
-<td><a class="source" href="https://patents.google.com/patent/CN118764157B/zh" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN118764157B <span aria-hidden="true">↗</span></a></td>
+<td><a id="v8-026" class="source" href="https://patents.google.com/patent/CN118764157B/zh" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN118764157B <span aria-hidden="true">↗</span></a></td>
 <td class="date-cell">18 Jun 2024</td>
 <td class="date-cell">23 Jan 2026</td>
 <td class="pos">5 of 5 (瑞嘉)</td>
@@ -183,7 +189,7 @@ button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #bd8
 <td class="title-cell"><span class="patent-title">Distributed Demand-Side Scheduling for Smart Community Microgrids</span><span class="record-note">Published application; indexed as pending. Definitive status requires CNIPA confirmation.</span></td>
 <td><span class="status status-pending">Published</span></td>
 <td class="mono number-cell">CN202311203496.8</td>
-<td><a class="source" href="https://patents.google.com/patent/CN117172494A/zh" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN117172494A <span aria-hidden="true">↗</span></a></td>
+<td><a id="v8-027" class="source" href="https://patents.google.com/patent/CN117172494A/zh" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN117172494A <span aria-hidden="true">↗</span></a></td>
 <td class="date-cell">18 Sep 2023</td>
 <td class="date-cell">—</td>
 <td class="pos">4 of 4 (瑞嘉)</td>
@@ -193,7 +199,7 @@ button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #bd8
 <td class="title-cell"><span class="patent-title">Multi-Agent Perception Framework Based on Hippocampal Replay and Deep Reinforcement Learning</span><span class="record-note">Listed inventors name 瑞嘉 separately from 里亚兹乌拉汗. Published, indexed as pending.</span></td>
 <td><span class="status status-pending">Published</span></td>
 <td class="mono number-cell">CN202310636538.0</td>
-<td><a class="source" href="https://patents.google.com/patent/CN116822574A/zh" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN116822574A <span aria-hidden="true">↗</span></a></td>
+<td><a id="v8-028" class="source" href="https://patents.google.com/patent/CN116822574A/zh" rel="noopener noreferrer" target="_blank" title="Open supporting record">CN116822574A <span aria-hidden="true">↗</span></a></td>
 <td class="date-cell">31 May 2023</td>
 <td class="date-cell">—</td>
 <td class="pos">5 of 5 (瑞嘉)</td>
@@ -203,7 +209,7 @@ button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #bd8
 <td class="title-cell"><span class="patent-title">Blockchain-Based Miniature Energy Meter</span><span class="record-note">UK design 6321761 is reported in an institutional CV under Rajesh Kumar. Proprietor identity has not been linked to 瑞嘉.</span></td>
 <td><span class="status status-design">UK design (reported)</span></td>
 <td class="mono number-cell">UK design 6321761</td>
-<td><a class="source" href="https://www.iul.ac.in/DWC/Faculty/fileupload/Computer%20Application/_Computer%20Application-Resume_Dr%20AK%20-%20Asif%20Khan.pdf" rel="noopener noreferrer" target="_blank" title="Open the institutional CV reporting this UK design; registration not independently confirmed">Institutional report ↗</a></td>
+<td><a id="v8-029" class="source" href="https://www.iul.ac.in/DWC/Faculty/fileupload/Computer%20Application/_Computer%20Application-Resume_Dr%20AK%20-%20Asif%20Khan.pdf" rel="noopener noreferrer" target="_blank" title="Open the institutional CV reporting this UK design; registration not independently confirmed">Institutional report ↗</a></td>
 <td class="date-cell">26 Oct 2023 (reported)</td>
 <td class="date-cell">02 Nov 2023 (reported)</td>
 <td class="pos">4th named (Rajesh Kumar; reported)</td>
@@ -213,17 +219,22 @@ button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #bd8
 <td class="title-cell"><span class="patent-title">AI-Based Device for Detecting Malware</span><span class="record-note">UK design 6302131 has a registration certificate naming Rajesh Kumar. A link between that name and 瑞嘉 has not been established.</span></td>
 <td><span class="status status-design">UK registered design</span></td>
 <td class="mono number-cell">UK design 6302131</td>
-<td><a class="source" href="https://www.iul.ac.in/DWC/Research/PDF/20241007135405282Asif-1.pdf" rel="noopener noreferrer" target="_blank" title="Open the supporting UK design registration certificate">Registration certificate ↗</a></td>
+<td><a id="v8-030" class="source" href="https://www.iul.ac.in/DWC/Research/PDF/20241007135405282Asif-1.pdf" rel="noopener noreferrer" target="_blank" title="Open the supporting UK design registration certificate">Registration certificate ↗</a></td>
 <td class="date-cell">07 Aug 2023 (registration)</td>
 <td class="date-cell">15 Aug 2023</td>
 <td class="pos">2nd proprietor (Rajesh Kumar)</td>
 <td class="region">United Kingdom</td>
 </tr></tbody></table></div><div class="empty" id="empty">No matching records. Try another search or status filter.</div>
 </section>
-<section aria-labelledby="method-title" class="smallprint"><h3 id="method-title">Record and ownership notes</h3><p><strong>Chinese invention patents:</strong> Seven granted patents and two published applications list 瑞嘉 as a separately named inventor. A published application is not necessarily granted.</p><p><strong>UK registered designs:</strong> The two records are included because they were on the prior page. Their supporting documents name Rajesh Kumar, and the connection to 瑞嘉 has not been established. They are not included in the inventor-matched patent count.</p><p><strong>Source strength:</strong> UK 6302131 is supported by a registration certificate; UK 6321761 is reported in an institutional academic CV and has not been checked against the UK IPO register.</p><p><strong>Legal status:</strong> Legal events and ownership may change. Confirm current status with CNIPA for Chinese patents or the UK Intellectual Property Office for registered designs.</p><p><a href="https://cponline.cnipa.gov.cn/" rel="noopener noreferrer" target="_blank">CNIPA</a> · <a href="https://www.gov.uk/search-registered-design" rel="noopener noreferrer" target="_blank">UK registered-design search</a></p></section>
+<section aria-labelledby="method-title" class="smallprint"><h3 id="method-title">Record and ownership notes</h3><p><strong>Chinese invention patents:</strong> Seven granted patents and two published applications list 瑞嘉 as a separately named inventor. A published application is not necessarily granted.</p><p><strong>UK registered designs:</strong> The two records are included because they were on the prior page. Their supporting documents name Rajesh Kumar, and the connection to 瑞嘉 has not been established. They are not included in the inventor-matched patent count.</p><p><strong>Source strength:</strong> UK 6302131 is supported by a registration certificate; UK 6321761 is reported in an institutional academic CV and has not been checked against the UK IPO register.</p><p><strong>Legal status:</strong> Legal events and ownership may change. Confirm current status with CNIPA for Chinese patents or the UK Intellectual Property Office for registered designs.</p><p><a id="v8-032" href="https://cponline.cnipa.gov.cn/" rel="noopener noreferrer" target="_blank">CNIPA</a> · <a id="v8-033" href="https://www.gov.uk/search-registered-design" rel="noopener noreferrer" target="_blank">UK registered-design search</a></p></section>
 <div class="footer">Research portfolio · Public record review 20 October 2026</div>
 </main>
-<footer class="site-foot"><div class="wrap"><div class="ft-brand">Rajesh Kumar<small>Research, done better</small></div><nav aria-label="Footer"><a href="index.html">Home</a><a href="Research_Lab/index.html">Research Lab</a><a href="publications.html">Publications</a><a href="patents.html">Patents</a><a href="teaching.html">Teaching</a><a href="mailto:raja@uestc.edu.cn">Email</a><a href="cn.html" lang="zh">中文</a></nav><p class="src">&copy; 2026 Dr. Rajesh Kumar<span style="margin:0 10px">&middot;</span>Rajesh Kumar · Patents &amp; registered designs</p></div></footer>
+
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="Suggested next step"><div class="v8-shell"><div><span class="v8-deck-label">Continue your journey</span><h2>Research &amp; prototypes</h2><p>Research areas, funded projects and prototypes of Dr. Rajesh Kumar: federated learning, medical imaging AI, blockchain security and agentic research automation.</p></div><div class="v8-actions"><a class="v8-action-primary" href="research.html">Open next resource</a><a class="v8-action-secondary" href="research.html">Back to Research &amp; prototypes</a></div></div></aside>
+<footer class="site-foot"><div class="wrap"><div class="ft-brand">Rajesh Kumar<small>From Research to Practice</small></div><nav aria-label="Footer"><a href="index.html">Home</a><a href="Research_Lab/index.html">Research Lab</a><a href="publications.html">Publications</a><a href="patents.html">Patents</a><a href="teaching.html">Teaching</a><a href="mailto:raja@uestc.edu.cn">Email</a><a href="cn.html" lang="zh">中文</a></nav><p class="src">&copy; 2026 Dr. Rajesh Kumar<span style="margin:0 10px">&middot;</span>Rajesh Kumar · Patents &amp; registered designs</p></div></footer>
+<nav class="brand-v7-wellbeing" aria-label="Health &amp; wellbeing"><div class="brand-v7-bound"><strong>Health &amp; wellbeing</strong><a href="https://raja21068.github.io/workout/">Workout</a><a href="https://raja21068.github.io/yoga/">Meditation &amp; Yoga</a><a href="https://raja21068.github.io/music/">Relaxing Music</a><a href="https://raja21068.github.io/skin/">Skincare</a><a href="https://raja21068.github.io/health/">Healthy Lifestyle</a></div></nav>
+
 <script>
 (function(){
  const input=document.querySelector('#q');const buttons=[...document.querySelectorAll('[data-filter]')];const rows=[...document.querySelectorAll('tbody tr')];const count=document.querySelector('#count');const empty=document.querySelector('#empty');let selected='all';
@@ -232,4 +243,6 @@ button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #bd8
 })();
 </script>
 <script defer src="assets/site-nav.js"></script>
+
+<script defer src="assets/brand-v8.js"></script>
 </body></html>

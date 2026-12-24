@@ -37,8 +37,13 @@
 <link rel="stylesheet" href="refined.css">
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/site-nav.css">
+
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="assets/brand-v7.css"><link rel="stylesheet" href="assets/brand-v8.css">
+<link rel="stylesheet" href="assets/brand-v9.css">
+<link rel="stylesheet" href="assets/brand-v10.css">
 </head>
-<body>
+<body data-editorial-v10="true" data-v10-composition="collaboration" data-editorial-v9="true" data-brand-v7="true" data-brand-v8="true" data-v8-family="credibility-page">
 <a class="skip" href="#main">Skip to main content</a>
 
 <header class="site-header">
@@ -146,14 +151,17 @@
 <span id="top"></span>
 
 <section class="page-hero">
-  <div class="wrap ph-grid">
+  <div class="wrap ph-grid v9-with-facts">
     <div class="reveal">
       <span class="eyebrow">Collaborate</span>
       <h1>Collaborate with me</h1>
       <p class="lede">I welcome remote collaboration with researchers and students who share my interests. Collaboration is fully online.</p>
+<!-- V8 page-specific actions: collaborate.html -->
+<div class="v8-action-deck" aria-label="Explore this page"><span class="v8-deck-label">Explore this page</span><div class="v8-actions"><a class="v8-action-primary" href="mailto:raja@uestc.edu.cn?subject=Online%20research%20collaboration">Email me</a></div></div>
+
       
     </div>
-    <aside class="facts reveal"><dl><div><dt>Online</dt><dd>Collaboration format</dd></div><div><dt>5</dt><dd>Research topics</dd></div></dl></aside>
+    <aside class="facts reveal"><figure class="v9-hero-photo photo" style="--v9-focus:55% 66%"><img src="assets/editorial/conference-conversation.jpg" alt="Two people at an academic event looking at a program" width="1080" height="1440" loading="lazy" decoding="async" data-v10-asset="R02" data-v10-status="original" data-v10-original-src="assets/editorial/conference-conversation.jpg"><figcaption>A conversation at an academic event.</figcaption></figure><dl><div><dt>Online</dt><dd>Collaboration format</dd></div><div><dt>5</dt><dd>Research topics</dd></div></dl></aside>
   </div>
 </section>
 
@@ -163,7 +171,7 @@
     <div class="reveal">
       <div class="pill-row">
         <a class="pill-input" href="mailto:raja@uestc.edu.cn?subject=Online%20research%20collaboration">raja@uestc.edu.cn</a>
-        <a class="btn btn-orange" href="mailto:raja@uestc.edu.cn?subject=Online%20research%20collaboration">Email me</a>
+        <a data-v8-priority="primary" class="btn btn-orange" href="mailto:raja@uestc.edu.cn?subject=Online%20research%20collaboration">Email me</a>
       </div>
       <strong style="color:var(--ink)">What to include in your email</strong>
       <ul class="checks">
@@ -191,6 +199,9 @@
 
 <a class="to-top" href="#top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
 
+
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="Suggested next step"><div class="v8-shell"><div><span class="v8-deck-label">Continue your journey</span><h2>Research &amp; prototypes</h2><p>Research areas, funded projects and prototypes of Dr. Rajesh Kumar: federated learning, medical imaging AI, blockchain security and agentic research automation.</p></div><div class="v8-actions"><a class="v8-action-primary" href="research.html">Open next resource</a><a class="v8-action-secondary" href="research.html">Back to Research &amp; prototypes</a></div></div></aside>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid foot-grid-v3"><div><span class="brand-text" style="color:#F3EDDD">Rajesh Kumar<span style="color:#E8705F">From Research to Practice</span></span><p style="margin-top:18px;max-width:320px">Practical AI and research learning for students and early-career researchers.</p><div class="socials">
@@ -250,5 +261,7 @@
 })();
 </script>
 <script defer src="assets/site-nav.js"></script>
+
+<script defer src="assets/brand-v8.js"></script>
 </body>
 </html>

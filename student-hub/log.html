@@ -22,8 +22,11 @@
 <link rel="stylesheet" href="../assets/site-nav.css">
 <link rel="stylesheet" href="assets/hub.css">
 <script type="application/ld+json" data-ld="page">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://raja21068.github.io/student-hub/log.html#webpage", "url": "https://raja21068.github.io/student-hub/log.html", "name": "My AI-use log", "description": "Record what you asked AI, what you checked and what you changed.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://raja21068.github.io/#website", "url": "https://raja21068.github.io/", "name": "From Research to Practice — Dr. Rajesh Kumar"}, "author": {"@type": "Person", "@id": "https://raja21068.github.io/#person", "name": "Rajesh Kumar", "honorificPrefix": "Dr.", "url": "https://raja21068.github.io/about.html", "sameAs": ["https://orcid.org/0000-0003-0813-7485", "https://scholar.google.com/citations?user=2_F5e_YAAAAJ", "https://github.com/raja21068"]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://raja21068.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Student Hub", "item": "https://raja21068.github.io/student-hub/"}, {"@type": "ListItem", "position": 3, "name": "My AI-use log", "item": "https://raja21068.github.io/student-hub/log.html"}]}]}</script>
+
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="../assets/brand-v7.css"><link rel="stylesheet" href="../assets/brand-v8.css">
 </head>
-<body id="top">
+<body data-brand-v7="true" data-brand-v8="true" data-v8-family="resource-workspace" id="top">
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header">
   <div class="wrap">
@@ -120,19 +123,27 @@
   </div>
 </header>
 <main id="main" class="sh-main">
-<div class="sh-bar"><div class="wrap"><a class="sh-hit sh-brand" href="index.html">Student Hub</a><nav aria-label="Student Hub"><ul><li><a class="sh-hit" href="learn.html">Study &amp; Learn</a></li><li><a class="sh-hit" href="build.html">Projects</a></li><li><a class="sh-hit" href="research.html">Research</a></li><li><a class="sh-hit" href="resources.html">Resources</a></li><li><a class="sh-hit" href="challenges.html">Practice</a></li><li><a class="sh-hit" href="workspace.html">My Workspace</a></li><li><a class="sh-hit" href="check.html">Evaluate</a></li></ul></nav></div></div>
+
+<details class="brand-v7-hub-menu"><summary>Student Hub tools and workspace</summary><div class="sh-bar"><div class="wrap"><a class="sh-hit sh-brand" href="index.html">Student Hub</a><nav aria-label="Student Hub"><ul><li><a class="sh-hit" href="learn.html">Study &amp; Learn</a></li><li><a class="sh-hit" href="build.html">Projects</a></li><li><a class="sh-hit" href="research.html">Research</a></li><li><a class="sh-hit" href="resources.html">Resources</a></li><li><a class="sh-hit" href="challenges.html">Practice</a></li><li><a class="sh-hit" href="workspace.html">My Workspace</a></li><li><a class="sh-hit" href="check.html">Evaluate</a></li></ul></nav></div></div></details>
+
 <div class="wrap">
 <nav class="sh-crumbs" aria-label="Breadcrumb"><ol><li><a class="sh-hit" href="index.html">Student Hub</a></li><li aria-current="page">My AI-use log</li></ol></nav>
 <div class="sh-head"><div><span class="sh-over">My Workspace</span><h1>My AI-use log</h1>
-<p class="sh-lede">Note how you used AI while it is fresh. Download it to show your supervisor. You type it yourself, so it is your record, not proof. It stays in this browser.</p></div></div>
+<p class="sh-lede">Note how you used AI while it is fresh. Download it to show your supervisor. You type it yourself, so it is your record, not proof. It stays in this browser.</p>
+<!-- V8 page-specific actions: student-hub/log.html -->
+<div class="v8-action-deck" aria-label="Find what you need"><span class="v8-deck-label">Find what you need</span><div class="v8-actions"><a class="v8-action-primary" href="#sh-log-tool">Record an AI interaction</a><a class="v8-action-secondary" href="#v8-085">Review your entries</a></div><details class="v8-outline"><summary>On this page</summary><div><a class="v8-section-link" href="#v8-085">Entries</a></div></details></div>
+</div></div>
 <noscript><p>The log needs JavaScript.</p></noscript>
 <form id="sh-log" class="sh-logform" hidden><p><label for="sh-log-tool">Which AI tool?</label><input id="sh-log-tool" type="text"></p><p><label for="sh-log-asked">What did you ask it?</label><textarea id="sh-log-asked" rows="3"></textarea></p><p><label for="sh-log-got">What did it give you?</label><textarea id="sh-log-got" rows="3"></textarea></p><p><label for="sh-log-checked">What did you check, and how?</label><textarea id="sh-log-checked" rows="3"></textarea></p><p><label for="sh-log-changed">What did you change or decide yourself?</label><textarea id="sh-log-changed" rows="3"></textarea></p>
-<div class="sh-row"><button type="submit" class="sh-btn">Add to my log</button><button type="button" class="sh-btn sh-ghost" id="sh-log-down">Download</button></div>
+<div class="sh-row"><button id="v8-083" data-v8-priority="primary" type="submit" class="sh-btn">Add to my log</button><button type="button" class="sh-btn sh-ghost" id="sh-log-down">Download</button></div>
 <p id="sh-log-status" class="sh-status" role="status"></p></form>
-<section><h2>Entries</h2><ul class="sh-loglist" id="sh-log-list"></ul></section>
+<section><h2 id="v8-085">Entries</h2><ul class="sh-loglist" id="sh-log-list"></ul></section>
 </div></main>
 <a class="to-top" href="#top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
 
+
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="Suggested next step"><div class="v8-shell"><div><span class="v8-deck-label">Continue your journey</span><h2>Evaluate evidence</h2><p>Evaluate methods, evidence, assumptions and limitations before relying on research or AI-supported results.</p></div><div class="v8-actions"><a class="v8-action-primary" href="check.html">Open next resource</a><a class="v8-action-secondary" href="../resource-library.html">Back to Resource Library</a></div></div></aside>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid foot-grid-v3"><div><span class="brand-text" style="color:#F3EDDD">Rajesh Kumar<span style="color:#E8705F">From Research to Practice</span></span><p style="margin-top:18px;max-width:320px">Practical AI and research learning for students and early-career researchers.</p><div class="socials">
@@ -192,5 +203,7 @@
 </script>
 <script defer src="assets/hub.js"></script>
 <script defer src="../assets/site-nav.js"></script>
+
+<script defer src="../assets/brand-v8.js"></script>
 </body>
 </html>

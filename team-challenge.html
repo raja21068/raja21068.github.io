@@ -36,8 +36,11 @@
 <link rel="stylesheet" href="assets/paths.css">
 <link rel="stylesheet" href="assets/site-nav.css"><link rel="stylesheet" href="assets/multichain.css"><link rel="stylesheet" href="assets/pages2.css"><link rel="stylesheet" href="assets/aisim.css"><link rel="stylesheet" href="assets/fastai.css?v=9"><link rel="stylesheet" href="assets/solve.css">
 <link rel="stylesheet" href="assets/maze.css?v=4">
-<link rel="stylesheet" href="assets/tc.css?v=3"></head>
-<body>
+<link rel="stylesheet" href="assets/tc.css?v=3">
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="assets/brand-v7.css"><link rel="stylesheet" href="assets/brand-v8.css">
+</head>
+<body data-brand-v7="true" data-brand-v8="true" data-v8-family="interactive-tool-demonstration">
 <a class="skip" href="#main">Skip to main content</a>
 
 <header class="site-header">
@@ -136,10 +139,13 @@
 </header>
 <main id="main">
 <span id="top"></span>
-<section class="page-hero"><div class="wrap"><span class="eyebrow">Play &middot; 3 minutes &middot; free</span><h1>Team challenge: three agents, one budget</h1><p class="lede">Real AI systems often split a job between several agents. Each one tries a different option and reports back, and a coordinator picks the best. Here you are the coordinator. Send three agents down three routes, then decide whose route the team uses.</p></div></section>
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Play &middot; 3 minutes &middot; free</span><h1>Team challenge: three agents, one budget</h1><p class="lede">Real AI systems often split a job between several agents. Each one tries a different option and reports back, and a coordinator picks the best. Here you are the coordinator. Send three agents down three routes, then decide whose route the team uses.</p>
+<!-- V8 page-specific actions: team-challenge.html -->
+<div class="v8-action-deck" aria-label="Use this workflow"><span class="v8-deck-label">Use this workflow</span><div class="v8-actions"><a class="v8-action-primary" href="#tc">Choose an agent and start planning</a><a class="v8-action-secondary" href="be-the-ai.html">Be the AI →</a></div></div>
+</div></section>
 <section class="section" id="tcs"><div class="wrap">
 <div class="tc tc-solo" id="tc"><noscript>The team challenge needs JavaScript.</noscript></div>
-<p class="mz-note">Everything is worked out in your browser. Nothing you tap is sent anywhere. Like the maze game? <a href="find-the-way.html">Find the one right route &rarr;</a> &middot; <a href="be-the-ai.html">Be the AI &rarr;</a></p>
+<p class="mz-note">Everything is worked out in your browser. Nothing you tap is sent anywhere. Like the maze game? <a data-v8-priority="primary" href="find-the-way.html">Find the one right route &rarr;</a> &middot; <a href="be-the-ai.html">Be the AI &rarr;</a></p>
 </div></section>
 <script defer src="assets/tc.js?v=2"></script>
 </main>
@@ -147,6 +153,9 @@
 
 <a class="to-top" href="#top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
 
+
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="Suggested next step"><div class="v8-shell"><div><span class="v8-deck-label">Continue your journey</span><h2>Multi-Agent Design Mentor</h2><p>Start with one agent and add more only for a reason you can test.</p></div><div class="v8-actions"><a class="v8-action-primary" href="student-hub/w/multi-agent-design-mentor.html">Open next resource</a><a class="v8-action-secondary" href="student-hub/research.html">Back to Do research</a></div></div></aside>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid foot-grid-v3"><div><span class="brand-text" style="color:#F3EDDD">Rajesh Kumar<span style="color:#E8705F">From Research to Practice</span></span><p style="margin-top:18px;max-width:320px">Practical AI and research learning for students and early-career researchers.</p><div class="socials">
@@ -205,5 +214,7 @@
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
-<script defer src="assets/site-nav.js"></script><script defer src="assets/aisim.js"></script></body>
+<script defer src="assets/site-nav.js"></script><script defer src="assets/aisim.js"></script>
+<script defer src="assets/brand-v8.js"></script>
+</body>
 </html>

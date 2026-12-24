@@ -40,8 +40,13 @@
 <link rel="stylesheet" href="assets/research-cards.css">
 <link rel="stylesheet" href="assets/flagship.css">
 <link rel="stylesheet" href="assets/fl-game.css">
+
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="assets/brand-v7.css"><link rel="stylesheet" href="assets/brand-v8.css">
+<link rel="stylesheet" href="assets/brand-v9.css">
+<link rel="stylesheet" href="assets/brand-v10.css">
 </head>
-<body>
+<body data-editorial-v10="true" data-v10-composition="project-gallery" data-editorial-v9="true" data-brand-v7="true" data-brand-v8="true" data-v8-family="credibility-page">
 <a class="skip" href="#main">Skip to main content</a>
 
 <header class="site-header">
@@ -149,22 +154,25 @@
 <span id="top"></span>
 
 <section class="page-hero">
-  <div class="wrap ph-grid">
+  <div class="wrap ph-grid v9-with-facts">
     <div class="reveal">
       <span class="eyebrow">Research</span>
-      <h1>Research &amp; prototypes</h1><p class="v3-feature-links"><a href="fedstream.html">FedStream in 3D →</a> · <a href="multichain.html">Multi-Chain in 3D →</a> · <a href="#projects">Funded Projects →</a></p><p><a href="index.html#research">From Research to Practice: see the learning activities →</a> · <a href="publications.html">Browse publications →</a></p>
+      <span class="v10-topic">Research &amp; prototypes</span><h1>See how research becomes practice.</h1><p class="v3-feature-links"><a href="fedstream.html">FedStream in 3D →</a> · <a href="multichain.html">Multi-Chain in 3D →</a> · <a href="#projects">Funded Projects →</a></p><p><a href="index.html#research">From Research to Practice: see the learning activities →</a> · <a href="publications.html">Browse publications →</a></p>
       <p class="lede">Research prototypes, demonstrations, software and funded projects. The available evidence and maturity vary by project.</p>
+<!-- V8 page-specific actions: research.html -->
+<div class="v8-action-deck" aria-label="Explore this page"><span class="v8-deck-label">Explore this page</span><div class="v8-actions"><a class="v8-action-primary" href="Research_Lab/index.html">Explore the Research Lab</a><a class="v8-action-secondary" href="index.html#research">Try a research demonstration</a><a class="v8-action-secondary" href="publications.html">Browse publications</a></div><details class="v8-outline"><summary>On this page</summary><div><a class="v8-section-link" href="#v8-080">Research Prototypes</a><a class="v8-section-link" href="#exp-h">Can you break a hospital AI?</a><a class="v8-section-link" href="#v8-123">Funded Research Projects</a></div></details></div>
+
       <nav class="jumps" aria-label="On this page"><span>On this page</span><a href="#research">Prototypes</a><a href="#projects">Funded projects</a><a href="Research_Lab/index.html">Research Lab</a></nav>
     </div>
-    <aside class="facts reveal"><dl><div><dt>8</dt><dd>Research prototypes</dd></div><div><dt>3</dt><dd>Case studies</dd></div><div><dt>4</dt><dd>Funded projects, 1 active</dd></div></dl></aside>
+    <aside class="facts reveal"><figure class="v9-hero-photo diagram" style="--v9-focus:50% 50%"><img src="ct.webp" alt="CT scan analysis interface" width="731" height="572" loading="lazy" decoding="async" data-v10-asset="X02" data-v10-status="existing-evidence" data-v10-original-src="ct.webp"><figcaption>Project interface, not an additional experimental result.</figcaption></figure><dl><div><dt>8</dt><dd>Research prototypes</dd></div><div><dt>3</dt><dd>Case studies</dd></div><div><dt>4</dt><dd>Funded projects, 1 active</dd></div></dl></aside>
   </div>
-</section><aside class="v4-journey" aria-label="Explore how research becomes practice"><div class="wrap v4-journey-wrap"><strong>Explore how research becomes practice</strong><div class="v4-journey-links"><a href="Research_Lab/index.html"><span>Research Lab</span><small>Read detailed case studies and explore software.</small><i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="publications.html"><span>Publication record</span><small>Browse research articles and preprints.</small><i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="index.html#research"><span>Try the concepts</span><small>Use the related learning demonstrations.</small><i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></div></aside>
+</section><section class="v9-process-plan" aria-label="Discover the research in three steps"><div class="v9-process-inner"><h2>Discover the research in three steps</h2><div class="v9-process-grid"><a href="#v8-080"><span aria-hidden="true">01</span><strong>Explore a prototype</strong><b aria-hidden="true">→</b></a><a href="#exp-h"><span aria-hidden="true">02</span><strong>Try an interactive example</strong><b aria-hidden="true">→</b></a><a href="#v8-123"><span aria-hidden="true">03</span><strong>See the funded research</strong><b aria-hidden="true">→</b></a></div></div></section><aside class="v4-journey" aria-label="Explore how research becomes practice"><div class="wrap v4-journey-wrap"><strong>Explore how research becomes practice</strong><div class="v4-journey-links"><a data-v8-priority="primary" href="Research_Lab/index.html"><span>Research Lab</span><small>Read detailed case studies and explore software.</small><i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="publications.html"><span>Publication record</span><small>Browse research articles and preprints.</small><i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="index.html#research"><span>Try the concepts</span><small>Use the related learning demonstrations.</small><i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></div></aside>
 
 <!-- PROTOTYPES (episode-style list) -->
 <section class="section alt" id="research">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><span class="eyebrow">Flagship research</span><h2>Research Prototypes</h2></div>
+      <div><span class="eyebrow">Flagship research</span><h2 id="v8-080">Research Prototypes</h2></div>
       <a class="btn btn-dark" href="Research_Lab/index.html">View all in the Lab</a>
     </div>
     <div class="list-2 rc">
@@ -174,7 +182,7 @@
           <div class="meta">Research Workflow<em>Guide</em></div>
           <h3>Academic Research Skills: a student guide</h3>
           <p>A step-by-step guide to research ideas, literature, drafts, code and manuscript review, using Claude and ChatGPT workflows.</p>
-          <div class="row-links"><a class="link-arrow" href="https://raja21068.github.io/claude-chatgpt-academic-research-skills/" target="_blank" rel="noopener">Open the guide &rarr;</a></div>
+          <div class="row-links"><a id="v8-084" class="link-arrow" href="https://raja21068.github.io/claude-chatgpt-academic-research-skills/" target="_blank" rel="noopener">Open the guide &rarr;</a></div>
         </div>
       </article>
       <article class="row-card reveal">
@@ -183,7 +191,7 @@
           <div class="meta">Multi-Agent Systems<em>Preprint &middot; 2026</em></div>
           <h3>AutoResearch: reliable research workflow automation</h3>
           <p>An execution-grounded multi-agent framework.</p>
-          <div class="row-links"><a class="link-arrow" href="https://arxiv.org/abs/2607.02520" target="_blank" rel="noopener">Preprint &rarr;</a><a class="link-arrow" href="https://github.com/raja21068/AutoResearch" target="_blank" rel="noopener">Code &rarr;</a><a class="link-arrow" href="Research_Lab/case-studies/autoresearch.html">Case study &rarr;</a></div>
+          <div class="row-links"><a id="v8-087" class="link-arrow" href="https://arxiv.org/abs/2607.02520" target="_blank" rel="noopener">Preprint &rarr;</a><a id="v8-088" class="link-arrow" href="https://github.com/raja21068/AutoResearch" target="_blank" rel="noopener">Code &rarr;</a><a class="link-arrow" href="Research_Lab/case-studies/autoresearch.html">Case study &rarr;</a></div>
         </div>
       </article>
       <article class="row-card reveal">
@@ -192,7 +200,7 @@
           <div class="meta">Medical AI</div>
           <h3>AI-assisted CT scan analysis with blockchain privacy</h3>
           <p>Real-time CT analysis with blockchain-enhanced privacy for patient data.</p>
-          <div class="row-links"><a class="link-arrow" href="https://www.sciencedirect.com/science/article/pii/S0895611122001094" target="_blank" rel="noopener">Paper &rarr;</a><a class="link-arrow" href="https://youtu.be/qHgiQj3YGL0" target="_blank" rel="noopener">Demo &rarr;</a><a class="link-arrow" href="Research_Lab/case-studies/blockchain-federated-ct.html">Case study &rarr;</a></div>
+          <div class="row-links"><a id="v8-092" class="link-arrow" href="https://www.sciencedirect.com/science/article/pii/S0895611122001094" target="_blank" rel="noopener">Paper &rarr;</a><a id="v8-093" class="link-arrow" href="https://youtu.be/qHgiQj3YGL0" target="_blank" rel="noopener">Demo &rarr;</a><a class="link-arrow" href="Research_Lab/case-studies/blockchain-federated-ct.html">Case study &rarr;</a></div>
         </div>
       </article>
       <article class="row-card reveal">
@@ -201,7 +209,7 @@
           <div class="meta">Computer Vision</div>
           <h3>The Fridge Has Eyes</h3>
           <p>AI cameras in commercial refrigerators track inventory and consumer behaviour in real time.</p>
-          <div class="row-links"><a class="link-arrow" href="https://www.nature.com/articles/s41598-021-97598-5" target="_blank" rel="noopener">Paper &rarr;</a><a class="link-arrow" href="https://www.youtube.com/shorts/o-FAfs4jgMQ" target="_blank" rel="noopener">Demo &rarr;</a></div>
+          <div class="row-links"><a id="v8-097" class="link-arrow" href="https://www.nature.com/articles/s41598-021-97598-5" target="_blank" rel="noopener">Paper &rarr;</a><a id="v8-098" class="link-arrow" href="https://www.youtube.com/shorts/o-FAfs4jgMQ" target="_blank" rel="noopener">Demo &rarr;</a></div>
         </div>
       </article>
       <article class="row-card reveal">
@@ -210,7 +218,7 @@
           <div class="meta">Smart City</div>
           <h3>Smart traffic management</h3>
           <p>Camera-powered traffic control with AI vehicle recognition for urban flow.</p>
-          <div class="row-links"><a class="link-arrow" href="https://www.mdpi.com/2227-7390/9/24/3162" target="_blank" rel="noopener">Paper &rarr;</a><a class="link-arrow" href="https://youtu.be/EdNh4LCyOBo" target="_blank" rel="noopener">Demo &rarr;</a></div>
+          <div class="row-links"><a id="v8-101" class="link-arrow" href="https://www.mdpi.com/2227-7390/9/24/3162" target="_blank" rel="noopener">Paper &rarr;</a><a id="v8-102" class="link-arrow" href="https://youtu.be/EdNh4LCyOBo" target="_blank" rel="noopener">Demo &rarr;</a></div>
         </div>
       </article>
       <article class="row-card reveal">
@@ -219,7 +227,7 @@
           <div class="meta">Robotics</div>
           <h3>Wire-free robotic lawn mower</h3>
           <p>Camera-based AI vision replaces boundary wires for autonomous lawn care.</p>
-          <div class="row-links"><a class="link-arrow" href="https://github.com/raja21068/-Wire-Free-Robotic-Lawn-Mowers-" target="_blank" rel="noopener">Code &rarr;</a><a class="link-arrow" href="https://youtu.be/SehJvYrDLaw" target="_blank" rel="noopener">Demo &rarr;</a></div>
+          <div class="row-links"><a id="v8-105" class="link-arrow" href="https://github.com/raja21068/-Wire-Free-Robotic-Lawn-Mowers-" target="_blank" rel="noopener">Code &rarr;</a><a id="v8-106" class="link-arrow" href="https://youtu.be/SehJvYrDLaw" target="_blank" rel="noopener">Demo &rarr;</a></div>
         </div>
       </article>
       <article class="row-card reveal">
@@ -228,7 +236,7 @@
           <div class="meta">Industrial Automation</div>
           <h3>Beyond Human Hands: camera-powered autonomous forklifts</h3>
           <p>Object detection, path planning and redundant safety systems for warehousing.</p>
-          <div class="row-links"><a class="link-arrow" href="https://www.youtube.com/embed/TZf-dan9Mco" target="_blank" rel="noopener">Demo &rarr;</a></div>
+          <div class="row-links"><a id="v8-109" class="link-arrow" href="https://www.youtube.com/embed/TZf-dan9Mco" target="_blank" rel="noopener">Demo &rarr;</a></div>
         </div>
       </article>
       <article class="row-card reveal">
@@ -237,7 +245,7 @@
           <div class="meta">Privacy-Preserving AI</div>
           <h3>Blockchain-based federated learning</h3>
           <p>Securely sharing sensitive data across distributed environments; applied to medical imaging and LLM-based medical visualisation.</p>
-          <div class="row-links"><a class="link-arrow" href="https://doi.org/10.1109/JSEN.2021.3076767" target="_blank" rel="noopener">Paper &rarr;</a></div>
+          <div class="row-links"><a id="v8-112" class="link-arrow" href="https://doi.org/10.1109/JSEN.2021.3076767" target="_blank" rel="noopener">Paper &rarr;</a></div>
         </div>
       </article>
     </div>
@@ -277,7 +285,7 @@
 <section class="section" id="projects">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><span class="eyebrow">Grants</span><h2>Funded Research Projects</h2><p class="lede">Active projects first, then completed and historical grants.</p></div>
+      <div><span class="eyebrow">Grants</span><h2 id="v8-123">Funded Research Projects</h2><p class="lede">Active projects first, then completed and historical grants.</p></div>
     </div>
     <div class="grants">
       <article class="grant active reveal"><span class="status">Active</span><h3>Intelligent Image Generation Software Based on Private Large Language Models</h3><dl><dt>Project no.</dt><dd>H01240121</dd><dt>End date</dt><dd>December 31, 2026</dd><dt>Funding</dt><dd>500,000 RMB</dd></dl></article>
@@ -293,10 +301,13 @@
     <a class="next-link reveal" href="news.html"><span class="eyebrow">Next</span><span class="nt">News &amp; publications</span><span class="nd">Recent papers, preprints and software releases, and a selection of representative work.</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
   </div>
 </section>
-</main>
+<section class="v10-evidence-gallery"><div class="v10-evidence-inner"><h2>Explore the research in practice</h2><p>Actual case studies and teaching demonstrations, not additional experimental results.</p><div class="v10-evidence-grid"><a href="Research_Lab/case-studies/researchledger.html"><figure class="v10-slot-photo" data-v10-asset="S03" data-v10-status="placeholder" style="--v10-focus:50% 50%"><img src="assets/editorial/placeholder.svg" alt="Reserved for the actual ResearchLedger case study view." width="1200" height="800" loading="lazy" decoding="async"><figcaption>Reserved for the actual ResearchLedger case study view.</figcaption></figure><strong>ResearchLedger</strong></a><a href="Research_Lab/case-studies/autoresearch.html"><figure class="v10-slot-photo" data-v10-asset="S04" data-v10-status="placeholder" style="--v10-focus:50% 50%"><img src="assets/editorial/placeholder.svg" alt="Reserved for the actual AutoResearch case study view." width="1200" height="800" loading="lazy" decoding="async"><figcaption>Reserved for the actual AutoResearch case study view.</figcaption></figure><strong>AutoResearch</strong></a><a href="fedstream.html"><figure class="v10-slot-photo" data-v10-asset="S01" data-v10-status="captured" style="--v10-focus:50% 50%"><img src="assets/editorial/fedstream-demo.png" alt="Rendered FedStream teaching demonstration." width="1070" height="641" loading="lazy" decoding="async"><figcaption>Rendered FedStream teaching demonstration.</figcaption></figure><strong>FedStream in 3D</strong></a><a href="multichain.html"><figure class="v10-slot-photo" data-v10-asset="S02" data-v10-status="captured" style="--v10-focus:50% 50%"><img src="assets/editorial/multichain-demo.png" alt="Rendered Multi-Chain teaching demonstration." width="1070" height="641" loading="lazy" decoding="async"><figcaption>Rendered Multi-Chain teaching demonstration.</figcaption></figure><strong>Multi-Chain in 3D</strong></a></div></div></section></main>
 
 <a class="to-top" href="#top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
 
+
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="Suggested next step"><div class="v8-shell"><div><span class="v8-deck-label">Continue your journey</span><h2>Intelligent systems. Real-world problems. Evidence that matters.</h2><p>Research Lab of Dr. Rajesh Kumar: interactive demonstrations, software and case studies in federated learning, medical imaging AI and agentic research automation.</p></div><div class="v8-actions"><a class="v8-action-primary" href="Research_Lab/index.html">Open next resource</a><a class="v8-action-secondary" href="index.html">Back to Home</a></div></div></aside>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid foot-grid-v3"><div><span class="brand-text" style="color:#F3EDDD">Rajesh Kumar<span style="color:#E8705F">From Research to Practice</span></span><p style="margin-top:18px;max-width:320px">Practical AI and research learning for students and early-career researchers.</p><div class="socials">
@@ -357,5 +368,7 @@
 </script>
 <script defer src="assets/site-nav.js"></script>
 <script defer src="assets/fedlive.js"></script>
+
+<script defer src="assets/brand-v8.js"></script>
 </body>
 </html>

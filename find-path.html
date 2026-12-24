@@ -35,8 +35,11 @@
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/paths.css">
 <link rel="stylesheet" href="assets/site-nav.css"><link rel="stylesheet" href="assets/multichain.css"><link rel="stylesheet" href="assets/pages2.css"><link rel="stylesheet" href="assets/aisim.css"><link rel="stylesheet" href="assets/fastai.css?v=9"><link rel="stylesheet" href="assets/solve.css">
-<link rel="stylesheet" href="assets/path.css"></head>
-<body>
+<link rel="stylesheet" href="assets/path.css">
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="assets/brand-v7.css"><link rel="stylesheet" href="assets/brand-v8.css">
+</head>
+<body data-brand-v7="true" data-brand-v8="true" data-v8-family="lesson-tutorial">
 <a class="skip" href="#main">Skip to main content</a>
 
 <header class="site-header">
@@ -135,11 +138,14 @@
 </header>
 <main id="main">
 <span id="top"></span>
-<section class="page-hero"><div class="wrap"><span class="eyebrow">Find my path &middot; free &middot; no sign-up</span><h1>Three taps to your own AI plan</h1><p class="lede">There are 29 guides, 10 problems and many tools here. Tell me three things and I will pick the first three steps for you.</p></div></section>
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Find my path &middot; free &middot; no sign-up</span><h1>Three taps to your own AI plan</h1><p class="lede">There are 29 guides, 10 problems and many tools here. Tell me three things and I will pick the first three steps for you.</p>
+<!-- V8 page-specific actions: find-path.html -->
+<div class="v8-action-deck" aria-label="Start here"><span class="v8-deck-label">Start here</span><div class="v8-actions"><a class="v8-action-primary" href="#fp-app">Choose your role</a><a class="v8-action-secondary" href="free-resources.html">All free resources</a></div></div>
+</div></section>
 <section class="section" id="fp"><div class="wrap fp-wrap">
 <div class="fp-progress" aria-hidden="true"><i></i></div>
 <div id="fp-app" aria-live="polite"></div>
-<p class="fp-note">Your choices and ticks stay in this browser only. Nothing is sent anywhere. <button type="button" class="fp-link" id="fp-reset">Start again</button> &middot; <a href="free-resources.html">All free resources</a></p>
+<p class="fp-note">Your choices and ticks stay in this browser only. Nothing is sent anywhere. <button data-v8-priority="primary" type="button" class="fp-link" id="fp-reset">Start again</button> &middot; <a href="free-resources.html">All free resources</a></p>
 </div></section>
 <script>window.FP={"student": {"label": "A student", "goals": [{"g": "Study better without cheating", "steps": [{"h": "ai-study.html", "m": 15, "t": "Study with AI, Without Cheating", "w": "Use AI as a tutor, not a shortcut"}, {"h": "prompt-ways.html", "m": 20, "t": "Get It Right in One or Two Tries: Eight Ways to Prompt with a Reference", "w": "Get a good answer in one or two tries"}, {"h": "ai-check.html", "m": 10, "t": "Check What AI Tells You", "w": "Check what the AI told you"}]}, {"g": "Write an essay or thesis", "steps": [{"h": "ai-write.html", "m": 15, "t": "Write and Edit in Your Own Voice with AI", "w": "Edit in your own voice"}, {"h": "ai-research.html", "m": 20, "t": "Research Anything Properly with AI", "w": "Find real sources"}, {"h": "ai-check.html", "m": 10, "t": "Check What AI Tells You", "w": "Check every claim and reference"}]}, {"g": "Get a job", "steps": [{"h": "ai-job.html", "m": 20, "t": "Get a Job with AI", "w": "CV, applications and interview practice"}, {"h": "ai-write.html", "m": 15, "t": "Write and Edit in Your Own Voice with AI", "w": "Make your letters sound like you"}, {"h": "ai-slides.html", "m": 15, "t": "Make Slides with AI", "w": "Build a short presentation"}]}]}, "researcher": {"label": "A researcher", "goals": [{"g": "Find a gap for my research", "steps": [{"h": "research-workbench.html", "m": 30, "t": "Research Workbench: From a Topic to a Research Gap", "w": "From topic to gap with real papers"}, {"h": "ai-research.html", "m": 20, "t": "Research Anything Properly with AI", "w": "Read and compare sources"}, {"h": "ai-check.html", "m": 10, "t": "Check What AI Tells You", "w": "Verify every citation exists"}]}, {"g": "Pick the right statistics test", "steps": [{"h": "stats-clinic.html", "m": 15, "t": "Statistics Clinic: Which Test Should I Use?", "w": "Answer a few questions, get the test and code"}, {"h": "ai-sheets.html", "m": 15, "t": "Spreadsheets with AI", "w": "Clean and check your spreadsheet"}, {"h": "ai-check.html", "m": 10, "t": "Check What AI Tells You", "w": "Check the AI result before you trust it"}]}, {"g": "Write and publish a paper", "steps": [{"h": "write-a-paper.html", "m": 30, "t": "Write a Research Paper, in Order", "w": "Plan, draft, figures, checks"}, {"h": "ai-figures.html", "m": 20, "t": "Make Paper Figures with AI", "w": "Make clear figures"}, {"h": "ai-check.html", "m": 10, "t": "Check What AI Tells You", "w": "Final accuracy check"}]}]}, "teacher": {"label": "A teacher", "goals": [{"g": "Make lessons and slides faster", "steps": [{"h": "ai-slides.html", "m": 15, "t": "Make Slides with AI", "w": "Slides from your outline"}, {"h": "ai-pictures.html", "m": 15, "t": "Make and Edit Images with AI", "w": "Pictures for your lesson"}, {"h": "ai-check.html", "m": 10, "t": "Check What AI Tells You", "w": "Check facts before class"}]}, {"g": "Cut paperwork", "steps": [{"h": "ai-letters.html", "m": 15, "t": "Read Contracts, Leases and Official Letters with AI", "w": "Letters and replies"}, {"h": "ai-sheets.html", "m": 15, "t": "Spreadsheets with AI", "w": "Grades and lists in a sheet"}, {"h": "ai-tasks.html", "m": 20, "t": "Hand Off a Task and Schedule It", "w": "Hand off a task and schedule it"}]}, {"g": "Teach students to use AI well", "steps": [{"h": "use-ai-well.html", "m": 10, "t": "Use AI Well in 5 Steps", "w": "The 5-step habit"}, {"h": "prompt-ways.html", "m": 20, "t": "Get It Right in One or Two Tries: Eight Ways to Prompt with a Reference", "w": "Show better prompts"}, {"h": "ai-check.html", "m": 10, "t": "Check What AI Tells You", "w": "Teach checking"}]}]}, "business": {"label": "A small business owner", "goals": [{"g": "Build a brand and website", "steps": [{"h": "brand-studio.html", "m": 30, "t": "Brand & Website Studio: Logo, Product Video and Website with Claude", "w": "Logo, product video, one-page site"}, {"h": "ai-pictures.html", "m": 20, "t": "Make and Edit Images with AI", "w": "Product pictures"}, {"h": "ai-video-make.html", "m": 20, "t": "Make a Video with AI", "w": "Short videos for social media"}]}, {"g": "Handle customers and replies", "steps": [{"h": "ai-shop.html", "m": 20, "t": "Run Your Small Shop with AI", "w": "Run a small shop with AI"}, {"h": "ai-letters.html", "m": 15, "t": "Read Contracts, Leases and Official Letters with AI", "w": "Replies and invoices"}, {"h": "ai-outreach.html", "m": 15, "t": "Find Customers and Collaborators with an AI Agent", "w": "Reach new customers"}]}, {"g": "Save time every week", "steps": [{"h": "ai-tasks.html", "m": 20, "t": "Hand Off a Task and Schedule It", "w": "Hand off a task and schedule it"}, {"h": "ai-sheets.html", "m": 15, "t": "Spreadsheets with AI", "w": "Orders and stock in a sheet"}, {"h": "ai-automate.html", "m": 20, "t": "Automate Your PC, Control It From Your Phone", "w": "Automate a repeat job"}]}]}, "life": {"label": "Just me, in everyday life", "goals": [{"g": "Learn the basics safely", "steps": [{"h": "use-ai-well.html", "m": 10, "t": "Use AI Well in 5 Steps", "w": "Use AI well in 5 steps"}, {"h": "which-ai.html", "m": 10, "t": "Which AI for Which Task", "w": "Which AI for which task"}, {"h": "ai-safe.html", "m": 10, "t": "Stay Safe from AI Scams and Protect Your Data", "w": "Stay safe: privacy and scams"}]}, {"g": "Help my parents use AI", "steps": [{"h": "ai-parents.html", "m": 20, "t": "AI for Your Parents: A 20-Minute Setup", "w": "A 20-minute setup"}, {"h": "ai-safe.html", "m": 10, "t": "Stay Safe from AI Scams and Protect Your Data", "w": "Stay safe: privacy and scams"}, {"h": "use-ai-well.html", "m": 10, "t": "Use AI Well in 5 Steps", "w": "The 5-step habit"}]}, {"g": "Plan a trip", "steps": [{"h": "ai-trip.html", "m": 20, "t": "Plan a Trip with AI", "w": "Ask for a plan, then check it"}, {"h": "which-ai.html", "m": 10, "t": "Which AI for Which Task", "w": "Pick the right AI"}, {"h": "ai-check.html", "m": 10, "t": "Check What AI Tells You", "w": "Check prices and times"}]}]}};</script>
 <script defer src="assets/path.js"></script>
@@ -148,6 +154,9 @@
 
 <a class="to-top" href="#top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
 
+
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="Suggested next step"><div class="v8-shell"><div><span class="v8-deck-label">Continue your journey</span><h2>Student Hub</h2><p>Find your study, project or research problem, use a portable AI workflow and check the result yourself.</p></div><div class="v8-actions"><a class="v8-action-primary" href="student-hub/index.html">Open next resource</a><a class="v8-action-secondary" href="student-hub/index.html">Back to Student Hub</a></div></div></aside>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid foot-grid-v3"><div><span class="brand-text" style="color:#F3EDDD">Rajesh Kumar<span style="color:#E8705F">From Research to Practice</span></span><p style="margin-top:18px;max-width:320px">Practical AI and research learning for students and early-career researchers.</p><div class="socials">
@@ -206,5 +215,7 @@
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
-<script defer src="assets/site-nav.js"></script><script defer src="assets/aisim.js"></script></body>
+<script defer src="assets/site-nav.js"></script><script defer src="assets/aisim.js"></script>
+<script defer src="assets/brand-v8.js"></script>
+</body>
 </html>

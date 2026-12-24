@@ -35,10 +35,17 @@
   function marks() { rail.forEach(function (a) { var s = stages[+a.dataset.n - 1]; a.classList.toggle('done', ![].some.call(s.querySelectorAll('.wo-chk input'), function (b) { return !b.checked; })); }); }
   function route(scroll) {
     var id = location.hash.slice(1), m = /^stage-(\d+)$/.exec(id);
+    var target = document.getElementById(id);
+    var step = target && target.closest('.wo-step[data-n]');
+    var panel = target && target.closest('#steps, #samples, #progress');
     if (m && +m[1] >= 1 && +m[1] <= stages.length) { tab('steps'); show(+m[1]); }
+    else if (step) { tab('steps'); show(+step.dataset.n); }
     else if (id === 'samples' || id === 'progress') tab(id);
+    else if (panel && (panel.id === 'samples' || panel.id === 'progress')) tab(panel.id);
     else { tab('steps'); show(current); }
-    if (scroll && id) document.querySelector('.wp-tabs').scrollIntoView();
+    if (target && (step || panel) && id !== 'steps' && id !== 'samples' && id !== 'progress' && !m) {
+      requestAnimationFrame(function(){ target.scrollIntoView({block:'start'}); });
+    } else if (scroll && id) document.querySelector('.wp-tabs').scrollIntoView();
   }
   stages.forEach(function (s) {
     var n = +s.dataset.n, prev = s.querySelector('.wp-prev'), next = s.querySelector('.wp-next');

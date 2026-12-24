@@ -1,10 +1,11 @@
-/* Site-wide V4 search. Local index; no paid API, tracking, or network search. */
+/* V8 task-first search, derived from the 150-page audit. Local index only, no tracking or external query processing. */
 (function(){
 'use strict';
 if(window.SiteSearch)return;
 var me=document.currentScript,root=new URL('../',me?me.src:location.href).href;
-var idx=null,loading=null,error=false,box,inp,list,select,status,more,prev=null,priorOverflow='',cur=-1,items=[],limit=12;
+var idx=null,loading=null,error=false,box,inp,list,select,kindSelect,status,more,prev=null,priorOverflow='',cur=-1,items=[],limit=12;
 var types=['All','Student Hub','Learn AI','Research & papers','Writing & publishing','Books & resources','Opportunities','Wellbeing','About'];
+var kinds=['All types','Page','Workflow','Section','Material','Publication','External'];
 var starts=[
  {u:'student-hub/index.html',t:'Student Hub',d:'Choose a learning task.',k:'Student Hub'},
  {u:'resource-library.html',t:'Resource Library',d:'Search courses, books, templates and tools.',k:'Books & resources'},
@@ -13,18 +14,36 @@ var starts=[
  {u:'fast-ai.html',t:'Learn AI by Watching',d:'Practical AI guides and demonstrations.',k:'Learn AI'},
  {u:'student-hub/career.html#finder',t:'Funding and opportunities',d:'Find scholarships and research funding.',k:'Opportunities'}
 ];
-function norm(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'');}
-function words(s){return norm(s).split(/[^a-z0-9\u4e00-\u9fff+#.]+/).filter(Boolean);}
+function norm(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[–—]/g,'-');}
+var stop=new Set(['i','me','my','we','our','you','your','a','an','the','to','of','for','and','or','with','how','what','which','do','does','did','can','should','would','could','want','need','please','about','before','after','is','are','in','on','at','it','this','that','get']);
+function words(s){var match=norm(s).match(/[a-z0-9+#]+|[\u3400-\u9fff]+/g)||[];var w=match.filter(function(v){return !stop.has(v);});w=(w.length?w:match).flatMap(function(v){if(/^[\u3400-\u9fff]{3,}$/.test(v)){var a=[];for(var i=0;i<v.length-1;i++)a.push(v.slice(i,i+2));return a;}return [v];});return Array.from(new Set(w));}
 function score(p,q,phrase){
-  var t=norm(p.t),h=norm(p.h),d=norm(p.d),x=norm(p.x),s=0;
-  for(var i=0;i<q.length;i++){
-    var w=q[i],v=0;
-    if(t.includes(w))v+=(t.startsWith(w)||t.includes(' '+w)?10:7);
-    if(h.includes(w))v+=4;if(d.includes(w))v+=3;if(x.includes(w))v+=1;
-    if(!v)return 0;s+=v;
-  }
-  if(phrase&&t.includes(phrase))s+=12;
-  return s;
+ var t=norm(p.t),aliases=norm(p.aliases),h=norm(p.h),d=norm(p.d),x=norm(p.x),s=0,matched=0,strong=0,titleHits=0;
+ var key=q.join(' '), compact=norm(phrase).trim();
+ for(var i=0;i<q.length;i++){
+  var w=q[i],v=0;
+  if(t.includes(w)){v+=18;strong++;titleHits++;}
+  if(aliases.includes(w))v+=14;
+  if(h.includes(w))v+=7;
+  if(d.includes(w))v+=4;
+  if(x.includes(w))v+=1;
+  if(v){matched++;s+=v;}
+ }
+ // A natural sentence can contain one non-indexed word, but exact short queries must match all meaningful terms.
+ if(!matched||matched<(q.length<=2?q.length:Math.ceil(q.length*.67)))return 0;
+ s+=matched/q.length*20;
+ if(matched===q.length)s+=18;
+ if(key && t===key)s+=120;
+ else if(key && t.includes(key))s+=65;
+ if(key&&aliases.includes(key))s+=60;
+ if(compact&&compact!==key&&t.includes(compact))s+=25;
+ if(titleHits===q.length)s+=26;
+ if(p.kind==='Workflow'&&titleHits)s+=8;
+ if(p.kind==='Material'&&titleHits)s+=7;
+ if(p.kind==='Page'&&titleHits)s+=4;
+ // Prefer an actual title/alias hit over long generic page bodies; preserve body search for research papers.
+ if(!strong&&!q.some(function(w){return aliases.includes(w);}))s*=.72;
+ return s;
 }
 function safeUrl(value){
   try{var u=new URL(value,root);return ['http:','https:'].includes(u.protocol)?u.href:null;}
@@ -47,7 +66,9 @@ function row(p,i){
  var li=el('li','ss-result'),a=el('a');a.href=url;a.dataset.result=String(i);
  a.append(el('b','',p.t||p.u));
  if(p.d)a.append(el('small','',p.d));
- var type=p.k||'Resource';a.append(el('span','ss-tag',type+(new URL(url).origin!==location.origin?' · external':'')));
+ var where=p.sourcePage&&p.sourcePage!==p.u?p.sourcePage.replace(/^student-hub\/w\//,'Student Hub / ').replace(/\.html$/,'').replace(/-/g,' '):'';
+ if(where)a.append(el('small','ss-source',where));
+ var type=(p.kind||'Resource')+' · '+(p.k||'Resource');a.append(el('span','ss-tag',type+(new URL(url).origin!==location.origin?' · external':'')));
  li.append(a);return li;
 }
 function mark(scroll){
@@ -56,13 +77,13 @@ function mark(scroll){
  if(scroll&&a[cur])a[cur].scrollIntoView({block:'nearest'});
 }
 function draw(){
- var value=inp.value.trim(),q=words(value),cat=select.value,matches=[];
+ var value=inp.value.trim(),q=words(value),cat=select.value,kind=kindSelect.value,matches=[];
  list.replaceChildren();more.hidden=true;cur=-1;items=[];
- if(q.length||cat!=='All'){
+ if(q.length||cat!=='All'||kind!=='All types'){
   if(!idx){
    status.textContent=error?'Search is unavailable. Reopen to retry.':'Loading the search index…';return;
   }
-  matches=idx.filter(function(p){return cat==='All'||p.k===cat;})
+  matches=idx.filter(function(p){return (cat==='All'||p.k===cat||(p.groups||[]).includes(cat))&&(kind==='All types'||p.kind===kind);})
    .map(function(p){return [q.length?score(p,q,norm(value)):1,p];})
    .filter(function(a){return a[0]>0&&safeUrl(a[1].u);})
    .sort(function(a,b){return b[0]-a[0]||String(a[1].t).localeCompare(String(b[1].t));})
@@ -72,7 +93,7 @@ function draw(){
   matches=starts;status.textContent='Start here, or search the site.';
  }
  if(!matches.length){
-  var li=el('li','ss-none','No matching resources. Try another keyword or category. ');
+  var li=el('li','ss-none','No matching resources. Try a shorter task phrase, a different category, or the directory. ');
   var a=el('a','','Browse Resource Library');a.href=root+'resource-library.html';li.append(a);list.append(li);return;
  }
  items=matches.slice(0,limit);
@@ -87,19 +108,22 @@ function build(){
   var css=el('link');css.rel='stylesheet';css.href=root+'assets/search.css';document.head.append(css);
  }
  box=el('div','ss');box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Search the site');
- var panel=el('div','ss-box'),head=el('div','ss-in'),ico=el('i','fas fa-search');ico.setAttribute('aria-hidden','true');
- inp=el('input');inp.type='search';inp.placeholder='Search papers, courses, books, tools…';inp.setAttribute('aria-label','Search resources');inp.autocomplete='off';
+ var panel=el('div','ss-box'),intro=el('div','ss-intro'),head=el('div','ss-in'),ico=el('i','fas fa-search');ico.setAttribute('aria-hidden','true');
+ intro.append(el('strong','','Find what you need for your research'),el('small','','Search by task, tool, paper, course, or material.'));
+ inp=el('input');inp.type='search';inp.placeholder='Try: verify citations or research idea';inp.setAttribute('aria-label','Search resources');inp.autocomplete='off';
  var closeBtn=el('button','','Close');closeBtn.type='button';closeBtn.setAttribute('aria-label','Close search');
  head.append(ico,inp,closeBtn);
  var filter=el('div','ss-filter'),label=el('label','','Category');label.htmlFor='ss-category';
  select=el('select');select.id='ss-category';
  types.forEach(function(type){var opt=el('option','',type);opt.value=type;select.append(opt);});
+ var kindLabel=el('label','','Result type');kindLabel.htmlFor='ss-kind';kindSelect=el('select');kindSelect.id='ss-kind';kinds.forEach(function(type){var option=el('option','',type);option.value=type;kindSelect.append(option);});
  status=el('p','ss-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
- filter.append(label,select,status);list=el('ul','ss-list');
+ filter.append(label,select,kindLabel,kindSelect,status);list=el('ul','ss-list');var suggestions=el('div','ss-suggestions');['Research idea','Verify citations','Mendeley','Scholarship','FedStream'].forEach(function(q){var b=el('button','',q);b.type='button';b.addEventListener('click',function(){inp.value=q;limit=12;draw();inp.focus();});suggestions.append(b);});
  more=el('button','ss-more','Show more results');more.type='button';more.hidden=true;
- panel.append(head,filter,list,more);box.append(panel);document.body.append(box);
+ panel.append(intro,head,suggestions,filter,list,more);box.append(panel);document.body.append(box);
  inp.addEventListener('input',function(){limit=12;draw();});
  select.addEventListener('change',function(){limit=12;draw();});
+ kindSelect.addEventListener('change',function(){limit=12;draw();});
  closeBtn.addEventListener('click',close);
  more.addEventListener('click',function(){limit+=12;draw();});
  box.addEventListener('click',function(e){if(e.target===box)close();});
@@ -124,7 +148,7 @@ function build(){
 function open(){
  build();if(!box.hidden){inp.focus();return;}
  prev=document.activeElement;priorOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
- box.hidden=false;inp.value='';select.value='All';limit=12;draw();inp.focus();
+ box.hidden=false;inp.value='';select.value='All';kindSelect.value='All types';limit=12;draw();inp.focus();
  load().then(function(){if(!box.hidden)draw();}).catch(function(){if(!box.hidden)draw();});
 }
 function close(){

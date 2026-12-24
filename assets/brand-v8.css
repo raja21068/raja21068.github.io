@@ -1,0 +1,66 @@
+/* V8 page-specific StoryBrand experiences; the source task and its controls stay in place. */
+body[data-brand-v8] .v8-action-deck,body[data-brand-v8] .v8-next,body[data-brand-v8] .v8-search-entry{
+  box-sizing:border-box;font-family:var(--v7-font);color:var(--v7-text);text-align:left;line-height:1.45;
+}
+body[data-brand-v8] .v8-action-deck{margin:18px 0 24px;max-width:100%;width:100%;min-width:0;padding:14px 16px;border:1px solid var(--v7-line);background:rgba(255,255,255,.92);border-radius:12px}
+body[data-brand-v8] .v8-deck-label{display:block;color:var(--v7-teal);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 9px;line-height:1.35}
+body[data-brand-v8] .v8-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+body[data-brand-v8] .v8-actions .v8-action-primary,body[data-brand-v8] .v8-actions .v8-action-secondary,
+body[data-brand-v8] .v8-search-entry .v8-action-primary{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border-radius:8px;text-decoration:none;
+  font:700 14px/1.35 var(--v7-font);max-width:100%;overflow-wrap:anywhere;cursor:pointer;white-space:normal;
+}
+body[data-brand-v8] .v8-actions .v8-action-primary,body[data-brand-v8] .v8-search-entry .v8-action-primary{background:var(--v7-red);border:1px solid var(--v7-red);color:#fff}
+body[data-brand-v8] .v8-actions .v8-action-primary:hover,body[data-brand-v8] .v8-search-entry .v8-action-primary:hover{background:var(--v7-red-dark);color:white}
+body[data-brand-v8] .v8-actions .v8-action-secondary{background:#fff;border:1px solid var(--v7-line);color:var(--v7-teal)}
+body[data-brand-v8] .v8-outline{margin:11px 0 0;border-top:1px solid var(--v7-line);padding:7px 0 0}
+body[data-brand-v8] .v8-outline summary{cursor:pointer;font-weight:700;font-size:13px;min-height:32px;color:var(--v7-teal)}
+body[data-brand-v8] .v8-outline>div{display:flex;gap:5px 12px;flex-wrap:wrap;align-items:flex-start;margin:3px 0 0}
+body[data-brand-v8] .v8-outline .v8-section-link{font-size:13px;min-height:32px;display:inline-flex;align-items:center;color:var(--v7-teal);text-decoration:underline;text-underline-offset:3px;max-width:100%;overflow-wrap:anywhere}
+body[data-brand-v8] .v8-action-deck a:focus-visible,body[data-brand-v8] .v8-outline summary:focus-visible,body[data-brand-v8] .v8-next a:focus-visible,body[data-brand-v8] .v8-search-entry button:focus-visible{outline:3px solid var(--v7-teal);outline-offset:3px}
+body[data-brand-v8] [id^="v8-"]{scroll-margin-top:95px}
+body[data-brand-v8] [data-v8-priority="primary"]:focus-visible{outline:3px solid var(--v7-teal);outline-offset:3px}
+body[data-brand-v8] .v8-shell{max-width:1160px;margin:0 auto;padding:0 24px;min-width:0}
+body[data-brand-v8] .v8-next{background:var(--v7-cream);border-top:1px solid var(--v7-line);padding:32px 0 36px}
+body[data-brand-v8] .v8-next .v8-shell,body[data-brand-v8] .v8-search-entry .v8-shell{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+body[data-brand-v8] .v8-next h2{font:750 clamp(22px,3vw,30px)/1.2 var(--v7-font);letter-spacing:-.025em;color:var(--v7-ink);margin:0 0 8px;max-width:780px}
+body[data-brand-v8] .v8-next p,body[data-brand-v8] .v8-search-entry p{color:var(--v7-muted);font-size:15px;margin:0;line-height:1.6;max-width:680px}
+body[data-brand-v8] .v8-next .v8-actions{max-width:330px;justify-content:flex-end}
+body[data-brand-v8] .v8-search-entry{padding:26px 0;background:var(--v7-paper);border-bottom:1px solid var(--v7-line)}
+body[data-brand-v8] .v8-search-entry h2{font:750 clamp(22px,3vw,28px)/1.2 var(--v7-font);color:var(--v7-ink);margin:0 0 8px}
+body[data-brand-v8][data-v8-family="publication-index"] .v8-action-deck{background:var(--v7-paper);border-color:var(--v7-line);max-width:720px}
+body[data-brand-v8][data-v8-family="case-study"] .v8-action-deck{background:var(--v7-paper);max-width:780px}
+body[data-brand-v8][data-v8-family="guided-task"] .v8-action-deck{border-left:4px solid var(--v7-teal);background:#fff}
+body[data-brand-v8][data-v8-family="interactive-tool-demonstration"] .v8-action-deck{background:var(--v7-paper)}
+body[data-brand-v8][data-v8-family="policy-page"] .v8-action-deck{background:transparent;border:0;border-bottom:1px solid var(--v7-line);padding:8px 0}
+body[data-brand-v8][data-v8-family="resource-library-article"] .v8-action-deck{background:#fff}
+body[data-brand-v8] .v8-action-deck p,body[data-brand-v8] .v8-action-deck span{color:inherit}
+body[data-brand-v8] .v8-action-deck .v8-deck-label{color:var(--v7-teal)}
+@media(max-width:760px){
+ body[data-brand-v8] .v8-action-deck{padding:12px;margin:15px 0 19px}
+ body[data-brand-v8] .v8-shell{padding:0 18px}
+ body[data-brand-v8] .v8-next .v8-shell,body[data-brand-v8] .v8-search-entry .v8-shell{grid-template-columns:minmax(0,1fr);gap:13px}
+ body[data-brand-v8] .v8-next .v8-actions{justify-content:flex-start;max-width:none}
+ body[data-brand-v8] .v8-actions .v8-action-primary,body[data-brand-v8] .v8-actions .v8-action-secondary{flex:0 1 auto;min-width:0;padding:10px 12px}
+ body[data-brand-v8] .v8-outline>div{gap:3px 10px}
+}
+@media(prefers-reduced-motion:reduce){body[data-brand-v8] .v8-action-deck *,body[data-brand-v8] .v8-next *{transition:none!important;animation:none!important}}
+
+/* If the actual primary action is already in the hero, the outline is a compact
+   secondary aid, not a duplicate CTA or competing hero. */
+body[data-brand-v8] .v8-deck-outline-only{width:min(100% - 36px,1160px);max-width:100%;margin:12px auto 18px;padding:6px 14px;background:var(--v7-paper);border:1px solid var(--v7-line);border-radius:9px}
+body[data-brand-v8] .v8-deck-outline-only .v8-outline{margin:0;padding:4px 0;border:0}
+body[data-brand-v8] a[data-v8-priority="primary"].btn,
+body[data-brand-v8] a[data-v8-priority="primary"].cv-btn{background:var(--v7-red);border-color:var(--v7-red);color:#fff}
+body[data-brand-v8] a[data-v8-priority="primary"].btn:hover,
+body[data-brand-v8] a[data-v8-priority="primary"].cv-btn:hover{background:var(--v7-red-dark);color:#fff}
+body[data-brand-v8] input[data-v8-priority="primary"]{border-color:var(--v7-teal)}
+
+/* Consistent site-wide Search entry on publication navigation. */
+body[data-brand-v8] nav[aria-label="Research portfolio sections"] > .wrap .nav-search{margin-left:auto;flex:0 0 38px}
+
+/* Narrow-phone comparison table: preserve all three columns without page overflow. */
+@media (max-width: 380px) {
+  body[data-brand-v8] .mc-cmp { table-layout: fixed; width: 100%; max-width: 100%; }
+  body[data-brand-v8] .mc-cmp th, body[data-brand-v8] .mc-cmp td { overflow-wrap: anywhere; padding: 8px 7px; }
+}

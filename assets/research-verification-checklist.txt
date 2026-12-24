@@ -1,0 +1,29 @@
+THE RESEARCH BRIEF — REFERENCE VERIFICATION CHECKLIST
+From Research to Practice | Dr. Rajesh Kumar
+Use this sheet for each AI-assisted or manually selected citation.
+
+Claim being supported:
+Exact reference:
+Original record URL / DOI:
+
+[ ] I located the original publisher or repository record.
+[ ] I checked the title, authors, year, venue and identifier.
+[ ] I read the relevant source text, not just an AI summary.
+[ ] I recorded the supporting passage, page, table or figure.
+[ ] I checked whether the methods and scope support this claim.
+[ ] I noted limitations, corrections, retractions or uncertainty.
+[ ] I checked whether the claim overstates the evidence.
+[ ] I saved the verified reference and my rationale.
+
+Evidence location:
+Limitations / conflicting evidence:
+Decision: Retain / Qualify / Replace / Remove
+Reason for decision:
+Verified by:
+Date:
+
+Do not treat inaccessible or unverified source text as evidence.
+If you cannot verify a citation, seek an accessible authoritative source
+or revise/remove the claim. You remain responsible for the final work.
+
+Further learning: https://raja21068.github.io/research-brief.html

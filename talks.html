@@ -37,8 +37,13 @@
 <link rel="stylesheet" href="refined.css">
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/site-nav.css">
+
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="assets/brand-v7.css"><link rel="stylesheet" href="assets/brand-v8.css">
+<link rel="stylesheet" href="assets/brand-v9.css">
+<link rel="stylesheet" href="assets/brand-v10.css">
 </head>
-<body>
+<body data-editorial-v10="true" data-v10-composition="event-gallery" data-editorial-v9="true" data-brand-v7="true" data-brand-v8="true" data-v8-family="credibility-page">
 <a class="skip" href="#main">Skip to main content</a>
 
 <header class="site-header">
@@ -146,14 +151,17 @@
 <span id="top"></span>
 
 <section class="page-hero">
-  <div class="wrap ph-grid">
+  <div class="wrap ph-grid v9-with-facts">
     <div class="reveal">
       <span class="eyebrow">Talks</span>
       <h1>Keynotes, talks &amp; awards</h1>
       <p class="lede">Invited keynotes on AI, blockchain and the environment, and the recognition my work has received.</p>
+<!-- V8 page-specific actions: talks.html -->
+<div class="v8-action-deck" aria-label="Explore this page"><span class="v8-deck-label">Explore this page</span><div class="v8-actions"><a class="v8-action-primary" href="https://mp.weixin.qq.com/s/zgqWzAGQl5PqgIA-8Qitcg">Artificial Intelligence and the Environment</a><a class="v8-action-secondary" href="#v8-075">Awards &amp; certifications</a></div></div>
+
       
     </div>
-    <aside class="facts reveal"><dl><div><dt>2</dt><dd>Keynotes</dd></div><div><dt>3</dt><dd>Awards</dd></div><div><dt>4</dt><dd>Technical certifications</dd></div></dl></aside>
+    <aside class="facts reveal"><figure class="v9-hero-photo photo" style="--v9-focus:75% 70%"><img src="assets/editorial/conference-setting.jpg" alt="Rajesh Kumar in a conference hall" width="1440" height="1080" loading="lazy" decoding="async" data-v10-asset="R01" data-v10-status="original" data-v10-original-src="assets/editorial/conference-setting.jpg"><figcaption>A moment at an academic event.</figcaption></figure><dl><div><dt>2</dt><dd>Keynotes</dd></div><div><dt>3</dt><dd>Awards</dd></div><div><dt>4</dt><dd>Technical certifications</dd></div></dl></aside>
   </div>
 </section>
 
@@ -162,9 +170,9 @@
   <div class="wrap">
     <div class="cards-blog">
       <article class="post reveal">
-        <img src="r2.webp" alt="Keynote talk in Huzhou" loading="lazy">
+        <img src="r2.webp" alt="Keynote talk in Huzhou" loading="lazy" data-v10-asset="X01" data-v10-status="existing-alternate" data-v10-original-src="r2.webp">
         <div class="post-meta"><span>Huzhou, China</span><span>2021</span></div>
-        <h3><a href="https://mp.weixin.qq.com/s/zgqWzAGQl5PqgIA-8Qitcg" target="_blank" rel="noopener">Artificial Intelligence and the Environment</a></h3>
+        <h3><a id="v8-071" data-v8-priority="primary" href="https://mp.weixin.qq.com/s/zgqWzAGQl5PqgIA-8Qitcg" target="_blank" rel="noopener">Artificial Intelligence and the Environment</a></h3>
         <p>Introduced the development goals and current research results of UESTC's Yangtze River Delta Research Institute to young scholars.</p>
       </article>
       <article class="post reveal">
@@ -176,7 +184,7 @@
       <article class="post reveal">
         <img src="a3.webp" alt="Award certificate" loading="lazy" style="object-position:50% 20%">
         <div class="post-meta"><span>Awards</span><span>Recognition</span></div>
-        <h3>Awards &amp; certifications</h3>
+        <h3 id="v8-075">Awards &amp; certifications</h3>
         <p>Best Runner Up, <i>IEEE Sensors Journal</i>; Excellent Performance Award, Ph.D. studies; Best Oral Presentation, International Conference on Computing and Artificial Intelligence. Certified in Java, PHP, Android and .NET.</p>
       </article>
     </div>
@@ -198,6 +206,9 @@
 
 <a class="to-top" href="#top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
 
+
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="Suggested next step"><div class="v8-shell"><div><span class="v8-deck-label">Continue your journey</span><h2>Teaching &amp; open education</h2><p>Teaching experience and open educational resources by Dr. Rajesh Kumar, including courses, tutorials and interactive learning material.</p></div><div class="v8-actions"><a class="v8-action-primary" href="teaching.html">Open next resource</a><a class="v8-action-secondary" href="research.html">Back to Research &amp; prototypes</a></div></div></aside>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid foot-grid-v3"><div><span class="brand-text" style="color:#F3EDDD">Rajesh Kumar<span style="color:#E8705F">From Research to Practice</span></span><p style="margin-top:18px;max-width:320px">Practical AI and research learning for students and early-career researchers.</p><div class="socials">
@@ -257,5 +268,7 @@
 })();
 </script>
 <script defer src="assets/site-nav.js"></script>
+
+<script defer src="assets/brand-v8.js"></script>
 </body>
 </html>

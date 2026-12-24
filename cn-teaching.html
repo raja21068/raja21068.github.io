@@ -44,15 +44,20 @@ h1,h2,h3{letter-spacing:0}
 </style>
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/site-nav.css">
+
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="assets/brand-v7.css"><link rel="stylesheet" href="assets/brand-v8.css">
+<link rel="stylesheet" href="assets/brand-v9.css">
+<link rel="stylesheet" href="assets/brand-v10.css">
 </head>
-<body>
+<body data-editorial-v10="true" data-v10-composition="teaching-collection" data-editorial-v9="true" data-brand-v7="true" data-brand-v8="true" data-v8-family="localized-credibility-page">
 <a class="skip" href="#main">跳到主要内容</a>
 
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="cn.html" aria-label="Rajesh Kumar 博士，主页">
       <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#1D1F1E" stroke-width="1.6" fill="none"><line x1="20" y1="20" x2="20" y2="5"/><line x1="20" y1="20" x2="34" y2="13"/><line x1="20" y1="20" x2="33" y2="30"/><line x1="20" y1="20" x2="9" y2="33"/><line x1="20" y1="20" x2="6" y2="14"/><circle cx="20" cy="20" r="5.5" stroke-width="2.2"/><circle cx="34" cy="13" r="3"/><circle cx="33" cy="30" r="3"/><circle cx="9" cy="33" r="3"/><circle cx="6" cy="14" r="3"/></g><circle cx="20" cy="5" r="3.4" fill="none" stroke="#C8372B" stroke-width="1.8"/><circle cx="20" cy="20" r="2" fill="#1D1F1E"/></svg>
-      <span class="brand-text">Rajesh Kumar 博士<span>Research, done better</span></span>
+      <span class="brand-text">Rajesh Kumar 博士<span>从研究到实践</span></span>
     </a>
     <button class="menu-btn" aria-label="打开菜单" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars"></i></button>
     <nav class="nav" id="nav" aria-label="主导航">
@@ -101,14 +106,17 @@ h1,h2,h3{letter-spacing:0}
 <span id="top"></span>
 
 <section class="page-hero">
-  <div class="wrap ph-grid">
+  <div class="wrap ph-grid v9-with-facts">
     <div class="reveal">
       <span class="eyebrow">教学</span>
       <h1>教学与开放教育</h1>
       <p class="lede">我为学生制作的免费、开放许可的学习资料：交互式课程平台、录制的课堂视频，以及配套的课件和代码。</p>
+<!-- V8 page-specific actions: cn-teaching.html -->
+<div class="v8-action-deck" aria-label="查看或继续"><span class="v8-deck-label">查看或继续</span><div class="v8-actions"><a class="v8-action-primary" href="#v8-054">Learn.AI</a><a class="v8-action-secondary" href="#v8-057">Academic Research Skills</a></div></div>
+
       
     </div>
-    <aside class="facts reveal"><dl><div><dt>16</dt><dd>门课程</dd></div><div><dt>211</dt><dd>节课</dd></div><div><dt>194</dt><dd>个浏览器编程实验</dd></div></dl></aside>
+    <aside class="facts reveal"><figure class="v9-hero-photo v10-slot-photo" data-v10-asset="G06" data-v10-status="temporary-stock" style="--v10-focus:50% 50%"><img src="assets/editorial/temporary-study.jpg" alt="Illustrative stock photo of collaborative learning; personalized teaching scene planned." width="1125" height="750" loading="lazy" decoding="async"><figcaption>Illustrative stock photo of collaborative learning; personalized teaching scene planned.</figcaption></figure><dl><div><dt>16</dt><dd>门课程</dd></div><div><dt>211</dt><dd>节课</dd></div><div><dt>194</dt><dd>个浏览器编程实验</dd></div></dl></aside>
   </div>
 </section>
 
@@ -117,26 +125,26 @@ h1,h2,h3{letter-spacing:0}
   <div class="wrap">
     <div class="cards-3">
       <article class="card reveal">
-        <h3>Learn.AI</h3>
+        <h3 id="v8-054">Learn.AI</h3>
         <ul><li>16 门课程、211 节课</li><li>194 个 Python 与 SQL 实验，直接在浏览器中运行，无需注册</li><li>课程采用 CC BY 4.0 许可，代码采用 MIT 许可</li></ul>
         <p style="font-size:13px">数据来自 Learn.AI 网站，2026 年 10 月。</p>
-        <a class="link-arrow" href="https://raja21068.github.io/learn.ai/" target="_blank" rel="noopener">开始学习 &rarr;</a>
-        <a class="link-arrow" style="margin-top:8px" href="https://github.com/raja21068/learn.ai" target="_blank" rel="noopener">GitHub 源代码 &rarr;</a>
+        <a id="v8-055" class="link-arrow" href="https://raja21068.github.io/learn.ai/" target="_blank" rel="noopener">开始学习 &rarr;</a>
+        <a id="v8-056" class="link-arrow" style="margin-top:8px" href="https://github.com/raja21068/learn.ai" target="_blank" rel="noopener">GitHub 源代码 &rarr;</a>
       </article>
       <article class="card reveal">
-        <h3>Academic Research Skills</h3>
+        <h3 id="v8-057">Academic Research Skills</h3>
         <p>免费的引导式网站，教你用 Claude 与 ChatGPT 技能完成科研论文：选题、实验、论文评审、图表与学术写作。</p>
-        <a class="link-arrow" href="https://raja21068.github.io/claude-chatgpt-academic-research-skills" target="_blank" rel="noopener">访问网站 &rarr;</a>
-        <a class="link-arrow" style="margin-top:8px" href="https://github.com/raja21068/claude-chatgpt-academic-research-skills" target="_blank" rel="noopener">GitHub 源代码 &rarr;</a>
+        <a id="v8-058" class="link-arrow" href="https://raja21068.github.io/claude-chatgpt-academic-research-skills" target="_blank" rel="noopener">访问网站 &rarr;</a>
+        <a id="v8-059" class="link-arrow" style="margin-top:8px" href="https://github.com/raja21068/claude-chatgpt-academic-research-skills" target="_blank" rel="noopener">GitHub 源代码 &rarr;</a>
       </article>
       <article class="card reveal">
         <h3>课堂视频库</h3>
         <p>录制的课堂讲解，每门课都附有完整课件和代码示例。</p>
         <ul>
-          <li><a href="https://www.youtube.com/watch?v=xVx29hk7R-k" target="_blank" rel="noopener">5 分钟掌握机器学习基本概念</a> &middot; <a href="https://github.com/raja21068/Machine-Learning-For-Beginerrs-Course-PPT" target="_blank" rel="noopener">课件</a> &middot; <a href="https://github.com/raja21068/Machine-Learning-Toturials" target="_blank" rel="noopener">代码</a></li>
-          <li><a href="https://www.youtube.com/watch?v=31f5S1YJzPI" target="_blank" rel="noopener">精通 Java 面向对象编程</a> &middot; <a href="https://github.com/raja21068/JAVA-Basic-Level-SLIDES-ppt-" target="_blank" rel="noopener">课件</a> &middot; <a href="https://github.com/raja21068/Java-Programs" target="_blank" rel="noopener">代码</a></li>
+          <li><a id="v8-061" href="https://www.youtube.com/watch?v=xVx29hk7R-k" target="_blank" rel="noopener">5 分钟掌握机器学习基本概念</a> &middot; <a href="https://github.com/raja21068/Machine-Learning-For-Beginerrs-Course-PPT" target="_blank" rel="noopener">课件</a> &middot; <a href="https://github.com/raja21068/Machine-Learning-Toturials" target="_blank" rel="noopener">代码</a></li>
+          <li><a id="v8-064" href="https://www.youtube.com/watch?v=31f5S1YJzPI" target="_blank" rel="noopener">精通 Java 面向对象编程</a> &middot; <a href="https://github.com/raja21068/JAVA-Basic-Level-SLIDES-ppt-" target="_blank" rel="noopener">课件</a> &middot; <a href="https://github.com/raja21068/Java-Programs" target="_blank" rel="noopener">代码</a></li>
         </ul>
-        <a class="link-arrow" href="https://www.youtube.com/@RajaKumarraja21068" target="_blank" rel="noopener">浏览所有视频 &rarr;</a>
+        <a id="v8-067" class="link-arrow" href="https://www.youtube.com/@RajaKumarraja21068" target="_blank" rel="noopener">浏览所有视频 &rarr;</a>
       </article>
     </div>
   </div>
@@ -147,15 +155,18 @@ h1,h2,h3{letter-spacing:0}
     <a class="next-link reveal" href="cn-talks.html"><span class="eyebrow">下一页</span><span class="nt">主题演讲、报告与奖项</span><span class="nd">关于人工智能、区块链与环境的特邀主题演讲，以及研究工作获得的认可。</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
   </div>
 </section>
-</main>
+<section class="v10-companion"><figure class="v10-slot-photo" data-v10-asset="X04" data-v10-status="existing" style="--v10-focus:50% 50%"><img src="images/books/learn-python.webp" alt="Original Learn Python book cover." width="640" height="910" loading="lazy" decoding="async"><figcaption>Original Learn Python book cover.</figcaption></figure><div><h2>阅读教材，巩固知识</h2><p>通过已有教材与实验手册，把课程知识用于实践。</p><a href="lecture-books.html">查看教材与实验手册（英文）</a></div></section></main>
 
 <a class="to-top" href="#top" aria-label="返回顶部"><i class="fas fa-arrow-up"></i></a>
 
+
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="下一步"><div class="v8-shell"><div><span class="v8-deck-label">下一步</span><h2>首页</h2><p>Rajesh Kumar 博士，北京航空航天大学杭州国际创新研究院博士后研究员。研究方向：联邦学习、隐私保护与医疗人工智能、区块链、医学影像、网络安全与智能体人工智能。</p></div><div class="v8-actions"><a class="v8-action-primary" href="cn.html">继续</a><a class="v8-action-secondary" href="cn.html">返回：首页</a></div></div></aside>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <span class="brand-text" style="color:#F3EDDD">Rajesh Kumar 博士<span style="color:#E8705F">Research, done better</span></span>
+        <span class="brand-text" style="color:#F3EDDD">Rajesh Kumar 博士<span style="color:#E8705F">从研究到实践</span></span>
         <p style="margin-top:18px;max-width:320px">联邦学习、隐私保护与医疗人工智能，以及 AI 辅助论文写作。</p>
         <div class="socials">
           <a href="https://scholar.google.com/citations?user=2_F5e_YAAAAJ&amp;hl=en" aria-label="谷歌学者" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i></a>
@@ -246,5 +257,7 @@ h1,h2,h3{letter-spacing:0}
 })();
 </script>
 <script defer src="assets/site-nav.js"></script>
+
+<script defer src="assets/brand-v8.js"></script>
 </body>
 </html>

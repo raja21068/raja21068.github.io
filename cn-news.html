@@ -44,15 +44,18 @@ h1,h2,h3{letter-spacing:0}
 </style>
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/site-nav.css">
+
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="assets/brand-v7.css"><link rel="stylesheet" href="assets/brand-v8.css">
 </head>
-<body>
+<body data-brand-v7="true" data-brand-v8="true" data-v8-family="localized-credibility-page">
 <a class="skip" href="#main">跳到主要内容</a>
 
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="cn.html" aria-label="Rajesh Kumar 博士，主页">
       <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#1D1F1E" stroke-width="1.6" fill="none"><line x1="20" y1="20" x2="20" y2="5"/><line x1="20" y1="20" x2="34" y2="13"/><line x1="20" y1="20" x2="33" y2="30"/><line x1="20" y1="20" x2="9" y2="33"/><line x1="20" y1="20" x2="6" y2="14"/><circle cx="20" cy="20" r="5.5" stroke-width="2.2"/><circle cx="34" cy="13" r="3"/><circle cx="33" cy="30" r="3"/><circle cx="9" cy="33" r="3"/><circle cx="6" cy="14" r="3"/></g><circle cx="20" cy="5" r="3.4" fill="none" stroke="#C8372B" stroke-width="1.8"/><circle cx="20" cy="20" r="2" fill="#1D1F1E"/></svg>
-      <span class="brand-text">Rajesh Kumar 博士<span>Research, done better</span></span>
+      <span class="brand-text">Rajesh Kumar 博士<span>从研究到实践</span></span>
     </a>
     <button class="menu-btn" aria-label="打开菜单" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars"></i></button>
     <nav class="nav" id="nav" aria-label="主导航">
@@ -106,24 +109,27 @@ h1,h2,h3{letter-spacing:0}
       <span class="eyebrow">动态</span>
       <h1>动态与论文</h1>
       <p class="lede">近期论文、预印本与软件发布，以及代表性成果精选。</p>
-      <nav class="jumps" aria-label="本页内容"><span>本页内容</span><a href="#news">最新动态</a><a href="#publications">代表性论文</a><a href="publications.html">完整列表</a></nav>
+      <nav class="jumps" aria-label="本页内容"><span>本页内容</span><a href="#news">最新动态</a><a data-v8-priority="primary" href="#publications">代表性论文</a><a href="publications.html">完整列表</a></nav>
     </div>
     <aside class="facts reveal"><dl><div><dt>78</dt><dd>学术成果</dd></div><div><dt>7</dt><dd>授权专利</dd></div><div><dt>2026</dt><dd>最新预印本</dd></div></dl></aside>
   </div>
 </section>
+<!-- V8 page outline: cn-news.html -->
+<div class="v8-action-deck v8-deck-outline-only" aria-label="本页内容"><details class="v8-outline"><summary>本页内容</summary><div><a class="v8-section-link" href="#v8-057">最新动态</a><a class="v8-section-link" href="#v8-065">代表性论文</a></div></details></div>
+
 
 <!-- NEWS -->
 <section class="section" id="news">
   <div class="wrap split">
-    <div class="reveal"><span class="eyebrow">最新</span><h2 style="margin-top:10px">最新动态</h2><p class="lede">近期论文、预印本、软件与教学资源发布。</p></div>
+    <div class="reveal"><span class="eyebrow">最新</span><h2 id="v8-057" style="margin-top:10px">最新动态</h2><p class="lede">近期论文、预印本、软件与教学资源发布。</p></div>
     <ul class="news reveal">
-      <li><time>2026年</time><span>上线：<a href="https://raja21068.github.io/claude-chatgpt-academic-research-skills" target="_blank" rel="noopener">Academic Research Skills</a>，免费的引导式网站，教你用 Claude 与 ChatGPT 技能撰写科研论文。</span></li>
-      <li><time>2026年7月</time><span>预印本：<a href="https://doi.org/10.48550/arXiv.2607.02520" target="_blank" rel="noopener">AutoResearch</a>，基于执行验证的多智能体科研工作流自动化框架。</span></li>
-      <li><time>2026年</time><span>软件：<a href="https://github.com/raja21068/ResearchLedger" target="_blank" rel="noopener">ResearchLedger v2.0.1</a>，以证据为先的科研自动化原型系统，已在 GitHub 公开。</span></li>
-      <li><time>2026年</time><span>论文：<a href="https://doi.org/10.1038/s41598-026-64096-5" target="_blank" rel="noopener">RePFL</a>，面向皮肤癌检测的抗延迟个性化联邦学习，发表于 <i>Scientific Reports</i>。</span></li>
-      <li><time>2026年4月</time><span>预印本：<a href="https://doi.org/10.48550/arXiv.2604.13120" target="_blank" rel="noopener">AgentForge</a>，面向自主软件工程的多智能体大语言模型框架。</span></li>
-      <li><time>2025年</time><span>论文：<a href="https://doi.org/10.1109/JIOT.2025.3583408" target="_blank" rel="noopener">MID-LLM</a>，区块链人工智能框架下基于大语言模型的医学影像诊断，发表于 <i>IEEE Internet of Things Journal</i>。</span></li>
-      <li><time>2025年</time><span>论文：<a href="https://doi.org/10.1016/j.artmed.2025.103245" target="_blank" rel="noopener">肝脏病灶分割的联邦迁移学习</a>（PET-CT 影像），发表于 <i>Artificial Intelligence in Medicine</i>。</span></li>
+      <li><time>2026年</time><span>上线：<a id="v8-058" href="https://raja21068.github.io/claude-chatgpt-academic-research-skills" target="_blank" rel="noopener">Academic Research Skills</a>，免费的引导式网站，教你用 Claude 与 ChatGPT 技能撰写科研论文。</span></li>
+      <li><time>2026年7月</time><span>预印本：<a id="v8-059" href="https://doi.org/10.48550/arXiv.2607.02520" target="_blank" rel="noopener">AutoResearch</a>，基于执行验证的多智能体科研工作流自动化框架。</span></li>
+      <li><time>2026年</time><span>软件：<a id="v8-060" href="https://github.com/raja21068/ResearchLedger" target="_blank" rel="noopener">ResearchLedger v2.0.1</a>，以证据为先的科研自动化原型系统，已在 GitHub 公开。</span></li>
+      <li><time>2026年</time><span>论文：<a id="v8-061" href="https://doi.org/10.1038/s41598-026-64096-5" target="_blank" rel="noopener">RePFL</a>，面向皮肤癌检测的抗延迟个性化联邦学习，发表于 <i>Scientific Reports</i>。</span></li>
+      <li><time>2026年4月</time><span>预印本：<a id="v8-062" href="https://doi.org/10.48550/arXiv.2604.13120" target="_blank" rel="noopener">AgentForge</a>，面向自主软件工程的多智能体大语言模型框架。</span></li>
+      <li><time>2025年</time><span>论文：<a id="v8-063" href="https://doi.org/10.1109/JIOT.2025.3583408" target="_blank" rel="noopener">MID-LLM</a>，区块链人工智能框架下基于大语言模型的医学影像诊断，发表于 <i>IEEE Internet of Things Journal</i>。</span></li>
+      <li><time>2025年</time><span>论文：<a id="v8-064" href="https://doi.org/10.1016/j.artmed.2025.103245" target="_blank" rel="noopener">肝脏病灶分割的联邦迁移学习</a>（PET-CT 影像），发表于 <i>Artificial Intelligence in Medicine</i>。</span></li>
     </ul>
   </div>
 </section>
@@ -132,16 +138,16 @@ h1,h2,h3{letter-spacing:0}
 <section class="section alt" id="publications">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><span class="eyebrow">精选成果</span><h2>代表性论文</h2><p class="lede">精选代表作。完整列表共 78 项成果（英文）。</p></div>
+      <div><span class="eyebrow">精选成果</span><h2 id="v8-065">代表性论文</h2><p class="lede">精选代表作。完整列表共 78 项成果（英文）。</p></div>
       <a class="btn btn-dark" href="publications.html">完整论文列表</a>
     </div>
     <ul class="pubs reveal">
-      <li><span class="yr">2026</span><div><a href="https://doi.org/10.48550/arXiv.2607.02520" target="_blank" rel="noopener">AutoResearch: An Execution-Grounded Multi-Agent Framework for Reliable Research Workflow Automation</a><p><b>R. Kumar</b>, W. Ali, J. Ahmed, A. A. Khan, S. Zeng. arXiv 预印本 arXiv:2607.02520, 2026.</p></div></li>
-      <li><span class="yr">2021</span><div><a href="https://doi.org/10.1109/JSEN.2021.3076767" target="_blank" rel="noopener">Blockchain-Federated-Learning and Deep Learning Models for COVID-19 Detection Using CT Imaging</a><p><b>R. Kumar</b>, A. A. Khan, J. Kumar, et al. <i>IEEE Sensors Journal</i>, 21(14), 16301&ndash;16314, 2021.</p></div></li>
-      <li><span class="yr">2021</span><div><a href="https://doi.org/10.1016/j.compmedimag.2020.101812" target="_blank" rel="noopener">An Integration of Blockchain and AI for Secure Data Sharing and Detection of CT Images for the Hospitals</a><p><b>R. Kumar</b>, W. Wang, J. Kumar, et al. <i>Computerized Medical Imaging and Graphics</i>, 87, 101812, 2021.</p></div></li>
-      <li><span class="yr">2021</span><div><a href="https://ieeexplore.ieee.org/document/9321754" target="_blank" rel="noopener">An Efficient and Provably Secure ECC-Based Conditional Privacy-Preserving Authentication for Vehicle-to-Vehicle Communication in VANETs</a><p>I. Ali, Y. Chen, N. Ullah, <b>R. Kumar</b>, W. He. <i>IEEE Transactions on Vehicular Technology</i>, 2021.</p></div></li>
-      <li><span class="yr">2021</span><div><a href="https://doi.org/10.4218/etrij.2019-0362" target="_blank" rel="noopener">Secure Large-Scale E-Voting System Based on Blockchain Contract Using a Hybrid Consensus Model Combined with Sharding</a><p>Y. Abuidris, <b>R. Kumar</b>, T. Yang, J. Onginjo. <i>ETRI Journal</i>, 43(2), 357&ndash;370, 2021.</p></div></li>
-      <li><span class="yr">2019</span><div><a href="https://doi.org/10.1109/ACCESS.2019.2916886" target="_blank" rel="noopener">A Multimodal Malware Detection Technique for Android IoT Devices Using Various Features</a><p><b>R. Kumar</b>, X. Zhang, W. Wang, et al. <i>IEEE Access</i>, 7, 64411&ndash;64430, 2019.</p></div></li>
+      <li><span class="yr">2026</span><div><a id="v8-067" href="https://doi.org/10.48550/arXiv.2607.02520" target="_blank" rel="noopener">AutoResearch: An Execution-Grounded Multi-Agent Framework for Reliable Research Workflow Automation</a><p><b>R. Kumar</b>, W. Ali, J. Ahmed, A. A. Khan, S. Zeng. arXiv 预印本 arXiv:2607.02520, 2026.</p></div></li>
+      <li><span class="yr">2021</span><div><a id="v8-068" href="https://doi.org/10.1109/JSEN.2021.3076767" target="_blank" rel="noopener">Blockchain-Federated-Learning and Deep Learning Models for COVID-19 Detection Using CT Imaging</a><p><b>R. Kumar</b>, A. A. Khan, J. Kumar, et al. <i>IEEE Sensors Journal</i>, 21(14), 16301&ndash;16314, 2021.</p></div></li>
+      <li><span class="yr">2021</span><div><a id="v8-069" href="https://doi.org/10.1016/j.compmedimag.2020.101812" target="_blank" rel="noopener">An Integration of Blockchain and AI for Secure Data Sharing and Detection of CT Images for the Hospitals</a><p><b>R. Kumar</b>, W. Wang, J. Kumar, et al. <i>Computerized Medical Imaging and Graphics</i>, 87, 101812, 2021.</p></div></li>
+      <li><span class="yr">2021</span><div><a id="v8-070" href="https://ieeexplore.ieee.org/document/9321754" target="_blank" rel="noopener">An Efficient and Provably Secure ECC-Based Conditional Privacy-Preserving Authentication for Vehicle-to-Vehicle Communication in VANETs</a><p>I. Ali, Y. Chen, N. Ullah, <b>R. Kumar</b>, W. He. <i>IEEE Transactions on Vehicular Technology</i>, 2021.</p></div></li>
+      <li><span class="yr">2021</span><div><a id="v8-071" href="https://doi.org/10.4218/etrij.2019-0362" target="_blank" rel="noopener">Secure Large-Scale E-Voting System Based on Blockchain Contract Using a Hybrid Consensus Model Combined with Sharding</a><p>Y. Abuidris, <b>R. Kumar</b>, T. Yang, J. Onginjo. <i>ETRI Journal</i>, 43(2), 357&ndash;370, 2021.</p></div></li>
+      <li><span class="yr">2019</span><div><a id="v8-072" href="https://doi.org/10.1109/ACCESS.2019.2916886" target="_blank" rel="noopener">A Multimodal Malware Detection Technique for Android IoT Devices Using Various Features</a><p><b>R. Kumar</b>, X. Zhang, W. Wang, et al. <i>IEEE Access</i>, 7, 64411&ndash;64430, 2019.</p></div></li>
     </ul>
     <div class="cats">
       <a class="cat reveal" href="journal-papers.html"><b>期刊论文</b><span>顶级期刊的同行评审成果</span></a>
@@ -161,11 +167,14 @@ h1,h2,h3{letter-spacing:0}
 
 <a class="to-top" href="#top" aria-label="返回顶部"><i class="fas fa-arrow-up"></i></a>
 
+
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="下一步"><div class="v8-shell"><div><span class="v8-deck-label">下一步</span><h2>研究与原型</h2><p>Rajesh Kumar 博士的研究方向、科研项目与原型系统：联邦学习、医学影像人工智能、区块链安全与智能体科研自动化。</p></div><div class="v8-actions"><a class="v8-action-primary" href="cn-research.html">继续</a><a class="v8-action-secondary" href="cn.html">返回：首页</a></div></div></aside>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <span class="brand-text" style="color:#F3EDDD">Rajesh Kumar 博士<span style="color:#E8705F">Research, done better</span></span>
+        <span class="brand-text" style="color:#F3EDDD">Rajesh Kumar 博士<span style="color:#E8705F">从研究到实践</span></span>
         <p style="margin-top:18px;max-width:320px">联邦学习、隐私保护与医疗人工智能，以及 AI 辅助论文写作。</p>
         <div class="socials">
           <a href="https://scholar.google.com/citations?user=2_F5e_YAAAAJ&amp;hl=en" aria-label="谷歌学者" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i></a>
@@ -256,5 +265,7 @@ h1,h2,h3{letter-spacing:0}
 })();
 </script>
 <script defer src="assets/site-nav.js"></script>
+
+<script defer src="assets/brand-v8.js"></script>
 </body>
 </html>

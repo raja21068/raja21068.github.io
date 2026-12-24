@@ -35,8 +35,13 @@
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/paths.css">
 <link rel="stylesheet" href="assets/site-nav.css"><link rel="stylesheet" href="assets/multichain.css"><link rel="stylesheet" href="assets/pages2.css">
-<style>.sys{background:#fff;border:1px solid rgba(29,31,30,.14);border-radius:18px;padding:24px;margin-bottom:22px}.sys-t{display:flex;gap:14px;align-items:flex-start}.sys h2{margin:0;font-family:"Playfair Display",serif}.sys-tag{margin:2px 0 0;color:#C8372B;font-weight:600;font-size:.9rem}.sys-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.sys-figs figure{margin:0;background:#fff;border:1px solid rgba(29,31,30,.14);border-radius:12px;padding:8px}.sys-figs img{width:100%;height:auto;display:block;border-radius:6px}.sys-figs figcaption{font-size:.82rem;color:#5b5750;margin-top:6px}.sys-links{display:flex;gap:10px;flex-wrap:wrap}.sys-big{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.sys-lessons{max-width:760px;display:grid;gap:8px;padding-left:1.2rem}.sys-trace{margin:8px 0 14px}.sys-trace table{width:100%}</style><link rel="stylesheet" href="assets/dbexplorer.css"></head>
-<body>
+<style>.sys{background:#fff;border:1px solid rgba(29,31,30,.14);border-radius:18px;padding:24px;margin-bottom:22px}.sys-t{display:flex;gap:14px;align-items:flex-start}.sys h2{margin:0;font-family:"Playfair Display",serif}.sys-tag{margin:2px 0 0;color:#C8372B;font-weight:600;font-size:.9rem}.sys-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.sys-figs figure{margin:0;background:#fff;border:1px solid rgba(29,31,30,.14);border-radius:12px;padding:8px}.sys-figs img{width:100%;height:auto;display:block;border-radius:6px}.sys-figs figcaption{font-size:.82rem;color:#5b5750;margin-top:6px}.sys-links{display:flex;gap:10px;flex-wrap:wrap}.sys-big{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.sys-lessons{max-width:760px;display:grid;gap:8px;padding-left:1.2rem}.sys-trace{margin:8px 0 14px}.sys-trace table{width:100%}</style><link rel="stylesheet" href="assets/dbexplorer.css">
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="assets/brand-v7.css"><link rel="stylesheet" href="assets/brand-v8.css">
+<link rel="stylesheet" href="assets/brand-v9.css">
+<link rel="stylesheet" href="assets/brand-v10.css">
+</head>
+<body data-editorial-v10="true" data-v10-composition="live-demonstration" data-editorial-v9="true" data-brand-v7="true" data-brand-v8="true" data-v8-family="interactive-tool-demonstration">
 <a class="skip" href="#main">Skip to main content</a>
 
 <header class="site-header">
@@ -138,15 +143,18 @@
 <span id="top"></span>
 <section class="page-hero"><div class="wrap"><div class="reveal"><span class="eyebrow">Research</span><h1>FedStream in 3D</h1>
 <p class="lede">How can many clients learn together from data that keeps changing, without sharing the raw data? FedStream is one published answer. Here is how it works, step by step, as a 3D diagram you can turn around.</p>
-<p><a class="btn btn-orange" href="#scene">See the diagram</a> <a class="btn btn-outline" href="https://ieeexplore.ieee.org/abstract/document/10198520" target="_blank" rel="noopener">Read the paper</a></p></div></div></section>
+<p><a data-v8-priority="primary" class="btn btn-orange" href="#scene">See the diagram</a> <a id="v8-069" class="btn btn-outline" href="https://ieeexplore.ieee.org/abstract/document/10198520" target="_blank" rel="noopener">Read the paper</a></p></div></div></section>
+<!-- V8 page outline: fedstream.html -->
+<div class="v8-action-deck v8-deck-outline-only" aria-label="On this page"><details class="v8-outline"><summary>On this page</summary><div><a class="v8-section-link" href="#v8-070">The six steps</a><a class="v8-section-link" href="#v8-081">Four ideas in plain words</a><a class="v8-section-link" href="#v8-090">What is shared, and what is protected?</a></div></details></div>
+
 <section class="section alt" id="scene"><div class="wrap mc-wrap">
 <div class="fs-credit"><b>Credit.</b> FedStream is a method from the paper <i>FedStream: Prototype-Based Federated Learning on Distributed Concept-Drifting Data Streams</i> by Mawuli, Che, Kumar, Din, Qin, Yang and Shao (IEEE Transactions on Systems, Man, and Cybernetics: Systems, 2023). This page is my plain-language explanation of the framework figure in that paper. It is not the authors&rsquo; code or text.</div>
-<span class="eyebrow">Interactive</span><h2>The six steps</h2>
+<span class="eyebrow">Interactive</span><h2 id="v8-070">The six steps</h2>
 <div class="mc-stagebox"><div class="mc-hint">Drag to rotate &middot; red dots go up to the server, blue dots come back</div>
-<div class="mc-view" id="mcView" tabindex="0" role="img" aria-label="3D diagram of FedStream: three clients at the bottom send protected prototypes up to a global model on the server and receive global prototypes back."><div class="mc-scene" id="mcScene"></div></div>
-<div class="mc-bar"><button type="button" data-fs="0" aria-pressed="false">Whole loop</button><button type="button" data-fs="1" aria-pressed="false">1 Local</button><button type="button" data-fs="2" aria-pressed="false">2 Upload</button><button type="button" data-fs="3" aria-pressed="false">3 Global</button><button type="button" data-fs="4" aria-pressed="false">4 Download</button><button type="button" data-fs="5" aria-pressed="false">5 Classify</button><button type="button" data-fs="6" aria-pressed="false">6 Update</button><span class="sp"></span><button type="button" id="fsPlay" aria-pressed="true">Play steps</button><button type="button" id="mcAuto" aria-pressed="true">Auto-rotate</button><button type="button" id="mcReset">Reset view</button></div>
+<div class="mc-view" id="mcView" tabindex="0" role="img" aria-label="3D diagram of FedStream: three clients at the bottom send protected prototypes up to a global model on the server and receive global prototypes back." data-v10-asset="S01" data-v10-status="live-or-existing"><div class="mc-scene" id="mcScene"></div></div>
+<div class="mc-bar"><button id="v8-071" type="button" data-fs="0" aria-pressed="false">Whole loop</button><button type="button" data-fs="1" aria-pressed="false">1 Local</button><button type="button" data-fs="2" aria-pressed="false">2 Upload</button><button type="button" data-fs="3" aria-pressed="false">3 Global</button><button type="button" data-fs="4" aria-pressed="false">4 Download</button><button type="button" data-fs="5" aria-pressed="false">5 Classify</button><button type="button" data-fs="6" aria-pressed="false">6 Update</button><span class="sp"></span><button type="button" id="fsPlay" aria-pressed="true">Play steps</button><button type="button" id="mcAuto" aria-pressed="true">Auto-rotate</button><button type="button" id="mcReset">Reset view</button></div>
 <div class="mc-info" id="mcInfo" aria-live="polite"></div></div></div></section>
-<section class="section"><div class="wrap mc-wrap"><span class="eyebrow">Key words</span><h2>Four ideas in plain words</h2>
+<section class="section"><div class="wrap mc-wrap"><span class="eyebrow">Key words</span><h2 id="v8-081">Four ideas in plain words</h2>
 <ol class="mc-steps"><li><b>Federated learning</b>Many clients train together and share only learned summaries, not their raw data.</li><li><b>Data stream</b>Data that keeps arriving, such as sensor readings or transactions. You cannot store it all, so you learn as it flows.</li><li><b>Concept drift</b>The pattern in the data changes over time. A model that does not adapt slowly becomes wrong.</li><li><b>Prototype</b>A small cluster summarised by its centre. A few prototypes stand in for thousands of samples.</li></ol>
 <h3>Run the code yourself</h3>
 <p>The repository README gives these steps. I have not run them myself on this PC.</p>
@@ -155,14 +163,17 @@ conda activate fedstream
 pip install -r requirement.txt
 python fdstream.py --dataset covtype --features 54</pre>
 <h3>The follow-up paper</h3>
-<p><b>SFLEDS</b> (Information Sciences) extends the idea to the case where only part of each client&rsquo;s stream has labels, so it is semi-supervised. <a href="https://www.sciencedirect.com/science/article/abs/pii/S0020025523008204" target="_blank" rel="noopener">Paper</a> &middot; <a href="https://github.com/raja21068/FedLimited" target="_blank" rel="noopener">Code (my GitHub fork)</a></p>
-<p><a class="btn btn-orange" href="https://github.com/raja21068/FedStream" target="_blank" rel="noopener">FedStream code on GitHub (my fork)</a> <a class="btn btn-outline" href="https://github.com/mvisionai/FedStream" target="_blank" rel="noopener">Original repository</a> <a class="btn btn-outline" href="multichain.html">Another 3D page: multi-chain</a></p></div></section>
-<section class="section alt" id="learning"><div class="wrap"><span class="eyebrow">Research to Practice · learning activity</span><h2>What is shared, and what is protected?</h2><p>Use the 3D visualization above to answer these questions before opening the explanations. This diagram is adapted from the published FedStream work; it is not the implementation of the related CT paper.</p><details><summary>What leaves each client?</summary><p>In the illustrated method, clients share learned prototypes rather than raw training examples. This reduces raw-data transfer; it does not by itself prove the absence of information leakage.</p></details><details><summary>Does keeping data local guarantee privacy?</summary><p>No. Shared representations, model updates and the communication process may still leak information. A privacy claim needs an explicit threat model and evidence.</p></details><details><summary>What changes when local data distribution shifts over time?</summary><p>A model trained earlier may become less suitable. Compare performance over time and across clients, rather than relying only on one average result.</p></details><p><a href="Research_Lab/case-studies/blockchain-federated-ct.html">Related CT research case study</a> · <a href="student-hub/learn.html">Learn</a> · <a href="student-hub/check.html">Evaluate</a> · <a href="index.html#research">Back to research in practice</a></p></div></section>
+<p><b>SFLEDS</b> (Information Sciences) extends the idea to the case where only part of each client&rsquo;s stream has labels, so it is semi-supervised. <a id="v8-085" href="https://www.sciencedirect.com/science/article/abs/pii/S0020025523008204" target="_blank" rel="noopener">Paper</a> &middot; <a id="v8-086" href="https://github.com/raja21068/FedLimited" target="_blank" rel="noopener">Code (my GitHub fork)</a></p>
+<p><a id="v8-087" class="btn btn-orange" href="https://github.com/raja21068/FedStream" target="_blank" rel="noopener">FedStream code on GitHub (my fork)</a> <a id="v8-088" class="btn btn-outline" href="https://github.com/mvisionai/FedStream" target="_blank" rel="noopener">Original repository</a> <a class="btn btn-outline" href="multichain.html">Another 3D page: multi-chain</a></p></div></section>
+<section class="section alt" id="learning"><div class="wrap"><span class="eyebrow">Research to Practice · learning activity</span><h2 id="v8-090">What is shared, and what is protected?</h2><p>Use the 3D visualization above to answer these questions before opening the explanations. This diagram is adapted from the published FedStream work; it is not the implementation of the related CT paper.</p><details><summary>What leaves each client?</summary><p>In the illustrated method, clients share learned prototypes rather than raw training examples. This reduces raw-data transfer; it does not by itself prove the absence of information leakage.</p></details><details><summary>Does keeping data local guarantee privacy?</summary><p>No. Shared representations, model updates and the communication process may still leak information. A privacy claim needs an explicit threat model and evidence.</p></details><details><summary>What changes when local data distribution shifts over time?</summary><p>A model trained earlier may become less suitable. Compare performance over time and across clients, rather than relying only on one average result.</p></details><p><a href="Research_Lab/case-studies/blockchain-federated-ct.html">Related CT research case study</a> · <a href="student-hub/learn.html">Learn</a> · <a href="student-hub/check.html">Evaluate</a> · <a href="index.html#research">Back to research in practice</a></p></div></section>
 </main>
 
 
 <a class="to-top" href="#top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
 
+
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="Suggested next step"><div class="v8-shell"><div><span class="v8-deck-label">Continue your journey</span><h2>A Multi-Chain System, in 3D</h2><p>An interactive 3D explanation of a multi-chain, Ethereum-style system for sharing data between organisations: applications, smart contracts and chains.</p></div><div class="v8-actions"><a class="v8-action-primary" href="multichain.html">Open next resource</a><a class="v8-action-secondary" href="student-hub/research.html">Back to Do research</a></div></div></aside>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid foot-grid-v3"><div><span class="brand-text" style="color:#F3EDDD">Rajesh Kumar<span style="color:#E8705F">From Research to Practice</span></span><p style="margin-top:18px;max-width:320px">Practical AI and research learning for students and early-career researchers.</p><div class="socials">
@@ -222,5 +233,7 @@ python fdstream.py --dataset covtype --features 54</pre>
 })();
 </script>
 <script defer src="assets/site-nav.js"></script>
-<script src="assets/fedstream.js" defer></script></body>
+<script src="assets/fedstream.js" defer></script>
+<script defer src="assets/brand-v8.js"></script>
+</body>
 </html>

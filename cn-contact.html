@@ -44,15 +44,18 @@ h1,h2,h3{letter-spacing:0}
 </style>
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/site-nav.css">
+
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="assets/brand-v7.css"><link rel="stylesheet" href="assets/brand-v8.css">
 </head>
-<body>
+<body data-brand-v7="true" data-brand-v8="true" data-v8-family="localized-credibility-page">
 <a class="skip" href="#main">跳到主要内容</a>
 
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="cn.html" aria-label="Rajesh Kumar 博士，主页">
       <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#1D1F1E" stroke-width="1.6" fill="none"><line x1="20" y1="20" x2="20" y2="5"/><line x1="20" y1="20" x2="34" y2="13"/><line x1="20" y1="20" x2="33" y2="30"/><line x1="20" y1="20" x2="9" y2="33"/><line x1="20" y1="20" x2="6" y2="14"/><circle cx="20" cy="20" r="5.5" stroke-width="2.2"/><circle cx="34" cy="13" r="3"/><circle cx="33" cy="30" r="3"/><circle cx="9" cy="33" r="3"/><circle cx="6" cy="14" r="3"/></g><circle cx="20" cy="5" r="3.4" fill="none" stroke="#C8372B" stroke-width="1.8"/><circle cx="20" cy="20" r="2" fill="#1D1F1E"/></svg>
-      <span class="brand-text">Rajesh Kumar 博士<span>Research, done better</span></span>
+      <span class="brand-text">Rajesh Kumar 博士<span>从研究到实践</span></span>
     </a>
     <button class="menu-btn" aria-label="打开菜单" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars"></i></button>
     <nav class="nav" id="nav" aria-label="主导航">
@@ -106,7 +109,7 @@ h1,h2,h3{letter-spacing:0}
       <span class="eyebrow">联系</span>
       <h1>联系</h1>
       <p class="lede">如需合作、邀请报告或咨询研究相关问题，请直接发邮件给我。</p>
-      <div class="hero-actions"><a class="btn btn-orange" href="mailto:raja@uestc.edu.cn">raja@uestc.edu.cn</a><a class="btn btn-outline" href="images/CN-CV.pdf" target="_blank" rel="noopener">下载简历</a></div>
+      <div class="hero-actions"><a data-v8-priority="primary" class="btn btn-orange" href="mailto:raja@uestc.edu.cn">raja@uestc.edu.cn</a><a id="v8-055" class="btn btn-outline" href="images/CN-CV.pdf" target="_blank" rel="noopener">下载简历</a></div>
       
     </div>
     <aside class="facts reveal"><dl><div><dt>邮箱</dt><dd>raja@uestc.edu.cn</dd></div><div><dt>所在地</dt><dd>中国杭州</dd></div><div><dt>6</dt><dd>学术主页</dd></div></dl></aside>
@@ -116,7 +119,7 @@ h1,h2,h3{letter-spacing:0}
 <section class="section alt" id="profiles">
   <div class="wrap">
     <div class="section-head reveal"><div><span class="eyebrow">学术主页</span></div></div>
-    <div class="cats" style="grid-template-columns:repeat(3,1fr);margin-top:0"><a class="cat reveal" href="https://scholar.google.com/citations?user=2_F5e_YAAAAJ&amp;hl=en" target="_blank" rel="noopener"><b><i class="fas fa-graduation-cap" style="font-size:.8em;margin-right:10px;color:var(--orange)"></i>谷歌学者</b><span>引用与论文指标</span></a><a class="cat reveal" href="https://orcid.org/0000-0003-0813-7485" target="_blank" rel="noopener"><b><i class="fab fa-orcid" style="font-size:.8em;margin-right:10px;color:var(--orange)"></i>ORCID</b><span>0000-0003-0813-7485</span></a><a class="cat reveal" href="https://github.com/raja21068" target="_blank" rel="noopener"><b><i class="fab fa-github" style="font-size:.8em;margin-right:10px;color:var(--orange)"></i>GitHub</b><span>论文与原型代码</span></a><a class="cat reveal" href="https://www.youtube.com/@RajaKumarraja21068" target="_blank" rel="noopener"><b><i class="fab fa-youtube" style="font-size:.8em;margin-right:10px;color:var(--orange)"></i>YouTube</b><span>课堂视频</span></a><a class="cat reveal" href="http://faculty.uestc.edu.cn/KUMARRAJESH/" target="_blank" rel="noopener"><b><i class="fas fa-globe" style="font-size:.8em;margin-right:10px;color:var(--orange)"></i>个人网站</b><span>电子科技大学教师主页</span></a><a class="cat reveal" href="mailto:raja@uestc.edu.cn"><b><i class="far fa-envelope" style="font-size:.8em;margin-right:10px;color:var(--orange)"></i>电子邮件</b><span>raja@uestc.edu.cn</span></a></div>
+    <div class="cats" style="grid-template-columns:repeat(3,1fr);margin-top:0"><a id="v8-056" class="cat reveal" href="https://scholar.google.com/citations?user=2_F5e_YAAAAJ&amp;hl=en" target="_blank" rel="noopener"><b><i class="fas fa-graduation-cap" style="font-size:.8em;margin-right:10px;color:var(--orange)"></i>谷歌学者</b><span>引用与论文指标</span></a><a id="v8-057" class="cat reveal" href="https://orcid.org/0000-0003-0813-7485" target="_blank" rel="noopener"><b><i class="fab fa-orcid" style="font-size:.8em;margin-right:10px;color:var(--orange)"></i>ORCID</b><span>0000-0003-0813-7485</span></a><a id="v8-058" class="cat reveal" href="https://github.com/raja21068" target="_blank" rel="noopener"><b><i class="fab fa-github" style="font-size:.8em;margin-right:10px;color:var(--orange)"></i>GitHub</b><span>论文与原型代码</span></a><a id="v8-059" class="cat reveal" href="https://www.youtube.com/@RajaKumarraja21068" target="_blank" rel="noopener"><b><i class="fab fa-youtube" style="font-size:.8em;margin-right:10px;color:var(--orange)"></i>YouTube</b><span>课堂视频</span></a><a id="v8-060" class="cat reveal" href="http://faculty.uestc.edu.cn/KUMARRAJESH/" target="_blank" rel="noopener"><b><i class="fas fa-globe" style="font-size:.8em;margin-right:10px;color:var(--orange)"></i>个人网站</b><span>电子科技大学教师主页</span></a><a class="cat reveal" href="mailto:raja@uestc.edu.cn"><b><i class="far fa-envelope" style="font-size:.8em;margin-right:10px;color:var(--orange)"></i>电子邮件</b><span>raja@uestc.edu.cn</span></a></div>
   </div>
 </section>
 <section class="next-page">
@@ -128,11 +131,14 @@ h1,h2,h3{letter-spacing:0}
 
 <a class="to-top" href="#top" aria-label="返回顶部"><i class="fas fa-arrow-up"></i></a>
 
+
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="下一步"><div class="v8-shell"><div><span class="v8-deck-label">下一步</span><h2>Rajesh Kumar 博士</h2><p>Rajesh Kumar 博士的个人简介：任职经历、教育背景、专利、奖项与学术服务。</p></div><div class="v8-actions"><a class="v8-action-primary" href="cn-about.html">继续</a><a class="v8-action-secondary" href="cn.html">返回：首页</a></div></div></aside>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <span class="brand-text" style="color:#F3EDDD">Rajesh Kumar 博士<span style="color:#E8705F">Research, done better</span></span>
+        <span class="brand-text" style="color:#F3EDDD">Rajesh Kumar 博士<span style="color:#E8705F">从研究到实践</span></span>
         <p style="margin-top:18px;max-width:320px">联邦学习、隐私保护与医疗人工智能，以及 AI 辅助论文写作。</p>
         <div class="socials">
           <a href="https://scholar.google.com/citations?user=2_F5e_YAAAAJ&amp;hl=en" aria-label="谷歌学者" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i></a>
@@ -223,5 +229,7 @@ h1,h2,h3{letter-spacing:0}
 })();
 </script>
 <script defer src="assets/site-nav.js"></script>
+
+<script defer src="assets/brand-v8.js"></script>
 </body>
 </html>

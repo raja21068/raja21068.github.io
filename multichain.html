@@ -35,8 +35,13 @@
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/paths.css">
 <link rel="stylesheet" href="assets/site-nav.css"><link rel="stylesheet" href="assets/multichain.css">
-<style>.sys{background:#fff;border:1px solid rgba(29,31,30,.14);border-radius:18px;padding:24px;margin-bottom:22px}.sys-t{display:flex;gap:14px;align-items:flex-start}.sys h2{margin:0;font-family:"Playfair Display",serif}.sys-tag{margin:2px 0 0;color:#C8372B;font-weight:600;font-size:.9rem}.sys-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.sys-figs figure{margin:0;background:#fff;border:1px solid rgba(29,31,30,.14);border-radius:12px;padding:8px}.sys-figs img{width:100%;height:auto;display:block;border-radius:6px}.sys-figs figcaption{font-size:.82rem;color:#5b5750;margin-top:6px}.sys-links{display:flex;gap:10px;flex-wrap:wrap}.sys-big{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.sys-lessons{max-width:760px;display:grid;gap:8px;padding-left:1.2rem}.sys-trace{margin:8px 0 14px}.sys-trace table{width:100%}</style><link rel="stylesheet" href="assets/dbexplorer.css"></head>
-<body>
+<style>.sys{background:#fff;border:1px solid rgba(29,31,30,.14);border-radius:18px;padding:24px;margin-bottom:22px}.sys-t{display:flex;gap:14px;align-items:flex-start}.sys h2{margin:0;font-family:"Playfair Display",serif}.sys-tag{margin:2px 0 0;color:#C8372B;font-weight:600;font-size:.9rem}.sys-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.sys-figs figure{margin:0;background:#fff;border:1px solid rgba(29,31,30,.14);border-radius:12px;padding:8px}.sys-figs img{width:100%;height:auto;display:block;border-radius:6px}.sys-figs figcaption{font-size:.82rem;color:#5b5750;margin-top:6px}.sys-links{display:flex;gap:10px;flex-wrap:wrap}.sys-big{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.sys-lessons{max-width:760px;display:grid;gap:8px;padding-left:1.2rem}.sys-trace{margin:8px 0 14px}.sys-trace table{width:100%}</style><link rel="stylesheet" href="assets/dbexplorer.css">
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="assets/brand-v7.css"><link rel="stylesheet" href="assets/brand-v8.css">
+<link rel="stylesheet" href="assets/brand-v9.css">
+<link rel="stylesheet" href="assets/brand-v10.css">
+</head>
+<body data-editorial-v10="true" data-v10-composition="live-demonstration" data-editorial-v9="true" data-brand-v7="true" data-brand-v8="true" data-v8-family="interactive-tool-demonstration">
 <a class="skip" href="#main">Skip to main content</a>
 
 <header class="site-header">
@@ -138,19 +143,22 @@
 <span id="top"></span>
 <section class="page-hero"><div class="wrap"><div class="reveal"><span class="eyebrow">Blockchain</span><h1>A Multi-Chain System, in 3D</h1>
 <p class="lede">What if several organisations that do not fully trust each other must share data? This page shows one way to build it: each organisation runs its own Ethereum-style chain, smart contracts hold the rules, and a shared anchor chain keeps everyone honest. It is a teaching design built from general blockchain knowledge, not a copy of any real project. Drag the picture to turn it.</p>
-<p><a class="btn btn-orange" href="#scene">See the 3D diagram</a> <a class="btn btn-outline" href="systems.html#dbx">See the database tables</a></p></div></div></section>
+<p><a data-v8-priority="primary" class="btn btn-orange" href="#scene">See the 3D diagram</a> <a class="btn btn-outline" href="systems.html#dbx">See the database tables</a></p></div></div></section>
+<!-- V8 page outline: multichain.html -->
+<div class="v8-action-deck v8-deck-outline-only" aria-label="On this page"><details class="v8-outline"><summary>On this page</summary><div><a class="v8-section-link" href="#v8-070">The architecture in three layers</a><a class="v8-section-link" href="#v8-077">Follow one scan through the system</a><a class="v8-section-link" href="#v8-078">The smart contracts, in a small sketch</a><a class="v8-section-link" href="#v8-082">One shared chain, or one chain each?</a></div></details></div>
+
 
 <section class="section alt" id="scene"><div class="wrap mc-wrap">
-<span class="eyebrow">Interactive</span><h2>The architecture in three layers</h2>
+<span class="eyebrow">Interactive</span><h2 id="v8-070">The architecture in three layers</h2>
 <div class="mc-stagebox">
 <div class="mc-hint">Drag to rotate &middot; arrow keys work too</div>
-<div class="mc-view" id="mcView" tabindex="0" role="img" aria-label="3D diagram: applications on top, smart contracts in the middle, three organisation chains and an anchor chain at the bottom, with a red dot showing one scan travelling through all layers."><div class="mc-scene" id="mcScene"></div></div>
-<div class="mc-bar"><button type="button" data-mc="all" aria-pressed="true">Whole system</button><button type="button" data-mc="app" aria-pressed="false">Applications</button><button type="button" data-mc="contract" aria-pressed="false">Smart contracts</button><button type="button" data-mc="chain" aria-pressed="false">Chains</button><span class="sp"></span><button type="button" id="mcAuto" aria-pressed="true">Auto-rotate</button><button type="button" id="mcReset">Reset view</button></div>
+<div class="mc-view" id="mcView" tabindex="0" role="img" aria-label="3D diagram: applications on top, smart contracts in the middle, three organisation chains and an anchor chain at the bottom, with a red dot showing one scan travelling through all layers." data-v10-asset="S02" data-v10-status="live-or-existing"><div class="mc-scene" id="mcScene"></div></div>
+<div class="mc-bar"><button id="v8-071" type="button" data-mc="all" aria-pressed="true">Whole system</button><button type="button" data-mc="app" aria-pressed="false">Applications</button><button type="button" data-mc="contract" aria-pressed="false">Smart contracts</button><button type="button" data-mc="chain" aria-pressed="false">Chains</button><span class="sp"></span><button type="button" id="mcAuto" aria-pressed="true">Auto-rotate</button><button type="button" id="mcReset">Reset view</button></div>
 <div class="mc-info" id="mcInfo" aria-live="polite"></div>
 </div></div></section>
 
 <section class="section"><div class="wrap mc-wrap">
-<span class="eyebrow">How it works</span><h2>Follow one scan through the system</h2>
+<span class="eyebrow">How it works</span><h2 id="v8-077">Follow one scan through the system</h2>
 <ol class="mc-steps">
 <li><b>A scanner reads a bag.</b>The airport scanner app signs the scan with its own key, so everyone can tell who wrote it.</li>
 <li><b>The contract checks the rules.</b>BagRegistry accepts the scan only if the signer is an approved scanner for that airport.</li>
@@ -161,7 +169,7 @@
 </ol></div></section>
 
 <section class="section alt"><div class="wrap mc-wrap">
-<span class="eyebrow">For students</span><h2>The smart contracts, in a small sketch</h2>
+<span class="eyebrow">For students</span><h2 id="v8-078">The smart contracts, in a small sketch</h2>
 <p>This is Solidity, the language of Ethereum contracts. It is a short teaching sketch. I have not compiled or deployed it, so treat it as a starting point and test it with Hardhat or Foundry before using it for anything.</p>
 <pre class="mc-code"><span class="c">// SPDX-License-Identifier: MIT</span>
 pragma solidity ^0.8.20;
@@ -195,11 +203,11 @@ contract AnchorContract {
         blockHash[chainId][blockNo] = h;
     }
 }</pre>
-<p><a class="btn btn-outline" href="assets/baggage_blockchain.sql" download>Download the matching SQL tables</a> <a class="btn btn-outline" href="systems.html#dbx">Open the table explorer</a></p>
+<p><a id="v8-080" class="btn btn-outline" href="assets/baggage_blockchain.sql" download>Download the matching SQL tables</a> <a class="btn btn-outline" href="systems.html#dbx">Open the table explorer</a></p>
 </div></section>
 
 <section class="section"><div class="wrap mc-wrap">
-<span class="eyebrow">Design choices</span><h2>One shared chain, or one chain each?</h2>
+<span class="eyebrow">Design choices</span><h2 id="v8-082">One shared chain, or one chain each?</h2>
 <table class="mc-cmp"><tr><th></th><th>One shared chain</th><th>One chain per organisation, plus an anchor</th></tr>
 <tr><td><b>Who controls it</b></td><td>Everyone shares one set of nodes.</td><td>Each organisation controls its own chain and its own data.</td></tr>
 <tr><td><b>Speed</b></td><td>Every node must agree on every transaction, so it is slow.</td><td>Only a few nodes agree on each chain, so it is faster. The anchor receives only small fingerprints.</td></tr>
@@ -216,6 +224,9 @@ contract AnchorContract {
 
 <a class="to-top" href="#top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
 
+
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="Suggested next step"><div class="v8-shell"><div><span class="v8-deck-label">Continue your journey</span><h2>Blockchain-federated learning for COVID-19 detection from CT</h2><p>Case study: blockchain-federated learning and deep learning models for CT image analysis with privacy protection.</p></div><div class="v8-actions"><a class="v8-action-primary" href="Research_Lab/case-studies/blockchain-federated-ct.html">Open next resource</a><a class="v8-action-secondary" href="student-hub/research.html">Back to Do research</a></div></div></aside>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid foot-grid-v3"><div><span class="brand-text" style="color:#F3EDDD">Rajesh Kumar<span style="color:#E8705F">From Research to Practice</span></span><p style="margin-top:18px;max-width:320px">Practical AI and research learning for students and early-career researchers.</p><div class="socials">
@@ -275,5 +286,7 @@ contract AnchorContract {
 })();
 </script>
 <script defer src="assets/site-nav.js"></script>
-<script src="assets/multichain.js" defer></script></body>
+<script src="assets/multichain.js" defer></script>
+<script defer src="assets/brand-v8.js"></script>
+</body>
 </html>

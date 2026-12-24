@@ -45,15 +45,20 @@ h1,h2,h3{letter-spacing:0}
 <script>document.documentElement.className+=' js'</script>
 <link rel="stylesheet" href="assets/site-nav.css">
 <link rel="stylesheet" href="assets/research-cards.css">
+
+<!-- V8 shared foundation + page-specific styles -->
+<link rel="stylesheet" href="assets/brand-v7.css"><link rel="stylesheet" href="assets/brand-v8.css">
+<link rel="stylesheet" href="assets/brand-v9.css">
+<link rel="stylesheet" href="assets/brand-v10.css">
 </head>
-<body>
+<body data-editorial-v10="true" data-v10-composition="project-gallery" data-editorial-v9="true" data-brand-v7="true" data-brand-v8="true" data-v8-family="localized-credibility-page">
 <a class="skip" href="#main">跳到主要内容</a>
 
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="cn.html" aria-label="Rajesh Kumar 博士，主页">
       <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#1D1F1E" stroke-width="1.6" fill="none"><line x1="20" y1="20" x2="20" y2="5"/><line x1="20" y1="20" x2="34" y2="13"/><line x1="20" y1="20" x2="33" y2="30"/><line x1="20" y1="20" x2="9" y2="33"/><line x1="20" y1="20" x2="6" y2="14"/><circle cx="20" cy="20" r="5.5" stroke-width="2.2"/><circle cx="34" cy="13" r="3"/><circle cx="33" cy="30" r="3"/><circle cx="9" cy="33" r="3"/><circle cx="6" cy="14" r="3"/></g><circle cx="20" cy="5" r="3.4" fill="none" stroke="#C8372B" stroke-width="1.8"/><circle cx="20" cy="20" r="2" fill="#1D1F1E"/></svg>
-      <span class="brand-text">Rajesh Kumar 博士<span>Research, done better</span></span>
+      <span class="brand-text">Rajesh Kumar 博士<span>从研究到实践</span></span>
     </a>
     <button class="menu-btn" aria-label="打开菜单" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars"></i></button>
     <nav class="nav" id="nav" aria-label="主导航">
@@ -102,32 +107,35 @@ h1,h2,h3{letter-spacing:0}
 <span id="top"></span>
 
 <section class="page-hero">
-  <div class="wrap ph-grid">
+  <div class="wrap ph-grid v9-with-facts">
     <div class="reveal">
       <span class="eyebrow">研究</span>
       <h1>研究与原型</h1>
       <p class="lede">用于验证研究想法的可运行系统，均有论文、预印本或公开代码支撑，以及背后的科研基金项目。</p>
-      <nav class="jumps" aria-label="本页内容"><span>本页内容</span><a href="#research">研究原型</a><a href="#projects">科研基金项目</a><a href="Research_Lab/index.html">研究实验室</a></nav>
+      <nav class="jumps" aria-label="本页内容"><span>本页内容</span><a data-v8-priority="primary" href="#research">研究原型</a><a href="#projects">科研基金项目</a><a href="Research_Lab/index.html">研究实验室</a></nav>
     </div>
-    <aside class="facts reveal"><dl><div><dt>8</dt><dd>研究原型</dd></div><div><dt>3</dt><dd>案例研究</dd></div><div><dt>4</dt><dd>科研基金项目，1 项在研</dd></div></dl></aside>
+    <aside class="facts reveal"><figure class="v9-hero-photo v10-slot-photo" data-v10-asset="X02" data-v10-status="existing-evidence" style="--v10-focus:50% 50%"><img src="ct.webp" alt="Existing CT research figure." width="731" height="572" loading="lazy" decoding="async"><figcaption>Existing CT research figure.</figcaption></figure><dl><div><dt>8</dt><dd>研究原型</dd></div><div><dt>3</dt><dd>案例研究</dd></div><div><dt>4</dt><dd>科研基金项目，1 项在研</dd></div></dl></aside>
   </div>
 </section>
+<!-- V8 page outline: cn-research.html -->
+<div class="v8-action-deck v8-deck-outline-only" aria-label="本页内容"><details class="v8-outline"><summary>本页内容</summary><div><a class="v8-section-link" href="#v8-057">研究原型与演示</a><a class="v8-section-link" href="#v8-091">科研基金项目</a></div></details></div>
+
 
 <!-- PROTOTYPES (episode-style list) -->
 <section class="section alt" id="research">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><span class="eyebrow">代表性研究</span><h2>研究原型与演示</h2></div>
+      <div><span class="eyebrow">代表性研究</span><h2 id="v8-057">研究原型与演示</h2></div>
       <a class="btn btn-dark" href="Research_Lab/index.html">在实验室查看全部</a>
     </div>
     <div class="list-2 rc">
       <article class="row-card reveal">
-        <svg class="thumb" viewBox="0 0 300 236" role="img" aria-label="ResearchLedger：结论与证据关联"><rect width="300" height="236" fill="#EFE8D7"/><rect width="300" height="236" filter="url(#tk-paper)"/><ellipse cx="140" cy="128" rx="120" ry="70" fill="#cfc6b4" opacity=".55" filter="url(#tk-soft)"/><g filter="url(#tk-ink)" stroke="#1D1F1E" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 82 C80 78 120 86 168 80" stroke-width="4"/><path d="M40 128 C86 124 118 132 168 126" stroke-width="4"/><path d="M40 174 C78 170 122 178 168 172" stroke-width="4"/><path d="M190 80 l10 10 l18 -20" stroke-width="4.5"/><path d="M190 126 l10 10 l18 -20" stroke-width="4.5"/><path d="M40 52 L40 200" stroke-width="2.2" stroke-opacity=".55"/></g><g fill="#1D1F1E"><circle cx="40" cy="82" r="5.5"/><circle cx="40" cy="128" r="5.5"/><circle cx="40" cy="174" r="5.5"/></g><circle cx="206" cy="172" r="26" fill="url(#tk-glow)"/><circle cx="206" cy="172" r="8" fill="#C8372B"/><text x="56" y="40" font-size="25" font-family="EB Garamond,Noto Serif SC,Georgia,serif" font-style="italic" fill="#5e574d">结论 → 证据</text><text x="232" y="212" font-size="23" text-anchor="middle" font-family="EB Garamond,Noto Serif SC,Georgia,serif" font-style="italic" fill="#5e574d">已验证</text></svg>
+        <svg id="v8-059" class="thumb" viewBox="0 0 300 236" role="img" aria-label="ResearchLedger：结论与证据关联"><rect width="300" height="236" fill="#EFE8D7"/><rect width="300" height="236" filter="url(#tk-paper)"/><ellipse cx="140" cy="128" rx="120" ry="70" fill="#cfc6b4" opacity=".55" filter="url(#tk-soft)"/><g filter="url(#tk-ink)" stroke="#1D1F1E" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 82 C80 78 120 86 168 80" stroke-width="4"/><path d="M40 128 C86 124 118 132 168 126" stroke-width="4"/><path d="M40 174 C78 170 122 178 168 172" stroke-width="4"/><path d="M190 80 l10 10 l18 -20" stroke-width="4.5"/><path d="M190 126 l10 10 l18 -20" stroke-width="4.5"/><path d="M40 52 L40 200" stroke-width="2.2" stroke-opacity=".55"/></g><g fill="#1D1F1E"><circle cx="40" cy="82" r="5.5"/><circle cx="40" cy="128" r="5.5"/><circle cx="40" cy="174" r="5.5"/></g><circle cx="206" cy="172" r="26" fill="url(#tk-glow)"/><circle cx="206" cy="172" r="8" fill="#C8372B"/><text x="56" y="40" font-size="25" font-family="EB Garamond,Noto Serif SC,Georgia,serif" font-style="italic" fill="#5e574d">结论 → 证据</text><text x="232" y="212" font-size="23" text-anchor="middle" font-family="EB Garamond,Noto Serif SC,Georgia,serif" font-style="italic" fill="#5e574d">已验证</text></svg>
         <div>
           <div class="meta">智能体 AI<em>新 &middot; 2026</em></div>
           <h3>ResearchLedger：以证据为先的科研自动化</h3>
           <p>关联研究假设、实验运行、证据记录与论文结论。</p>
-          <div class="row-links"><a class="link-arrow" href="https://github.com/raja21068/ResearchLedger" target="_blank" rel="noopener">代码 &rarr;</a><a class="link-arrow" href="Research_Lab/case-studies/researchledger.html">案例研究 &rarr;</a></div>
+          <div class="row-links"><a id="v8-061" class="link-arrow" href="https://github.com/raja21068/ResearchLedger" target="_blank" rel="noopener">代码 &rarr;</a><a class="link-arrow" href="Research_Lab/case-studies/researchledger.html">案例研究 &rarr;</a></div>
         </div>
       </article>
       <article class="row-card reveal">
@@ -136,7 +144,7 @@ h1,h2,h3{letter-spacing:0}
           <div class="meta">多智能体系统<em>预印本 &middot; 2026</em></div>
           <h3>AutoResearch：可靠的科研工作流自动化</h3>
           <p>基于执行验证的多智能体框架。</p>
-          <div class="row-links"><a class="link-arrow" href="https://arxiv.org/abs/2607.02520" target="_blank" rel="noopener">预印本 &rarr;</a><a class="link-arrow" href="https://github.com/raja21068/AutoResearch" target="_blank" rel="noopener">代码 &rarr;</a><a class="link-arrow" href="Research_Lab/case-studies/autoresearch.html">案例研究 &rarr;</a></div>
+          <div class="row-links"><a id="v8-065" class="link-arrow" href="https://arxiv.org/abs/2607.02520" target="_blank" rel="noopener">预印本 &rarr;</a><a id="v8-066" class="link-arrow" href="https://github.com/raja21068/AutoResearch" target="_blank" rel="noopener">代码 &rarr;</a><a class="link-arrow" href="Research_Lab/case-studies/autoresearch.html">案例研究 &rarr;</a></div>
         </div>
       </article>
       <article class="row-card reveal">
@@ -145,7 +153,7 @@ h1,h2,h3{letter-spacing:0}
           <div class="meta">医疗人工智能</div>
           <h3>区块链隐私保护的 AI 辅助 CT 影像分析</h3>
           <p>实时 CT 影像分析，以区块链增强患者数据的隐私与安全。</p>
-          <div class="row-links"><a class="link-arrow" href="https://www.sciencedirect.com/science/article/pii/S0895611122001094" target="_blank" rel="noopener">论文 &rarr;</a><a class="link-arrow" href="https://youtu.be/qHgiQj3YGL0" target="_blank" rel="noopener">演示 &rarr;</a><a class="link-arrow" href="Research_Lab/case-studies/blockchain-federated-ct.html">案例研究 &rarr;</a></div>
+          <div class="row-links"><a id="v8-070" class="link-arrow" href="https://www.sciencedirect.com/science/article/pii/S0895611122001094" target="_blank" rel="noopener">论文 &rarr;</a><a id="v8-071" class="link-arrow" href="https://youtu.be/qHgiQj3YGL0" target="_blank" rel="noopener">演示 &rarr;</a><a class="link-arrow" href="Research_Lab/case-studies/blockchain-federated-ct.html">案例研究 &rarr;</a></div>
         </div>
       </article>
       <article class="row-card reveal">
@@ -154,7 +162,7 @@ h1,h2,h3{letter-spacing:0}
           <div class="meta">计算机视觉</div>
           <h3>冰箱也有眼睛</h3>
           <p>商用冰箱内置 AI 摄像头，实时跟踪库存并分析消费者行为。</p>
-          <div class="row-links"><a class="link-arrow" href="https://www.nature.com/articles/s41598-021-97598-5" target="_blank" rel="noopener">论文 &rarr;</a><a class="link-arrow" href="https://www.youtube.com/shorts/o-FAfs4jgMQ" target="_blank" rel="noopener">演示 &rarr;</a></div>
+          <div class="row-links"><a id="v8-075" class="link-arrow" href="https://www.nature.com/articles/s41598-021-97598-5" target="_blank" rel="noopener">论文 &rarr;</a><a id="v8-076" class="link-arrow" href="https://www.youtube.com/shorts/o-FAfs4jgMQ" target="_blank" rel="noopener">演示 &rarr;</a></div>
         </div>
       </article>
       <article class="row-card reveal">
@@ -163,7 +171,7 @@ h1,h2,h3{letter-spacing:0}
           <div class="meta">智慧城市</div>
           <h3>智能交通管理</h3>
           <p>基于摄像头的交通控制，借助 AI 车辆识别优化城市交通流。</p>
-          <div class="row-links"><a class="link-arrow" href="https://www.mdpi.com/2227-7390/9/24/3162" target="_blank" rel="noopener">论文 &rarr;</a><a class="link-arrow" href="https://youtu.be/EdNh4LCyOBo" target="_blank" rel="noopener">演示 &rarr;</a></div>
+          <div class="row-links"><a id="v8-079" class="link-arrow" href="https://www.mdpi.com/2227-7390/9/24/3162" target="_blank" rel="noopener">论文 &rarr;</a><a id="v8-080" class="link-arrow" href="https://youtu.be/EdNh4LCyOBo" target="_blank" rel="noopener">演示 &rarr;</a></div>
         </div>
       </article>
       <article class="row-card reveal">
@@ -172,7 +180,7 @@ h1,h2,h3{letter-spacing:0}
           <div class="meta">机器人</div>
           <h3>无边界线机器人割草机</h3>
           <p>基于摄像头的 AI 视觉取代边界线，实现自主、轻松的草坪养护。</p>
-          <div class="row-links"><a class="link-arrow" href="https://github.com/raja21068/-Wire-Free-Robotic-Lawn-Mowers-" target="_blank" rel="noopener">代码 &rarr;</a><a class="link-arrow" href="https://youtu.be/SehJvYrDLaw" target="_blank" rel="noopener">演示 &rarr;</a></div>
+          <div class="row-links"><a id="v8-083" class="link-arrow" href="https://github.com/raja21068/-Wire-Free-Robotic-Lawn-Mowers-" target="_blank" rel="noopener">代码 &rarr;</a><a id="v8-084" class="link-arrow" href="https://youtu.be/SehJvYrDLaw" target="_blank" rel="noopener">演示 &rarr;</a></div>
         </div>
       </article>
       <article class="row-card reveal">
@@ -181,7 +189,7 @@ h1,h2,h3{letter-spacing:0}
           <div class="meta">工业自动化</div>
           <h3>超越人手：摄像头驱动的自主叉车</h3>
           <p>面向仓储的目标检测、路径规划与多重冗余安全系统。</p>
-          <div class="row-links"><a class="link-arrow" href="https://www.youtube.com/embed/TZf-dan9Mco" target="_blank" rel="noopener">演示 &rarr;</a></div>
+          <div class="row-links"><a id="v8-087" class="link-arrow" href="https://www.youtube.com/embed/TZf-dan9Mco" target="_blank" rel="noopener">演示 &rarr;</a></div>
         </div>
       </article>
       <article class="row-card reveal">
@@ -190,7 +198,7 @@ h1,h2,h3{letter-spacing:0}
           <div class="meta">隐私保护 AI</div>
           <h3>基于区块链的联邦学习</h3>
           <p>在分布式环境中安全共享敏感数据，应用于医学影像与基于大语言模型的医疗可视化。</p>
-          <div class="row-links"><a class="link-arrow" href="https://doi.org/10.1109/JSEN.2021.3076767" target="_blank" rel="noopener">论文 &rarr;</a></div>
+          <div class="row-links"><a id="v8-090" class="link-arrow" href="https://doi.org/10.1109/JSEN.2021.3076767" target="_blank" rel="noopener">论文 &rarr;</a></div>
         </div>
       </article>
     </div>
@@ -201,7 +209,7 @@ h1,h2,h3{letter-spacing:0}
 <section class="section" id="projects">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><span class="eyebrow">科研基金</span><h2>科研基金项目</h2><p class="lede">在研项目在前，其后为已结题和历史项目。</p></div>
+      <div><span class="eyebrow">科研基金</span><h2 id="v8-091">科研基金项目</h2><p class="lede">在研项目在前，其后为已结题和历史项目。</p></div>
     </div>
     <div class="grants">
       <article class="grant active reveal"><span class="status">在研</span><h3>基于私有大型语言模型的智能图像生成软件</h3><dl><dt>项目编号</dt><dd>H01240121</dd><dt>结题日期</dt><dd>2026年12月31日</dd><dt>经费</dt><dd>500,000 人民币</dd></dl></article>
@@ -217,15 +225,18 @@ h1,h2,h3{letter-spacing:0}
     <a class="next-link reveal" href="cn-news.html"><span class="eyebrow">下一页</span><span class="nt">动态与论文</span><span class="nd">近期论文、预印本与软件发布，以及代表性成果精选。</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
   </div>
 </section>
-</main>
+<section class="v10-evidence-gallery"><div class="v10-evidence-inner"><h2>探索实际研究与交互式演示</h2><p>实际案例与教学演示；不代表额外实验结果。</p><div class="v10-evidence-grid"><a href="Research_Lab/case-studies/researchledger.html"><figure class="v10-slot-photo" data-v10-asset="S03" data-v10-status="placeholder" style="--v10-focus:50% 50%"><img src="assets/editorial/placeholder.svg" alt="Reserved for the actual ResearchLedger case study view." width="1200" height="800" loading="lazy" decoding="async"><figcaption>Reserved for the actual ResearchLedger case study view.</figcaption></figure><strong>ResearchLedger</strong></a><a href="Research_Lab/case-studies/autoresearch.html"><figure class="v10-slot-photo" data-v10-asset="S04" data-v10-status="placeholder" style="--v10-focus:50% 50%"><img src="assets/editorial/placeholder.svg" alt="Reserved for the actual AutoResearch case study view." width="1200" height="800" loading="lazy" decoding="async"><figcaption>Reserved for the actual AutoResearch case study view.</figcaption></figure><strong>AutoResearch</strong></a><a href="fedstream.html"><figure class="v10-slot-photo" data-v10-asset="S01" data-v10-status="captured" style="--v10-focus:50% 50%"><img src="assets/editorial/fedstream-demo.png" alt="Rendered FedStream teaching demonstration." width="1070" height="641" loading="lazy" decoding="async"><figcaption>Rendered FedStream teaching demonstration.</figcaption></figure><strong>FedStream in 3D</strong></a><a href="multichain.html"><figure class="v10-slot-photo" data-v10-asset="S02" data-v10-status="captured" style="--v10-focus:50% 50%"><img src="assets/editorial/multichain-demo.png" alt="Rendered Multi-Chain teaching demonstration." width="1070" height="641" loading="lazy" decoding="async"><figcaption>Rendered Multi-Chain teaching demonstration.</figcaption></figure><strong>Multi-Chain in 3D</strong></a></div></div></section></main>
 
 <a class="to-top" href="#top" aria-label="返回顶部"><i class="fas fa-arrow-up"></i></a>
 
+
+<!-- V8 mapped continuation -->
+<aside class="v8-next" aria-label="下一步"><div class="v8-shell"><div><span class="v8-deck-label">下一步</span><h2>动态与论文</h2><p>Rajesh Kumar 博士的最新动态与代表性论文。</p></div><div class="v8-actions"><a class="v8-action-primary" href="cn-news.html">继续</a><a class="v8-action-secondary" href="cn.html">返回：首页</a></div></div></aside>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <span class="brand-text" style="color:#F3EDDD">Rajesh Kumar 博士<span style="color:#E8705F">Research, done better</span></span>
+        <span class="brand-text" style="color:#F3EDDD">Rajesh Kumar 博士<span style="color:#E8705F">从研究到实践</span></span>
         <p style="margin-top:18px;max-width:320px">联邦学习、隐私保护与医疗人工智能，以及 AI 辅助论文写作。</p>
         <div class="socials">
           <a href="https://scholar.google.com/citations?user=2_F5e_YAAAAJ&amp;hl=en" aria-label="谷歌学者" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i></a>
@@ -316,5 +327,7 @@ h1,h2,h3{letter-spacing:0}
 })();
 </script>
 <script defer src="assets/site-nav.js"></script>
+
+<script defer src="assets/brand-v8.js"></script>
 </body>
 </html>
