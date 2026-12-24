@@ -36,7 +36,7 @@
   else if (base === 'research.html') tab = 'research';
   else if (/^(publications|journal-papers|conference-papers|other-articles|book-chapter|preprints|patents|news)\.html$/.test(base)) tab = 'papers';
   if (!zh) {
-    if (inHub) tab = 'hub';
+    if (inHub || /^(study-abroad|ai-job|auto-apply)\.html$/.test(base)) tab = 'hub';
     else if (inLab || tab === 'papers' || tab === 'research' || /^(fedstream|multichain|code|systems|find-the-way)\.html$/.test(base)) tab = 'research';
     else if (/^(fast-ai|ai-.+|toolkit|teaching|course-slides|write-a-paper|use-ai-well|which-ai|prompt-.+|research-workbench|stats-clinic)\.html$/.test(base)) tab = 'learn';
   }
@@ -60,7 +60,7 @@
   nav.className = 'bnav'; nav.setAttribute('aria-label', T.main);
   nav.innerHTML = item('home', p(homeHref), T.home) + (zh ?
     item('research', pageHref('research.html'), T.research) + item('papers', p('publications.html'), T.papers) + item('lab', p('Research_Lab/index.html'), T.lab) :
-    item('hub', p('student-hub/index.html'), 'Student Hub') + item('learn', p('fast-ai.html'), 'Learn AI') + item('research', p('research.html'), 'Research')) +
+    item('hub', p('student-hub/index.html'), 'For Students') + item('learn', p('fast-ai.html'), 'Learn AI') + item('research', p('research.html'), 'Research')) +
     '<button type="button" id="bn-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="bn-sheet"' + (moreCurrent ? ' class="on"' : '') + '>' + icon('more') + '<span>' + T.more + '</span></button>';
 
   function li(rel, label) {
@@ -82,7 +82,7 @@
   sheet.setAttribute('aria-labelledby', 'bn-title'); sheet.tabIndex = -1;
   sheet.innerHTML = '<div class="grab" aria-hidden="true"></div><header><h2 id="bn-title">' + T.menu + '</h2>' +
     '<button type="button" class="x" aria-label="' + T.close + '">&times;</button></header>' +
-    (zh ? '' : '<p class="grp">Student Hub</p><ul>' + li('student-hub/index.html', 'Find help for your problem') + li('student-hub/learn.html', 'Study &amp; Learn') + li('student-hub/research.html', 'Research') + li('student-hub/build.html', 'Build') + li('student-hub/check.html', 'Evaluate') + li('student-hub/resources.html', 'Student templates') + li('resource-library.html', 'Resource Library') + li('student-hub/workspace.html', 'My Workspace') + li('student-hub/career.html#scholarships', 'Free scholarship finder') + li('student-hub/career.html#grants', 'Funding finder') + li('study-abroad.html', 'Study abroad') + li('student-hub/w/zero-budget-research-planner.html#sh-zero', 'Zero-budget research') + li('student-hub/w/dataset-selector.html#sh-dataset', 'Dataset finder') + li('student-hub/write.html', 'Write &amp; publish') + li('student-hub/challenges.html', 'Verification lab') + '</ul>') +
+    (zh ? '' : '<p class="grp">For Students</p><ul>' + li('student-hub/index.html', 'Choose your goal') + li('student-hub/career.html#scholarships', 'Find financial support') + li('ai-job.html#job-finder', 'Get a job or internship') + li('student-hub/learn.html', 'Succeed in university') + li('student-hub/build.html', 'Gain practical experience') + li('student-hub/research.html', 'Complete a thesis') + li('student-hub/check.html', 'Evaluate') + li('student-hub/resources.html', 'Student templates') + li('resource-library.html', 'Resource Library') + li('student-hub/workspace.html', 'My Workspace') + li('student-hub/career.html#scholarships', 'Free scholarship finder') + li('student-hub/career.html#grants', 'Funding finder') + li('study-abroad.html', 'Study abroad') + li('student-hub/w/zero-budget-research-planner.html#sh-zero', 'Zero-budget research') + li('student-hub/w/dataset-selector.html#sh-dataset', 'Dataset finder') + li('student-hub/write.html', 'Write &amp; publish') + li('student-hub/challenges.html', 'Verification lab') + '</ul>') +
     (zh ? '' : '<p class="grp">' + T.gResearch + '</p><ul>' +
       li('research.html', 'Research portfolio') + li('research.html#projects', 'Funded Projects') + li('Research_Lab/index.html', T.rl) + li('fedstream.html', 'FedStream in 3D') +
       li('multichain.html', 'Multi-Chain in 3D') + li('code.html', 'Code') + li('systems.html', 'Real Systems') + '</ul>') +
@@ -217,4 +217,45 @@
     if(['resource-library.html','free-resources.html','which-resource.html'].indexOf(here)!==-1&&trigger){trigger.classList.add('active');trigger.setAttribute('aria-current','page');}
   }
   if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
+})();
+/* V13: first tab is outcome-led on all existing English pages without replacing their HTML. */
+(function(){
+ 'use strict';
+ var script=document.currentScript,root=new URL('../',script?script.src:location.href).href;
+ function go(){
+  if(/^zh/i.test(document.documentElement.lang||''))return;
+  var menu=document.getElementById('mega-hub');if(!menu)return;
+  var parent=menu.parentElement,trigger=parent.querySelector('.mega-trigger'),grid=menu.querySelector('.mega-grid'),side=menu.querySelector('.mega-side');
+  if(!trigger||!grid||!side)return;
+  var path=location.pathname, current=/\/student-hub\//.test(path)||/\/(study-abroad|ai-job|auto-apply)\.html$/.test(path);
+  if(current){
+   parent.parentElement.querySelectorAll('.mega-trigger').forEach(function(t){if(t!==trigger){t.classList.remove('active');t.removeAttribute('aria-current');}});
+   trigger.classList.add('active');trigger.setAttribute('aria-current','page');
+  }
+  if(parent.dataset.studentNav==='v13')return;
+  parent.dataset.studentNav='v13';
+  Array.prototype.forEach.call(trigger.childNodes,function(n){if(n.nodeType===3&&n.nodeValue.indexOf('Student Hub')!==-1)n.nodeValue=n.nodeValue.replace('Student Hub','For Students');});
+  var entries=[
+   ['student-hub/index.html','For Students','Start with the problem you need to solve.','graduation-cap'],
+   ['student-hub/career.html#scholarships','Find financial support','Find funding, compare costs and apply independently.','globe'],
+   ['ai-job.html#job-finder','Get a job or internship','Search for suitable roles and prepare applications.','briefcase'],
+   ['student-hub/learn.html','Succeed in university','Understand lectures and prepare for exams.','book-open'],
+   ['student-hub/build.html','Gain practical experience','Final-year projects, practical skills and portfolios.','code'],
+   ['student-hub/research.html','Complete a thesis','Develop a question, method and credible evidence.','microscope']
+  ];
+  var previous=Array.from(menu.querySelectorAll('a[href]')), chosen=new Set(entries.map(function(e){return root+e[0];}));
+  var legacy=previous.filter(function(a){return !chosen.has(a.href);});
+  grid.replaceChildren();side.replaceChildren();
+  entries.forEach(function(e){
+   var a=document.createElement('a');a.href=root+e[0];a.className='mega-item';
+   var i=document.createElement('i');i.className='fas fa-'+e[3];i.setAttribute('aria-hidden','true');
+   var span=document.createElement('span'),b=document.createElement('b'),small=document.createElement('small');b.textContent=e[1];small.textContent=e[2];span.append(b,small);a.append(i,span);grid.appendChild(a);
+  });
+  var label=document.createElement('span');label.className='mega-label';label.textContent='Tools & resources';side.appendChild(label);
+  var seen=new Set();
+  function link(rel,text){var a=document.createElement('a');a.href=root+rel;a.textContent=text;side.appendChild(a);seen.add(a.href);}
+  link('student-hub/career.html#scholarships','Scholarship finder');link('auto-apply.html','AI job search & auto-apply guide');
+  legacy.forEach(function(a){if(seen.has(a.href))return;var b=document.createElement('a');b.href=a.href;b.textContent=(a.querySelector('b')||a).textContent.trim();side.appendChild(b);seen.add(a.href);});
+ }
+ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
 })();

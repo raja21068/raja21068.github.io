@@ -1,0 +1,25 @@
+#job-finder{scroll-margin-top:100px;background:#e7eee5;color:#20382d}
+#job-finder .jf-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,55px);align-items:start;background:#fffdf7;border:1px solid #d2dbca;border-radius:22px;padding:clamp(18px,3.2vw,38px)}
+#job-finder h2{margin-top:.35em}#job-finder .jf-kicker{font-size:.8rem;letter-spacing:.09em;color:#29564b;font-weight:800;text-transform:uppercase}
+#job-finder .jf-free{display:inline-block;background:#f5df85;color:#22382c;border-radius:100px;padding:.3rem .8rem;font-size:.75rem;font-weight:800}
+#job-finder .jf-steps{margin:1.3rem 0;display:flex;gap:.5rem;flex-wrap:wrap;padding:0;list-style:none}
+#job-finder .jf-steps li{background:#edf1e7;border-radius:7px;padding:.6rem .8rem;font-size:.86rem;font-weight:700}
+#job-finder .jf-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#job-finder label{display:block;min-width:0;font-size:.88rem;font-weight:700}
+#job-finder input,#job-finder select,#job-finder textarea{font:inherit;width:100%;box-sizing:border-box;padding:.7rem;border:1px solid #b7c6b6;border-radius:8px;background:white;color:#20382d}
+#job-finder .jf-fields label span{display:block;margin-bottom:5px}
+#job-finder .jf-wide{grid-column:1/-1}
+#job-finder button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:.75rem 1rem;font-weight:800}
+#job-finder .jf-generate{background:#f5df85;color:#20382d;width:100%;margin-top:14px}
+#job-finder .jf-copy{background:#28564d;color:white}#job-finder .jf-reset{background:transparent;color:#28564d;text-decoration:underline}
+#job-finder .jf-output{grid-column:1/-1;border-top:1px solid #d2dbca;padding-top:20px}
+#job-finder .jf-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+#job-finder .jf-actions a{display:inline-flex;align-items:center;background:#edf1e7;border:1px solid #c9d9c6;border-radius:8px;color:#204a3d;font-weight:700;padding:10px 12px;text-decoration:none}
+#job-finder .jf-note{font-size:.86rem;color:#4e6054;line-height:1.55}
+#job-finder textarea{min-height:215px;resize:vertical}
+#job-finder [hidden]{display:none!important}
+#job-finder :focus-visible{outline:3px solid #b88924;outline-offset:3px}
+@media(max-width:700px){#job-finder .jf-shell{grid-template-columns:1fr}#job-finder .jf-fields{grid-template-columns:1fr}#job-finder .jf-output{grid-column:auto}}
+#job-finder .jf-output{scroll-margin-top:100px}
+#job-finder #jf-status{grid-column:1/-1;margin:0}
+#job-finder #jf-status:empty{display:none}

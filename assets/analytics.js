@@ -72,6 +72,14 @@
   }
 
   /* ---- events ---- */
+  /* Search links to other sites (job finder, scholarship finder) hold what the visitor typed.
+     Google can record outgoing addresses by itself, so pause it while such a link is opened. */
+  function guard(e) {
+    var a = on && e.target.closest && e.target.closest('a[href]');
+    if (!a || !a.search || a.hostname === location.hostname) return;
+    window['ga-disable-' + ID] = true;
+    setTimeout(function () { if (on) window['ga-disable-' + ID] = false; }, 1000);
+  }
   function clicks(e) {
     if (!on || !e.target.closest) return;
     var a = e.target.closest('a[href]'), b = e.target.closest('button,a'), share = e.target.closest('[data-share]');
@@ -122,6 +130,7 @@
       l.addEventListener('click', function () { var f = ask(); if (f) f.focus(); });
       (foot.querySelector('.foot-bottom,.footer-bottom,.wrap,.container') || foot).appendChild(l);
     }
+    ['click', 'auxclick'].forEach(function (n) { window.addEventListener(n, guard, true); });
     document.addEventListener('click', clicks, true); document.addEventListener('change', ticks); demos();
     var v = read(); if (v === 'yes') start(); else if (v !== 'no') ask();
   }

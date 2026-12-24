@@ -151,7 +151,7 @@ try:
         href = pg.locator("#bn-sheet a[hreflang='en']").get_attribute("href")
         if not href.endswith("teaching.html") or "cn-" in href: fail("zh->en switch wrong: " + href)
         # active states
-        for rel, tab in [("index.html", "Home"), ("research.html", "Research"), ("journal-papers.html", "Research"), ("Research_Lab/index.html", "Research"), ("student-hub/index.html", "Student Hub"), ("fast-ai.html", "Learn AI")]:
+        for rel, tab in [("index.html", "Home"), ("research.html", "Research"), ("journal-papers.html", "Research"), ("Research_Lab/index.html", "Research"), ("student-hub/index.html", "For Students"), ("fast-ai.html", "Learn AI")]:
             pg.goto(LOC + rel, wait_until="load")
             cur = pg.locator(".bnav [aria-current='page'] span").all_inner_texts()
             if cur != [tab]: fail(f"active tab on {rel}: {cur} != {tab}")
