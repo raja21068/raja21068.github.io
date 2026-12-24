@@ -131,11 +131,11 @@ body[data-brand-v7] .sh-main .sh-over{color:var(--v7-red)}
 
 /* Reduce repeated nav chrome on the 63 Student Hub pages while preserving every original link. */
 body[data-brand-v7] .brand-v7-hub-menu{background:var(--v7-paper);border-bottom:1px solid var(--v7-line);font-family:var(--v7-font)}
-body[data-brand-v7] .brand-v7-hub-menu>summary{max-width:1200px;margin:0 auto;padding:8px 24px;display:list-item;color:var(--v7-teal);font-size:13px;font-weight:700;min-height:40px;cursor:pointer}
+body[data-brand-v7] .brand-v7-hub-menu>summary{max-width:1200px;margin:0 auto;padding:12px 24px;display:list-item;color:var(--v7-teal);font-size:13px;font-weight:700;min-height:44px;cursor:pointer}
 body[data-brand-v7] .brand-v7-hub-menu[open]>summary{border-bottom:1px solid var(--v7-line)}
 body[data-brand-v7] .brand-v7-hub-menu .sh-bar{background:var(--v7-paper);border:0}
-body[data-brand-v7] .brand-v7-hub-menu .sh-bar .sh-brand{font-family:var(--v7-font);font-size:16px;border-left:0;padding-left:0;color:var(--v7-ink);min-height:40px}
-body[data-brand-v7] .brand-v7-hub-menu .sh-bar .sh-hit{color:var(--v7-ink);min-height:40px}
+body[data-brand-v7] .brand-v7-hub-menu .sh-bar .sh-brand{font-family:var(--v7-font);font-size:16px;border-left:0;padding-left:0;color:var(--v7-ink);min-height:44px}
+body[data-brand-v7] .brand-v7-hub-menu .sh-bar .sh-hit{color:var(--v7-ink);min-height:44px}
 body[data-brand-v7] .brand-v7-hub-menu .sh-bar li a[aria-current]{border-bottom-color:var(--v7-red)}
 body[data-brand-v7] .brand-v7-hub-menu .sh-bar nav ul{flex-wrap:wrap;gap:0 12px}
 @media(max-width:800px){

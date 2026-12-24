@@ -14,7 +14,7 @@ body[data-brand-v8] .v8-actions .v8-action-primary,body[data-brand-v8] .v8-searc
 body[data-brand-v8] .v8-actions .v8-action-primary:hover,body[data-brand-v8] .v8-search-entry .v8-action-primary:hover{background:var(--v7-red-dark);color:white}
 body[data-brand-v8] .v8-actions .v8-action-secondary{background:#fff;border:1px solid var(--v7-line);color:var(--v7-teal)}
 body[data-brand-v8] .v8-outline{margin:11px 0 0;border-top:1px solid var(--v7-line);padding:7px 0 0}
-body[data-brand-v8] .v8-outline summary{cursor:pointer;font-weight:700;font-size:13px;min-height:32px;color:var(--v7-teal)}
+body[data-brand-v8] .v8-outline summary{cursor:pointer;font-weight:700;font-size:13px;line-height:20px;padding:12px 0;min-height:44px;color:var(--v7-teal)}
 body[data-brand-v8] .v8-outline>div{display:flex;gap:5px 12px;flex-wrap:wrap;align-items:flex-start;margin:3px 0 0}
 body[data-brand-v8] .v8-outline .v8-section-link{font-size:13px;min-height:32px;display:inline-flex;align-items:center;color:var(--v7-teal);text-decoration:underline;text-underline-offset:3px;max-width:100%;overflow-wrap:anywhere}
 body[data-brand-v8] .v8-action-deck a:focus-visible,body[data-brand-v8] .v8-outline summary:focus-visible,body[data-brand-v8] .v8-next a:focus-visible,body[data-brand-v8] .v8-search-entry button:focus-visible{outline:3px solid var(--v7-teal);outline-offset:3px}
