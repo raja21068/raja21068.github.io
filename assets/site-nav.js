@@ -202,7 +202,31 @@
       menu.addEventListener('click', function (e) { if (e.target.closest('a')) { par.classList.remove('open'); t.setAttribute('aria-expanded', 'false'); } });
     });
   }
-  function start() { mount(); if (!zh) menus(); }
+  /* the same menus for pages with the small header (assets/header.css): plain links become dropdowns */
+  function smallHeader() {
+    var nav2 = document.querySelector('.gh-nav'); if (!nav2) return;
+    var all = [], hover = matchMedia('(hover:hover)').matches, timer;
+    function set(w, o) { w.classList.toggle('open', o); w.firstChild.setAttribute('aria-expanded', String(o)); }
+    function only(w) { all.forEach(function (x) { if (x !== w) set(x, false); }); }
+    MENU.forEach(function (m) {
+      var a = nav2.querySelector('a[data-menu="' + m[0] + '"]'); if (!a) return;
+      var w = document.createElement('div'); w.className = 'gh-m';
+      w.innerHTML = '<button type="button" class="gh-t' + (MENU_OF === m[0] ? ' on" aria-current="page' : '') + '" aria-expanded="false" aria-controls="gh-' + m[0] + '">' + m[1] + ' <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="gh-p" id="gh-' + m[0] + '">' + m[2].map(function (e) {
+        return '<a href="' + url(e[0]) + '"' + (/^https:/.test(e[0]) ? ' target="_blank" rel="noopener"' : '') + '><i class="fas fa-' + e[3] + '" aria-hidden="true"></i><span><b>' + e[1] + '</b><small>' + e[2] + '</small></span></a>';
+      }).join('') + '</div>';
+      a.replaceWith(w); all.push(w);
+      /* a mouse click keeps a menu that hovering has already opened */
+      w.firstChild.addEventListener('click', function (e) { var o = (hover && e.detail > 0) || !w.classList.contains('open'); only(w); set(w, o); });
+      if (hover) {
+        w.addEventListener('mouseenter', function () { clearTimeout(timer); only(w); set(w, true); });
+        w.addEventListener('mouseleave', function () { timer = setTimeout(function () { set(w, false); }, 180); });
+      }
+      w.lastChild.addEventListener('click', function (e) { if (e.target.closest('a')) set(w, false); });
+    });
+    document.addEventListener('click', function (e) { all.forEach(function (w) { if (!w.contains(e.target)) set(w, false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') all.forEach(function (w) { if (w.classList.contains('open')) { set(w, false); w.firstChild.focus(); } }); });
+  }
+  function start() { mount(); if (!zh) { menus(); smallHeader(); } }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 
@@ -223,7 +247,7 @@
     document.head.appendChild(s);
   }
   ready(function(){
-    var wrap=document.querySelector('.site-header .wrap, .site-header .header-row, .cs-header .wrap, nav[aria-label="Research portfolio sections"] > .wrap'); if(!wrap||wrap.querySelector('.nav-search'))return;
+    var wrap=document.querySelector('.gh-in, .site-header .wrap, .site-header .header-row, .cs-header .wrap, nav[aria-label="Research portfolio sections"] > .wrap'); if(!wrap||wrap.querySelector('.nav-search'))return;
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = root + 'assets/search.css'; document.head.appendChild(l);
     var b = document.createElement('button'); b.type = 'button'; b.className = 'nav-search'; b.setAttribute('aria-label', zh ? '搜索网站' : 'Search the site');
     b.innerHTML = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>' + (zh ? '搜索' : 'Search') + '</span><kbd>/</kbd>';
