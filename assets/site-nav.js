@@ -84,7 +84,7 @@
   sheet.innerHTML = '<div class="grab" aria-hidden="true"></div><header><h2 id="bn-title">' + T.menu + '</h2>' +
     '<button type="button" class="x" aria-label="' + T.close + '">&times;</button></header>' +
     (zh ? '' : '<p class="grp">For Students</p><ul>' + li('student-hub/index.html', 'Choose your goal') + li('student-hub/career.html#scholarships', 'Find financial support') + li('ai-job.html#job-finder', 'Get a job or internship') + li('student-hub/learn.html', 'Succeed in university') + li('student-hub/build.html', 'Gain practical experience') + li('student-hub/research.html', 'Complete a thesis') + li('student-hub/check.html', 'Evaluate') + li('student-hub/resources.html', 'Student templates') + li('resource-library.html', 'Resource Library') + li('student-hub/workspace.html', 'My Workspace') + li('student-hub/career.html#scholarships', 'Free scholarship finder') + li('student-hub/career.html#grants', 'Funding finder') + li('study-abroad.html', 'Study abroad') + li('student-hub/w/zero-budget-research-planner.html#sh-zero', 'Zero-budget research') + li('student-hub/w/dataset-selector.html#sh-dataset', 'Dataset finder') + li('student-hub/write.html', 'Write &amp; publish') + li('student-hub/challenges.html', 'Verification lab') + '</ul>') +
-    (zh ? '' : '<p class="grp">' + T.gResearch + '</p><ul>' +
+    (zh ? '' : '<p class="grp">Research</p><ul>' + li('research.html#research-discover', 'Discover a research idea') + li('research.html#research-design', 'Design and conduct research') + li('research.html#research-analyse', 'Analyse data and create figures') + li('research.html#research-publish', 'Write and publish a paper') + li('research.html#research-portfolio', 'Explore real research projects') + 
       li('research.html', 'Research portfolio') + li('research.html#projects', 'Funded Projects') + li('Research_Lab/index.html', T.rl) + li('fedstream.html', 'FedStream in 3D') +
       li('multichain.html', 'Multi-Chain in 3D') + li('code.html', 'Code') + li('systems.html', 'Real Systems') + '</ul>') +
     (zh ? '' : '<p class="grp">' + T.gTeach + '</p><ul>' +
@@ -276,6 +276,25 @@
   entries.forEach(function(e){var a=document.createElement('a');a.href=root+e[0];a.className='mega-item';var i=document.createElement('i');i.className='fas fa-'+e[3];i.setAttribute('aria-hidden','true');var sp=document.createElement('span'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=e[1];sm.textContent=e[2];sp.append(b,sm);a.append(i,sp);grid.appendChild(a);});
   var label=document.createElement('span');label.className='mega-label';label.textContent='Courses & specialist resources';side.appendChild(label);
   old.forEach(function(a){if(chosen.has(a.href)||seen.has(a.href))return;var b=document.createElement('a');b.href=a.href;b.textContent=(a.querySelector('b')||a).textContent.trim();if(a.target){b.target=a.target;b.rel=a.rel||'noopener';}side.appendChild(b);seen.add(a.href);});
+ }
+ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
+})();
+
+/* V16: research outcome navigation, with original record and project links retained. */
+(function(){
+ 'use strict';
+ var script=document.currentScript,root=new URL('../',script?script.src:location.href).href;
+ function go(){
+  if(/^zh/i.test(document.documentElement.lang||''))return;
+  var menu=document.getElementById('mega-research');if(!menu)return;
+  var grid=menu.querySelector('.mega-grid'),side=menu.querySelector('.mega-side');if(!grid||!side)return;
+  menu.addEventListener('click',function(e){if(!e.target.closest('a'))return;var p=menu.parentElement,t=p.querySelector('.mega-trigger');p.classList.remove('open');if(t)t.setAttribute('aria-expanded','false');});
+  var entries=[['research.html','Research journey','Find the right stage and practical tools.','flask'],['research.html#research-discover','Discover a research idea','Find a question worth answering.','lightbulb'],['research.html#research-design','Design and conduct research','Turn your question into a testable method.','flask'],['research.html#research-analyse','Analyse data and create figures','Make the results understandable and defensible.','chart-bar'],['research.html#research-publish','Write and publish a paper','Build a clear manuscript from your evidence.','pen-nib'],['research.html#research-portfolio','Explore real research projects','See the methods put into practice.','microscope']];
+  var previous=Array.from(menu.querySelectorAll('a[href]')),chosen=new Set(entries.map(function(e){return root+e[0];})),seen=new Set();
+  grid.replaceChildren();side.replaceChildren();
+  entries.forEach(function(e){var a=document.createElement('a');a.href=root+e[0];a.className='mega-item';var i=document.createElement('i');i.className='fas fa-'+e[3];i.setAttribute('aria-hidden','true');var sp=document.createElement('span'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=e[1];sm.textContent=e[2];sp.append(b,sm);a.append(i,sp);grid.appendChild(a);});
+  var label=document.createElement('span');label.className='mega-label';label.textContent='Research record & projects';side.appendChild(label);
+  previous.forEach(function(a){if(chosen.has(a.href)||seen.has(a.href))return;var b=document.createElement('a');b.href=a.href;b.textContent=(a.querySelector('b')||a).textContent.trim();if(a.target){b.target=a.target;b.rel=a.rel||'noopener';}side.appendChild(b);seen.add(a.href);});
  }
  if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
 })();
