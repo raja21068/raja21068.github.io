@@ -144,3 +144,6 @@ body[data-v10-composition="editorial-article"] .v6-article-image{border-radius:8
  body[data-v10-composition="writing-materials"] .cv-hero-grid{grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr)}
  body[data-v10-composition="resource-search"] .cv-hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
 }
+
+/* Project posters: always show the whole diagram */
+body[data-editorial-v10] figure[data-v10-asset][data-v10-status="poster"] img{aspect-ratio:16/9;object-fit:contain;padding:0;background:#F3EDDD}
