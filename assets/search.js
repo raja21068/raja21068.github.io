@@ -4,8 +4,8 @@
 if(window.SiteSearch)return;
 var me=document.currentScript,root=new URL('../',me?me.src:location.href).href;
 var idx=null,loading=null,error=false,box,inp,list,select,kindSelect,status,more,prev=null,priorOverflow='',cur=-1,items=[],limit=12;
-var types=['All','Student Hub','Learn AI','Research & papers','Writing & publishing','Books & resources','Opportunities','Wellbeing','About'];
-var kinds=['All types','Page','Workflow','Section','Material','Publication','External'];
+// Topics and kinds are chosen by hand in tools/build_search_topics.py. Every kind has at least one resource.
+var topics=[],sets={},plain={Page:'Page',Section:'Part of a page',Material:'Link or file',Workflow:'AI helper',Publication:'Paper list',External:'Website'};
 var starts=[
  {u:'student-hub/index.html',t:'Student Hub',d:'Choose a learning task.',k:'Student Hub'},
  {u:'resource-library.html',t:'Resource Library',d:'Search courses, books, templates and tools.',k:'Books & resources'},
@@ -49,14 +49,34 @@ function safeUrl(value){
   try{var u=new URL(value,root);return ['http:','https:'].includes(u.protocol)?u.href:null;}
   catch(e){return null;}
 }
+function base(u){return String(u).split('#')[0];}
+function chosen(){
+ var t=topics[+select.value||0],k=kindSelect.value;if(!t||(select.value==='0'&&k===''))return null;
+ var key=select.value+'|'+k;if(sets[key])return sets[key];
+ var rows=(k===''?t.k:[t.k[+k]]).flatMap(function(x){return x.i;}),names=new Map();
+ rows.forEach(function(x){var a=Array.isArray(x)?x:[x,''];if(!names.has(a[0])||a[1])names.set(a[0],a[1]);});
+ var by=new Map(idx.map(function(p){return [p.u,p];})),list=[];
+ names.forEach(function(title,u){var p=by.get(u);if(p)list.push(title?Object.assign({},p,{t:title}):p);});
+ // Words typed with a filter also look inside the chosen pages, but not inside mixed pages reached by a link to one part.
+ var inside=idx.filter(function(p){return !names.has(p.u)&&names.has(base(p.u));});
+ return sets[key]={list:list,inside:inside};
+}
+function fillTopics(){
+ if(select.options.length===topics.length)return;select.replaceChildren();
+ topics.forEach(function(t,i){var o=el('option','',t.n);o.value=String(i);select.append(o);});fillKinds();
+}
+function fillKinds(){
+ kindSelect.replaceChildren();var all=el('option','',select.value==='0'?'All resources':'All');all.value='';kindSelect.append(all);
+ ((topics[+select.value||0]||{}).k||[]).forEach(function(k,i){var o=el('option','',k.n+' ('+k.i.length+')');o.value=String(i);kindSelect.append(o);});
+}
 function load(){
  if(idx)return Promise.resolve(idx);
  if(loading)return loading;
  error=false;
- loading=fetch(root+'assets/search-index.json',{credentials:'same-origin'}).then(function(r){
-  if(!r.ok)throw Error('Index unavailable');return r.json();
- }).then(function(data){
-  if(!Array.isArray(data))throw Error('Invalid index');idx=data;loading=null;return idx;
+ function get(f){return fetch(root+'assets/'+f,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw Error('Index unavailable');return r.json();});}
+ // If the topic list cannot load, search still works without the two dropdowns.
+ loading=Promise.all([get('search-index.json'),get('search-topics.json').catch(function(){return [];})]).then(function(got){
+  var data=got[0];if(!Array.isArray(data))throw Error('Invalid index');idx=data;topics=Array.isArray(got[1])?got[1]:[];loading=null;return idx;
  }).catch(function(e){loading=null;error=true;throw e;});
  return loading;
 }
@@ -68,7 +88,7 @@ function row(p,i){
  if(p.d)a.append(el('small','',p.d));
  var where=p.sourcePage&&p.sourcePage!==p.u?p.sourcePage.replace(/^student-hub\/w\//,'Student Hub / ').replace(/\.html$/,'').replace(/-/g,' '):'';
  if(where)a.append(el('small','ss-source',where));
- var type=(p.kind||'Resource')+' · '+(p.k||'Resource');a.append(el('span','ss-tag',type+(new URL(url).origin!==location.origin?' · external':'')));
+ var type=(plain[p.kind]||'Resource')+' · '+(p.k||'Resource');a.append(el('span','ss-tag',type+(new URL(url).origin!==location.origin?' · external':'')));
  li.append(a);return li;
 }
 function mark(scroll){
@@ -77,14 +97,15 @@ function mark(scroll){
  if(scroll&&a[cur])a[cur].scrollIntoView({block:'nearest'});
 }
 function draw(){
- var value=inp.value.trim(),q=words(value),cat=select.value,kind=kindSelect.value,matches=[];
+ var value=inp.value.trim(),q=words(value),pick=idx&&chosen(),matches=[];
  list.replaceChildren();more.hidden=true;cur=-1;items=[];
- if(q.length||cat!=='All'||kind!=='All types'){
+ if(q.length||pick){
   if(!idx){
    status.textContent=error?'Search is unavailable. Reopen to retry.':'Loading the search index…';return;
   }
-  matches=idx.filter(function(p){return (cat==='All'||p.k===cat||(p.groups||[]).includes(cat))&&(kind==='All types'||p.kind===kind);})
-   .map(function(p){return [q.length?score(p,q,norm(value)):1,p];})
+  if(pick&&!q.length)matches=pick.list.filter(function(p){return safeUrl(p.u);});
+  else matches=(pick?pick.list.concat(pick.inside):idx)
+   .map(function(p){return [score(p,q,norm(value)),p];})
    .filter(function(a){return a[0]>0&&safeUrl(a[1].u);})
    .sort(function(a,b){return b[0]-a[0]||String(a[1].t).localeCompare(String(b[1].t));})
    .map(function(a){return a[1];});
@@ -93,12 +114,12 @@ function draw(){
   matches=starts;status.textContent='Start here, or search the site.';
  }
  if(!matches.length){
-  var li=el('li','ss-none','No matching resources. Try a shorter task phrase, a different category, or the directory. ');
+  var li=el('li','ss-none','No matching resources. Try a shorter task phrase, another choice above, or the directory. ');
   var a=el('a','','Browse Resource Library');a.href=root+'resource-library.html';li.append(a);list.append(li);return;
  }
  items=matches.slice(0,limit);
  items.forEach(function(p,i){var n=row(p,i);if(n)list.append(n);});
- if(q.length||cat!=='All')cur=0;
+ if(q.length||pick)cur=0;
  mark(false);
  more.hidden=matches.length<=limit;
 }
@@ -113,16 +134,15 @@ function build(){
  inp=el('input');inp.type='search';inp.placeholder='Try: verify citations or research idea';inp.setAttribute('aria-label','Search resources');inp.autocomplete='off';
  var closeBtn=el('button','','Close');closeBtn.type='button';closeBtn.setAttribute('aria-label','Close search');
  head.append(ico,inp,closeBtn);
- var filter=el('div','ss-filter'),label=el('label','','Category');label.htmlFor='ss-category';
+ var filter=el('div','ss-filter'),label=el('label','','What do you need?');label.htmlFor='ss-category';
  select=el('select');select.id='ss-category';
- types.forEach(function(type){var opt=el('option','',type);opt.value=type;select.append(opt);});
- var kindLabel=el('label','','Result type');kindLabel.htmlFor='ss-kind';kindSelect=el('select');kindSelect.id='ss-kind';kinds.forEach(function(type){var option=el('option','',type);option.value=type;kindSelect.append(option);});
+ var kindLabel=el('label','','Which kind?');kindLabel.htmlFor='ss-kind';kindSelect=el('select');kindSelect.id='ss-kind';filter.hidden=true;
  status=el('p','ss-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
- filter.append(label,select,kindLabel,kindSelect,status);list=el('ul','ss-list');var suggestions=el('div','ss-suggestions');['Research idea','Verify citations','Mendeley','Scholarship','FedStream'].forEach(function(q){var b=el('button','',q);b.type='button';b.addEventListener('click',function(){inp.value=q;limit=12;draw();inp.focus();});suggestions.append(b);});
+ filter.append(label,select,kindLabel,kindSelect);list=el('ul','ss-list');var suggestions=el('div','ss-suggestions');['Research idea','Verify citations','Mendeley','Scholarship','FedStream'].forEach(function(q){var b=el('button','',q);b.type='button';b.addEventListener('click',function(){inp.value=q;limit=12;draw();inp.focus();});suggestions.append(b);});
  more=el('button','ss-more','Show more results');more.type='button';more.hidden=true;
- panel.append(intro,head,suggestions,filter,list,more);box.append(panel);document.body.append(box);
+ panel.append(intro,head,suggestions,filter,status,list,more);box.append(panel);document.body.append(box);
  inp.addEventListener('input',function(){limit=12;draw();});
- select.addEventListener('change',function(){limit=12;draw();});
+ select.addEventListener('change',function(){fillKinds();limit=12;draw();});
  kindSelect.addEventListener('change',function(){limit=12;draw();});
  closeBtn.addEventListener('click',close);
  more.addEventListener('click',function(){limit+=12;draw();});
@@ -148,8 +168,8 @@ function build(){
 function open(){
  build();if(!box.hidden){inp.focus();return;}
  prev=document.activeElement;priorOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
- box.hidden=false;inp.value='';select.value='All';kindSelect.value='All types';limit=12;draw();inp.focus();
- load().then(function(){if(!box.hidden)draw();}).catch(function(){if(!box.hidden)draw();});
+ box.hidden=false;inp.value='';limit=12;if(topics.length){select.value='0';fillKinds();}draw();inp.focus();
+ load().then(function(){if(topics.length){fillTopics();select.closest('.ss-filter').hidden=false;}if(!box.hidden)draw();}).catch(function(){if(!box.hidden)draw();});
 }
 function close(){
  if(!box||box.hidden)return;box.hidden=true;document.body.style.overflow=priorOverflow;

@@ -35,3 +35,7 @@
 .ss-list .ss-source{font-size:11.5px;color:#1e6f6b;margin-top:4px;overflow-wrap:anywhere}
 .ss-list li a b{overflow-wrap:anywhere}
 @media(max-width:600px){.ss-intro{padding:12px 13px 7px}.ss-intro strong{font-size:17px}.ss-intro small{font-size:12px}.ss-suggestions{padding:6px 9px}.ss-suggestions button{font-size:12px;padding:7px 9px}.ss-filter{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px}.ss-filter select{max-width:100%;width:100%;min-height:36px}.ss-status{grid-column:1/-1}.ss-box{max-height:calc(100dvh - 24px)}}
+/* Two linked dropdowns: the second list follows the first. */
+.ss-filter{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;padding:11px 18px}.ss-filter label{grid-row:1}.ss-filter select{grid-row:2;width:100%;max-width:100%;min-height:42px;text-overflow:ellipsis}
+.ss-status{margin:0;padding:9px 18px 0;font-size:13px}
+@media(max-width:600px){.ss-filter{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 8px;padding:9px 11px}.ss-filter select{min-height:44px;font-size:14px;padding:7px 6px}.ss-status{padding:8px 13px 0}}
