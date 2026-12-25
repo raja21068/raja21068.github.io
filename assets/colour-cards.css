@@ -1,0 +1,49 @@
+/* Colour cards: homepage projects and learning resources */
+.cbs{padding:72px 0;scroll-margin-top:80px}
+.cbs-work{background:#fff}.cbs-lib{background:#fff}
+.cb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.cb-grid li{margin:0;min-width:0}
+.cb{position:relative;display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:22px;border:1px solid transparent;border-radius:20px;color:#213a33;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.cb:hover{transform:translateY(-4px);box-shadow:0 12px 28px #293b2e1f}
+.cb-sage{background:#e6eee4;border-color:#ccd8c7}.cb-cream{background:#f0eada;border-color:#d7ccbb}.cb-gold{background:#f5df85;border-color:#e9cc73}
+.cb-sage,.cb-cream{--p:#9dbbab;--k:#213a33;--c:#fff}.cb-gold{--p:#fffdf5;--k:#213a33;--c:#fff}
+.cb-green{--p:#fffdf5;--k:#f5df85;--c:#213a33;background:#24433a;border-color:#24433a;color:#fff}
+.home-v6 .cb h3{margin:14px 0 0;font:700 1.65rem/1.12 "EB Garamond",Georgia,serif;letter-spacing:-.025em;color:inherit}
+.cb svg{display:block;width:100%;max-width:230px;height:auto;margin:18px auto}
+.cb p{margin:auto 0 0;font-size:1rem;line-height:1.42;color:inherit}
+.cbs-lib .cb h3{margin-top:0;min-height:2.4em}.cbs-lib .cb p{padding-right:46px}
+.cb-go{position:absolute;right:18px;bottom:18px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#213a33;color:#fff;font-weight:700}.cb-green .cb-go{background:#f5df85;color:#213a33}
+.home-v6 .cbs .cbs-more{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:center;margin:28px 0 0}
+.cbs-more a:not(.v16-free-cta){color:#28564d;font-weight:700;font-size:.95rem;text-underline-offset:4px}
+.cb-shelf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;margin-top:16px;padding:34px 40px;border:1px solid #d7ccbb;border-radius:20px;background:#f9f4e5;color:#2a2a28}
+.home-v6 .cb-shelf h3{margin:0;font:700 clamp(28px,3vw,39px)/1.12 "EB Garamond",Georgia,serif;letter-spacing:-.025em;color:#213a33}
+.cb-shelf p{margin:12px 0 20px;font-size:1.05rem;line-height:1.5;color:#4b554b}
+.cb-covers{display:flex;justify-content:center;gap:16px}
+.cb-covers a{flex:0 1 150px;transition:transform .2s ease}.cb-covers a:nth-child(1){transform:rotate(-4deg)}.cb-covers a:nth-child(3){transform:rotate(4deg)}
+.cb-covers a:hover{transform:translateY(-6px)}
+.cb-covers img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 10px 22px #0003}
+.cb a:focus-visible,a.cb:focus-visible,.cb-covers a:focus-visible{outline:3px solid #c8372b;outline-offset:3px}
+@media(max-width:1000px){.cb-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.cbs{padding:48px 0}.cb-shelf{grid-template-columns:minmax(0,1fr);padding:26px 22px}.cb-grid{gap:12px}.cb{padding:16px;border-radius:18px}.home-v6 .cb h3{font-size:1.35rem}.cb p{font-size:.94rem}.cb svg{margin:12px auto}}
+@media(max-width:480px){.cbs-lib .cb p{padding:0 0 44px}.cbs-lib .cb-go{right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){.cb,.cb-covers a{transition:none}}
+/* research prototypes: list, picture, text */
+.rp{border:1px solid #d7ccbb;border-radius:24px;background:#fffdf8;overflow:hidden;box-shadow:0 12px 28px #293b2e12}
+.rp:not(.rp-on) .rp-list{display:none}
+.rp-on{display:grid;grid-template-columns:270px minmax(0,1fr)}
+.rp-list{display:flex;flex-direction:column;gap:4px;padding:14px;background:#f0eada;border-right:1px solid #d7ccbb}
+.rp-tab{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:8px 16px;border:0;border-radius:13px;background:none;color:#213a33;font-family:"DM Sans",Arial,sans-serif;text-align:left;cursor:pointer}
+.rp-tab b{font-size:1rem;line-height:1.25}.rp-tab small{margin-top:3px;font-size:.82rem;color:#57564a}
+.rp-tab:hover{background:#fffdf5}
+.rp-tab[aria-selected=true]{background:#24433a;color:#fff}.rp-tab[aria-selected=true] small{color:#f5df85}
+.rp-panel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);height:100%}.rp-panel[hidden]{display:none}
+.rp-art{display:grid;place-items:center;padding:26px}.rp-art svg{width:100%;max-width:360px;height:auto}
+.rp-text{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:34px 36px}
+.home-v6 .rp-text .rp-tag{margin:0;color:#a82c22;font-size:.74rem;font-weight:800;letter-spacing:.1em;line-height:1.4;text-transform:uppercase}
+.home-v6 .rp-text h3{margin:10px 0 18px;font:700 clamp(25px,2.4vw,34px)/1.12 "EB Garamond",Georgia,serif;letter-spacing:-.025em;color:#213a33}
+.rp-text dl{margin:0}.rp-text dt{color:#28564d;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.rp-text dd{margin:4px 0 14px;font-size:1rem;line-height:1.5;color:#4b554b}
+.rp-links{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:6px}
+.rp-link{color:#28564d;font-weight:700;text-underline-offset:4px}
+.rp-tab:focus-visible,.rp-link:focus-visible{outline:3px solid #c8372b;outline-offset:2px}
+@media(max-width:1000px){.rp-on{grid-template-columns:minmax(0,1fr)}.rp-list{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #d7ccbb;scrollbar-width:thin}.rp-tab{flex:0 0 auto;max-width:210px;border:1px solid #d7ccbb;background:#fffdf5}}
+@media(max-width:700px){.rp{border-radius:20px}.rp-panel{grid-template-columns:minmax(0,1fr);height:auto}.rp-art{padding:16px}.rp-art svg{max-width:220px}.rp-text{padding:22px 20px 24px}}
