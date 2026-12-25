@@ -1,0 +1,22 @@
+/* Learn AI lessons: where you are, all lessons, next and previous */
+.ln{background:#fffdf8;border-bottom:1px solid #d7ccbb;font-family:"DM Sans",Arial,sans-serif;scroll-margin-top:90px}
+.ln-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px 0 4px}
+.ln .ln-where{margin:0;font-size:1rem;line-height:1.5;color:#4b554b}.ln-where a{color:#28564d;font-weight:700}.ln-where b{display:inline-block;margin-left:8px;padding:3px 11px;border-radius:99px;background:#e6eee4;color:#213a33;font-size:.88rem}
+.ln-step{display:flex;gap:10px}.ln-step a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 18px;border:1px solid #d7ccbb;border-radius:99px;background:#fff;color:#213a33;font-weight:700;text-decoration:none}.ln-step .ln-go{background:#f5df85;border-color:#e9cc73}
+.ln-all summary{display:inline-flex;align-items:center;min-height:44px;color:#28564d;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.ln-all summary::before{content:"☰";margin-right:9px}
+.ln-tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;padding:8px 0 26px}.ln-group:nth-child(2){grid-row:span 2}
+.ln-tree .ln-gt{margin:0 0 6px;font:700 1.2rem/1.2 "EB Garamond",Georgia,serif;color:#213a33}
+.ln-tree ol{list-style:none;margin:0;padding:0 0 0 10px;border-left:2px solid #ccd8c7}.ln-tree li{margin:0}
+.ln-tree a{display:flex;gap:10px;align-items:center;min-height:38px;padding:4px 10px;border-radius:9px;color:#263b33;text-decoration:none;font-size:1rem;line-height:1.3}.ln-tree a span{flex:none;min-width:22px;color:#28564d;font-size:.88rem;font-weight:700}
+.ln-tree a:hover{background:#f0eada}.ln-tree a[aria-current]{background:#24433a;color:#fff;font-weight:700}.ln-tree a[aria-current] span{color:#f5df85}
+.ln-end{background:#f9f6ee;border-top:1px solid #d7ccbb;padding:38px 0 26px;font-family:"DM Sans",Arial,sans-serif}
+.ln-cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px}
+.ln-card{position:relative;display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:108px;padding:20px 24px;border:1px solid #d7ccbb;border-radius:20px;background:#fffdf8;color:#213a33;text-decoration:none}
+.ln-card small{font-size:.92rem;font-weight:700;color:#28564d}.ln-card b{font:700 1.55rem/1.15 "EB Garamond",Georgia,serif}
+.ln-next{padding-right:84px;background:#f5df85;border-color:#e9cc73}.ln-next small{color:#213a33}.ln-next>span{position:absolute;right:24px;top:50%;display:grid;place-items:center;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:#213a33;color:#fff;font-weight:700}
+.ln .wrap a:focus-visible,.ln summary:focus-visible,.ln-end a:focus-visible{outline:3px solid #c8372b;outline-offset:2px}
+.ln-end .ln-back{margin:14px 0 0;text-align:center}.ln-back a{display:inline-block;padding:10px;color:#28564d;font-weight:700}
+@media(max-width:900px){.ln-tree{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ln-tree,.ln-cards{grid-template-columns:minmax(0,1fr)}.ln-next{order:-1}.ln-where b{margin:4px 0 0;display:table}.ln-tree a{min-height:44px}.ln-step{width:100%}.ln-step a{flex:1;justify-content:center}}
+.ln-end .ln-try{margin:16px 0 0;text-align:center;color:#4b554b;font-size:1rem}.ln-try a{color:#28564d;font-weight:700}
+@media print{.ln,.ln-end{display:none!important}}
