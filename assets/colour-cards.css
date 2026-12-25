@@ -36,9 +36,13 @@
 .rp-tab b{font-size:1rem;line-height:1.25}.rp-tab small{margin-top:3px;font-size:.82rem;color:#57564a}
 .rp-tab:hover{background:#fffdf5}
 .rp-tab[aria-selected=true]{background:#24433a;color:#fff}.rp-tab[aria-selected=true] small{color:#f5df85}
-.rp-panel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);height:100%}.rp-panel[hidden]{display:none}
-.rp-art{display:grid;place-items:center;padding:26px}.rp-art svg{width:100%;max-width:360px;height:auto}
-.rp-text{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:34px 36px}
+.rp-panel{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);height:100%}.rp-panel[hidden]{display:none}
+.rp-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;margin:0;padding:26px}
+.rp-pic{display:block;width:100%;padding:8px;border-radius:16px;background:#fff;box-shadow:0 10px 24px #293b2e26}.rp-pic img{display:block;width:100%;height:auto;border-radius:9px}
+.rp-pic b{display:block;padding:0 4px 7px;color:#213a33;font-size:.95rem}
+.rp-tall .rp-pic{max-width:300px}.rp-two .rp-pic{max-width:262px}.rp-two{padding:18px 26px;gap:11px}
+.home-v6 .rp-art figcaption{margin:0;max-width:440px;color:inherit;font-size:1rem;font-weight:600;line-height:1.45;text-align:center}
+.rp-text{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:30px 28px 30px 32px}
 .home-v6 .rp-text .rp-tag{margin:0;color:#a82c22;font-size:.74rem;font-weight:800;letter-spacing:.1em;line-height:1.4;text-transform:uppercase}
 .home-v6 .rp-text h3{margin:10px 0 18px;font:700 clamp(25px,2.4vw,34px)/1.12 "EB Garamond",Georgia,serif;letter-spacing:-.025em;color:#213a33}
 .rp-text dl{margin:0}.rp-text dt{color:#28564d;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.rp-text dd{margin:4px 0 14px;font-size:1rem;line-height:1.5;color:#4b554b}
@@ -46,4 +50,4 @@
 .rp-link{color:#28564d;font-weight:700;text-underline-offset:4px}
 .rp-tab:focus-visible,.rp-link:focus-visible{outline:3px solid #c8372b;outline-offset:2px}
 @media(max-width:1000px){.rp-on{grid-template-columns:minmax(0,1fr)}.rp-list{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #d7ccbb;scrollbar-width:thin}.rp-tab{flex:0 0 auto;max-width:210px;border:1px solid #d7ccbb;background:#fffdf5}}
-@media(max-width:700px){.rp{border-radius:20px}.rp-panel{grid-template-columns:minmax(0,1fr);height:auto}.rp-art{padding:16px}.rp-art svg{max-width:220px}.rp-text{padding:22px 20px 24px}}
+@media(max-width:700px){.rp{border-radius:20px}.rp-panel{grid-template-columns:minmax(0,1fr);height:auto}.rp-art{padding:16px;order:-1}.rp-tall .rp-pic{max-width:210px}.rp-two .rp-pic{max-width:230px}.rp-text{padding:22px 20px 24px}}
