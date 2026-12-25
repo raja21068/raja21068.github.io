@@ -1,0 +1,39 @@
+/* Clearer first screens: about, collaborate, student hub, systems */
+.pp-promise{max-width:22em;margin:14px 0 22px;font:600 clamp(1.45rem,2.1vw,1.95rem)/1.28 "EB Garamond",Georgia,serif;color:#28564d}
+.pp-work{padding:52px 0;background:#fbf8f0}
+.pp-work .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 48px;align-items:start}
+.pp-work h2{margin:0}
+.pp-work p{margin:0 0 14px;font-size:1.05rem;line-height:1.65}
+.pp-steps{padding:52px 0;background:#fbf8f0}
+.pp-steps h2{margin:0 0 22px}
+.pp-steps ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
+.pp-steps li{padding:24px;border:1px solid #dfd7c7;border-radius:18px;background:#fff}
+.pp-steps b{display:block;font:700 34px/1 "EB Garamond",Georgia,serif;color:#c8372b}
+.pp-steps strong{display:block;margin:12px 0 6px;font-size:1.1rem;color:#1d1f1e}
+.pp-steps p{margin:0;font-size:1rem;line-height:1.5;color:#4b554b}
+.pp-main{margin:18px 0 6px}
+.pp-main a{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;background:#c8372b;color:#fff!important;font-weight:700;text-decoration:none}
+.pp-main a:hover{background:#a82c22}
+.pp-main a:focus-visible{outline:3px solid #1d1f1e;outline-offset:3px}
+.pp-links{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.pp-work,.pp-steps{padding:38px 0}.pp-work .wrap,.pp-steps ol{grid-template-columns:minmax(0,1fr)}}
+/* Guide: write with AI without plagiarising */
+.pg-three,.pg-ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+.pg-three section,.pg-ex>div{padding:18px;border:1px solid #dfd7c7;border-top:5px solid #1e6f6b;border-radius:12px;background:#fbf8f0}
+.pg-three section:nth-child(2){border-top-color:#f5df85}.pg-three section:nth-child(3),.pg-ex .pg-bad{border-top-color:#c8372b}
+.pg-ex>div:first-child{border-top-color:#6b655c}
+.pg-three h3{font-size:19px!important}.pg-three ul{margin:10px 0 0}.pg-ex small{display:block;margin-top:10px;font-size:14px;line-height:1.45;color:#4b554b}
+.pg-steps>li{margin-bottom:18px!important;line-height:1.65}
+.pg-prompt{margin:14px 0;padding:18px;border-radius:12px;background:#24433a;color:#fbf8f0;white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px/1.6 ui-monospace,Consolas,monospace}
+.pg-prompt code{font:inherit;color:inherit;background:none;padding:0}
+.pg-check{list-style:none;padding:0!important;margin:0}.pg-check label{display:flex;gap:12px;align-items:flex-start;min-height:32px;cursor:pointer}
+.pg-check input{flex:none;width:20px;height:20px;margin-top:3px;accent-color:#1e6f6b}
+/* Start with these three: toolkit and resource library */
+.st3{padding:30px 0 34px;background:#fbf8f0;border-bottom:1px solid #dfd7c7}
+.st3>div{width:min(100% - 48px,1160px);margin-inline:auto}
+.st3 h2{margin:0 0 16px;font:700 clamp(1.5rem,2.4vw,2rem)/1.2 "Playfair Display",Georgia,serif;color:#1d1f1e}
+.st3 ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.st3 a{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:18px 20px;border:1px solid #dfd7c7;border-radius:14px;background:#fff;color:#1d1f1e;text-decoration:none}
+.st3 a:hover{border-color:#c8372b}.st3 a:focus-visible{outline:3px solid #1e6f6b;outline-offset:2px}
+.st3 small{font-size:.9rem;color:#5d574e}.st3 strong{margin:4px 0 6px;font-size:1.12rem}.st3 span{font-size:.95rem;line-height:1.45;color:#4b554b;flex:1}.st3 em{margin-top:12px;font-style:normal;font-weight:700;color:#a82c22}
+@media(max-width:760px){.pg-three,.pg-ex,.st3 ul{grid-template-columns:minmax(0,1fr)}}
