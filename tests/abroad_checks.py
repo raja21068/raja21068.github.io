@@ -117,8 +117,10 @@ with sync_playwright() as pw:
         pg = ctx.new_page()
         errors = []
         pg.on("pageerror", lambda x: errors.append(str(x)))
-        pg.goto(base + "student-hub/research.html", wait_until="load")
+        pg.goto(base + "research.html#research-start", wait_until="load")
         verdict = lambda: pg.inner_text("#sh-research .sh-verdict")
+        both = "document.querySelectorAll('.rt-panel').forEach(d => d.open = true)"
+        pg.evaluate(both)
         check("Not ready" in verdict(), "gate start")
         for name in ("novelty", "feasibility", "data", "rigour", "significance", "reproducibility"):
             pg.select_option(f"#sh-gate [name={name}]", "Strong")
@@ -130,10 +132,10 @@ with sync_playwright() as pw:
         clip = pg.evaluate("navigator.clipboard.readText()")
         check("Federated learning" in clip and "Proceed, Revise or Stop" in clip, "research prompt")
         pg.reload(wait_until="load")
-        check("Stop" in verdict(), "gate kept")
+        pg.evaluate(both); check("Stop" in verdict(), "gate kept")
         pg.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')")
         pg.wait_for_timeout(500)
-        check(pg.evaluate("[...document.querySelectorAll('#sh-research img')].every(i => i.complete && i.naturalWidth)"), "research pictures")
+        check(pg.evaluate("[...document.querySelectorAll('#sh-research img, .rt-pics img')].every(i => i.complete && i.naturalWidth)"), "research pictures")
         check(pg.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"research sideways scroll {width}")
         check(not errors, f"research errors {errors}")
         pg.locator("#sh-research").screenshot(path=str(ROOT / "docs" / "screenshots" / f"research-{width}.png"))

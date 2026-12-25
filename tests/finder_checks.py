@@ -18,7 +18,7 @@ with sync_playwright() as pw:
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.route("http*://**/*", lambda r: r.abort())
-        for name in ("write", "challenges", "career"):
+        for name in ("challenges", "career"):
             pg.goto((HUB / f"{name}.html").as_uri())
             check(pg.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0, f"@{width}: overflow {name}")
             for href in pg.eval_on_selector_all("main a[href]", "a => a.map(x => x.getAttribute('href'))"):

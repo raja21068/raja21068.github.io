@@ -75,3 +75,9 @@
 .wp-prompt{white-space:pre-line;overflow-wrap:anywhere}
 .wp-skill .wp-mini,.wp-skills .wp-mini{float:right;min-height:32px;margin:0 0 0 8px;padding:0 10px;font-size:.8rem;border-width:1.5px}
 .wp-skills li>p.wp-desc,.wp-skill>p.wp-desc{display:flow-root}
+/* one block of links for help with a single part of the paper */
+.wp-parts{margin:0 0 28px;scroll-margin-top:85px}.wp-parts h2{margin:0 0 12px}
+.wp-parts ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.wp-parts a{display:flex;gap:12px;align-items:center;height:100%;box-sizing:border-box;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
+.wp-parts a:hover{border-color:#8e1b1b}.wp-parts i{flex:none;width:22px;text-align:center;color:#8e1b1b}
+.wp-parts b,.wp-parts small{display:block;line-height:1.35}.wp-parts small{margin-top:2px;font-size:.88rem;color:#5c564d}

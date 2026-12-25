@@ -9,6 +9,7 @@ so run this again after the site menu changes. Running it twice changes nothing.
 """
 import html
 import json
+import posixpath
 import re
 from pathlib import Path
 
@@ -104,6 +105,22 @@ def art(name, hub):
     return f'<img class="sh-art sh-art-{name}" src="{hub}assets/art/{name}.webp" alt="" width="{w}" height="{h}">'
 
 
+# hub pages that are now part of a main page; the old addresses only forward
+MOVED = {HUB + "research.html": "research.html#research-path", HUB + "write.html": "write-a-paper.html"}
+
+
+def moved(markup, rel):
+    here = posixpath.dirname(rel)
+
+    def new(m):
+        to = MOVED.get(posixpath.normpath(posixpath.join(here, m.group(1).split("#")[0])))
+        return f'href="{posixpath.relpath(to, here)}"' if to else m.group(0)
+    markup = re.sub(r'href="([^":]+)"', new, markup)
+    for old, to in MOVED.items():
+        markup = markup.replace(SITE + old, SITE + to.split("#")[0])
+    return markup
+
+
 def hub_bar(rel, hub):
     here = rel.rsplit("/", 1)[-1] if rel.count("/") == 1 else ""
     links = ""
@@ -132,8 +149,6 @@ def page(root, rel, title, desc, body, crumbs):
         extra_js += f'\n<script defer src="{hub}assets/theory.js"></script>'
     if 'id="sh-dataset"' in body:
         extra_js += f'\n<script defer src="{hub}assets/data.js"></script>'
-    if 'id="sh-research"' in body:
-        extra_js += f'\n<script defer src="{hub}assets/research.js"></script>'
     if 'id="sh-zero"' in body:
         extra_js += f'\n<script defer src="{hub}assets/zero.js"></script>'
     trail_ld = [(n, SITE + HUB + ("" if h == "index.html" else h)) for n, h in crumbs or ()]
@@ -441,17 +456,6 @@ def rest(cat, c):
     return body[cut:] if cut >= 0 else ""
 
 
-def write_page(cat, c):
-    cards = (("search", "Review my manuscript", "A structured check on clarity, structure and rigour.", "Review manuscript", "w/writing-reviewer.html"),
-             ("quote-left", "Check citations", "Check that each reference exists and supports your sentence.", "Check citations", "w/citation-audit.html"),
-             ("comment-alt", "Respond to reviewers", "Plan clear, honest replies to each comment.", "Plan responses", "w/reviewer-response-mentor.html"),
-             ("clipboard-check", "Check submission readiness", "A last check before you submit.", "Check readiness", "w/submission-readiness-checker.html"))
-    return (hero("Write and defend", "Write &amp; Publish", "Improve your manuscript and get through publication with practical tools you can check yourself.", "publish").replace(
-                '<p class="sh-lede">', '<p><a href="../research-writing-materials.html">Original research writing materials →</a> · '
-                '<a href="https://raja21068.github.io/claude-chatgpt-academic-research-skills/">Paper Writing with AI skills →</a></p><p class="sh-lede">', 1)
-            + f'<section><h2>Your publishing workflow</h2>{step_cards(cards)}</section>' + rest(cat, c).replace('<h2>Your publishing workflow</h2>', '<h2>Other ways in</h2>'))
-
-
 PROMPT_FILES = ("04_Scholarship_Discovery", "02_Country_Discovery", "03_University_Discovery", "05_Grade_and_Award_Analysis",
                 "06_Tuition_Discount_Hunter", "07_Low_Cost_University_Hunter", "08_Hidden_and_Local_Language_Search",
                 "09_Late_Admission_and_Additional_Rounds", "10_Document_Requirement_Extractor", "11_Application_Document_Coach",
@@ -660,44 +664,6 @@ def dataset_finder():
             f'<p class="sh-note">Your answers stay in this browser. Open every dataset page and read its licence before you use it.</p></section>')
 
 
-def research_navigator():
-    """"Start your research": six stages, a form that writes instructions, and a Go / No-Go check. On the Research page."""
-    def select(name, label, opts):
-        return f'<label class="sh-f">{label}<select name="{name}">' + "".join(f"<option>{e(o)}</option>" for o in opts) + "</select></label>"
-    cards = "".join(
-        f'<li><a class="sh-stagecard sh-hit" href="{u}"><img src="../assets/{pic}.webp" alt="" width="560" height="315" loading="lazy">'
-        f'<b>{n}. {t}</b><span>{d}</span></a></li>' for n, pic, t, d, u in (
-            (1, "research/idea", "Discover a research idea", "Find a question you can really answer.", "build.html#sh-nav"),
-            (2, "research/novelty", "Evaluate novelty", "Search for competing work and challenge your idea.", "w/research-gap-evaluator.html"),
-            (3, "theory/datasets", "Find suitable datasets", "Check availability, licence, quality and size.", "w/dataset-selector.html"),
-            (4, "research/method", "Design the method", "Hypothesis, baselines and measures.", "w/experimental-design-planner.html"),
-            (5, "funding/research", "Run experiments", "Build, test, analyse and check.", "w/implementation-mentor.html"),
-            (6, "research/write", "Write and publish", "Write what your evidence supports.", "../write-a-paper.html")))
-    levels = "".join(f'<label><input type="radio" name="level" value="{e(o)}"{" checked" if i == 0 else ""}> {e(o)}</label>'
-                     for i, o in enumerate(("Undergraduate", "Master's", "PhD", "Researcher")))
-    form = (f'<fieldset><legend>Your level</legend>{levels}</fieldset>'
-            '<label class="sh-f">Research field or topic<input name="topic" maxlength="300" placeholder="e.g. Artificial intelligence"></label>'
-            + select("stage", "Where you are now", ("I need a research idea", "I have an idea and need to check it", "I need data", "I am designing the method", "I am running experiments", "I am writing"))
-            + select("compute", "Computer you can use", ("Ordinary laptop", "Free cloud computing", "My own graphics card", "University servers"))
-            + select("goal", "Your goal", ("Final-year project", "Master's thesis", "PhD proposal", "Conference paper", "Journal paper")))
-    gate = "".join(
-        f'<label class="sh-f">{n}<small>{q}</small><select name="{n.lower().split()[0]}" data-name="{n}">'
-        + "".join(f"<option>{o}</option>" for o in ("Not checked", "Strong", "Unclear", "Weak")) + "</select></label>"
-        for n, q in (("Novelty", "Has this already been done?"), ("Feasibility", "Can I build it with what I have?"),
-                     ("Data", "Can I get suitable data?"), ("Rigour", "Can I test what I claim?"),
-                     ("Significance", "Does it solve a problem that matters?"), ("Reproducibility", "Could someone else get the same result?")))
-    return (f'<section class="sh-navigator" id="sh-research"><h2>Start your research</h2><ul class="sh-kinds sh-stages">{cards}</ul>'
-            f'<img class="sh-navpic" src="../assets/research/hero.webp" alt="A small laboratory with books, a screen and a microscope" width="900" height="506" loading="lazy">'
-            f'<div class="sh-box"><h3>Start your research journey</h3><form id="sh-research-form">{form}</form>'
-            f'<button type="button" class="sh-btn sh-wide" id="sh-research-copy">Copy my research instructions</button>{ai_pair()}'
-            f'<p class="sh-status" role="status"></p>'
-            f'<details><summary>See the instructions</summary><textarea rows="12" readonly aria-label="Your research instructions"></textarea></details></div>'
-            f'<h3 class="sh-gatehead">Go / No-Go check</h3><p>Do this before you spend weeks on an idea. Ask your AI, open its sources, then record your own judgment.</p>'
-            f'<form id="sh-gate">{gate}</form><p class="sh-verdict" role="status"></p>'
-            f'<p class="sh-note">Your answers stay in this browser. This is a way to think, not a measurement or a promise of publication. '
-            f'Talk to your supervisor too. See also the <a href="../research-workbench.html">Research Workbench</a>. Pictures come from the web and belong to their owners.</p></section>')
-
-
 def zero_budget():
     """"Research with zero budget": four pathways and a form that writes a prompt, on the Zero-Budget Research Planner."""
     cards = "".join(
@@ -776,16 +742,14 @@ def outputs(root, cat):
     by_id = {c["id"]: c for c in cat["categories"]}
     x = json.loads((root / HUB / "data" / "extras.json").read_text(encoding="utf-8"))
     for c in cat["categories"]:
+        if f"{HUB}{c['id']}.html" in MOVED:
+            continue
         if c["id"] == "career":
             body = career_page(root, cat, c)
-        elif c["id"] == "write":
-            body = write_page(cat, c)
         else:
             body = category(cat, c)
         if c["id"] == "build":
             body = body.replace("<section>", navigator() + "\n<section>", 1)
-        if c["id"] == "research":
-            body = body.replace("<section", research_navigator() + "\n<section", 1)
         if c["id"] == "learn":
             body = body.replace("<section>", theory() + "\n<section>", 1)
         if c["id"] in PRACTICE:  # after the finder blocks above, so that it stays directly under the header
@@ -822,7 +786,7 @@ def build(root=ROOT):
     cat = load_catalog(root / HUB / "data" / "catalog.json")
     out = outputs(root, cat)
     for rel, (title, desc, body, crumbs) in out.items():
-        write(root / rel, page(root, rel, title, desc, body, crumbs), "\n")
+        write(root / rel, moved(page(root, rel, title, desc, body, crumbs), rel), "\n")
 
     # sitemap: keep the entries and their order, drop hub pages that are gone, add new ones at the end
     urls = [SITE + (HUB if r == HUB + "index.html" else r) for r in out]

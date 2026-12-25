@@ -1,4 +1,4 @@
-/* Research page: writes instructions for the student's AI and records their own Go / No-Go judgment. All in this browser. */
+/* research.html: writes instructions for the student's AI and records their own Go / No-Go judgment. All in this browser. */
 (function () {
   var box = document.getElementById('sh-research');
   if (!box) return;
@@ -47,9 +47,17 @@
   });
   document.getElementById('sh-research-copy').addEventListener('click', function () {
     write();
-    function manual() { box.querySelector('details').open = true; out.select(); status.textContent = 'Select the text below and copy it.'; }
+    function manual() { box.querySelector('.rt-out').open = true; out.select(); status.textContent = 'Select the text below and copy it.'; }
     if (!navigator.clipboard) return manual();
     navigator.clipboard.writeText(out.value).then(function () { status.textContent = 'Copied. Now open your AI and paste it.'; }, manual);
   });
   write(); judge();
+  /* a link to a closed panel opens it */
+  function openTarget() { var el = document.getElementById(location.hash.slice(1)); if (el && el.classList.contains('rt-panel')) { el.open = true; el.scrollIntoView(); } }
+  openTarget(); window.addEventListener('hashchange', openTarget);
+  /* the same link clicked again does not change the address, so open the panel on the click too */
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a[href^="#"]'), el = link && document.getElementById(link.getAttribute('href').slice(1));
+    if (el && el.classList.contains('rt-panel')) el.open = true;
+  });
 }());

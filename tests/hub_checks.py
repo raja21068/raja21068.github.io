@@ -50,7 +50,7 @@ def check_catalog():
 
 
 def pages(cat):
-    return (["student-hub/index.html"] + [f"student-hub/{c['id']}.html" for c in cat["categories"]]
+    return (["student-hub/index.html"] + [f"student-hub/{c['id']}.html" for c in cat["categories"] if f"student-hub/{c['id']}.html" not in build_hub.MOVED]
             + [f"student-hub/w/{w['id']}.html" for w in cat["workflows"] if w["status"] == "published"]
             + [f"student-hub/{n}.html" for n in ("challenges", "workspace", "log")])
 
@@ -91,14 +91,14 @@ def check_static(cat):
         m = re.search(r'id="mega-solve".*?(?=<div class="has-mega")', r.stdout, re.S)
         if m:
             mega.append((p, set(re.findall(r'href="([^"]+)"', m.group(0)))))
-    check(len(mega) >= 59, f"nav: only {len(mega)} pages with the header menu")
+    check(len(mega) >= 58, f"nav: only {len(mega)} pages with the header menu")
     for p, old in mega + [(p, set()) for p in pages(cat)]:
         t = read(p)
         check(t.count('id="mega-hub"') == 1, f"{p}: hub menu")
         check('id="mega-solve"' not in t, f"{p}: old Discover & Solve menu left")
         block = t[t.find('id="mega-hub"'):t.find('id="mega-about"')]
         links = set(re.findall(r'href="([^"]+)"', block))
-        for want in ("learn", "build", "research", "workspace", "career", "write", "challenges"):
+        for want in ("learn", "build", "workspace", "career", "challenges"):
             check(any(x.split("#")[0].endswith(f"student-hub/{want}.html") for x in links), f"{p}: hub menu lacks {want}")
         check(any(x.endswith("student-hub/index.html") or (p.startswith("student-hub/") and x.endswith("index.html"))
                   for x in links), f"{p}: no hub home link")
@@ -198,7 +198,7 @@ def check_browser(cat, shots):
         pg = ctx.new_page(); pg.goto(wf_url)
         check(pg.locator("#sh-download").is_visible() and pg.locator("#sh-source summary").is_visible(), "no-JS workflow")
         pg.goto(base + "index.html")
-        check(pg.locator("main a[href='research.html']").first.is_visible(), "no-JS categories")
+        check(pg.locator("main a[href='learn.html']").first.is_visible(), "no-JS categories")
         ctx.close()
 
         # layout and keyboard

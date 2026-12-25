@@ -13,7 +13,7 @@
     },
     {
      "title": "Learning pathways",
-     "url": "learning-paths.html",
+     "url": "fast-ai.html",
      "description": "Free courses and labs in a suggested order.",
      "phrases": "course lessons python machine learning beginner"
     },
@@ -43,7 +43,7 @@
      "icon": "route",
      "problem": "Choose what to learn next",
      "text": "Free courses and labs in a suggested order.",
-     "url": "learning-paths.html"
+     "url": "fast-ai.html"
     }
    ],
    "over": "Study and learn",
