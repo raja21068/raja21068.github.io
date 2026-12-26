@@ -3,7 +3,7 @@ import functools, http.server, json, re, sys, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 R = Path(__file__).resolve().parent.parent
-LESSON = r'href="((?:ai-|prompt-|use-ai|which-ai)[\w-]*\.html)"'
+LESSON = r'href="(?!ai-games)((?:ai-|prompt-|use-ai|which-ai)[\w-]*\.html)"'
 start = (R / 'fast-ai.html').read_text(encoding='utf8')
 order = list(dict.fromkeys(u for s in re.findall(r'<section class="fl-cat.*?</section>', start, re.S) for u in re.findall(LESSON, s)))
 bad = []

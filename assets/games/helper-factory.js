@@ -1,0 +1,35 @@
+/* Put the steps in order, then run the helper on five days. The rules below decide what goes wrong. */
+GAME({
+  levels: ['Daily message', 'Weekly papers'],
+  data: [
+    { goal: 'Build a helper that sends students a message about today’s deadlines. It must work on five different days.', unit: 'Day', steps: { get: 'Read the calendar', stop: 'Stop if there is nothing new', write: 'Write the message', check: 'Compare it with the calendar', person: 'A person reads it and says yes', send: 'Send it to the students', wow: 'Add exciting words', twice: 'Send it a second time' },
+      days: [['A normal day', 'The message was right.', ''], ['The AI mixes up two dates', 'The check found the wrong date.', 'A wrong date was sent.'], ['The calendar is empty', 'It stopped. No message was needed.', 'It invented a deadline and sent it.'], ['The text shows a student’s private grade', 'The person saw it and removed it.', 'A private grade was sent to everyone.'], ['Twelve deadlines on one day', 'All twelve were right.', '']], none: 'Nothing was sent.', empty: 'An empty message was sent.', blind: 'It never read the calendar, so it invented the dates.', wowt: 'The exciting words changed “before 5:00” to “any time!”.', twicet: 'Everyone got the same message twice.' },
+    { goal: 'Build a helper that saves a short report on new papers in your notes. It must work in five different weeks.', unit: 'Week', steps: { get: 'Search for new papers', stop: 'Stop if there is nothing new', write: 'Write a short report', check: 'Open every link and compare', person: 'You read it and say yes', send: 'Save it in your notes', wow: 'Make every paper sound important', twice: 'Save it a second time' },
+      days: [['A normal week', 'The report was right.', ''], ['The AI invents one paper', 'The link did not open, so the paper was removed.', 'A paper that does not exist is in your notes.'], ['There are no new papers', 'It stopped. No report was needed.', 'It wrote about old papers as if they were new.'], ['A report says “proves”, but the paper says “may help”', 'You saw it and corrected it.', 'A claim that is too strong is in your notes.'], ['Nine new papers', 'All nine were right.', '']], none: 'Nothing was saved.', empty: 'An empty report was saved.', blind: 'It did not search, so it wrote from memory.', wowt: 'Every paper is now “the most important ever”.', twicet: 'Everything is in your notes twice.' }
+  ],
+  start: function (g, k) { var d = g.D[k]; g.S = { d: d, line: [], left: 4, res: null, order: g.shuffle(Object.keys(d.steps)) }; g.goal(d.goal); g.say('Tap the yellow steps in the right order.'); },
+  run: function (d, L) {
+    var p = function (s) { return L.indexOf(s); }, has = function (s) { return p(s) >= 0; }, mid = function (s) { return p(s) > p('write') && p(s) < p('send'); };
+    return d.days.map(function (x, i) {
+      if (!has('send')) return [false, d.none]; if (i === 2 && has('get') && has('stop') && p('stop') > p('get') && p('stop') < p('send') && (!has('write') || p('stop') < p('write'))) return [true, x[1]];
+      if (!has('write') || p('write') > p('send')) return [false, d.empty]; if (!has('get') || p('get') > p('write')) return [false, d.blind]; if (i === 2) return [false, x[2]];
+      if (i === 1 && !mid('check')) return [false, x[2]]; if (i === 3 && !mid('person')) return [false, x[2]]; if (has('twice')) return [false, d.twicet]; if (has('wow') && p('wow') < p('send') && i !== 1 && i !== 3) return [false, d.wowt]; return [true, x[1]];
+    });
+  },
+  draw: function (g) {
+    var S = g.S, d = S.d, ok = S.res ? S.res.filter(function (r) { return r[0]; }).length : 0, self = this; g.meter(0, ok + ' of 5', ok / 5); g.meter(1, (4 - S.left) + ' of 4', (4 - S.left) / 4);
+    var line = g.el('div', 'gm-line'); S.line.forEach(function (s, i) { var b = g.btn('s' + s, 'gm-c on', null, function () { S.line.splice(i, 1); S.res = null; g.draw(); g.say('Step removed.'); }); g.add(b, g.el('span', 'gm-num', i + 1), g.el('span', 'gm-t', d.steps[s]), g.el('b', '', '×')); b.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + d.steps[s] + '. Tap to remove'); line.appendChild(b); });
+    if (!S.line.length) line.appendChild(g.el('p', 'pl-hint', 'Your line is empty.'));
+    var tray = g.el('div', 'pl-tray'); S.order.forEach(function (s) { if (S.line.indexOf(s) >= 0) return; tray.appendChild(g.btn('t' + s, 'pl-chip', d.steps[s], function () { S.line.push(s); S.res = null; g.draw(); g.say('Added as step ' + S.line.length + '. Tap a green step to remove it.'); })); });
+    g.add(g.stage, g.el('h2', '', 'Your helper, step by step'), line, tray);
+    var ul = g.el('ul', 'gm-res'); d.days.forEach(function (x, i) { var r = S.res && S.res[i]; ul.appendChild(g.add(g.el('li', r ? (r[0] ? 'ok' : 'bad') : ''), g.add(g.el('div'), g.el('b', '', S.seen ? d.unit + ' ' + (i + 1) + ': ' + x[0] : d.unit + ' ' + (i + 1)), r ? g.el('span', '', r[1]) : null))); });
+    var b = g.btn('go', 'mf-b', 'Run five ' + d.unit.toLowerCase() + 's', function () {
+      if (!S.line.length) { g.say('Add some steps first.', true); return; } if (S.res) { g.say('Change your line before you run it again.', true); return; }
+      S.left--; S.seen = true; S.res = g.run(d, S.line); g.draw(); var n = S.res.filter(function (r) { return r[0]; }).length;
+      if (n < 5 && S.left) { g.say(n + ' of 5 went well. Read the red ones, then change your line.', true); g.toSide(); return; }
+      var need = ['get', 'stop', 'write', 'check', 'person', 'send'];
+      g.end({ won: n === 5, t: n === 5 ? 'Your helper works, even on bad days.' : 'Your helper is not safe yet.', p: n === 5 ? 'All five went well, after ' + (4 - S.left) + (4 - S.left === 1 ? ' run.' : ' runs.') : n + ' of 5 went well.', good: n === 5 ? ['Your finished line', S.line.map(function (s, i) { return i + 1 + '. ' + d.steps[s]; })] : ['One safe order', need.map(function (s, i) { return i + 1 + '. ' + d.steps[s]; })], bad: ['What went wrong', S.res.filter(function (r) { return !r[0]; }).map(function (r) { return r[1]; })], tip: 'The check finds facts that do not match. The person finds things the check does not look for. You need both before anything is sent or saved.' });
+    }); g.add(g.side, g.el('h2', '', 'Test it'), ul, g.add(g.el('div', 'gm-row'), b, g.el('b', '', S.left + (S.left === 1 ? ' run left' : ' runs left'))));
+  },
+  take: { file: 'my-helper-plan.txt', text: function () { return ['MY AI HELPER ON ONE PAGE', '', 'The job I do again and again: [..]', 'How often: [every day / every week]', '', '1. READ: where does it get the facts? [..]', '2. STOP: when should it do nothing? [..]', '3. WRITE: what should it make? [length, style, example]', '4. CHECK: what must match the source? [names, dates, numbers, links]', '5. PERSON: who says yes before it is sent? [..]', '6. SEND OR SAVE: where does it go? [..]', '', 'TEST IT FIRST', '[ ] a normal day   [ ] an empty day   [ ] a day with a mistake   [ ] a day with private facts', '', 'Start small. Let it write drafts only, until you trust it.']; } }
+});

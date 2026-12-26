@@ -1,0 +1,36 @@
+/* Prompt Lock (uses the shared game styles in minefield.css) */
+#pl [hidden],#pl[hidden]{display:none!important}
+#pl-top,#pl-side{scroll-margin-top:84px}
+.pl-goal{margin:0 0 14px!important;font-size:1.12rem;line-height:1.45;color:#1D1F1E}
+.pl-goal b{color:#1e6f6b}
+#pl-passed-b{background:#28564D}#pl-cost-b{background:#d9a916}
+.pl-draft{margin:0 0 14px;padding:13px 16px;border-left:4px solid #C8372B;border-radius:0 12px 12px 0;background:#fff;line-height:1.5;color:#1D1F1E}
+.pl-draft b{display:block;margin-bottom:3px}
+.pl-draft.good{border-color:#1e6f6b}
+.pl-slots{display:grid;gap:8px}
+.pl-slot{display:grid;grid-template-columns:112px minmax(0,1fr) auto 18px;gap:10px;align-items:center;width:100%;min-height:48px;padding:9px 14px;border:1px solid #dfd7c7;border-radius:12px;background:#fff;color:#1D1F1E;font:500 1rem/1.35 "DM Sans",sans-serif;text-align:left}
+button.pl-slot{cursor:pointer}button.pl-slot:hover{border-color:#C8372B}
+.pl-slot b{color:#1e6f6b}.pl-slot i{font-style:normal;font-weight:700}.pl-slot em{font-style:normal;font-size:1.3rem;line-height:1;color:#a82c22}
+.pl-hint{margin:0!important;padding:11px;border:2px dashed #b9ae97;border-radius:12px;color:#555d55;text-align:center;font-size:1rem}
+.pl-tray{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.pl-chip{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:9px 14px;border:1px solid #e3c95f;border-radius:12px;background:#F5DF85;color:#1D1F1E;font:600 1rem/1.3 "DM Sans",sans-serif;text-align:left;cursor:pointer}
+.pl-chip:hover{background:#efd468}
+.pl-slot:focus-visible,.pl-chip:focus-visible{outline:3px solid #1D1F1E;outline-offset:2px}
+#pl-lock svg{display:block;width:100%;max-height:176px}
+.pl-tests{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.pl-tests li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:11px;color:#1D1F1E;line-height:1.4}
+.pl-tests li:before{content:"?";display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e6dfcf;font-weight:700;font-size:.9rem;color:#555d55}
+.pl-tests li.ok:before{content:"✓";background:#1e6f6b;color:#fff}.pl-tests li.bad:before{content:"✕";background:#C8372B;color:#fff}
+.pl-tests b{display:block;font-weight:600}.pl-tests span{display:block;font-size:.95rem;color:#4b524c}
+.pl-tests.stale{opacity:.62}
+.pl-acts{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.pl-acts span{font-weight:600;color:#555d55}
+.pl-endgrid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:28px;align-items:start}
+#pl-end-lock svg{display:block;width:100%;max-height:330px}
+.pl-cmp{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px}
+.pl-cmp div{padding:13px 16px;border-radius:14px;line-height:1.45;color:#1D1F1E}.pl-cmp .ok{background:#d9ebe3}.pl-cmp .bad{background:#f6d9d2}
+.pl-cmp b,.pl-cmp span{display:block}.pl-cmp span{margin-top:5px}
+.pl-five ol{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1100px){.pl-five ol{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.pl-endgrid{grid-template-columns:minmax(0,1fr);gap:14px}#pl-end-lock svg{max-height:170px}#pl-lock svg{max-height:130px}.pl-slot{grid-template-columns:minmax(0,1fr) auto 18px}.pl-slot b{grid-column:1/-1;font-size:.9rem;margin-bottom:-7px}.pl-acts .mf-b{flex:1 1 auto}.pl-five ol{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){#pl .mf-lv{width:100%}#pl .mf-lv button{flex:1;padding:0 8px}}
