@@ -299,3 +299,20 @@ body[data-editorial-v9].home-v6 .v9-home-well .life-links a{display:grid;grid-te
 body[data-editorial-v9].home-v6 .v9-home-well .life-links i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#24433a;color:#f5df85;font-size:18px}body[data-editorial-v9].home-v6 .v9-home-well .life-links span b{display:block;font-size:1.08rem}body[data-editorial-v9].home-v6 .v9-home-well .life-links small{display:block;margin-top:2px;color:#4b554b;font-size:.92rem}
 body[data-editorial-v9].home-v6 .v6-opportunities a:focus-visible{outline:3px solid #f5df85;outline-offset:3px}body[data-editorial-v9].home-v6 .v9-home-well .life-links a:focus-visible{outline:3px solid #c8372b;outline-offset:3px}
 @media(max-width:700px){body[data-editorial-v9].home-v6 .v6-brief-grid{padding:22px}}
+/* Three small steps: step 1 leads, steps 2 and 3 are quiet */
+.home-v6 .v12-journey h2 mark{color:inherit;background:linear-gradient(transparent 72%,#f5df85 72%,#f5df85 94%,transparent 94%)}
+.home-v6 .v12-journey .steps3-lede{margin:0 0 22px;font-size:1.05rem}
+.home-v6 .v12-journey .steps3{gap:34px;margin:0}.home-v6 .v12-journey .steps3 li{display:block;position:relative;margin:0}
+.home-v6 .v12-journey .steps3 li:not(:last-child)::after{content:"→";position:absolute;right:-28px;top:42%;font-size:24px;font-weight:700;color:#9c7853}
+.home-v6 .v12-journey .steps3 a{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:22px 24px;border:1px solid transparent;border-radius:26px;color:#213a33;font-weight:400;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.home-v6 .v12-journey .steps3 a:hover{transform:translateY(-4px);box-shadow:0 12px 28px #293b2e1f}.home-v6 .v12-journey .steps3 a:focus-visible{outline:3px solid #c8372b;outline-offset:3px}
+.home-v6 .v12-journey .steps3 .s3-gold{background:#f5df85}.home-v6 .v12-journey .steps3 .s3-sage{background:#e6eee4;border-color:#ccd8c7}.home-v6 .v12-journey .steps3 .s3-white{background:#fff;border-color:#d7ccbb}
+.home-v6 .v12-journey .steps3 svg{display:block;width:100%;max-width:230px;height:auto;margin:0 auto 14px}
+.home-v6 .v12-journey .steps3 .s3-tag{align-self:flex-start;justify-self:start;padding:6px 14px;border-radius:999px;background:#fff;font-size:.84rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.home-v6 .v12-journey .steps3 .s3-white .s3-tag{background:#f5df85}
+.home-v6 .v12-journey .steps3 strong{margin:12px 0 8px;font:700 1.75rem/1.12 "EB Garamond",Georgia,serif;letter-spacing:-.025em;color:inherit}
+.home-v6 .v12-journey .steps3 .s3-text{margin-bottom:16px;font-size:1rem;line-height:1.5}
+.home-v6 .v12-journey .steps3 .s3-go{align-self:flex-start;justify-self:start;margin-top:auto;padding:11px 0;color:#28564d;font-weight:700;text-decoration:underline;text-underline-offset:4px}.home-v6 .v12-journey .steps3 .s3-go i{display:inline-block;font-style:normal}
+.home-v6 .v12-journey .steps3 .s3-gold .s3-go{padding:11px 18px;border-radius:999px;background:#213a33;color:#fff;text-decoration:none;white-space:nowrap}
+@media(max-width:700px){.home-v6 .v12-journey .steps3{gap:30px}.home-v6 .v12-journey .steps3 li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-31px;transform:translateX(-50%)}.home-v6 .v12-journey .steps3 a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 14px;padding:16px}.home-v6 .v12-journey .steps3 svg{grid-row:1/span 4;align-self:center;width:104px;max-width:none;margin:0}.home-v6 .v12-journey .steps3 .s3-tag{padding:4px 11px;font-size:.78rem}.home-v6 .v12-journey .steps3 strong{margin:8px 0 4px;font-size:1.4rem;text-wrap:balance}.home-v6 .v12-journey .steps3 .s3-text{margin-bottom:8px;font-size:.95rem}.home-v6 .v12-journey .steps3 .s3-go{padding:4px 0}.home-v6 .v12-journey .steps3 .s3-gold .s3-go{padding:9px 15px}}
+@media(max-width:360px){.home-v6 .v12-journey .steps3 a{grid-template-columns:72px minmax(0,1fr);gap:0 12px}.home-v6 .v12-journey .steps3 svg{width:72px}}
+@media(prefers-reduced-motion:reduce){.home-v6 .v12-journey .steps3 a{transition:none}.home-v6 .v12-journey .steps3 a:hover{transform:none}}
