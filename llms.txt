@@ -50,7 +50,13 @@
 - [Fix the Source](https://raja21068.github.io/fix-the-source.html): A free 5-minute game. Follow four wrong AI answers back to the place where the mistake began, and repair the data, not only the answer. No sign-up.
 - [Guard the Assistant](https://raja21068.github.io/guard-the-assistant.html): A free 4-minute game. Choose guards for an AI assistant, stop harmful hidden orders and let good messages in. No sign-up.
 - [Fair Sorter](https://raja21068.github.io/fair-sorter.html): A free 5-minute game with a real tiny AI. Choose the training pictures, test every group and learn why missing data makes AI unfair. No sign-up.
-- [Play and learn AI](https://raja21068.github.io/ai-games.html): Learn AI by playing. Choose from 15 free games about prompts, fake references, AI memory, safety and fair data. They work on a phone. No sign-up.
+- [Play and learn AI](https://raja21068.github.io/ai-games.html): Learn AI by playing. Choose from 21 free games about prompts, pictures, fake references, SQL, Python and safety. They work on a phone. No sign-up.
+- [Picture Prompt](https://raja21068.github.io/picture-prompt.html): A free 4-minute game. Choose the words for light, camera and style, and match the picture. Learn how to write better image prompts. No sign-up.
+- [The Missing Model](https://raja21068.github.io/the-missing-model.html): A free detective game for SQL beginners. Ask a small database, find three clues and name the person. It works on a phone. No sign-up.
+- [Bug Detective](https://raja21068.github.io/bug-detective.html): A free 6-minute game with real Python. AI code looks clean, but one line is wrong. Run a test, find the line and repair it. No sign-up.
+- [Find the Right Page](https://raja21068.github.io/find-the-right-page.html): A free 5-minute game with a real small search. Cut files into pieces, add labels and help the AI read the right page. No sign-up.
+- [Key Leak](https://raja21068.github.io/key-leak.html): A free 4-minute safety game. A secret key or a private file is public. Choose the right steps in the right order and stop the damage. No sign-up.
+- [Robot Rules](https://raja21068.github.io/robot-rules.html): A free 5-minute game. Put the rules of a robot in order, watch the match and see your rules as Python. No sign-up.
 - [Prompt Lock](https://raja21068.github.io/prompt-lock.html): A free 5-minute browser game. Build prompts from ready parts, pass five hidden tests and learn why clear rules work better than fancy words.
 - [Reference Minefield](https://raja21068.github.io/reference-minefield.html): A free 3-minute browser game. Check 20 invented references, find the 4 fakes and practise catching made-up citations from AI tools.
 - [How to write a paper with AI without plagiarising](https://raja21068.github.io/write-paper-with-ai-without-plagiarism.html): A simple six-step way to use AI on a research paper honestly: your own ideas, checked sources, an example of fair rewriting, prompts and an AI-use statement.
