@@ -1,4 +1,4 @@
-/* Share row at the end of each English resource page: LinkedIn, WhatsApp, X and copy link.
+/* Share row at the end of each English resource page: LinkedIn, X and copy link.
    Plain links only: nothing is loaded from those services until the visitor clicks. Loaded by site-nav.js. */
 (function () {
   'use strict';
@@ -21,7 +21,6 @@
     var row = document.createElement('section'), box = document.createElement('div'), b = document.createElement('b'), say = document.createElement('span');
     row.className = 'share-row'; row.setAttribute('aria-label', 'Share this page'); box.className = 'share-in'; b.textContent = 'Share this page'; box.appendChild(b);
     [['linkedin', 'LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + u],
-     ['whatsapp', 'WhatsApp', 'https://wa.me/?text=' + t + '%20' + u],
      ['x', 'X', 'https://x.com/intent/post?text=' + t + '&url=' + u]].forEach(function (x) {
       var a = document.createElement('a'); a.href = x[2]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = x[1];
       a.setAttribute('data-share', x[0]); a.setAttribute('aria-label', 'Share on ' + x[1] + ' (opens in a new tab)'); box.appendChild(a);
