@@ -85,7 +85,7 @@ TOPICS = [
  ]),
  ("Learn AI and computing", [
   ("AI basics", ["fast-ai.html", "use-ai-well.html", "which-ai.html", "ai-check.html", "ai-features.html", "find-path.html",
-                 "be-the-ai.html", *COURSE_BOOKS[:3]]),
+                 "be-the-ai.html", "reference-minefield.html", *COURSE_BOOKS[:3]]),
   ("Prompting", ["prompt-ways.html", "prompt-sim.html", "find-the-way.html"]),
   ("Python", B("Learn_Python", "Python_Lab_Manual", "Programming_for_AI_Lab_Manual", "Machine_Learning_with_Python")),
   ("Machine learning", [SITE + "learn.ai/", *B("Machine_Learning_with_Python", "Natural_Language_Processing", "Intelligent_Systems"),
@@ -97,7 +97,7 @@ TOPICS = [
  ("Research and publishing", [
   ("Find an idea", ["research-workbench.html", *W("research-gap-evaluator", "idea-explorer", "feasibility-checker",
                     "zero-budget-research-planner"), *T(105), "solve.html", "research.html#research-gate"]),
-  ("Literature review", [*W("literature-review-mentor", "paper-reading-mentor", "citation-audit"), "ai-research.html",
+  ("Literature review", [*W("literature-review-mentor", "paper-reading-mentor", "citation-audit"), "reference-minefield.html", "ai-research.html",
                          *T(141, 258, 189), "=Writing a review article in seven steps", "research-writing-materials.html#mendeley-guide"]),
   ("Methods and experiments", [*W("methodology-advisor", "experimental-design-planner", "dataset-selector"), "stats-clinic.html",
                                *T(110, 151)]),

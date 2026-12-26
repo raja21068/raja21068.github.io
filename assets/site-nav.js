@@ -89,7 +89,7 @@
     if (inHub) return /\/(research|write|check)\.html$/.test(location.pathname) ? 'mega-research' : /\/(learn|build|challenges|log)\.html$/.test(location.pathname) ? 'mega-teaching' : /\/(resources|examples)\.html$/.test(location.pathname) ? 'mega-books' : 'mega-hub';
     if (inLab || /^(research|research-brief|research-workbench|agentic-lab|write-a-paper|stats-clinic|fedstream|multichain|systems|find-the-way)\.html$/.test(base)) return 'mega-research';
     if (/^(study-abroad|ai-job|auto-apply)\.html$/.test(base)) return 'mega-hub';
-    if (/^(fast-ai|ai-.+|use-ai-well|which-ai|prompt-.+|find-path|learning-paths|be-the-ai|team-challenge|brand-studio|solve)\.html$/.test(base)) return 'mega-teaching';
+    if (/^(fast-ai|ai-.+|use-ai-well|which-ai|prompt-.+|find-path|learning-paths|be-the-ai|reference-minefield|team-challenge|brand-studio|solve)\.html$/.test(base)) return 'mega-teaching';
     if (/^(resource-library|free-resources|which-resource|tools|toolkit|research-writing-materials|books|lecture-books|course-slides|aside-browser)\.html$/.test(base)) return 'mega-books';
     if (/^(about|contact|collaborate|talks|news|teaching|code|publications|journal-papers|conference-papers|other-articles|book-chapter|preprints|patents|facts)\.html$/.test(base)) return 'mega-about';
     return '';
