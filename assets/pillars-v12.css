@@ -284,3 +284,18 @@ body[data-editorial-v9].home-v6 .v19-classic-hero h1{font-size:clamp(36px,9.9vw,
 .home-v6 .v20-role-panel{box-sizing:border-box}
 body[data-editorial-v9].home-v6 .v8-search-entry .v8-shell{padding-inline:0}
 @media(min-width:701px){body[data-editorial-v9].home-v6 .site-header>.wrap{width:calc(100% - var(--v20-gutter)*2);max-width:var(--v20-width);padding-inline:0;margin-inline:auto}}
+/* Section labels: easy to see. The three path names (Learn AI, Research smarter, Live healthier) are the largest. */
+body.home-v6 .v12-kicker,body.home-v6 .v13-news-kicker,body.home-v6 .v9-kicker,body.home-v6 .v6-kicker{font-size:.94rem}
+body.home-v6 .v6-hero-copy .v6-kicker{font-size:12px}
+body.home-v6 .v12-pillar-heading .v12-kicker{font-size:clamp(1.25rem,2.1vw,1.7rem);font-weight:700;letter-spacing:.07em;line-height:1.2}
+/* Lower homepage: green opportunities, gold research brief, light green life section */
+body[data-editorial-v9].home-v6 .v6-opportunities h2,body[data-editorial-v9].home-v6 .v6-brief h2,body[data-editorial-v9].home-v6 .v9-home-well h2{font-family:"EB Garamond",Georgia,serif;font-weight:700;letter-spacing:-.025em}
+body[data-editorial-v9].home-v6 .v6-opportunities{background:#24433a}body[data-editorial-v9].home-v6 .v6-opportunities h2{color:#fff9ec}body[data-editorial-v9].home-v6 .v6-opportunities .v6-lede{color:#e2ece5}body[data-editorial-v9].home-v6 .v6-opportunities .v6-section-heading .v6-text-link{color:#f5df85}
+body[data-editorial-v9].home-v6 .v6-opportunities .v6-opp-grid>a{background:#fbf8f0;border-color:#fbf8f0;border-radius:18px;padding:24px;color:#1d1f1e}body[data-editorial-v9].home-v6 .v6-opportunities .v6-opp-grid>a b{font-size:1.12rem}body[data-editorial-v9].home-v6 .v6-opportunities .v6-opp-grid>a small{color:#4b554b}body[data-editorial-v9].home-v6 .v6-opportunities .v6-opp-grid>a>i{background:#f5df85;color:#24433a}
+body[data-editorial-v9].home-v6 .v6-brief-grid{background:#f5df85;border-radius:24px;padding:36px}body[data-editorial-v9].home-v6 .v6-brief .v6-kicker{color:#a82c22}body[data-editorial-v9].home-v6 .v6-brief p:not(.v6-kicker){color:#33322a}body[data-editorial-v9].home-v6 .v6-brief .v6-btn-outline{background:#fbf8f0;border-color:#fbf8f0;color:#24433a}
+body[data-editorial-v9].home-v6 .v9-home-well{background:#e6eee4}body[data-editorial-v9].home-v6 .v9-home-well .v9-kicker{color:#28564d}body[data-editorial-v9].home-v6 .v9-home-well p{color:#3f4a43}
+body[data-editorial-v9].home-v6 .v9-home-well .life-links{display:grid;gap:10px;margin:20px 0 0;padding:0;list-style:none}body[data-editorial-v9].home-v6 .v9-home-well .life-links li{margin:0}
+body[data-editorial-v9].home-v6 .v9-home-well .life-links a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;border:1px solid #ccd8c7;border-radius:16px;background:#fff;color:#1d1f1e;text-decoration:none}body[data-editorial-v9].home-v6 .v9-home-well .life-links a:hover{border-color:#28564d}
+body[data-editorial-v9].home-v6 .v9-home-well .life-links i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#24433a;color:#f5df85;font-size:18px}body[data-editorial-v9].home-v6 .v9-home-well .life-links span b{display:block;font-size:1.08rem}body[data-editorial-v9].home-v6 .v9-home-well .life-links small{display:block;margin-top:2px;color:#4b554b;font-size:.92rem}
+body[data-editorial-v9].home-v6 .v6-opportunities a:focus-visible{outline:3px solid #f5df85;outline-offset:3px}body[data-editorial-v9].home-v6 .v9-home-well .life-links a:focus-visible{outline:3px solid #c8372b;outline-offset:3px}
+@media(max-width:700px){body[data-editorial-v9].home-v6 .v6-brief-grid{padding:22px}}
